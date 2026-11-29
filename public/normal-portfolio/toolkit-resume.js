@@ -59,7 +59,6 @@ export const RESUME_TOOLKIT_ADDITIONS = {
   code: {
     methods: [],
     tools: ['GitHub Copilot', 'Antigravity'],
-    note: 'I use AI support to build and revise working prototypes, then review the behaviour against the design intent.',
   },
   ai: {
     methods: [],

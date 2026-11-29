@@ -15,10 +15,10 @@ const decodeHTML = value => value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt
   return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : entity;
 });
 const attribute = (tag, name) => new RegExp(`\\b${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`,'i').exec(tag)?.[2];
-const homepageTitle = 'Lakshya Chopkar | Product Designer';
-const homepageDescription = 'Lakshya Chopkar, Product Designer focused on digital UX/UI. Explore user research, Figma design systems and prototypes. View case studies, resume and contact.';
-const previewImage = '/normal-portfolio/assets/social/pick-your-ticket-v4.jpg';
-const previewAlt = 'Lakshya Chopkar, AI-Native Product Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.';
+const homepageTitle = 'Lakshya Chopkar | AI-Native Experience Designer';
+const homepageDescription = 'Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.';
+const previewImage = '/normal-portfolio/assets/social/pick-your-ticket-v5.jpg';
+const previewAlt = 'Lakshya Chopkar, AI-Native Experience Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.';
 const indexCandidates = new Set(['index.html','normal-portfolio/index.html','normal-portfolio/map.html','bicycle-world/dist/index.html','bicycle-world/dist/projects.html','bicycle-world/dist/story.html']);
 
 export function resolveConfiguration(config, env = {}) {
@@ -103,7 +103,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     const imageAlt = normal ? previewAlt : 'Lakshya Chopkar portfolio logo';
     const profile = homepage ? {
       '@context':'https://schema.org', '@type':'ProfilePage', url:canonical,
-      mainEntity:{'@type':'Person', name:'Lakshya Chopkar', jobTitle:'Product Designer', url:canonical,
+      mainEntity:{'@type':'Person', name:'Lakshya Chopkar', jobTitle:'AI-Native Experience Designer', url:canonical,
         sameAs:['https://www.linkedin.com/in/lakshyachopkar/','https://www.behance.net/lakshyachopkaruiux']},
     } : null;
     const metadata = [

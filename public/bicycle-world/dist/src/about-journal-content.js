@@ -11,12 +11,12 @@ const freeze=value=>{
 
 export const ABOUT_JOURNAL=freeze({
   title:'A little about Lakshya',
-  role:'Product Designer',
+  role:'AI-Native Experience Designer',
   intro:'My journey, my approach and the tools behind my work.',
   chapters:[
     {
       id:'meet',label:'Meet me',title:'Hi, I’m Lakshya.',
-      lead:'I’m a Product Designer studying User Experience at MIT ADT University, Pune. I came to design through Electronics & Telecommunication.',
+      lead:'Hi, I’m Lakshya. I came to design through electronics. I like watching someone try something I’ve made, especially the little pause before they decide what to do next.',
       pages:[
         {blocks:[
           {type:'photo',photoId:'lakshya-by-the-water'}

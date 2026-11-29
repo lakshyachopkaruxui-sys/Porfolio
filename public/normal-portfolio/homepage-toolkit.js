@@ -44,13 +44,13 @@ export const TOOLKIT_ITEMS = [
   },
   {
     id: 'code', name: 'Code to explore', short: 'Creative coding',
-    description: "With AI support, I build working demos to check interactions that are difficult to explain with static screens. I try the demo, compare its behaviour with the intended design and request focused changes. This helps me explore whether an idea works before it becomes a finished product.",
+    description: "When a visitor couldn’t find the way out of my exhibition, I used AI to prototype a clearer route back to the garden.",
     methods: ['HTML', 'CSS', 'GitHub', 'Rapid Prototyping'],
     tools: ['GitHub', 'VS Code'], tone: 'lilac',
   },
   {
     id: 'ai', name: 'Think and make with AI', short: 'AI in practice',
-    description: "I use AI to organise information, compare ideas, explore visual directions and help build prototypes. I give it a clear task and relevant context, then review the result against the sources and project needs. I check the facts, make corrections and take responsibility for the design decisions.",
+    description: "I use AI to organise research notes and explore alternatives. I check its output against the source material and use feedback to decide what to change.",
     methods: ['AI Prototyping', 'Conversational UX', 'Prompting'],
     tools: ['ChatGPT', 'Gemini', 'Claude'], tone: 'peach',
   },
