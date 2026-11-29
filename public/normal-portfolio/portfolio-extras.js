@@ -67,7 +67,7 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   const launcherIcon = element('span', 'assistant-launcher-icon', undefined, launcher);
   launcherIcon.setAttribute('aria-hidden', 'true');
   const portrait = element('img', undefined, undefined, launcherIcon);
-  portrait.src = new URL('./assets/personal/carousel/p11.webp', import.meta.url).href;
+  portrait.src = new URL('/entrance/6b1d19dcca9dba55.webp', import.meta.url).href;
   portrait.alt = ''; portrait.width = 36; portrait.height = 36;
   const launcherCopy = element('span', 'assistant-launcher-copy', undefined, launcher);
   element('span', 'assistant-launcher-label', 'Ask my AI', launcherCopy);

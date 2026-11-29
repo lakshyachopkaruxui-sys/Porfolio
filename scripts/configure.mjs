@@ -17,7 +17,7 @@ const decodeHTML = value => value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt
 const attribute = (tag, name) => new RegExp(`\\b${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`,'i').exec(tag)?.[2];
 const homepageTitle = 'Lakshya Chopkar | Product Designer';
 const homepageDescription = 'Lakshya Chopkar, Product Designer focused on digital UX/UI. Explore user research, Figma design systems and prototypes. View case studies, resume and contact.';
-const previewImage = '/normal-portfolio/assets/social/pick-your-ticket-v2.jpg';
+const previewImage = '/normal-portfolio/assets/social/pick-your-ticket-v3.jpg';
 const previewAlt = 'Lakshya Chopkar, AI-Native Product Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.';
 const indexCandidates = new Set(['index.html','normal-portfolio/index.html','normal-portfolio/map.html','bicycle-world/dist/index.html','bicycle-world/dist/projects.html','bicycle-world/dist/story.html']);
 

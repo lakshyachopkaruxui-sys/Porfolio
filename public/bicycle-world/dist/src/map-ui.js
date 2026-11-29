@@ -5,7 +5,7 @@ import {WORLD_BOUNDS,PATHS,BRIDGES,RIVER,STOPS,START,LANDMARKS} from './layout.j
 const TITLES={about:'Meet Lakshya',projects:'Works',work:'Hobbies',music:'Oak’s lab',cloud:'The Viewfinder'};
 // Actual portfolio material makes each destination recognizable before entry.
 const PREVIEWS={
-  about:'/normal-portfolio/assets/personal/carousel/p11.webp',
+  about:'/entrance/6b1d19dcca9dba55.webp',
   projects:'/normal-portfolio/assets/cases/giggles/build-photos/IMG-20261007-WA0008.jpg',
   work:'/normal-portfolio/assets/personal/junoon.webp',
   music:'./assets/pokemon-collection/pg027-thumb.webp',
