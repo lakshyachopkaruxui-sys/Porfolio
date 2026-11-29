@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T11:17:27.221Z",
+  "generatedAt": "2026-11-29T12:38:19.223Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -4544,8 +4544,8 @@
     },
     {
       "path": "index.html",
-      "size": 5232,
-      "sha256": "7dbf0c98fc6f1ac6717f112c15b64602ac5363a98b6740eb50ee1e1eb5e2fe2b"
+      "size": 5245,
+      "sha256": "5e84ac7b2e64f5650d15091c77e0d4cc1ba2c9d22f334754f91c1ca6dc70b0f8"
     },
     {
       "path": "interface-controls.css",
@@ -4839,13 +4839,13 @@
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/references.html",
-      "size": 6725,
-      "sha256": "4da65f8b718879e0cfab57c93dbf44f06591c04633c4459581f11b42944be8dc"
+      "size": 6738,
+      "sha256": "30e653941dea2c0076517b04c5ec5ecb048c63084cd23f73416bb0981ce204b9"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/research-appendix.html",
-      "size": 8800,
-      "sha256": "a839f6cae5d214b28003255fc7a0e6f21d037928d08cd2d52a7fdd1e99d1b8d5"
+      "size": 8813,
+      "sha256": "3a39366b94ef868660af0018d27cec7d7b737fc2c673da4a34b403005ea318d9"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/research/figures/image1.png",
@@ -6778,6 +6778,11 @@
       "sha256": "8c24c1c78e4abeb131081ebaeff2c3c4f4e17e5c4707c35a194ffbd55d84a8e0"
     },
     {
+      "path": "normal-portfolio/assets/social/pick-your-ticket-v2.jpg",
+      "size": 146089,
+      "sha256": "c4a2e5a00c509ca5ed03bea770b0b39c0bac48b4db608c92cec8f5f8ac7dca4a"
+    },
+    {
       "path": "normal-portfolio/assets/social/portfolio-preview-v1.png",
       "size": 381440,
       "sha256": "58580b4d672b3e7c4cefd421109a728d19f3788d6b3a7f44a21480d5a971e76c"
@@ -7039,8 +7044,8 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.html",
-      "size": 4841,
-      "sha256": "5dbae3bf8c96565b08fe4ee1d0ff035c3004a970f3f56f1f1471049e2c505d39"
+      "size": 4854,
+      "sha256": "971cd34f72f1966bcfd3ba7001150aaf321f1cab0fe68828c699c60ab1ec7597"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.mjs",
@@ -7054,8 +7059,8 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/index.html",
-      "size": 5628,
-      "sha256": "c5a96f3f280abfdbd5bb0f36a066f1162b0a64736ecbc65093356d0c859aa3e6"
+      "size": 5641,
+      "sha256": "046cfd895e3561e61e74c0cac67399852d8000d59e6ec2f487a0c08845506d34"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/lab.css",
@@ -7069,8 +7074,8 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/rfid-preview.html",
-      "size": 4602,
-      "sha256": "dc16ff88346715137b90209fc6d1a796c1bfed118eaf8aa7e79803cadf53ddc8"
+      "size": 4615,
+      "sha256": "d8503fecc48b24a8e771ac73b43f3fb09488181ad4e4ed694f44d976637a56b6"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/rfid-preview.mjs",
@@ -7079,8 +7084,8 @@
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/index.html",
-      "size": 8255,
-      "sha256": "3e37bf97910a922a379f2d991b1b0ab52d5aa982258a03ad4268e2bbfd27ab6d"
+      "size": 8268,
+      "sha256": "fefb3efa7830bd216094b610f980aaf105dfef06d8e78477275de2b363af60de"
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/lab.css",
@@ -7119,8 +7124,8 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/index.html",
-      "size": 14778,
-      "sha256": "24be3dac2f784161821316f74362f7d1ee8829d90d24bb6d72fb5579de26d74d"
+      "size": 14791,
+      "sha256": "29d91782e102187ea5db36a0128a7cc96305d24cdf0d1b00f38efcdf338b9b12"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/lab.css",
@@ -7144,8 +7149,8 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.html",
-      "size": 12434,
-      "sha256": "499da1d8ed71194acf5560759a866cbdbaad3e3982bbb8abf004fb7604da3c06"
+      "size": 12447,
+      "sha256": "fbff740b059583770918ee5a48b18443d4a68b3cfc08245823000f0ba4250839"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.mjs",
@@ -7164,8 +7169,8 @@
     },
     {
       "path": "normal-portfolio/dhan-drishti-reading.html",
-      "size": 75929,
-      "sha256": "f982ee81f9a27756d40a7008209ab18c25b033f60944abd19d01dae21f28f6e1"
+      "size": 75942,
+      "sha256": "f3412599e8c453a252ce77623a8d9127e65128e163012a42a033ea14a4b18c59"
     },
     {
       "path": "normal-portfolio/dhan-drishti.css",
@@ -7234,8 +7239,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 40281,
-      "sha256": "068ec9caaf1677972520ee1af8ae373331811c8b32d26d34eac9c49557665bbe"
+      "size": 40294,
+      "sha256": "04379d4a7af4b61d9cc3e0f01f10ee820069f787a51e0a9207602ae3679176d8"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -7249,8 +7254,8 @@
     },
     {
       "path": "normal-portfolio/map.html",
-      "size": 15299,
-      "sha256": "3698cf377348df8544afd7fef6bc94dcce28cf85af7c9b5d7e60330ca841acc7"
+      "size": 15312,
+      "sha256": "3967cbd50a07a7701e9db6716e5a53da3926b92285f99ebd5bf0398ea33661b6"
     },
     {
       "path": "normal-portfolio/mode-entry.js",

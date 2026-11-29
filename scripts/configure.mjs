@@ -17,8 +17,8 @@ const decodeHTML = value => value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt
 const attribute = (tag, name) => new RegExp(`\\b${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`,'i').exec(tag)?.[2];
 const homepageTitle = 'Lakshya Chopkar | Product Designer';
 const homepageDescription = 'Lakshya Chopkar, Product Designer focused on digital UX/UI. Explore user research, Figma design systems and prototypes. View case studies, resume and contact.';
-const previewImage = '/normal-portfolio/assets/social/portfolio-preview-v1.png';
-const previewAlt = 'Lakshya Chopkar, Product Designer focused on digital UX/UI, beside original ConnectAid healthcare-app interface designs.';
+const previewImage = '/normal-portfolio/assets/social/pick-your-ticket-v2.jpg';
+const previewAlt = 'Lakshya Chopkar, AI-Native Product Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.';
 const indexCandidates = new Set(['index.html','normal-portfolio/index.html','normal-portfolio/map.html','bicycle-world/dist/index.html','bicycle-world/dist/projects.html','bicycle-world/dist/story.html']);
 
 export function resolveConfiguration(config, env = {}) {
@@ -119,7 +119,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
       `<meta property="og:image" content="${escapeHTML(image)}">`,
       `<meta property="og:image:width" content="${normal ? 1200 : 512}">`,
       `<meta property="og:image:height" content="${normal ? 630 : 512}">`,
-      '<meta property="og:image:type" content="image/png">',
+      `<meta property="og:image:type" content="${normal ? 'image/jpeg' : 'image/png'}">`,
       `<meta property="og:image:alt" content="${escapeHTML(imageAlt)}">`,
       `<meta name="twitter:card" content="${normal ? 'summary_large_image' : 'summary'}">`,
       `<meta name="twitter:title" content="${escapeHTML(title)}">`,
