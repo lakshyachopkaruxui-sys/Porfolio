@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T05:28:59.850Z",
+  "generatedAt": "2026-12-01T05:34:37.794Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -7279,8 +7279,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 39776,
-      "sha256": "15d6ad589eb3b296f5ea98387385b255772134ca6dd1586213abe655ab2f8133"
+      "size": 38807,
+      "sha256": "e689979704572fd62fd9f7d069e116026219fbad11d52c7c0e6e15e01ff5214b"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
