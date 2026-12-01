@@ -111,3 +111,23 @@ html[data-normal-theme="slate"] #resources .resources-primary { color: #152439; 
 @media (prefers-reduced-motion: reduce) {
   #resources .resources-actions a { transition: none; transform: none; }
 }
+
+#resources.resources-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+#resources .library-preview img {
+  aspect-ratio: 1.12;
+  height: auto;
+  object-fit: contain;
+  background: #edf2f5;
+}
+@media (min-width: 740px) {
+  #resources.resources-section {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+  }
+  #resources .library-intro { grid-column: span 2; }
+}

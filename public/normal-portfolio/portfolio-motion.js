@@ -1,7 +1,7 @@
 // Progressive motion: the CSS baseline always contains the complete, readable page.
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const EASE_MOVE = 'cubic-bezier(0.77, 0, 0.175, 1)';
-const REVEAL_SELECTOR = 'main > section > .section-heading, main > section > .personal-section-heading, .project-card[data-project], .approach-list > div, .highlights-list > article, .personal-photo-strip, .personal-life-card, #contact > h2';
+const REVEAL_SELECTOR = 'main > section > .section-heading, #resources .library-intro, #resources .library-preview, main > section > .personal-section-heading, .project-card[data-project], .approach-list > div, .highlights-list > article, .personal-photo-strip, .personal-life-card, #contact > h2';
 
 export function mountPortfolioMotion() {
   if (typeof window === 'undefined' || typeof document === 'undefined') {

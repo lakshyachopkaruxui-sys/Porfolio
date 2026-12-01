@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T05:34:37.794Z",
+  "generatedAt": "2026-12-01T05:57:25.905Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -6583,6 +6583,11 @@
       "sha256": "1e444031083f7266d87556c6db45896f81d05d769dcce6a0a9ef8e5a660fb6fd"
     },
     {
+      "path": "normal-portfolio/assets/personal/design-library.webp",
+      "size": 65166,
+      "sha256": "3186e7ae820d46dd398c6f746368217dd69181442c93d06b773b7847bca787ca"
+    },
+    {
       "path": "normal-portfolio/assets/personal/fincare-display.webp",
       "size": 101920,
       "sha256": "9e6eeec47bfc837293cc76abb508eea6cbfc333096d38aca9f51099aac1625fa"
@@ -7279,8 +7284,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 38807,
-      "sha256": "e689979704572fd62fd9f7d069e116026219fbad11d52c7c0e6e15e01ff5214b"
+      "size": 39125,
+      "sha256": "6ddb558bcf7b8456af67fcdc062a5839aef95c8125766ab0c9d4230b34567981"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -7374,8 +7379,8 @@
     },
     {
       "path": "normal-portfolio/portfolio-bundle.css",
-      "size": 229432,
-      "sha256": "47d986b2986cf0cff3a76379e79190b188afeeb90b885f8c6280770e12ee7dfd"
+      "size": 229870,
+      "sha256": "44aec5c83ee62a535443302a3cbc7421e04686841a8941a04336419d23826706"
     },
     {
       "path": "normal-portfolio/portfolio-extras.css",
@@ -7394,8 +7399,8 @@
     },
     {
       "path": "normal-portfolio/portfolio-motion.js",
-      "size": 14624,
-      "sha256": "a6d103ad3b0f72caddcdb8381cc1363285f8d1d6105af6b5eeca8691e4c3d25d"
+      "size": 14680,
+      "sha256": "e094bf730b16264b355cb811294eb70989d0103a80adb18632e1a693c2179696"
     },
     {
       "path": "normal-portfolio/portfolio.js",
@@ -7484,8 +7489,8 @@
     },
     {
       "path": "normal-portfolio/resources-section.css",
-      "size": 3532,
-      "sha256": "c38f82e1ee33ef1d4ae0ecb042f74a3e8518b8eb0a7f1d4fcfb13c5014e63514"
+      "size": 3969,
+      "sha256": "dce0fa1f59eb287463bc4590579768f812ad621587cbd879b75c27e03d354a05"
     },
     {
       "path": "normal-portfolio/resume-content.json",
