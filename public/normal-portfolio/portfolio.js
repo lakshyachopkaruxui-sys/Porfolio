@@ -3,7 +3,7 @@ import {projectContribution} from './project-card-copy.js?v=20261115-evidence';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=20261109-evidence-pass';
 import {mountToolkit} from './homepage-toolkit.js';
-import {mountPortfolioAssistant, mountPixelBreak} from './portfolio-extras.js?v=20261113-assistant-retry';
+import {mountPortfolioAssistant} from './portfolio-extras.js?v=20261113-assistant-retry';
 import {mountResumeProfile} from './homepage-resume.js';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=20261104-personal-space';
 import {mountCaseMotion} from './case-motion.js?v=20261103b';
@@ -341,7 +341,6 @@ async function start() {
       void welcome.finished.then(alignInitialSection);
     }
   }).catch(() => null);
-  optionalFeature(() => mountPixelBreak(document.querySelector('#pixel-break')));
   optionalFeature(() => mountPortfolioAssistant(document.querySelector('#portfolio-assistant'), {
     onOpenProject(id, launcher) {
       returnFocus = launcher; returnScroll = window.scrollY;
