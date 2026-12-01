@@ -142,7 +142,7 @@ export function mountWelcomeIntro() {
       listen(win, 'resize', () => finish('resize'));
       listen(doc, 'visibilitychange', () => { if (doc.hidden) finish('hidden'); });
       if (preference?.addEventListener) listen(preference, 'change', () => finish('preference'));
-      after(() => finish('timeout'), 3800);
+      after(() => finish('timeout'), 5400);
       const logo = dialog.querySelector('.welcome-logo');
       const caption = dialog.querySelector('.welcome-caption');
       const viewBox = sourceLogo.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number);
@@ -161,8 +161,8 @@ export function mountWelcomeIntro() {
           reveal();
           if (!live()) return;
           animate(dialog, [{opacity: 1}, {opacity: 0}], {duration: 220, easing: EASE_OUT});
-        }, 360);
-        after(() => finish('completed'), 600);
+        }, 2500);
+        after(() => finish('completed'), 2740);
         return promise;
       }
 
@@ -178,7 +178,7 @@ export function mountWelcomeIntro() {
       ], {duration: 900, delay: index * 75, easing: EASE_OUT}));
       animate(caption, [
         {opacity: 0, transform: 'translate(-50%, 12px)'}, {opacity: 1, transform: 'translate(-50%, 0)'},
-      ], {duration: 350, delay: 950, easing: EASE_OUT});
+      ], {duration: 320, delay: 180, easing: EASE_OUT});
       after(() => {
         dialog.dataset.phase = 'resolved';
         doc.documentElement.dataset.welcomeState = 'resolved';
@@ -220,8 +220,8 @@ export function mountWelcomeIntro() {
         animate(dialog.querySelector('.welcome-backdrop'), [
           {opacity: 1}, {opacity: 0},
         ], {duration: 1100, delay: 100, easing: EASE_MOVE});
-      }, 1700);
-      after(() => finish('completed'), 3000);
+      }, 3000);
+      after(() => finish('completed'), 4300);
     } catch { finish('error'); }
     return promise;
   }
