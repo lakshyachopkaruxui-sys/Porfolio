@@ -41,8 +41,8 @@ export const ABOUT_JOURNAL=freeze({
         ]},
         {title:'Putting it into practice',blocks:[
           {type:'timeline',entries:[
-            {date:'Jul–Aug 2023',title:'Product Design Intern · Novae Avenue',body:'Designed a data portal, landing page, brochure and customer-facing app screens for a 4G dashcam product.'},
-            {date:'Nov 2023–Jan 2024',title:'Product Designer · Baragaun',body:'Contract work on responsive website layouts, research, app flows and an interactive prototype, including handoff for development.'}
+            {date:'Jul–Aug 2023',title:'Product Design Intern · Novae Avenue (Delhi-based startup)',body:'Designed a data portal, landing page, brochure and customer-facing app screens for a 4G dashcam product.'},
+            {date:'Nov 2023–Jan 2024',title:'Product Designer · Baragaun (U.S.-based company)',body:'Contract work on responsive website layouts, research, app flows and an interactive prototype, including handoff for development.'}
           ]},
           {type:'photo',photoId:'presenting-the-syringe-redesign',caption:'Explaining our 20 cc syringe redesign at Meraki.'}
         ]}

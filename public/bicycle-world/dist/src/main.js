@@ -563,7 +563,7 @@ replayTourLine.addEventListener('click',()=>{
 });
 tourHelp.append(hearTourTopic,replayTourLine);
 tourPreference.after(tourHelp);
-const tourTranscript=document.createElement('details'),tourSummary=document.createElement('summary'),tourLines=document.createElement('dl');
+const tourTranscript=document.createElement('section'),tourSummary=document.createElement('h4'),tourLines=document.createElement('dl');
 tourTranscript.className='woody-tour-transcript';tourSummary.textContent='Read the tour lines';tourTranscript.append(tourSummary,tourLines);tourHelp.after(tourTranscript);
 const tourPlaces={about:'Meet Lakshya',projects:'Works',work:'Hobbies',music:'Oak’s lab',cloud:'The Viewfinder',visitor:'the visitor board'};
 const entryTourLabels={'controls-offer':'Inside the garden: choosing the guide','controls-yes':'Choosing to read controls','controls-no':'Choosing to ride straight away'};

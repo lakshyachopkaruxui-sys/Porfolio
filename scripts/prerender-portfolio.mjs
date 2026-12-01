@@ -142,7 +142,7 @@ export function renderProgressiveSections(html, {resume, toolkitItems, toolkitAd
     const additions = toolkitAdditions[item.id] || {};
     const methods = [...new Set([...(item.methods || []), ...(additions.methods || [])])];
     const tools = [...new Set([...(item.tools || []), ...(additions.tools || [])])];
-    return `<details class="toolkit-static-area"><summary>${escapeHTML(item.name)}</summary><p>${escapeHTML(item.description)}</p>${additions.note ? `<p>${escapeHTML(additions.note)}</p>` : ''}<h3>Methods &amp; skills</h3><ul>${methods.map(text => `<li>${escapeHTML(text)}</li>`).join('')}</ul>${tools.length ? `<h3>Tools I use</h3><ul>${tools.map(text => `<li>${escapeHTML(text)}</li>`).join('')}</ul>` : ''}</details>`;
+    return `<section class="toolkit-static-area"><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.description)}</p>${additions.note ? `<p>${escapeHTML(additions.note)}</p>` : ''}<h3>Methods &amp; skills</h3><ul>${methods.map(text => `<li>${escapeHTML(text)}</li>`).join('')}</ul>${tools.length ? `<h3>Tools I use</h3><ul>${tools.map(text => `<li>${escapeHTML(text)}</li>`).join('')}</ul>` : ''}</section>`;
   }).join('\n')}</div>\n${TOOLKIT_END}`;
   if (toolkitBlock.test(html)) html = html.replace(toolkitBlock, () => toolkit);
   else html = html.replace(/(<div\b(?=[^>]*\bid=["']toolkit-board["'])[^>]*>)\s*(<\/div>)/, (_, open, close) => `${open}\n${toolkit}\n${close}`);

@@ -120,12 +120,7 @@ export function mountToolkit(host) {
       const list = element('ul', 'capability-methods', undefined, parent);
       for (const method of entries) element('li', 'capability-method-name', method, list);
     };
-    renderMethods(methodBlock, methods.slice(0, 4));
-    if (methods.length > 4) {
-      const more = element('details', 'visual-review-disclosure', undefined, methodBlock);
-      element('summary', undefined, 'More methods', more);
-      renderMethods(more, methods.slice(4));
-    }
+    renderMethods(methodBlock, methods);
     const allTools = [...new Set([...item.tools, ...(additions?.tools || [])])];
     if (allTools.length) {
       const toolBlock = element('div', 'toolkit-tools-block', undefined, panel);

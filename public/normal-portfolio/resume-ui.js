@@ -52,8 +52,8 @@ function copyButton(label, parent) {
 }
 
 const EXPERIENCE_SUMMARIES = {
-  Baragaun: 'Website and mobile app design, stakeholder reviews and development handoff.',
-  'Novae Avenue': 'A dashcam data portal, app screens, landing page and brochure.',
+  'Baragaun (U.S.-based company)': 'Website and mobile app design, stakeholder reviews and development handoff.',
+  'Novae Avenue (Delhi-based startup)': 'A dashcam data portal, app screens, landing page and brochure.',
 };
 
 /** Mount before the page binds its project and section anchors. */

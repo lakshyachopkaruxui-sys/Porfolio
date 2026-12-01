@@ -257,5 +257,5 @@ export const READER_URLS = {
   "workplace-mode": "./reader-data/workplace-mode.json?v=bd2ed5099ada",
   "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=ae7d8bfcc395",
   "tear": "./reader-data/tear.json?v=d74dc0c15020",
-  "dhan-drishti": "./reader-data/dhan-drishti.json?v=ff6904fc795d"
+  "dhan-drishti": "./reader-data/dhan-drishti.json?v=818c0dbb58ff"
 };

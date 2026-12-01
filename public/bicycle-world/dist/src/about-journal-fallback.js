@@ -14,4 +14,4 @@ function blockHTML(block){
 }
 
 /** The same biography remains readable if the optional studio cannot open. */
-export function aboutJournalFallback(){return {title:'Meet Lakshya',eyebrow:'01 / MEET LAKSHYA',body:`<p class="place-intro">${escape(ABOUT_JOURNAL.role)}. ${escape(ABOUT_JOURNAL.intro)}</p>${ABOUT_JOURNAL.chapters.map((chapter,index)=>`<details class="place-story about-fallback-chapter" ${index===0?'open':''}><summary>${escape(chapter.label)}</summary><h2>${escape(chapter.title)}</h2><p>${escape(chapter.lead)}</p>${chapter.pages.map(page=>page.blocks.map(blockHTML).join('')).join('')}</details>`).join('')}`};}
+export function aboutJournalFallback(){return {title:'Meet Lakshya',eyebrow:'01 / MEET LAKSHYA',body:`<p class="place-intro">${escape(ABOUT_JOURNAL.role)}. ${escape(ABOUT_JOURNAL.intro)}</p>${ABOUT_JOURNAL.chapters.map((chapter,index)=>`<section class="place-story about-fallback-chapter" ${index===0?'open':''}><h4>${escape(chapter.label)}</h4><h2>${escape(chapter.title)}</h2><p>${escape(chapter.lead)}</p>${chapter.pages.map(page=>page.blocks.map(blockHTML).join('')).join('')}</section>`).join('')}`};}

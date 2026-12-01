@@ -84,13 +84,13 @@ export const DHAN_STORY = {
               }
             },
             {
-              "tag": "details",
+              "tag": "section",
               "attrs": {
                 "class": " story-disclosure"
               },
               "children": [
                 {
-                  "tag": "summary",
+                  "tag": "h4",
                   "attrs": {},
                   "children": [
                     "Visual description"
@@ -727,13 +727,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Five factors in this period"
@@ -910,13 +910,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Five factors in this period"
@@ -1093,13 +1093,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Five factors in this period"
@@ -1276,13 +1276,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Five factors in this period"
@@ -2506,13 +2506,13 @@ export const DHAN_STORY = {
                   ]
                 },
                 {
-                  "tag": "details",
+                  "tag": "section",
                   "attrs": {
                     "class": "dd-detail story-disclosure"
                   },
                   "children": [
                     {
-                      "tag": "summary",
+                      "tag": "h4",
                       "attrs": {},
                       "children": [
                         "Data-to-action process"
@@ -4857,13 +4857,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Scenario conditions"
@@ -5024,13 +5024,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Scenario conditions"
@@ -5191,13 +5191,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Scenario conditions"
@@ -5358,13 +5358,13 @@ export const DHAN_STORY = {
                           ]
                         },
                         {
-                          "tag": "details",
+                          "tag": "section",
                           "attrs": {
                             "class": "dd-detail story-disclosure"
                           },
                           "children": [
                             {
-                              "tag": "summary",
+                              "tag": "h4",
                               "attrs": {},
                               "children": [
                                 "Scenario conditions"
@@ -7044,13 +7044,13 @@ export const DHAN_STORY = {
                       }
                     },
                     {
-                      "tag": "details",
+                      "tag": "section",
                       "attrs": {
                         "class": " story-disclosure"
                       },
                       "children": [
                         {
-                          "tag": "summary",
+                          "tag": "h4",
                           "attrs": {},
                           "children": [
                             "Visual description"
@@ -7279,13 +7279,13 @@ export const DHAN_STORY = {
                   ]
                 },
                 {
-                  "tag": "details",
+                  "tag": "section",
                   "attrs": {
                     "class": "dd-detail story-disclosure"
                   },
                   "children": [
                     {
-                      "tag": "summary",
+                      "tag": "h4",
                       "attrs": {},
                       "children": [
                         "Ten-stage journey"
@@ -8165,13 +8165,13 @@ export const DHAN_STORY = {
                   ]
                 },
                 {
-                  "tag": "details",
+                  "tag": "section",
                   "attrs": {
                     "class": "dd-detail story-disclosure"
                   },
                   "children": [
                     {
-                      "tag": "summary",
+                      "tag": "h4",
                       "attrs": {},
                       "children": [
                         "Service scenario: trust, repair and farmer choice"
@@ -8790,13 +8790,13 @@ export const DHAN_STORY = {
                   ]
                 },
                 {
-                  "tag": "details",
+                  "tag": "section",
                   "attrs": {
                     "class": "dd-detail story-disclosure"
                   },
                   "children": [
                     {
-                      "tag": "summary",
+                      "tag": "h4",
                       "attrs": {},
                       "children": [
                         "Sources and original artifacts"

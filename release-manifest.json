@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T15:05:39.591Z",
+  "generatedAt": "2026-12-01T05:19:09.099Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 800,
-      "sha256": "cc11fdfe62db568f9a59747190330f47e7b68d4a2dbd01e70547f5bee2b4511c"
+      "sha256": "330ac4770025f71f316d0f6f33ef67b618e71ab8627d9c970d8472aa2128d38d"
     },
     {
       "path": "_redirects",
@@ -3180,7 +3180,7 @@
     {
       "path": "bicycle-world/dist/exhibition.html",
       "size": 21418,
-      "sha256": "6e5237d227365da9527c5d31b6a2e6a86913bc3d3e6b5486b74946b255173b0e"
+      "sha256": "a487ebc082e13cc8bae3797abe8bbc534c57ce70d7cfa861c9dcf28548c8c2a1"
     },
     {
       "path": "bicycle-world/dist/exhibition.js",
@@ -3189,8 +3189,8 @@
     },
     {
       "path": "bicycle-world/dist/index.html",
-      "size": 49168,
-      "sha256": "c6fc6286aa94212b41abe448de975d89aba8e756600eb84e4ebdf442073e5d1a"
+      "size": 49113,
+      "sha256": "e4b29d75bb7d92205021f8c9c9fe91ce5e65b4c09b31fb90d1a9e56feb3936d6"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3225,7 +3225,7 @@
     {
       "path": "bicycle-world/dist/sections.html",
       "size": 21535,
-      "sha256": "7a2bd1457db8101574c3b17f101ca2e1e5b4db7bcfe7af67cefe5cb40b6f9dfb"
+      "sha256": "dbf0ef1360cf983d153244b23b242e7cd57b2be65c832e4f0938aba33fca7a4f"
     },
     {
       "path": "bicycle-world/dist/sections.js",
@@ -3259,13 +3259,13 @@
     },
     {
       "path": "bicycle-world/dist/src/about-journal-content.js",
-      "size": 9677,
-      "sha256": "7dc4ab4bd62e1b4f114035f07a4e3c098f3c550d198bc4d7b8ae950dfb3abd69"
+      "size": 9720,
+      "sha256": "24306885cb32d29a8dd26a46cf8edfbd9c99158161bfa9bf0df4510f3df2144a"
     },
     {
       "path": "bicycle-world/dist/src/about-journal-fallback.js",
-      "size": 2620,
-      "sha256": "61eaadf55a747798ea012bd8729d1cf9e328b122add77e3b6e422ec62c6afb56"
+      "size": 2610,
+      "sha256": "38a1a4a46b0b708ce61e679f1600efa41ed27ff78cfccdbcbf66069e11492374"
     },
     {
       "path": "bicycle-world/dist/src/about-journal-pagination.js",
@@ -3394,8 +3394,8 @@
     },
     {
       "path": "bicycle-world/dist/src/cloud-photo-gallery.js",
-      "size": 17132,
-      "sha256": "0ed3734c5bd8ef1489c4c32411f3e4e07ffc24487fef539d65d6ff0ce354d250"
+      "size": 17122,
+      "sha256": "729956f1ac9f3ad48df434b875143c0097a521021de1f53d144464b793dd6bf8"
     },
     {
       "path": "bicycle-world/dist/src/cloud-room-architecture.js",
@@ -3654,8 +3654,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 98925,
-      "sha256": "3ae2c5d962dad56c76048cbff9ae556729bc8ae7b6b2bdd50a304a1b02903ef2"
+      "size": 98920,
+      "sha256": "332b56dc7f643cfbe1ddecbe36e7d8a4a511bff7b669c3dd28c534f9c57fd237"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -3739,8 +3739,8 @@
     },
     {
       "path": "bicycle-world/dist/src/oak-lab.js",
-      "size": 36957,
-      "sha256": "bb581708261b9388234c6cf11f76a18c59ea7f7a5c43108eff4786638258c782"
+      "size": 36915,
+      "sha256": "e18e7edee034981ab801fec1f6860a57d8bf41b66332f9612a7069055a7f0c2c"
     },
     {
       "path": "bicycle-world/dist/src/oak-narration.js",
@@ -3939,8 +3939,8 @@
     },
     {
       "path": "bicycle-world/dist/src/pokemon-ui.js",
-      "size": 1967,
-      "sha256": "fe976e50ab56a1c7c3976176b74bf1d01b7a5cd0c2ff663510bc5eca89d91845"
+      "size": 1924,
+      "sha256": "b75db39284bc56b506ad4e914b102e36a65fcde7c78ac2249180f1a7ed475aaf"
     },
     {
       "path": "bicycle-world/dist/src/pokemon-world.js",
@@ -4579,8 +4579,8 @@
     },
     {
       "path": "normal-portfolio/assets/Lakshya-Chopkar-Product-Designer-Resume.pdf",
-      "size": 565902,
-      "sha256": "f23dc745f2b4e785153e8497dd60f4a7d48dd657cf17669a094876ad52bdcc08"
+      "size": 564345,
+      "sha256": "832e9d1d2401f3b36f0ef995373c52e3a6b28405293c92ef1f762afb4c3c63ff"
     },
     {
       "path": "normal-portfolio/assets/Lakshya-Chopkar-UX-Designer-Resume.pdf",
@@ -7039,8 +7039,8 @@
     },
     {
       "path": "normal-portfolio/case-reader.js",
-      "size": 23658,
-      "sha256": "202805ec79ffbcd09d1b419b2fdd54ae7b0a5661d1385c1868cbbc306378cb8c"
+      "size": 23653,
+      "sha256": "561d76828b5d856bd2c74df9b01538d4b751c19959212f0aa52df6b94e4348e9"
     },
     {
       "path": "normal-portfolio/case-section-nav.js",
@@ -7084,8 +7084,8 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.html",
-      "size": 4860,
-      "sha256": "6223c00e893eaac14061ca58538c4ffc95ad6297baa3037fbb5e9567446d3f78"
+      "size": 4850,
+      "sha256": "719f031b89944abda7fa87c18548516ae6902cf7ff62f331eeaafc795789ba49"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.mjs",
@@ -7099,8 +7099,8 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/index.html",
-      "size": 5647,
-      "sha256": "f929eb42f1ded321166deb33e62362c21f3f4bb89d4c19adcdafad2eac0756fb"
+      "size": 5637,
+      "sha256": "21cfabffbdd2fb8e7394282ccaf4c95b2e19e7a8b1ffd5d31285feb2c8f025d0"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/lab.css",
@@ -7189,8 +7189,8 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.html",
-      "size": 12453,
-      "sha256": "808102b4343266fac990546efba9d5c61befab99b823e3397fea3e33c65949b2"
+      "size": 12443,
+      "sha256": "801f493cce9e1d75f7fb9502552ddfe5f23a11fe36ad0407d4f2b1dbd6603512"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.mjs",
@@ -7199,8 +7199,8 @@
     },
     {
       "path": "normal-portfolio/dhan-drishti-case.js",
-      "size": 381056,
-      "sha256": "1ad15e1f11c312d2655b99c191de34c05d725b35c1d20e622e88010629f55932"
+      "size": 380986,
+      "sha256": "81dfe0db1bba872be65ee6170852476c38d62a1f5e1d935b7948adaa8f42ab02"
     },
     {
       "path": "normal-portfolio/dhan-drishti-content.js",
@@ -7209,8 +7209,8 @@
     },
     {
       "path": "normal-portfolio/dhan-drishti-reading.html",
-      "size": 75948,
-      "sha256": "bf39a1daa3c0be3917f3afb4247b0f26c4c4d21bfd7795577a97af63c40b74cd"
+      "size": 75808,
+      "sha256": "b76562852803d8b1e98a37e06f1bf17c5ca028bf1c97a7af0d81e0049d24655a"
     },
     {
       "path": "normal-portfolio/dhan-drishti.css",
@@ -7264,13 +7264,13 @@
     },
     {
       "path": "normal-portfolio/homepage-resume.js",
-      "size": 13533,
-      "sha256": "71c8509ef7a9fb236b3a2658268fc42d47768d2dddfe401f65e0c6b04be52091"
+      "size": 13179,
+      "sha256": "1a28798b5880c5fa998e1a63ee12fadefb87533c183a809df7270b183b22a753"
     },
     {
       "path": "normal-portfolio/homepage-toolkit.js",
-      "size": 20223,
-      "sha256": "003b9340cd8ede3b30c896b963e3200c30d1d35092d510c7de262942c65f9d7e"
+      "size": 19980,
+      "sha256": "f2ecefdf3f07374269101c5eec094340bf22e5450047a35e40624af942b73838"
     },
     {
       "path": "normal-portfolio/identity.css",
@@ -7279,8 +7279,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 40241,
-      "sha256": "1f2f7652dbce64606c28a8f0e92cf936c59a8042f7832a9ad25b7fa33875dfe5"
+      "size": 40223,
+      "sha256": "96ca787cfdd675fd477dc633a5fd494e8536769af23b4d17ca337165d46f059f"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -7415,7 +7415,7 @@
     {
       "path": "normal-portfolio/project-catalogue.js",
       "size": 13801,
-      "sha256": "bbdf02ecb429178108f83da2cf7ea90cbbad4444cdfdfc7628b176992acea384"
+      "sha256": "6289e7db9463e6c3005c767a9381dc5e38ffab9cb3ad5d51590759cef77ac670"
     },
     {
       "path": "normal-portfolio/project-cover-ui.css",
@@ -7444,8 +7444,8 @@
     },
     {
       "path": "normal-portfolio/reader-data/dhan-drishti.json",
-      "size": 105628,
-      "sha256": "ff6904fc795d36353df018dd5ef196910530b56ba675c40bf0c5325f0155957c"
+      "size": 105558,
+      "sha256": "818c0dbb58ff831917cf16bad790f5dad3c474aa74e18175205fed185b324ba9"
     },
     {
       "path": "normal-portfolio/reader-data/giggles.json",
@@ -7489,8 +7489,8 @@
     },
     {
       "path": "normal-portfolio/resume-content.json",
-      "size": 7646,
-      "sha256": "1258105445d8f9bfd3ea64ebb4398fca2ce206148b8088b9b619fab6be7c39db"
+      "size": 7689,
+      "sha256": "4f8ca919b3bfdde921a92eedb153637c43e2161a9eb3de28bedcce944ee08cb4"
     },
     {
       "path": "normal-portfolio/resume-ui.css",
@@ -7499,8 +7499,8 @@
     },
     {
       "path": "normal-portfolio/resume-ui.js",
-      "size": 13277,
-      "sha256": "b15d4f7f382dbff36b07c51a745711429339e5beb4c94c447e15e012a24f80ba"
+      "size": 13322,
+      "sha256": "1220237ac399578db43ac2e163df89cba521b7bc22a2991bcf32049738ce61a5"
     },
     {
       "path": "normal-portfolio/section-navigation.js",

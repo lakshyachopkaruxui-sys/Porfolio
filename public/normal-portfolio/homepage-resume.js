@@ -52,8 +52,8 @@ function copyButton(label, parent) {
 }
 
 const EXPERIENCE_SUMMARIES = {
-  Baragaun: 'Took a responsive website from research and stakeholder reviews through to developer handoff.',
-  'Novae Avenue': 'Redesigned dashcam app screens and worked on the data portal, landing page and brochure.',
+  'Baragaun (U.S.-based company)': 'Took a responsive website from research and stakeholder reviews through to developer handoff.',
+  'Novae Avenue (Delhi-based startup)': 'Redesigned dashcam app screens and worked on the data portal, landing page and brochure.',
 };
 
 /** Mount before the page binds its project and section anchors. */
@@ -135,15 +135,8 @@ export function mountResumeProfile(resume) {
       courses.setAttribute('aria-labelledby', `${prefix}-courses`);
       element('h2', 'resume-courses-heading', 'Courses & workshops', courses).id = `${prefix}-courses`;
       const list = element('ul', 'resume-course-list', undefined, courses);
-      const remaining = resume.certifications.slice(3);
-      let extraList;
-      if (remaining.length) {
-        const more = element('details', 'visual-review-disclosure', undefined, courses);
-        element('summary', undefined, 'See all courses and workshops', more);
-        extraList = element('ul', 'resume-course-list', undefined, more);
-      }
-      for (const [index, course] of resume.certifications.entries()) {
-        const item = element('li', undefined, undefined, index < 3 ? list : extraList);
+      for (const course of resume.certifications) {
+        const item = element('li', undefined, undefined, list);
         element('p', 'resume-course-title', course.title, item);
         element('p', 'resume-course-provider', [course.provider, course.platform].filter(Boolean).join(' · '), item);
       }

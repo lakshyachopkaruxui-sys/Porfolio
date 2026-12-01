@@ -77,8 +77,8 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
     else if (block.type === 'paragraph') node('p', block.text, parent, block.sourceNote ? 'story-body story-source-note' : 'story-body');
     else if (block.type === 'heading') node('h4', block.text, parent, 'story-block-heading');
     else if (block.type === 'details') {
-      const disclosure = node('details', undefined, parent, 'story-disclosure');
-      node('summary', block.title, disclosure);
+      const disclosure = node('section', undefined, parent, 'story-disclosure');
+      node('h4', block.title, disclosure);
       const body = node('div', undefined, disclosure, 'story-disclosure-body');
       evidenceBlocks(body, block.blocks, {reader, cleanups});
     }

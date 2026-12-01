@@ -5,11 +5,11 @@ export function mountPokemonControls(help,audio,onUnavailable,onPreference){
   const section=document.createElement('section');section.setAttribute('aria-label','Pokemon companions');
   section.innerHTML=`<label class="motion-option"><input type="checkbox" id="pokemon-sounds" aria-describedby="pokemon-sound-note"> Nearby Pokemon voices</label>
     <p class="ride-sound-note" id="pokemon-sound-note">Hear nearby Pokémon call again as you ride around them.</p>
-    <details class="help-destinations"><summary>About the Pokemon companions <span aria-hidden="true">+</span></summary>
+    <section class="help-destinations"><h4>About the Pokemon companions </h4>
     <p>Pokemon was part of Lakshya’s childhood. Pokemon GO brought that wish to explore a world with Pokemon a little closer.</p>
     <ul>${POKEMON.map(p=>`<li>${p.name} — ${p.habitat}.</li>`).join('')}</ul>
     <p>Click a companion to say hello, or ring the bicycle bell with <kbd>R</kbd> nearby. Every project is available independently of the companions.</p>
-    <p><a href="${new URL('../pokemon-credits.html',import.meta.url).href}" target="_blank" rel="noopener">Model and audio credits</a></p></details>`;
+    <p><a href="${new URL('../pokemon-credits.html',import.meta.url).href}" target="_blank" rel="noopener">Model and audio credits</a></p></section>`;
   const preferences = help.querySelector('.field-guide-settings');
   if (preferences) preferences.append(section);
   else help.querySelector('.help-actions').before(section);
