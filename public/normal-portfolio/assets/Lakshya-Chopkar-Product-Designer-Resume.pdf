@@ -10,18 +10,18 @@ endobj
 2 0 obj
 <<
 /Count 2
-/Kids [ 3 0 R 31 0 R ]
+/Kids [ 3 0 R 37 0 R ]
 /Type /Pages
 >>
 endobj
 3 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R ]
-/Contents 56 0 R
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R ]
+/Contents 62 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
-/Font 9 0 R
+/Font 15 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -38,7 +38,7 @@ endobj
 /URI (https\072\057\057mail\056google\056com\057mail\057\077view\075cm\046fs\0751\046to\075lakshyachopkaruxui\04540gmail\056com)
 >>
 /Border [ 0 0 0 ]
-/Rect [ 283.0525 709.685 414.981 719.685 ]
+/Rect [ 283.0525 708.1924 414.981 718.5924 ]
 /Subtype /Link
 /Type /Annot
 >>
@@ -51,7 +51,7 @@ endobj
 /URI (https\072\057\057lakshyachopkar\056com\057)
 >>
 /Border [ 0 0 0 ]
-/Rect [ 189.0707 695.7 272.4091 705.7 ]
+/Rect [ 189.0707 693.648 272.4091 704.048 ]
 /Subtype /Link
 /Type /Annot
 >>
@@ -64,7 +64,7 @@ endobj
 /URI (https\072\057\057www\056linkedin\056com\057in\057lakshyachopkar\057)
 >>
 /Border [ 0 0 0 ]
-/Rect [ 324.6869 695.7 463.2858 705.7 ]
+/Rect [ 324.6869 693.648 463.2858 704.048 ]
 /Subtype /Link
 /Type /Annot
 >>
@@ -73,7 +73,7 @@ endobj
 <<
 /Type /Annot
 /Subtype /Link
-/Rect [ 204.800534 560 271.061274 572 ]
+/Rect [ 204.800534 547.52 331.817718 560 ]
 /Border [ 0 0 0 ]
 /A <<
 /S /URI
@@ -85,116 +85,204 @@ endobj
 endobj
 8 0 obj
 <<
-/Length 6540
+/Type /Annot
+/Subtype /Link
+/Rect [ 36 451 204.282957 464.52 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057lakshyachopkar\056com\057normal\055portfolio\057\043project\055connectaid)
 >>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-.141176 .329412 .317647 rg
-BT 1 0 0 1 224.8477 741.586 Tm /F2+0 20 Tf 24 TL (LAKSHYA CHOPKAR) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 191.0717 724.25 Tm /F3+0 10.5 Tf 12.6 TL (AI-Native Experience Designer | Pune, Maharashtra) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 197.019 711.685 Tm /F3+0 9.5 Tf 11.4 TL (+91 798 773 7180) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 271.6785 711.685 Tm /F3+0 9.5 Tf 11.4 TL (  |  ) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 283.0525 711.685 Tm /F3+0 9.5 Tf 11.4 TL (lakshyachopkaruxui@gmail.com) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 148.7142 697.7 Tm /F3+0 9.5 Tf 11.4 TL (Portfolio: ) Tj T* ET
-.141176 .329412 .317647 rg
-BT 1 0 0 1 189.0707 697.7 Tm /F3+0 9.5 Tf 11.4 TL (lakshyachopkar.com) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 272.4091 697.7 Tm /F3+0 9.5 Tf 11.4 TL (  |  ) Tj T* ET
-.2 .2 .2 rg
-BT 1 0 0 1 283.7831 697.7 Tm /F3+0 9.5 Tf 11.4 TL (LinkedIn: ) Tj T* ET
-.141176 .329412 .317647 rg
-BT 1 0 0 1 324.6869 697.7 Tm /F3+0 9.5 Tf 11.4 TL (linkedin.com/in/lakshyachopkar/) Tj T* ET
-.141176 .329412 .317647 RG
-.6 w
-n 36 689.5 m 576 689.5 l S
-q
-1 0 0 1 36 666.5 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (SUMMARY) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 665 m 576 665 l S
-q
-1 0 0 1 36 618 cm
-q
-.2 .2 .2 rg
-BT 1 0 0 1 0 31.5 Tm /F3+0 10.5 Tf 14 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to design) Tj T* (through electronics and telecommunication, and I enjoy exploring how people move between a screen and the world) Tj T* (around it. I prototype those interactions and test them with the people who will use them.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 595 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (HIGHLIGHTS) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 593.5 m 576 593.5 l S
-BT 1 0 0 1 46 578 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 578 Tm /F3+0 10.5 Tf 14 TL (Giggles won Best Project in User Experience Design at MERAKI 2026, MIT Institute of Design, Pune.) Tj ET
-BT 1 0 0 1 46 562 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 562 Tm /F3+0 10.5 Tf 14 TL (Curated and published the ) Tj .141176 .329412 .317647 rg (Design Library) Tj .2 .2 .2 rg (, a public collection of tools and references for designers exploring) Tj T* (interface patterns, accessibility and design systems.) Tj ET
-BT 1 0 0 1 46 532 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 532 Tm /F3+0 10.5 Tf 14 TL (The syringe redesign was shortlisted for research-paper presentation at HWWE 2026, UPES School of Design, 9-11) Tj T* (Dec 2026. Publication is subject to jury review.) Tj ET
-q
-1 0 0 1 36 493.5 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (PROJECTS) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 492 m 576 492 l S
-BT 1 0 0 1 36 474.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (ConnectAid: Healthcare App UX ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (8 Weeks) Tj ET
-BT 1 0 0 1 36 457.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, FigJam, Google Forms, Miro) Tj ET
-BT 1 0 0 1 46 439.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 439.00 Tm /F3+0 10.5 Tf 14 TL (People we interviewed wanted to choose between online and in-person care. In a five-person team, I helped design) Tj T* (a mobile booking flow that included clinic visits and lab services alongside virtual consultations.) Tj ET
-BT 1 0 0 1 46 409.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 409.00 Tm /F3+0 10.5 Tf 14 TL (I built the shared Figma design system. Reusable components, design tokens and interaction states gave the team a) Tj T* (consistent starting point for each screen.) Tj ET
-BT 1 0 0 1 46 379.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 379.00 Tm /F3+0 10.5 Tf 14 TL (I coordinated remote usability testing across 11 tasks. Participants searched for doctors by specialty, so we added) Tj T* (specialty search alongside category browsing. In total, nine findings informed six prototype changes.) Tj ET
-BT 1 0 0 1 46 349.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 349.00 Tm /F3+0 10.5 Tf 14 TL (In a later accessibility review, we darkened the primary button so its white label was easier to distinguish. The) Tj T* (contrast ratio increased from 2.88:1 to 7.63:1.) Tj ET
-BT 1 0 0 1 36 311.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (Giggles: Interactive Learning Game & Teacher App ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (6 Weeks) Tj ET
-BT 1 0 0 1 36 294.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Arduino C++, ESP32, RFID) Tj ET
-BT 1 0 0 1 46 276.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 276.00 Tm /F3+0 10.5 Tf 14 TL (Co-designed a game to help autistic children recognise emotions and practise communication. I built the) Tj T* (electronics and game logic that connect cards and buttons to prompts on a phone.) Tj ET
-BT 1 0 0 1 46 246.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 246.00 Tm /F3+0 10.5 Tf 14 TL (Helped design teacher-app mockups for session setup and individual progress review. Teachers could see) Tj T* (attempts, response time and hints alongside accuracy.) Tj ET
-BT 1 0 0 1 46 216.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 216.00 Tm /F3+0 10.5 Tf 14 TL (When we tested the game with teachers and children, players needed help on their first turns. We proposed a) Tj T* (practice round so children could learn the controls before playing.) Tj ET
-BT 1 0 0 1 36 178.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (20 cc Syringe: Human Factors Redesign ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (4 Weeks) Tj ET
-BT 1 0 0 1 36 161.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Maya, 3D printing) Tj ET
-BT 1 0 0 1 46 143.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 143.00 Tm /F3+0 10.5 Tf 14 TL (Practitioners described slipping grips and pressure on the thumb. I led a two-person redesign using hand) Tj T* (measurements and practitioner feedback to shape the finger supports and thumb rest.) Tj ET
-BT 1 0 0 1 46 113.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 113.00 Tm /F3+0 10.5 Tf 14 TL (My teammate and I modelled the design in Maya and 3D-printed a prototype. Nurses rated it 5.62/10 on average) Tj T* (across 21 attributes, compared with 4.14/10 for the original.) Tj ET
-BT 1 0 0 1 46 83.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 83.00 Tm /F3+0 10.5 Tf 14 TL (Effort ratings stayed the same and perceived dose accuracy scored lower. Those results identified what the next) Tj T* (prototype would need to address.) Tj ET
-
-endstream
+/P 3 0 R
+>>
 endobj
 9 0 obj
 <<
-/F1 10 0 R
-/F2+0 11 0 R
-/F3+0 15 0 R
-/F4+0 19 0 R
-/F5+0 23 0 R
-/F6+0 27 0 R
+/Type /Annot
+/Subtype /Link
+/Rect [ 250.282957 451 263.282957 464.52 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057lakshyachopkar\056com\057normal\055portfolio\057\043project\055connectaid)
+>>
+/P 3 0 R
 >>
 endobj
 10 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 36 281.48 303.335687 295 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057lakshyachopkar\056com\057normal\055portfolio\057\043project\055giggles)
+>>
+/P 3 0 R
+>>
+endobj
+11 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 349.335687 281.48 362.335687 295 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057lakshyachopkar\056com\057normal\055portfolio\057\043project\055giggles)
+>>
+/P 3 0 R
+>>
+endobj
+12 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 36 143.16 244.982173 156.68 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057lakshyachopkar\056com\057normal\055portfolio\057\043project\055syringe)
+>>
+/P 3 0 R
+>>
+endobj
+13 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 290.982173 143.16 303.982173 156.68 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057lakshyachopkar\056com\057normal\055portfolio\057\043project\055syringe)
+>>
+/P 3 0 R
+>>
+endobj
+14 0 obj
+<<
+/Length 7496
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.976 TL ET
+.141176 .329412 .317647 rg
+BT 1 0 0 1 224.8477 741.369 Tm /F2+0 20 Tf 24.960 TL (LAKSHYA CHOPKAR) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 191.0717 723.340 Tm /F3+0 10.5 Tf 13.104 TL (AI-Native Experience Designer | Pune, Maharashtra) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 197.019 710.272 Tm /F3+0 9.5 Tf 11.856 TL (+91 798 773 7180) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 271.6785 710.272 Tm /F3+0 9.5 Tf 11.856 TL (  |  ) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 283.0525 710.272 Tm /F3+0 9.5 Tf 11.856 TL (lakshyachopkaruxui@gmail.com) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 148.7142 695.728 Tm /F3+0 9.5 Tf 11.856 TL (Portfolio: ) Tj T* ET
+.141176 .329412 .317647 rg
+BT 1 0 0 1 189.0707 695.728 Tm /F3+0 9.5 Tf 11.856 TL (lakshyachopkar.com) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 272.4091 695.728 Tm /F3+0 9.5 Tf 11.856 TL (  |  ) Tj T* ET
+.2 .2 .2 rg
+BT 1 0 0 1 283.7831 695.728 Tm /F3+0 9.5 Tf 11.856 TL (LinkedIn: ) Tj T* ET
+.141176 .329412 .317647 rg
+BT 1 0 0 1 324.6869 695.728 Tm /F3+0 9.5 Tf 11.856 TL (linkedin.com/in/lakshyachopkar/) Tj T* ET
+.141176 .329412 .317647 RG
+.6 w
+n 36 687.200 m 576 687.200 l S
+q
+1 0 0 1 36 663.280 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (SUMMARY) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 661.720 m 576 661.720 l S
+q
+1 0 0 1 36 612.840 cm
+q
+.2 .2 .2 rg
+BT 1 0 0 1 0 32.760 Tm /F3+0 10.5 Tf 14.560 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to design) Tj T* (through electronics and telecommunication, and I enjoy exploring how people move between a screen and the world) Tj T* (around it. I prototype those interactions and test them with the people who will use them.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 583.920 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (HIGHLIGHTS) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 582.360 m 576 582.360 l S
+BT 1 0 0 1 46 566.240 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 566.240 Tm /F3+0 10.5 Tf 14.560 TL (Giggles won Best Project in User Experience Design at MERAKI 2026, MIT Institute of Design, Pune.) Tj ET
+BT 1 0 0 1 46 549.600 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 549.600 Tm /F3+0 10.5 Tf 14.560 TL (I turned my bookmarks into the ) Tj .141176 .329412 .317647 rg /F5+0 10.5 Tf (Design Resource Library) Tj /F3+0 10.5 Tf .2 .2 .2 rg [-857 ( so designers can find a reference when they)] TJ T* (only remember the topic. I built search suggestions and organised 2,200+ resources into 18 browsable categories.) Tj ET
+BT 1 0 0 1 46 518.400 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 518.400 Tm /F3+0 10.5 Tf 14.560 TL (The syringe redesign was shortlisted for research-paper presentation at HWWE 2026, UPES School of Design, 9-11) Tj T* (Dec 2026. Publication is subject to jury review.) Tj ET
+q
+1 0 0 1 36 473.360 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (PROJECTS) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 471.800 m 576 471.800 l S
+BT 1 0 0 1 36 453.080 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (ConnectAid: Healthcare App UX ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (8 Weeks) Tj ET
+BT 1 0 0 1 36 435.400 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, FigJam, Google Forms, Miro) Tj ET
+BT 1 0 0 1 46 416.680 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 416.680 Tm /F3+0 10.5 Tf 14.560 TL (People we interviewed wanted to choose between online and in-person care. In a five-person team, I helped design) Tj T* (a mobile booking flow that included clinic visits and lab services alongside virtual consultations.) Tj ET
+BT 1 0 0 1 46 385.480 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 385.480 Tm /F3+0 10.5 Tf 14.560 TL (I built the shared Figma design system. Reusable components, design tokens and interaction states gave the team a) Tj T* (consistent starting point for each screen.) Tj ET
+BT 1 0 0 1 46 354.280 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 354.280 Tm /F3+0 10.5 Tf 14.560 TL (I coordinated remote usability testing across 11 tasks. Participants searched for doctors by specialty, so we added) Tj T* (specialty search alongside category browsing. In total, nine findings informed six prototype changes.) Tj ET
+BT 1 0 0 1 46 323.080 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 323.080 Tm /F3+0 10.5 Tf 14.560 TL (In a later accessibility review, we darkened the primary button so its white label was easier to distinguish. The) Tj T* (contrast ratio increased from 2.88:1 to 7.63:1.) Tj ET
+BT 1 0 0 1 36 283.560 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (Giggles: Interactive Learning Game & Teacher App ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (6 Weeks) Tj ET
+BT 1 0 0 1 36 265.880 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Arduino C++, ESP32, RFID) Tj ET
+BT 1 0 0 1 46 247.160 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 247.160 Tm /F3+0 10.5 Tf 14.560 TL (Co-designed a game to help autistic children recognise emotions and practise communication. I built the) Tj T* (electronics and game logic that connect cards and buttons to prompts on a phone.) Tj ET
+BT 1 0 0 1 46 215.960 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 215.960 Tm /F3+0 10.5 Tf 14.560 TL (Helped design teacher-app mockups for session setup and individual progress review. Teachers could see) Tj T* (attempts, response time and hints alongside accuracy.) Tj ET
+BT 1 0 0 1 46 184.760 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 184.760 Tm /F3+0 10.5 Tf 14.560 TL (When we tested the game with teachers and children, players needed help on their first turns. We proposed a) Tj T* (practice round so children could learn the controls before playing.) Tj ET
+BT 1 0 0 1 36 145.240 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (20 cc Syringe: Human Factors Redesign ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (4 Weeks) Tj ET
+BT 1 0 0 1 36 127.560 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Maya, 3D printing) Tj ET
+BT 1 0 0 1 46 108.840 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 108.840 Tm /F3+0 10.5 Tf 14.560 TL (Practitioners described slipping grips and pressure on the thumb. I led a two-person redesign using hand) Tj T* (measurements and practitioner feedback to shape the finger supports and thumb rest.) Tj ET
+BT 1 0 0 1 46 77.640 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 77.640 Tm /F3+0 10.5 Tf 14.560 TL (My teammate and I modelled the design in Maya and 3D-printed a prototype. Nurses rated it 5.62/10 on average) Tj T* (across 21 attributes, compared with 4.14/10 for the original.) Tj ET
+BT 1 0 0 1 46 46.440 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 46.440 Tm /F3+0 10.5 Tf 14.560 TL (Effort ratings stayed the same and perceived dose accuracy scored lower. Those results identified what the next) Tj T* (prototype would need to address.) Tj ET
+
+q .141176 .329412 .317647 RG .7 w 253.28295690000002 454.120 m 259.28295690000004 460.360 l 255.28295690000002 460.360 m 259.28295690000004 460.360 l 259.28295690000004 456.200 l S Q
+q .141176 .329412 .317647 RG .7 w 352.33568725 284.600 m 358.33568725 290.840 l 354.33568725 290.840 m 358.33568725 290.840 l 358.33568725 286.680 l S Q
+q .141176 .329412 .317647 RG .7 w 293.98217335000004 146.280 m 299.98217335000004 152.520 l 295.98217335000004 152.520 m 299.98217335000004 152.520 l 299.98217335000004 148.360 l S Q
+q .141176 .329412 .317647 RG .7 w 324.81771835 550.640 m 330.81771835 556.880 l 326.81771835 556.880 m 330.81771835 556.880 l 330.81771835 552.720 l S Q
+endstream
+endobj
+15 0 obj
+<<
+/F1 16 0 R
+/F2+0 17 0 R
+/F3+0 21 0 R
+/F4+0 25 0 R
+/F5+0 29 0 R
+/F6+0 33 0 R
+>>
+endobj
+16 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -203,27 +291,27 @@ endobj
 /Type /Font
 >>
 endobj
-11 0 obj
+17 0 obj
 <<
 /BaseFont /AAAAAA+Calibri-Bold
 /FirstChar 0
-/FontDescriptor 12 0 R
+/FontDescriptor 18 0 R
 /LastChar 127
 /Name /F2+0
 /Subtype /TrueType
-/ToUnicode 14 0 R
+/ToUnicode 20 0 R
 /Type /Font
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 226.0742 325.6836 438.4766 498.0469 506.8359 729.0039 704.5898 233.3984 311.5234 311.5234 498.0469 498.0469 257.8125 306.1523 267.0898 429.6875 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 275.8789 275.8789 498.0469 498.0469 498.0469 463.3789 898.4375 605.957 560.5469 529.2969 630.3711 487.793 458.9844 637.207 630.8594 266.6016 331.0547 546.875 422.8516 874.0234 658.6914 676.2695 532.2266 686.0352 562.9883 472.6562 495.1172 652.832 591.3086 906.25 550.7812 519.5312 478.0273 324.707 429.6875 324.707 498.0469 498.0469 300.293 493.6523 536.6211 418.457 536.6211 503.418 316.4062 474.1211 536.6211 245.6055 255.3711 479.9805 245.6055 813.4766 536.6211 537.5977 536.6211 536.6211 355.4688 398.9258 346.6797 536.6211 473.1445 745.1172 459.4727 473.6328 397.4609 343.75 475.0977 343.75 498.0469 506.8359 ]
 >>
 endobj
-12 0 obj
+18 0 obj
 <<
 /Ascent 750
 /CapHeight 631.8359
 /Descent -250
 /Flags 262148
 /FontBBox [ -518.5547 -349.1211 1262.695 1039.062 ]
-/FontFile2 13 0 R
+/FontFile2 19 0 R
 /FontName /AAAAAA+Calibri-Bold
 /ItalicAngle 0
 /MissingWidth 506.8359
@@ -231,7 +319,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-13 0 obj
+19 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 48992
@@ -350,7 +438,7 @@ y
 Ú»è!?Bvø˘*‰+ê/Cæ˘"‰êœC>yÚY»A»'ëÒO@>πr‰&ë˝–?„]ƒ+›m¿£PpÄËgX˙ç(y¢óPâÀà≠ƒ•ƒ%ƒ≈ƒb3—Cl"6àë%öâ(CΩîàKà3â≈ƒ"b!qq:ssq*q1â!"»hπÅ<˘˚-»7!èAÖ<˘‰a»CêØ#–wAÆüﬁtU8⁄ÙÍ`¥ÈU…=π+á˜‰v'wÂ^9º+7u◊Í]ÎvÖßÓ:	∏b◊Æ«w˚ä‰Œ‹√;sìvŒ⁄ö2îÃ]><òõ:ú∂#È‰≤ŒSŒa'<À…:«vntC√q∑:w::aÒø∂ôÈ¨\ùÿ„‹‡Ñf·~(‡ÎEÛ…Œ‘È	;iÊ¨a37…\aÜV6ÉOö¡–23ÿe^fÜ–ÎÛ¥E	—˚sŒºƒsôŸbÜ_û4rïa#ó6c∑±œ∏ﬂ8f∑±◊Ì«∑Pã1π.QNñrOîÇÅ{B#ÅêB#nxäqwËŸ@0p(ÙlÀHp;∞Å–£˝πÅ·˛\_¥ê”Üπ¶¬ÖÖP>⁄õS£óÂ∂F/…]:|IÓ‚ËÊ‹ñ·Õπ¶ÕnıD7Â6b‰Üh6óŒÊ∫£Îsô·ıπt¥3◊âˆéË∫\˚∫‹E—d.5úÃu%Ék£â\<|nŒí¿¸≠,ÿ≥‡ôì¶^÷XiUül|¶1\ôˇÃ¸–ÓìÇıÛvœ€;/\èè?Ê6Õ›;wﬂ‹˝sè©ó_¬”*3˜ÃUˆ4Ññ5¥4<‹d√§@√Õ°˙Ωı˚Í˜◊á”ı[Î’è‘O⁄_‹?˝˛ÈMßßoùnL◊O◊·ñı3Z¶GœJ‘◊5’5◊Ö/hÆª∞.]ﬁ[l©ã.O¥‘ù∂0q·¥Ù¥≠”¬˚¶[¶ù±8qh »îPÀ‹84ydrhdr0*¡` 8è,›ú›îﬂˇ<∆1Å`Ü@v…∫É«çd÷8ækÀÅ‡5NÔü-Î78ˆöÅ‹Ê-õnØÔˇ÷Rˆ¿¨uÎ7Û˙ÍÎÆ4ÆYw†±{ìæ˘Ê∆5=ÎÏﬂ[Z‰˜Ò=Ä.=K.µÀ≤óXKπ‘BãÌ‡ØDü†cã;∂@ó%5?÷X†è%‡»&ÀŸÍ@n†ŸíÕ‚ÍRŸe…ã·«˙Ôª¸˚~Çˇóìˇˇ˛	†îE][µÖ(äujù∏U¸≥“ˇS	`
 endstream
 endobj
-14 0 obj
+20 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 673
@@ -367,27 +455,27 @@ xúu’Àj€PÖ·πûB√ñRÏ„}K¡ri É^h˙é,ßÇX6ä3»€w//ìJ+∞˜/§ÉæŸû]ﬂ›‹ç√±ù}üˆ›}l∑√∏ô˙Á˝À‘
 ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝–˝–˝–˝–˝–˝–˝–˝–˝Áqﬁÿÿvo[®{ô¶\PßïxZ<X9√ÿømÕ√˛ÄS¯˝íî†O
 endstream
 endobj
-15 0 obj
+21 0 obj
 <<
 /BaseFont /AAAAAA+Cambria-0
 /FirstChar 0
-/FontDescriptor 16 0 R
+/FontDescriptor 22 0 R
 /LastChar 127
 /Name /F3+0
 /Subtype /TrueType
-/ToUnicode 18 0 R
+/ToUnicode 24 0 R
 /Type /Font
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220.2148 285.6445 393.0664 619.1406 505.8594 889.6484 687.5 236.8164 381.8359 381.8359 427.2461 553.7109 205.0781 332.0312 205.0781 490.2344 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 263.6719 263.6719 553.7109 553.7109 553.7109 422.3633 885.2539 623.0469 611.3281 562.5 661.6211 575.1953 536.6211 610.8398 686.5234 324.2188 306.6406 629.3945 536.6211 815.4297 680.6641 653.3203 567.8711 653.3203 621.0938 496.0938 592.7734 647.9492 603.5156 921.3867 571.2891 570.3125 537.5977 350.0977 490.2344 350.0977 553.7109 370.6055 284.668 488.2812 547.3633 440.918 554.6875 487.793 302.7344 494.1406 551.7578 277.832 266.1133 524.4141 271.4844 832.0312 558.1055 530.7617 556.1523 546.875 413.5742 429.6875 338.3789 552.2461 503.9062 774.4141 483.3984 503.9062 454.5898 387.207 316.4062 387.207 712.4023 658.2031 ]
 >>
 endobj
-16 0 obj
+22 0 obj
 <<
 /Ascent 777.832
 /CapHeight 666.5039
 /Descent -222.168
 /Flags 4
 /FontBBox [ -1474.609 -2463.867 2867.676 3116.699 ]
-/FontFile2 17 0 R
+/FontFile2 23 0 R
 /FontName /AAAAAA+Cambria-0
 /ItalicAngle 0
 /MissingWidth 658.2031
@@ -395,7 +483,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-17 0 obj
+23 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 42212
@@ -487,7 +575,7 @@ tÙËè†wA'@ØÉéÅ^Ω˙Ë(ËhËA––V––}†Õ†’†U†ï††P3h®	4‘ ö™UÅº '(‰⁄yÌSÌÌ
 ˘
 endstream
 endobj
-18 0 obj
+24 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 669
@@ -496,27 +584,27 @@ stream
 xúm’›jQÜ·sØb[J—Ì˙KAÑ4i ˝°ÈL∆1Í8åÊ wﬂı˘I≤)–ı€çœŸöﬂ‹ﬂﬁªS3ˇ1∫á˛‘lw√fÍèáÁ©Îõ«˛i7Ã ≤ŸÏ∫”ÂÌ¸›Ì€q6œÀ/«Søø∂áŸj’ÃÊ·Ò4Ω4ÔÆœœáõvˇ8Ì⁄èã˜≥˘˜i”Oª·Èøáœ„¯ßﬂ˜√©YÃ÷Îf”oÛæ∂„∑vﬂ7Ûoºùˇz˚fy~/$váM€Æü⁄·©ü≠ãu≥äªı¨6ˇúïÂÔ<nªﬂÌt˘Ì"üuv©zYµT≠U[’^uT}Uıß™Ø´˛\ıM’∑U©˙Ó≠KÂ/ïøT˛R˘KÂ/ïøT˛R˘KÂ/ïøT˛R˘KÂ/ïøT˛R˘óÙ/œMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9f+°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙/‚≤	∞+∞‰^WP˜<MπùŒõºx∞rvCˇ∫,«√à[¯¸ÑúG
 endstream
 endobj
-19 0 obj
+25 0 obj
 <<
 /BaseFont /AAAAAA+ArialMT
 /FirstChar 0
-/FontDescriptor 20 0 R
+/FontDescriptor 26 0 R
 /LastChar 127
 /Name /F4+0
 /Subtype /TrueType
-/ToUnicode 22 0 R
+/ToUnicode 28 0 R
 /Type /Font
 /Widths [ 750 604.0039 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 277.832 277.832 354.9805 556.1523 556.1523 889.1602 666.9922 190.918 333.0078 333.0078 389.1602 583.9844 277.832 333.0078 277.832 277.832 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 277.832 277.832 583.9844 583.9844 583.9844 556.1523 1015.137 666.9922 666.9922 722.168 722.168 666.9922 610.8398 777.832 722.168 277.832 500 666.9922 556.1523 833.0078 722.168 777.832 666.9922 777.832 722.168 666.9922 610.8398 722.168 666.9922 943.8477 666.9922 666.9922 610.8398 277.832 277.832 277.832 469.2383 556.1523 333.0078 556.1523 556.1523 500 556.1523 556.1523 277.832 556.1523 556.1523 222.168 222.168 500 222.168 833.0078 556.1523 556.1523 556.1523 556.1523 333.0078 500 277.832 556.1523 500 722.168 500 500 500 333.9844 259.7656 333.9844 583.9844 750 ]
 >>
 endobj
-20 0 obj
+26 0 obj
 <<
 /Ascent 728.0273
 /CapHeight 716.3086
 /Descent -210.4492
 /Flags 4
 /FontBBox [ -664.5508 -324.707 2000 1039.551 ]
-/FontFile2 21 0 R
+/FontFile2 27 0 R
 /FontName /AAAAAA+ArialMT
 /ItalicAngle 0
 /MissingWidth 750
@@ -524,7 +612,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-21 0 obj
+27 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 65856
@@ -664,7 +752,7 @@ Mi˚=8´à≥πgC‰y∂›Œhdc_ooíÄéÍBuC« ‰µo{ú¥çJ»ﬂ<4‘_QT‘Ω}ˆÓû≠=˝›]=≥˚6±ß"πNo≥
 ‹:p◊É˚ úàŸ˘ G˙Ù,¿å±LÈo 'pœ¡/~\F,M	+Qe)wò:”iC˙t:WF|>`Ÿnó≈5AÌáˇÀ˛èˇ≤©Z‚Ó‚Óf¨õ€ßﬂÔ˝X7Ω4˜X§:Ö~É§@y¥ú‰“∏œ'É¯<óÑ-Ï^J¬‹˜·^<nÖœú£πÖë£‘¡æ:˘(|:Ú~xÇΩ±»Ø’	ÅéF^üÔéºæ-Ú≥¢	¯<õ;A·vT≈†œÑÁG~"Ω^<0πé›Gæ^Ÿ∆›⁄ã´·)Êå4ÂÆâ,Ö¯j¬"±AàÛp§*|u§R5ó}s82≤’¿»Ï¨0&öï>„ëπ+WñM–Õ±BÛ}Ê’ÊÛ<s±π–úaéò”Ã!≥◊‚∂(á≈fë-ãh,úÖXºl3dîmáÚä∏WêÌZ£D@X¡}≠ú∂´ê£é\AF<¸2nYÛB∫l‰D'Y∂A˘∞9kÇ WÆ1e-§#ÓedYÀ¬ë˘—eÊÈ¶ë≤Ë≤s„U´RzW¯ép∑NP“≤zÇN3ØõC#ÓEÏaÍ∫˘k!vœø˘kmm$‡€U®r_Ó*_\sëÀz˝ö¥{>0N[8rﬂ≤Ê’£sü|2ma€H1¬”” /˘ßfuÌÍgËﬂËŸ⁄ögË≤[€Íg¯ÀÈﬂjõò?yM[€≤	⁄ä·àJˇ¬È¸'Ü≥Äîf·àjI◊¬=†ÖÀÅÔ!\6ªA8I"9.Gí0ú@Y∏ÉÉŸµ5≥≥1åNf–Ø&áy1¬‰‰`ﬂ0y√ºËfaF.« ·0IcöJ¬$LS1Hk"Hë‰∂xê€0%û&¬Ñµ0ˆSF˚)Û9&af˛u/åFÈÿÇ∂Œµµ›YµÎ≥jª¡≠πc◊Ê¿»U=ÿŸ∆^®#|Ó˙ùõŸΩ£{§-´ªf§3´F=∏`ÌE^ØeØd’$kk[V\ÎÆ][Põ’Q”6∂§±¥lFZ∑≈”*mºHdç,≤Rñ÷í≤ãº.cØó∞¥ XZe,≠%±%òARo\}–B∂-Z´›«8´dª>î—∂–ßÙ_é4º #p]Ë(t]'÷h€à-k·à{uIı%’Ï4-ˆ ﬁN˝U‡∫°£Ùq˝ïﬁÆ¨Ö$:¥sp'	‘ˆ‘hˇÉ^C;¬µkt≥˛‡]ÌH¨£fpàêe#ÕÀF™Æ\≥˙†ŸæÎYëF*?´µvb˙ÑÊ9<+ò'œ«2øJÊ'Iz¿Îß~Gì√‹±1KßCd∞çI_÷¬GhYe]ªfıQËX1Y1ÿ§Q:hƒ°g[3Nƒn¨ÃÜ⁄©C:.ÜÙªˆ%|2h†$˛«êçcl£EtF◊ÆÆvÛ¯"(D¯9pøÓó¿ΩÓ≈|QÃù·π≤àd)ãXÂöàY¨âƒÌ*D…ˇE|^
 endstream
 endobj
-22 0 obj
+28 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 674
@@ -674,27 +762,27 @@ xúm’Õn⁄PÜ·=W·e´.»Ò¸µBJìF "m’‰à1)R0ñ!ã‹}Á„C…iU$ò◊=§ô_›^ﬂ€c3ˇ9Ìª˚˛ÿl∂√zÍ˚ó
 ¨∑∑‘ΩLSÓ¶”<-¨úÌ–ø≠…q?‚)ºˇ F_öÒ
 endstream
 endobj
-23 0 obj
+29 0 obj
 <<
 /BaseFont /AAAAAA+Cambria-Bold
 /FirstChar 0
-/FontDescriptor 24 0 R
+/FontDescriptor 30 0 R
 /LastChar 127
 /Name /F5+0
 /Subtype /TrueType
-/ToUnicode 26 0 R
+/ToUnicode 32 0 R
 /Type /Font
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220.2148 334.9609 422.3633 617.6758 542.9688 975.5859 739.7461 251.4648 408.2031 408.2031 452.6367 592.2852 231.9336 336.9141 231.9336 505.3711 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 279.7852 279.7852 592.2852 592.2852 592.2852 451.6602 921.3867 651.8555 651.3672 573.2422 704.5898 577.6367 551.2695 646.4844 721.6797 349.6094 340.8203 681.6406 550.7812 846.1914 679.1992 695.3125 613.7695 695.3125 661.6211 513.1836 639.1602 676.2695 634.2773 961.4258 618.6523 604.4922 566.4062 367.6758 505.3711 367.6758 592.2852 370.6055 284.668 535.1562 591.3086 468.75 597.168 530.7617 326.1719 520.0195 596.6797 314.4531 302.2461 591.7969 308.1055 890.1367 603.5156 569.3359 597.168 591.3086 461.4258 458.9844 365.2344 597.168 530.7617 798.3398 525.3906 530.7617 479.0039 392.5781 320.3125 392.5781 592.2852 658.2031 ]
 >>
 endobj
-24 0 obj
+30 0 obj
 <<
 /Ascent 777.832
 /CapHeight 666.5039
 /Descent -222.168
 /Flags 262148
 /FontBBox [ -1109.863 -298.8281 1372.559 1046.875 ]
-/FontFile2 25 0 R
+/FontFile2 31 0 R
 /FontName /AAAAAA+Cambria-Bold
 /ItalicAngle 0
 /MissingWidth 658.2031
@@ -702,7 +790,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-25 0 obj
+31 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 35016
@@ -796,7 +884,7 @@ zi?Ë≈Q–ﬁ}NyÔæÃ+ÈeRÂÛ/ÄvèÄÜ˜î…√{≤/Wîßúotî˚_ä÷]Î‹O?c%˝)v≠‚⁄oW˜ØN¨NùÊîi<~Á]
 ˘¥xùNâ+¬w»∂Ç˝∏:ÏeÏ±∫ã*¨í›eu ¨ﬁvˆk/¿v†hñÄ5ÏMjΩZß’µZı©U™¨∫UIu®¢*®&ïWëoÈ√‘C±æ}C}6B[îXû˜ı“f%FÖx≤?áÒ[	Ë•‹L£>jò…sPœ%˚Û∏\Œ +cDcÉŸ7ä‚°D˚uˆÑ'Aõµ∂'Åb¥πá Åà≤Ω•“[Â¿ΩÙNî¢#ªh!–I7£#∞1H7ù©˚£ıQ⁄›EÎ†3Ë|`Bºm~‹_C+©,ï“u”68ﬂÌ«ì¥è˜F¥ø√«(ÈçQ9û§ÅHån¿÷éxíZëT*ïC\G_é”d%ì˝Ì\Öˆ ïÄp†+P@1`åÄ!¸πGÓí€‰πInêÎ‰πJÆêÀ‰Ÿ …rûú#gIé,ì„dûÃëYrîd…4ô"G»$ô 2N∆Hâìn“E˛q°ˇKK¸ØΩ˛˙˘◊
 endstream
 endobj
-26 0 obj
+32 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 673
@@ -813,27 +901,27 @@ xúu’Àj€PÖ·πüB√ñRÏ„}K¡ri É^h˙ä,ßÜXä3»€w//ìJ+∞˜/§ÉæŸû_ﬂ›‹ªc3ˇ>∫˚˛ÿlw√fÍü/S
 ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝–˝–˝–˝–˝–˝–˝–˝–˝Áqﬁÿÿvo[®{ô¶\PßïxZ<X9ª°€ö„aƒ)¸~l†:
 endstream
 endobj
-27 0 obj
+33 0 obj
 <<
 /BaseFont /AAAAAA+Cambria-Italic
 /FirstChar 0
-/FontDescriptor 28 0 R
+/FontDescriptor 34 0 R
 /LastChar 127
 /Name /F6+0
 /Subtype /TrueType
-/ToUnicode 30 0 R
+/ToUnicode 36 0 R
 /Type /Font
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220.2148 280.2734 389.1602 619.1406 488.2812 857.9102 659.1797 234.375 371.582 371.582 415.0391 528.3203 199.2188 318.8477 199.2188 465.8203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 258.7891 258.7891 528.3203 528.3203 528.3203 407.2266 885.2539 588.3789 596.1914 539.5508 646.4844 568.3594 526.8555 584.9609 668.9453 320.3125 299.3164 603.0273 522.9492 791.9922 670.8984 621.582 555.1758 621.582 590.332 481.4453 573.7305 632.3242 575.1953 896.4844 544.9219 547.8516 512.207 338.8672 465.8203 338.8672 528.3203 370.6055 270.5078 525.8789 520.9961 433.1055 523.9258 457.0312 292.4805 522.4609 530.2734 270.9961 266.1133 497.0703 266.6016 798.8281 535.1562 506.8359 526.8555 521.4844 407.2266 381.8359 345.2148 535.1562 459.9609 727.5391 449.2188 459.9609 449.707 375 315.4297 375 528.3203 658.2031 ]
 >>
 endobj
-28 0 obj
+34 0 obj
 <<
 /Ascent 777.832
 /CapHeight 666.5039
 /Descent -222.168
 /Flags 68
 /FontBBox [ -1104.98 -278.8086 1222.168 1047.363 ]
-/FontFile2 29 0 R
+/FontFile2 35 0 R
 /FontName /AAAAAA+Cambria-Italic
 /ItalicAngle -12.39999
 /MissingWidth 658.2031
@@ -841,7 +929,7 @@ endobj
 /Type /FontDescriptor
 >>
 endobj
-29 0 obj
+35 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 41896
@@ -948,7 +1036,7 @@ J<e&¥¥√™ò*él@‹êcÈ(N‘ÇXO´Ff§∫,Òﬁ4SÃÌ	i;‘cZ4M,!”9ûV%CÃ»xïb< 'ÿ‰åb% Ä
 /qÿÊ˝«séâªßr±ÉSπ∂˝3˜‰÷wåOÂﬁÖ´˚grU„˝/sÚßE
 endstream
 endobj
-30 0 obj
+36 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 674
@@ -966,13 +1054,13 @@ xúu’Àj€PÖ·πüB√ñRÏ„}K¡“§z°È(≤úbŸ»Œ oﬂΩºLr(≠¿ﬁøê˙f{z≥∫]€S3˝1Óª˚˛‘l∂√zÏè˚Á±
 ø?(^¢π
 endstream
 endobj
-31 0 obj
+37 0 obj
 <<
 /Type /Page
-/Contents 32 0 R
+/Contents 63 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
-/Font 33 0 R
+/Font 39 0 R
 /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
 /Rotate 0
@@ -981,263 +1069,263 @@ endobj
 /Parent 2 0 R
 >>
 endobj
-32 0 obj
+38 0 obj
 <<
-/Length 7167
+/Length 7601
 >>
 stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.976 TL ET
 q
-1 0 0 1 36 747.0 cm
+1 0 0 1 36 747.000 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (EXPERIENCE) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (EXPERIENCE) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 745.5 m 576 745.5 l S
+n 36 745.440 m 576 745.440 l S
 q
-1 0 0 1 36 725.1 cm
+1 0 0 1 36 724.224 cm
 q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (Product Designer \(Contract\) | Baragaun \(US-based company\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Nov 2023 - Jan 2024) Tj T* ET
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (Product Designer \(Contract\) | Baragaun \(US-based company\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (Nov 2023 - Jan 2024) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 694.1 cm
+1 0 0 1 36 691.984 cm
 q
-BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 18.200 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Conducted competitor and secondary research for a responsive website, designed layouts and handed the designs) Tj T* (over for development.) Tj T* ET
+BT 1 0 0 1 24 18.200 Tm /F3+0 10.5 Tf 14.560 TL (Conducted competitor and secondary research for a responsive website, designed layouts and handed the designs) Tj T* (over for development.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 664.1 cm
+1 0 0 1 36 660.784 cm
 q
-BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 18.200 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Created wireframes, mockups and an interactive mobile-app prototype. Presented user flows to stakeholders for) Tj T* (review.) Tj T* ET
+BT 1 0 0 1 24 18.200 Tm /F3+0 10.5 Tf 14.560 TL (Created wireframes, mockups and an interactive mobile-app prototype. Presented user flows to stakeholders for) Tj T* (review.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 639.7 cm
+1 0 0 1 36 635.408 cm
 q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (Product Design Intern | Novae Avenue \(Delhi-based startup\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Jul 2023 - Aug 2023) Tj T* ET
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (Product Design Intern | Novae Avenue \(Delhi-based startup\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (Jul 2023 - Aug 2023) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 622.7 cm
+1 0 0 1 36 617.728 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Designed the customer data portal and redesigned the companion app screens for a 4G dashcam.) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Designed a map interface showing routes, points of interest and colour-coded traffic conditions.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 606.7 cm
+1 0 0 1 36 601.088 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Created the product landing page and brochure for customers.) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Then worked on the user interface for the company's 4G dashcam.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 583.7 cm
+1 0 0 1 36 569.168 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (SKILLS) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (SKILLS) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 582.2 m 576 582.2 l S
+n 36 567.608 m 576 567.608 l S
 q
-1 0 0 1 36 549.2 cm
+1 0 0 1 36 533.288 cm
 q
-BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (UX Design:) Tj /F3+0 10.5 Tf 14 TL ( Information Architecture, Interaction Design, User-Centered Design, User Interface Design, Design Systems,) Tj T* (User Flows, Design Iteration, Data Portal Design) Tj T* ET
+BT 1 0 0 1 0 18.200 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (UX Design:) Tj /F3+0 10.5 Tf 14.560 TL ( Information Architecture, Interaction Design, User-Centered Design, User Interface Design, Design Systems,) Tj T* (User Flows, Design Iteration, Data Portal Design) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 503.2 cm
+1 0 0 1 36 485.448 cm
 q
-BT 1 0 0 1 0 31.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Research & Evaluation:) Tj /F3+0 10.5 Tf 14 TL ( User Interviews, Contextual Inquiry, User Research, Survey Design, Research Synthesis,) Tj T* (Competitive Analysis, Persona Creation, Journey Mapping, Heuristic Evaluation, Usability Testing, Eye-Tracking,) Tj T* (NASA-TLX) Tj T* ET
+BT 1 0 0 1 0 32.760 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Research & Evaluation:) Tj /F3+0 10.5 Tf 14.560 TL ( User Interviews, Contextual Inquiry, User Research, Survey Design, Research Synthesis,) Tj T* (Competitive Analysis, Persona Creation, Journey Mapping, Heuristic Evaluation, Usability Testing, Eye-Tracking,) Tj T* (NASA-TLX) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 471.2 cm
+1 0 0 1 36 452.168 cm
 q
-BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Design Outputs:) Tj /F3+0 10.5 Tf 14 TL ( Wireframing, Prototyping, Interactive Prototypes, High-Fidelity Screens, Infographics, Illustrations,) Tj T* (Animations, Design Handoff) Tj T* ET
+BT 1 0 0 1 0 18.200 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Design Outputs:) Tj /F3+0 10.5 Tf 14.560 TL ( Wireframing, Prototyping, Interactive Prototypes, High-Fidelity Screens, Infographics, Illustrations,) Tj T* (Animations, Design Handoff) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 453.2 cm
+1 0 0 1 36 433.448 cm
 q
-BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Design & Research Tools:) Tj /F3+0 10.5 Tf 14 TL ( Figma, ProtoPie, Illustrator, Photoshop, Miro, FigJam, Google Forms) Tj T* ET
+BT 1 0 0 1 0 3.640 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Design & Research Tools:) Tj /F3+0 10.5 Tf 14.560 TL ( Figma, ProtoPie, Illustrator, Photoshop, Miro, FigJam, Google Forms) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 421.2 cm
+1 0 0 1 36 400.168 cm
 q
-BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (AI Tools:) Tj /F3+0 10.5 Tf 14 TL ( Figma Make, ChatGPT, Midjourney and NotebookLM) Tj T* ET
+BT 1 0 0 1 0 18.200 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (AI Tools:) Tj /F3+0 10.5 Tf 14.560 TL ( Figma Make, ChatGPT, Midjourney and NotebookLM) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 417.2 cm
+1 0 0 1 36 396.008 cm
 q
-BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Development:) Tj /F3+0 10.5 Tf 14 TL ( CSS, HTML, Visual Studio Code, GitHub) Tj T* ET
+BT 1 0 0 1 0 3.640 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Development:) Tj /F3+0 10.5 Tf 14.560 TL ( CSS, HTML, Visual Studio Code, GitHub) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 385.2 cm
+1 0 0 1 36 362.728 cm
 q
-BT 1 0 0 1 0 17.5 Tm -0.02238 Tw 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Collaboration:) Tj /F3+0 10.5 Tf 14 TL ( Stakeholder presentations, design handoff and cross-functional teamwork) Tj T* ET
+BT 1 0 0 1 0 18.200 Tm -0.02238 Tw 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Collaboration:) Tj /F3+0 10.5 Tf 14.560 TL ( Stakeholder presentations, design handoff and cross-functional teamwork) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 376.2 cm
+1 0 0 1 36 345.368 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (EDUCATION) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (EDUCATION) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 374.7 m 576 374.7 l S
+n 36 343.808 m 576 343.808 l S
 q
-1 0 0 1 36 354.3 cm
+1 0 0 1 36 322.592 cm
 q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (MIT ADT University, Pune ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Jul 2025 - Jul 2027 \(expected\)) Tj T* ET
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (MIT ADT University, Pune ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (Jul 2025 - Jul 2027 \(expected\)) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 338.3 cm
+1 0 0 1 36 305.952 cm
 q
 .2 .2 .2 rg
-BT 1 0 0 1 0 3.5 Tm /F3+0 10.5 Tf 14 TL (M.Des in User Experience | CGPA: 8.6/10 \(current\)) Tj T* ET
+BT 1 0 0 1 0 3.640 Tm /F3+0 10.5 Tf 14.560 TL (M.Des in User Experience | CGPA: 8.6/10 \(current\)) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 318.9 cm
+1 0 0 1 36 285.776 cm
 q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (SSIPMT Raipur ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (2019 - 2022) Tj T* ET
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (SSIPMT Raipur ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (2019 - 2022) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 302.9 cm
+1 0 0 1 36 269.136 cm
 q
-BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F3+0 10.5 Tf 14 TL (B.Tech in Electronics & Telecommunication | 72.72%) Tj T* ET
+BT 1 0 0 1 0 3.640 Tm 14.560 TL .2 .2 .2 rg /F3+0 10.5 Tf 14.560 TL (B.Tech in Electronics & Telecommunication | 72.72%) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 279.9 cm
+1 0 0 1 36 237.216 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (CERTIFICATIONS) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (CERTIFICATIONS) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 278.4 m 576 278.4 l S
+n 36 235.656 m 576 235.656 l S
 q
-1 0 0 1 36 259.4 cm
+1 0 0 1 36 215.896 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-BT 1 0 0 1 24 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Google \(Coursera\):) Tj /F3+0 10.5 Tf 14 TL ( UX Design Process | ) Tj /F5+0 10.5 Tf 14 TL (Internshala:) Tj /F3+0 10.5 Tf 14 TL ( UI/UX Training | ) Tj /F5+0 10.5 Tf 14 TL (GrowthSchool:) Tj /F3+0 10.5 Tf 14 TL ( UX Workshop) Tj T* ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+BT 1 0 0 1 24 3.640 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Google \(Coursera\):) Tj /F3+0 10.5 Tf 14.560 TL ( UX Design Process | ) Tj /F5+0 10.5 Tf 14.560 TL (Internshala:) Tj /F3+0 10.5 Tf 14.560 TL ( UI/UX Training | ) Tj /F5+0 10.5 Tf 14.560 TL (GrowthSchool:) Tj /F3+0 10.5 Tf 14.560 TL ( UX Workshop) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 240.0 cm
+1 0 0 1 36 195.720 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3.9 Tm /F5+0 11.5 Tf 15.4 TL (University of Colorado Boulder \(Coursera\)) Tj T* ET
+BT 1 0 0 1 0 4.056 Tm /F5+0 11.5 Tf 16.016 TL (University of Colorado Boulder \(Coursera\)) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 224.0 cm
+1 0 0 1 36 179.080 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Graphic Design Elements for Non-Designers Specialization) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Graphic Design Elements for Non-Designers Specialization) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 208.0 cm
+1 0 0 1 36 162.440 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Basic Elements of Design: Design Principles and Software Overview) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Basic Elements of Design: Design Principles and Software Overview) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 192.0 cm
+1 0 0 1 36 145.800 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Textual Elements of Design: Fonts, Typography, and Spacing) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Textual Elements of Design: Fonts, Typography, and Spacing) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 176.0 cm
+1 0 0 1 36 129.160 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Print and Digital Elements of Design: Branding and User Experience) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Print and Digital Elements of Design: Branding and User Experience) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 160.0 cm
+1 0 0 1 36 112.520 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Graphic Elements of Design: Color Theory and Image Formats) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Graphic Elements of Design: Color Theory and Image Formats) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 140.6 cm
+1 0 0 1 36 92.344 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3.9 Tm /F5+0 11.5 Tf 15.4 TL (California Institute of the Arts \(Coursera\)) Tj T* ET
+BT 1 0 0 1 0 4.056 Tm /F5+0 11.5 Tf 16.016 TL (California Institute of the Arts \(Coursera\)) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 124.6 cm
+1 0 0 1 36 75.704 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Fundamentals of Graphic Design) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Fundamentals of Graphic Design) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 108.6 cm
+1 0 0 1 36 59.064 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Introduction to Imagemaking) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Introduction to Imagemaking) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 92.6 cm
+1 0 0 1 36 42.424 cm
 q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
 .2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Ideas from the History of Graphic Design) Tj T* ET
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Ideas from the History of Graphic Design) Tj T* ET
 Q
 Q
  
 
 endstream
 endobj
-33 0 obj
+39 0 obj
 <<
-/F1 34 0 R
-/F2+0 35 0 R
-/F3+0 39 0 R
-/F4+0 43 0 R
-/F5+0 47 0 R
-/F6+0 51 0 R
+/F1 40 0 R
+/F2+0 41 0 R
+/F3+0 45 0 R
+/F4+0 49 0 R
+/F5+0 53 0 R
+/F6+0 57 0 R
 >>
 endobj
-34 0 obj
+40 0 obj
 <<
 /Type /Font
 /Subtype /Type1
@@ -1246,20 +1334,20 @@ endobj
 /Name /F1
 >>
 endobj
-35 0 obj
+41 0 obj
 <<
 /Type /Font
 /Subtype /TrueType
 /BaseFont /AAAAAA+Calibri-Bold
 /FirstChar 0
-/FontDescriptor 36 0 R
+/FontDescriptor 42 0 R
 /LastChar 127
 /Name /F2+0
-/ToUnicode 38 0 R
+/ToUnicode 44 0 R
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 226.0742 325.6836 438.4766 498.0469 506.8359 729.0039 704.5898 233.3984 311.5234 311.5234 498.0469 498.0469 257.8125 306.1523 267.0898 429.6875 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 506.8359 275.8789 275.8789 498.0469 498.0469 498.0469 463.3789 898.4375 605.957 560.5469 529.2969 630.3711 487.793 458.9844 637.207 630.8594 266.6016 331.0547 546.875 422.8516 874.0234 658.6914 676.2695 532.2266 686.0352 562.9883 472.6562 495.1172 652.832 591.3086 906.25 550.7812 519.5312 478.0273 324.707 429.6875 324.707 498.0469 498.0469 300.293 493.6523 536.6211 418.457 536.6211 503.418 316.4062 474.1211 536.6211 245.6055 255.3711 479.9805 245.6055 813.4766 536.6211 537.5977 536.6211 536.6211 355.4688 398.9258 346.6797 536.6211 473.1445 745.1172 459.4727 473.6328 397.4609 343.75 475.0977 343.75 498.0469 506.8359 ]
 >>
 endobj
-36 0 obj
+42 0 obj
 <<
 /Type /FontDescriptor
 /Ascent 750
@@ -1267,14 +1355,14 @@ endobj
 /Descent -250
 /Flags 262148
 /FontBBox [ -518.5547 -349.1211 1262.695 1039.062 ]
-/FontFile2 37 0 R
+/FontFile2 43 0 R
 /FontName /AAAAAA+Calibri-Bold
 /ItalicAngle 0
 /MissingWidth 506.8359
 /StemV 165
 >>
 endobj
-37 0 obj
+43 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 48992
@@ -1393,7 +1481,7 @@ y
 Ú»è!?Bvø˘*‰+ê/Cæ˘"‰êœC>yÚY»A»'ëÒO@>πr‰&ë˝–?„]ƒ+›m¿£PpÄËgX˙ç(y¢óPâÀà≠ƒ•ƒ%ƒ≈ƒb3—Cl"6àë%öâ(CΩîàKà3â≈ƒ"b!qq:ssq*q1â!"»hπÅ<˘˚-»7!èAÖ<˘‰a»CêØ#–wAÆüﬁtU8⁄ÙÍ`¥ÈU…=π+á˜‰v'wÂ^9º+7u◊Í]ÎvÖßÓ:	∏b◊Æ«w˚ä‰Œ‹√;sìvŒ⁄ö2îÃ]><òõ:ú∂#È‰≤ŒSŒa'<À…:«vntC√q∑:w::aÒø∂ôÈ¨\ùÿ„‹‡Ñf·~(‡ÎEÛ…Œ‘È	;iÊ¨a37…\aÜV6ÉOö¡–23ÿe^fÜ–ÎÛ¥E	—˚sŒºƒsôŸbÜ_û4rïa#ó6c∑±œ∏ﬂ8f∑±◊Ì«∑Pã1π.QNñrOîÇÅ{B#ÅêB#nxäqwËŸ@0p(ÙlÀHp;∞Å–£˝πÅ·˛\_¥ê”Üπ¶¬ÖÖP>⁄õS£óÂ∂F/…]:|IÓ‚ËÊ‹ñ·Õπ¶ÕnıD7Â6b‰Üh6óŒÊ∫£Îsô·ıπt¥3◊âˆéË∫\˚∫‹E—d.5úÃu%Ék£â\<|nŒí¿¸≠,ÿ≥‡ôì¶^÷XiUül|¶1\ôˇÃ¸–ÓìÇıÛvœ€;/\èè?Ê6Õ›;wﬂ‹˝sè©ó_¬”*3˜ÃUˆ4Ññ5¥4<‹d√§@√Õ°˙Ωı˚Í˜◊á”ı[Î’è‘O⁄_‹?˝˛ÈMßßoùnL◊O◊·ñı3Z¶GœJ‘◊5’5◊Ö/hÆª∞.]ﬁ[l©ã.O¥‘ù∂0q·¥Ù¥≠”¬˚¶[¶ù±8qh »îPÀ‹84ydrhdr0*¡` 8è,›ú›îﬂˇ<∆1Å`Ü@v…∫É«çd÷8ækÀÅ‡5NÔü-Î78ˆöÅ‹Ê-õnØÔˇ÷Rˆ¿¨uÎ7Û˙ÍÎÆ4ÆYw†±{ìæ˘Ê∆5=ÎÏﬂ[Z‰˜Ò=Ä.=K.µÀ≤óXKπ‘BãÌ‡ØDü†cã;∂@ó%5?÷X†è%‡»&ÀŸÍ@n†ŸíÕ‚ÍRŸe…ã·«˙Ôª¸˚~Çˇóìˇˇ˛	†îE][µÖ(äujù∏U¸≥“ˇS	`
 endstream
 endobj
-38 0 obj
+44 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 673
@@ -1410,20 +1498,20 @@ xúu’Àj€PÖ·πûB√ñRÏ„}K¡ri É^h˙é,ßÇX6ä3»€w//ìJ+∞˜/§ÉæŸû]ﬂ›‹ç√±ù}üˆ›}l∑√∏ô˙Á˝À‘
 ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝–˝–˝–˝–˝–˝–˝–˝–˝Áqﬁÿÿvo[®{ô¶\PßïxZ<X9√ÿømÕ√˛ÄS¯˝íî†O
 endstream
 endobj
-39 0 obj
+45 0 obj
 <<
 /Type /Font
 /Subtype /TrueType
 /BaseFont /AAAAAA+Cambria-0
 /FirstChar 0
-/FontDescriptor 40 0 R
+/FontDescriptor 46 0 R
 /LastChar 127
 /Name /F3+0
-/ToUnicode 42 0 R
+/ToUnicode 48 0 R
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220.2148 285.6445 393.0664 619.1406 505.8594 889.6484 687.5 236.8164 381.8359 381.8359 427.2461 553.7109 205.0781 332.0312 205.0781 490.2344 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 553.7109 263.6719 263.6719 553.7109 553.7109 553.7109 422.3633 885.2539 623.0469 611.3281 562.5 661.6211 575.1953 536.6211 610.8398 686.5234 324.2188 306.6406 629.3945 536.6211 815.4297 680.6641 653.3203 567.8711 653.3203 621.0938 496.0938 592.7734 647.9492 603.5156 921.3867 571.2891 570.3125 537.5977 350.0977 490.2344 350.0977 553.7109 370.6055 284.668 488.2812 547.3633 440.918 554.6875 487.793 302.7344 494.1406 551.7578 277.832 266.1133 524.4141 271.4844 832.0312 558.1055 530.7617 556.1523 546.875 413.5742 429.6875 338.3789 552.2461 503.9062 774.4141 483.3984 503.9062 454.5898 387.207 316.4062 387.207 712.4023 658.2031 ]
 >>
 endobj
-40 0 obj
+46 0 obj
 <<
 /Type /FontDescriptor
 /Ascent 777.832
@@ -1431,14 +1519,14 @@ endobj
 /Descent -222.168
 /Flags 4
 /FontBBox [ -1474.609 -2463.867 2867.676 3116.699 ]
-/FontFile2 41 0 R
+/FontFile2 47 0 R
 /FontName /AAAAAA+Cambria-0
 /ItalicAngle 0
 /MissingWidth 658.2031
 /StemV 87
 >>
 endobj
-41 0 obj
+47 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 42212
@@ -1530,7 +1618,7 @@ tÙËè†wA'@ØÉéÅ^Ω˙Ë(ËhËA––V––}†Õ†’†U†ï††P3h®	4‘ ö™UÅº '(‰⁄yÌSÌÌ
 ˘
 endstream
 endobj
-42 0 obj
+48 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 669
@@ -1539,20 +1627,20 @@ stream
 xúm’›jQÜ·sØb[J—Ì˙KAÑ4i ˝°ÈL∆1Í8åÊ wﬂı˘I≤)–ı€çœŸöﬂ‹ﬂﬁªS3ˇ1∫á˛‘lw√fÍèáÁ©Îõ«˛i7Ã ≤ŸÏ∫”ÂÌ¸›Ì€q6œÀ/«Søø∂áŸj’ÃÊ·Ò4Ω4ÔÆœœáõvˇ8Ì⁄èã˜≥˘˜i”Oª·Èøáœ„¯ßﬂ˜√©YÃ÷Îf”oÛæ∂„∑vﬂ7Ûoºùˇz˚fy~/$váM€Æü⁄·©ü≠ãu≥äªı¨6ˇúïÂÔ<nªﬂÌt˘Ì"üuv©zYµT≠U[’^uT}Uıß™Ø´˛\ıM’∑U©˙Ó≠KÂ/ïøT˛R˘KÂ/ïøT˛R˘KÂ/ïøT˛R˘KÂ/ïøT˛R˘óÙ/œMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9≤ÈœëMél˙sd”ü#õ˛ŸÙÁ»¶?G6˝9f+°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~°_‡˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~•_·W˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~£ﬂ‡7˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙~ßﬂ·w˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙˛†?‡˙/‚≤	∞+∞‰^WP˜<MπùŒõºx∞rvCˇ∫,«√à[¯¸ÑúG
 endstream
 endobj
-43 0 obj
+49 0 obj
 <<
 /Type /Font
 /Subtype /TrueType
 /BaseFont /AAAAAA+ArialMT
 /FirstChar 0
-/FontDescriptor 44 0 R
+/FontDescriptor 50 0 R
 /LastChar 127
 /Name /F4+0
-/ToUnicode 46 0 R
+/ToUnicode 52 0 R
 /Widths [ 750 604.0039 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 750 277.832 277.832 354.9805 556.1523 556.1523 889.1602 666.9922 190.918 333.0078 333.0078 389.1602 583.9844 277.832 333.0078 277.832 277.832 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 556.1523 277.832 277.832 583.9844 583.9844 583.9844 556.1523 1015.137 666.9922 666.9922 722.168 722.168 666.9922 610.8398 777.832 722.168 277.832 500 666.9922 556.1523 833.0078 722.168 777.832 666.9922 777.832 722.168 666.9922 610.8398 722.168 666.9922 943.8477 666.9922 666.9922 610.8398 277.832 277.832 277.832 469.2383 556.1523 333.0078 556.1523 556.1523 500 556.1523 556.1523 277.832 556.1523 556.1523 222.168 222.168 500 222.168 833.0078 556.1523 556.1523 556.1523 556.1523 333.0078 500 277.832 556.1523 500 722.168 500 500 500 333.9844 259.7656 333.9844 583.9844 750 ]
 >>
 endobj
-44 0 obj
+50 0 obj
 <<
 /Type /FontDescriptor
 /Ascent 728.0273
@@ -1560,14 +1648,14 @@ endobj
 /Descent -210.4492
 /Flags 4
 /FontBBox [ -664.5508 -324.707 2000 1039.551 ]
-/FontFile2 45 0 R
+/FontFile2 51 0 R
 /FontName /AAAAAA+ArialMT
 /ItalicAngle 0
 /MissingWidth 750
 /StemV 87
 >>
 endobj
-45 0 obj
+51 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 65856
@@ -1707,7 +1795,7 @@ Mi˚=8´à≥πgC‰y∂›Œhdc_ooíÄéÍBuC« ‰µo{ú¥çJ»ﬂ<4‘_QT‘Ω}ˆÓû≠=˝›]=≥˚6±ß"πNo≥
 ‹:p◊É˚ úàŸ˘ G˙Ù,¿å±LÈo 'pœ¡/~\F,M	+Qe)wò:”iC˙t:WF|>`Ÿnó≈5AÌáˇÀ˛èˇ≤©Z‚Ó‚Óf¨õ€ßﬂÔ˝X7Ω4˜X§:Ö~É§@y¥ú‰“∏œ'É¯<óÑ-Ï^J¬‹˜·^<nÖœú£πÖë£‘¡æ:˘(|:Ú~xÇΩ±»Ø’	ÅéF^üÔéºæ-Ú≥¢	¯<õ;A·vT≈†œÑÁG~"Ω^<0πé›Gæ^Ÿ∆›⁄ã´·)Êå4ÂÆâ,Ö¯j¬"±AàÛp§*|u§R5ó}s82≤’¿»Ï¨0&öï>„ëπ+WñM–Õ±BÛ}Ê’ÊÛ<s±π–úaéò”Ã!≥◊‚∂(á≈fë-ãh,úÖXºl3dîmáÚä∏WêÌZ£D@X¡}≠ú∂´ê£é\AF<¸2nYÛB∫l‰D'Y∂A˘∞9kÇ WÆ1e-§#ÓedYÀ¬ë˘—eÊÈ¶ë≤Ë≤s„U´RzW¯ép∑NP“≤zÇN3ØõC#ÓEÏaÍ∫˘k!vœø˘kmm$‡€U®r_Ó*_\sëÀz˝ö¥{>0N[8rﬂ≤Ê’£sü|2ma€H1¬”” /˘ßfuÌÍgËﬂËŸ⁄ögË≤[€Íg¯ÀÈﬂjõò?yM[€≤	⁄ä·àJˇ¬È¸'Ü≥Äîf·àjI◊¬=†ÖÀÅÔ!\6ªA8I"9.Gí0ú@Y∏ÉÉŸµ5≥≥1åNf–Ø&áy1¬‰‰`ﬂ0y√ºËfaF.« ·0IcöJ¬$LS1Hk"Hë‰∂xê€0%û&¬Ñµ0ˆSF˚)Û9&af˛u/åFÈÿÇ∂Œµµ›YµÎ≥jª¡≠πc◊Ê¿»U=ÿŸ∆^®#|Ó˙ùõŸΩ£{§-´ªf§3´F=∏`ÌE^ØeØd’$kk[V\ÎÆ][Põ’Q”6∂§±¥lFZ∑≈”*mºHdç,≤Rñ÷í≤ãº.cØó∞¥ XZe,≠%±%òARo\}–B∂-Z´›«8´dª>î—∂–ßÙ_é4º #p]Ë(t]'÷h€à-k·à{uIı%’Ï4-ˆ ﬁN˝U‡∫°£Ùq˝ïﬁÆ¨Ö$:¥sp'	‘ˆ‘hˇÉ^C;¬µkt≥˛‡]ÌH¨£fpàêe#ÕÀF™Æ\≥˙†ŸæÎYëF*?´µvb˙ÑÊ9<+ò'œ«2øJÊ'Iz¿Îß~Gì√‹±1KßCd∞çI_÷¬GhYe]ªfıQËX1Y1ÿ§Q:hƒ°g[3Nƒn¨ÃÜ⁄©C:.ÜÙªˆ%|2h†$˛«êçcl£EtF◊ÆÆvÛ¯"(D¯9pøÓó¿ΩÓ≈|QÃù·π≤àd)ãXÂöàY¨âƒÌ*D…ˇE|^
 endstream
 endobj
-46 0 obj
+52 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 674
@@ -1717,20 +1805,20 @@ xúm’Õn⁄PÜ·=W·e´.»Ò¸µBJìF "m’‰à1)R0ñ!ã‹}Á„C…iU$ò◊=§ô_›^ﬂ€c3ˇ9Ìª˚˛ÿl∂√zÍ˚ó
 ¨∑∑‘ΩLSÓ¶”<-¨úÌ–ø≠…q?‚)ºˇ F_öÒ
 endstream
 endobj
-47 0 obj
+53 0 obj
 <<
 /Type /Font
 /Subtype /TrueType
 /BaseFont /AAAAAA+Cambria-Bold
 /FirstChar 0
-/FontDescriptor 48 0 R
+/FontDescriptor 54 0 R
 /LastChar 127
 /Name /F5+0
-/ToUnicode 50 0 R
+/ToUnicode 56 0 R
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220.2148 334.9609 422.3633 617.6758 542.9688 975.5859 739.7461 251.4648 408.2031 408.2031 452.6367 592.2852 231.9336 336.9141 231.9336 505.3711 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 592.2852 279.7852 279.7852 592.2852 592.2852 592.2852 451.6602 921.3867 651.8555 651.3672 573.2422 704.5898 577.6367 551.2695 646.4844 721.6797 349.6094 340.8203 681.6406 550.7812 846.1914 679.1992 695.3125 613.7695 695.3125 661.6211 513.1836 639.1602 676.2695 634.2773 961.4258 618.6523 604.4922 566.4062 367.6758 505.3711 367.6758 592.2852 370.6055 284.668 535.1562 591.3086 468.75 597.168 530.7617 326.1719 520.0195 596.6797 314.4531 302.2461 591.7969 308.1055 890.1367 603.5156 569.3359 597.168 591.3086 461.4258 458.9844 365.2344 597.168 530.7617 798.3398 525.3906 530.7617 479.0039 392.5781 320.3125 392.5781 592.2852 658.2031 ]
 >>
 endobj
-48 0 obj
+54 0 obj
 <<
 /Type /FontDescriptor
 /Ascent 777.832
@@ -1738,14 +1826,14 @@ endobj
 /Descent -222.168
 /Flags 262148
 /FontBBox [ -1109.863 -298.8281 1372.559 1046.875 ]
-/FontFile2 49 0 R
+/FontFile2 55 0 R
 /FontName /AAAAAA+Cambria-Bold
 /ItalicAngle 0
 /MissingWidth 658.2031
 /StemV 165
 >>
 endobj
-49 0 obj
+55 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 35016
@@ -1839,7 +1927,7 @@ zi?Ë≈Q–ﬁ}NyÔæÃ+ÈeRÂÛ/ÄvèÄÜ˜î…√{≤/Wîßúotî˚_ä÷]Î‹O?c%˝)v≠‚⁄oW˜ØN¨NùÊîi<~Á]
 ˘¥xùNâ+¬w»∂Ç˝∏:ÏeÏ±∫ã*¨í›eu ¨ﬁvˆk/¿v†hñÄ5ÏMjΩZß’µZı©U™¨∫UIu®¢*®&ïWëoÈ√‘C±æ}C}6B[îXû˜ı“f%FÖx≤?áÒ[	Ë•‹L£>jò…sPœ%˚Û∏\Œ +cDcÉŸ7ä‚°D˚uˆÑ'Aõµ∂'Åb¥πá Åà≤Ω•“[Â¿ΩÙNî¢#ªh!–I7£#∞1H7ù©˚£ıQ⁄›EÎ†3Ë|`Bºm~‹_C+©,ï“u”68ﬂÌ«ì¥è˜F¥ø√«(ÈçQ9û§ÅHån¿÷éxíZëT*ïC\G_é”d%ì˝Ì\Öˆ ïÄp†+P@1`åÄ!¸πGÓí€‰πInêÎ‰πJÆêÀ‰Ÿ …rûú#gIé,ì„dûÃëYrîd…4ô"G»$ô 2N∆Hâìn“E˛q°ˇKK¸ØΩ˛˙˘◊
 endstream
 endobj
-50 0 obj
+56 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 673
@@ -1856,20 +1944,20 @@ xúu’Àj€PÖ·πüB√ñRÏ„}K¡ri É^h˙ä,ßÜXä3»€w//ìJ+∞˜/§ÉæŸû_ﬂ›‹ªc3ˇ>∫˚˛ÿlw√fÍü/S
 ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø—o˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝ø”Ô;˝–˝–˝–˝–˝–˝–˝–˝–˝Áqﬁÿÿvo[®{ô¶\PßïxZ<X9ª°€ö„aƒ)¸~l†:
 endstream
 endobj
-51 0 obj
+57 0 obj
 <<
 /Type /Font
 /Subtype /TrueType
 /BaseFont /AAAAAA+Cambria-Italic
 /FirstChar 0
-/FontDescriptor 52 0 R
+/FontDescriptor 58 0 R
 /LastChar 127
 /Name /F6+0
-/ToUnicode 54 0 R
+/ToUnicode 60 0 R
 /Widths [ 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 220.2148 280.2734 389.1602 619.1406 488.2812 857.9102 659.1797 234.375 371.582 371.582 415.0391 528.3203 199.2188 318.8477 199.2188 465.8203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 528.3203 258.7891 258.7891 528.3203 528.3203 528.3203 407.2266 885.2539 588.3789 596.1914 539.5508 646.4844 568.3594 526.8555 584.9609 668.9453 320.3125 299.3164 603.0273 522.9492 791.9922 670.8984 621.582 555.1758 621.582 590.332 481.4453 573.7305 632.3242 575.1953 896.4844 544.9219 547.8516 512.207 338.8672 465.8203 338.8672 528.3203 370.6055 270.5078 525.8789 520.9961 433.1055 523.9258 457.0312 292.4805 522.4609 530.2734 270.9961 266.1133 497.0703 266.6016 798.8281 535.1562 506.8359 526.8555 521.4844 407.2266 381.8359 345.2148 535.1562 459.9609 727.5391 449.2188 459.9609 449.707 375 315.4297 375 528.3203 658.2031 ]
 >>
 endobj
-52 0 obj
+58 0 obj
 <<
 /Type /FontDescriptor
 /Ascent 777.832
@@ -1877,14 +1965,14 @@ endobj
 /Descent -222.168
 /Flags 68
 /FontBBox [ -1104.98 -278.8086 1222.168 1047.363 ]
-/FontFile2 53 0 R
+/FontFile2 59 0 R
 /FontName /AAAAAA+Cambria-Italic
 /ItalicAngle -12.39999
 /MissingWidth 658.2031
 /StemV 87
 >>
 endobj
-53 0 obj
+59 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length1 41896
@@ -1991,7 +2079,7 @@ J<e&¥¥√™ò*él@‹êcÈ(N‘ÇXO´Ff§∫,Òﬁ4SÃÌ	i;‘cZ4M,!”9ûV%CÃ»xïb< 'ÿ‰åb% Ä
 /qÿÊ˝«séâªßr±ÉSπ∂˝3˜‰÷wåOÂﬁÖ´˚grU„˝/sÚßE
 endstream
 endobj
-54 0 obj
+60 0 obj
 <<
 /Filter [ /FlateDecode ]
 /Length 674
@@ -2009,7 +2097,7 @@ xúu’Àj€PÖ·πüB√ñRÏ„}K¡“§z°È(≤úbŸ»Œ oﬂΩºLr(≠¿ﬁøê˙f{z≥∫]€S3˝1Óª˚˛‘l∂√zÏè˚Á±
 ø?(^¢π
 endstream
 endobj
-55 0 obj
+61 0 obj
 <<
 /Author (Lakshya Chopkar)
 /CreationDate (D\07220261114003655\05305\04700\047)
@@ -2022,173 +2110,430 @@ endobj
 /Trapped /False
 >>
 endobj
-56 0 obj
+62 0 obj
 <<
-/Length 6579
+/Length 7414
 >>
 stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.976 TL ET
 .141176 .329412 .317647 rg
-BT 1 0 0 1 224.8477 741.586 Tm /F2+0 20 Tf 24 TL (LAKSHYA CHOPKAR) Tj T* ET
+BT 1 0 0 1 224.8477 741.369 Tm /F2+0 20 Tf 24.960 TL (LAKSHYA CHOPKAR) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 191.0717 724.25 Tm /F3+0 10.5 Tf 12.6 TL (AI-Native Experience Designer | Pune, Maharashtra) Tj T* ET
+BT 1 0 0 1 191.0717 723.340 Tm /F3+0 10.5 Tf 13.104 TL (AI-Native Experience Designer | Pune, Maharashtra) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 197.019 711.685 Tm /F3+0 9.5 Tf 11.4 TL (+91 798 773 7180) Tj T* ET
+BT 1 0 0 1 197.019 710.272 Tm /F3+0 9.5 Tf 11.856 TL (+91 798 773 7180) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 271.6785 711.685 Tm /F3+0 9.5 Tf 11.4 TL (  |  ) Tj T* ET
+BT 1 0 0 1 271.6785 710.272 Tm /F3+0 9.5 Tf 11.856 TL (  |  ) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 283.0525 711.685 Tm /F3+0 9.5 Tf 11.4 TL (lakshyachopkaruxui@gmail.com) Tj T* ET
+BT 1 0 0 1 283.0525 710.272 Tm /F3+0 9.5 Tf 11.856 TL (lakshyachopkaruxui@gmail.com) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 148.7142 697.7 Tm /F3+0 9.5 Tf 11.4 TL (Portfolio: ) Tj T* ET
+BT 1 0 0 1 148.7142 695.728 Tm /F3+0 9.5 Tf 11.856 TL (Portfolio: ) Tj T* ET
 .141176 .329412 .317647 rg
-BT 1 0 0 1 189.0707 697.7 Tm /F3+0 9.5 Tf 11.4 TL (lakshyachopkar.com) Tj T* ET
+BT 1 0 0 1 189.0707 695.728 Tm /F3+0 9.5 Tf 11.856 TL (lakshyachopkar.com) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 272.4091 697.7 Tm /F3+0 9.5 Tf 11.4 TL (  |  ) Tj T* ET
+BT 1 0 0 1 272.4091 695.728 Tm /F3+0 9.5 Tf 11.856 TL (  |  ) Tj T* ET
 .2 .2 .2 rg
-BT 1 0 0 1 283.7831 697.7 Tm /F3+0 9.5 Tf 11.4 TL (LinkedIn: ) Tj T* ET
+BT 1 0 0 1 283.7831 695.728 Tm /F3+0 9.5 Tf 11.856 TL (LinkedIn: ) Tj T* ET
 .141176 .329412 .317647 rg
-BT 1 0 0 1 324.6869 697.7 Tm /F3+0 9.5 Tf 11.4 TL (linkedin.com/in/lakshyachopkar/) Tj T* ET
+BT 1 0 0 1 324.6869 695.728 Tm /F3+0 9.5 Tf 11.856 TL (linkedin.com/in/lakshyachopkar/) Tj T* ET
 .141176 .329412 .317647 RG
 .6 w
-n 36 689.5 m 576 689.5 l S
+n 36 687.200 m 576 687.200 l S
 q
-1 0 0 1 36 666.5 cm
+1 0 0 1 36 663.280 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (SUMMARY) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (SUMMARY) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 665 m 576 665 l S
+n 36 661.720 m 576 661.720 l S
 q
-1 0 0 1 36 618 cm
+1 0 0 1 36 612.840 cm
 q
 .2 .2 .2 rg
-BT 1 0 0 1 0 31.5 Tm /F3+0 10.5 Tf 14 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to design) Tj T* (through electronics and telecommunication, and I enjoy exploring how people move between a screen and the world) Tj T* (around it. I prototype those interactions and test them with the people who will use them.) Tj T* ET
+BT 1 0 0 1 0 32.760 Tm /F3+0 10.5 Tf 14.560 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to UX through) Tj T* (electronics and telecommunication and now use research and prototyping to design websites, mobile apps and physical) Tj T* (interactions.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 36 595 cm
+1 0 0 1 36 583.920 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (HIGHLIGHTS) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (HIGHLIGHTS) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 593.5 m 576 593.5 l S
-BT 1 0 0 1 46 578 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 578 Tm /F3+0 10.5 Tf 14 TL (Giggles won Best Project in User Experience Design at MERAKI 2026, MIT Institute of Design, Pune.) Tj ET
-BT 1 0 0 1 46 562 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 562 Tm /F3+0 10.5 Tf 14 TL (I turned my bookmarks into the ) Tj .141176 .329412 .317647 rg (Design Library) Tj .2 .2 .2 rg ( so designers can find a reference when they only remember the) Tj T* (topic. I built search suggestions and organised 2,200+ resources into 18 browsable categories.) Tj ET
-BT 1 0 0 1 46 532 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 532 Tm /F3+0 10.5 Tf 14 TL (The syringe redesign was shortlisted for research-paper presentation at HWWE 2026, UPES School of Design, 9-11) Tj T* (Dec 2026. Publication is subject to jury review.) Tj ET
+n 36 582.360 m 576 582.360 l S
+BT 1 0 0 1 46 566.240 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 566.240 Tm /F3+0 10.5 Tf 14.560 TL (Giggles won Best Project in User Experience Design at MERAKI 2026, MIT Institute of Design, Pune.) Tj ET
+BT 1 0 0 1 46 549.600 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 549.600 Tm /F3+0 10.5 Tf 14.560 TL (I turned my bookmarks into the ) Tj .141176 .329412 .317647 rg /F5+0 10.5 Tf (Design Resource Library) Tj /F3+0 10.5 Tf .2 .2 .2 rg [-857 ( so designers can find a reference when they)] TJ T* (only remember the topic. I built search suggestions and organised 2,200+ resources into 18 browsable categories.) Tj ET
+BT 1 0 0 1 46 518.400 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 518.400 Tm /F3+0 10.5 Tf 14.560 TL (The syringe redesign was shortlisted for research-paper presentation at HWWE 2026, UPES School of Design, 9-11) Tj T* (Dec 2026. Publication is subject to jury review.) Tj ET
 q
-1 0 0 1 36 493.5 cm
+1 0 0 1 36 473.360 cm
 q
 .141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (PROJECTS) Tj T* ET
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (PROJECTS) Tj T* ET
 Q
 Q
 .35 w
 .643137 .670588 .662745 RG
-n 36 492 m 576 492 l S
-BT 1 0 0 1 36 474.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (ConnectAid: Healthcare App UX ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (8 Weeks) Tj ET
-BT 1 0 0 1 36 457.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, FigJam, Google Forms, Miro) Tj ET
-BT 1 0 0 1 46 439.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 439.00 Tm /F3+0 10.5 Tf 14 TL (People we interviewed wanted to choose between online and in-person care. In a five-person team, I helped design) Tj T* (a mobile booking flow that included clinic visits and lab services alongside virtual consultations.) Tj ET
-BT 1 0 0 1 46 409.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 409.00 Tm /F3+0 10.5 Tf 14 TL (I built the shared Figma design system. Reusable components, design tokens and interaction states gave the team a) Tj T* (consistent starting point for each screen.) Tj ET
-BT 1 0 0 1 46 379.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 379.00 Tm /F3+0 10.5 Tf 14 TL (I coordinated remote usability testing across 11 tasks. Participants searched for doctors by specialty, so we added) Tj T* (specialty search alongside category browsing. In total, nine findings informed six prototype changes.) Tj ET
-BT 1 0 0 1 46 349.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 349.00 Tm /F3+0 10.5 Tf 14 TL (In a later accessibility review, we darkened the primary button so its white label was easier to distinguish. The) Tj T* (contrast ratio increased from 2.88:1 to 7.63:1.) Tj ET
-BT 1 0 0 1 36 311.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (Giggles: Interactive Learning Game & Teacher App ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (6 Weeks) Tj ET
-BT 1 0 0 1 36 294.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Arduino C++, ESP32, RFID) Tj ET
-BT 1 0 0 1 46 276.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 276.00 Tm /F3+0 10.5 Tf 14 TL (Co-designed a game to help autistic children recognise emotions and practise communication. I built the) Tj T* (electronics and game logic that connect cards and buttons to prompts on a phone.) Tj ET
-BT 1 0 0 1 46 246.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 246.00 Tm /F3+0 10.5 Tf 14 TL (Helped design teacher-app mockups for session setup and individual progress review. Teachers could see) Tj T* (attempts, response time and hints alongside accuracy.) Tj ET
-BT 1 0 0 1 46 216.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 216.00 Tm /F3+0 10.5 Tf 14 TL (When we tested the game with teachers and children, players needed help on their first turns. We proposed a) Tj T* (practice round so children could learn the controls before playing.) Tj ET
-BT 1 0 0 1 36 178.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (20 cc Syringe: Human Factors Redesign ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (4 Weeks) Tj ET
-BT 1 0 0 1 36 161.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Maya, 3D printing) Tj ET
-BT 1 0 0 1 46 143.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 143.00 Tm /F3+0 10.5 Tf 14 TL (Practitioners described slipping grips and pressure on the thumb. I led a two-person redesign using hand) Tj T* (measurements and practitioner feedback to shape the finger supports and thumb rest.) Tj ET
-BT 1 0 0 1 46 113.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 113.00 Tm /F3+0 10.5 Tf 14 TL (My teammate and I modelled the design in Maya and 3D-printed a prototype. Nurses rated it 5.62/10 on average) Tj T* (across 21 attributes, compared with 4.14/10 for the original.) Tj ET
-BT 1 0 0 1 46 83.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 83.00 Tm /F3+0 10.5 Tf 14 TL (Effort ratings stayed the same and perceived dose accuracy scored lower. Those results identified what the next) Tj T* (prototype would need to address.) Tj ET
+n 36 471.800 m 576 471.800 l S
+BT 1 0 0 1 36 453.080 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (ConnectAid: Healthcare App UX ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (8 Weeks) Tj ET
+BT 1 0 0 1 36 435.400 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, FigJam, Google Forms, Miro) Tj ET
+BT 1 0 0 1 46 416.680 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 416.680 Tm /F3+0 10.5 Tf 14.560 TL (People we interviewed wanted to choose between online and in-person care. In a five-person team, I helped design) Tj T* (a mobile booking flow that included clinic visits and lab services alongside virtual consultations.) Tj ET
+BT 1 0 0 1 46 385.480 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 385.480 Tm /F3+0 10.5 Tf 14.560 TL (I built the shared Figma design system. Reusable components, design tokens and interaction states gave the team a) Tj T* (consistent starting point for each screen.) Tj ET
+BT 1 0 0 1 46 354.280 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 354.280 Tm /F3+0 10.5 Tf 14.560 TL (I coordinated remote usability testing across 11 tasks. Participants searched for doctors by specialty, so we added) Tj T* (specialty search alongside category browsing. In total, nine findings informed six prototype changes.) Tj ET
+BT 1 0 0 1 46 323.080 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 323.080 Tm /F3+0 10.5 Tf 14.560 TL (In a later accessibility review, we darkened the primary button so its white label was easier to distinguish. The) Tj T* (contrast ratio increased from 2.88:1 to 7.63:1.) Tj ET
+BT 1 0 0 1 36 283.560 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (Giggles: Interactive Learning Game & Teacher App ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (6 Weeks) Tj ET
+BT 1 0 0 1 36 265.880 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Arduino C++, ESP32, RFID) Tj ET
+BT 1 0 0 1 46 247.160 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 247.160 Tm /F3+0 10.5 Tf 14.560 TL (Co-designed a game to help autistic children recognise emotions and practise communication. I built the) Tj T* (electronics and game logic that connect cards and buttons to prompts on a phone.) Tj ET
+BT 1 0 0 1 46 215.960 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 215.960 Tm /F3+0 10.5 Tf 14.560 TL (Helped design teacher-app mockups for session setup and progress review, showing accuracy, attempts, response) Tj T* (time and hint use for each child.) Tj ET
+BT 1 0 0 1 46 184.760 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 184.760 Tm /F3+0 10.5 Tf 14.560 TL (When we tested the game with teachers and children, players needed help on their first turns. We proposed a) Tj T* (practice round so children could learn the controls before playing.) Tj ET
+BT 1 0 0 1 36 145.240 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (20 cc Syringe: Human Factors Redesign ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (4 Weeks) Tj ET
+BT 1 0 0 1 36 127.560 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Maya, 3D printing) Tj ET
+BT 1 0 0 1 46 108.840 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 108.840 Tm /F3+0 10.5 Tf 14.560 TL (Practitioners described slipping grips and pressure on the thumb. I led a two-person redesign using hand) Tj T* (measurements and practitioner feedback to shape the finger supports and thumb rest.) Tj ET
+BT 1 0 0 1 46 77.640 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 77.640 Tm /F3+0 10.5 Tf 14.560 TL (My teammate and I modelled the design in Maya and 3D-printed a prototype. Nurses rated it 5.62/10 on average) Tj T* (across 21 attributes, compared with 4.14/10 for the original.) Tj ET
+BT 1 0 0 1 46 46.440 Tm /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 46.440 Tm /F3+0 10.5 Tf 14.560 TL (Effort ratings stayed the same and perceived dose accuracy scored lower. Those results identified what the next) Tj T* (prototype would need to address.) Tj ET
+
+q .141176 .329412 .317647 RG .7 w 253.28295690000002 454.120 m 259.28295690000004 460.360 l 255.28295690000002 460.360 m 259.28295690000004 460.360 l 259.28295690000004 456.200 l S Q
+q .141176 .329412 .317647 RG .7 w 352.33568725 284.600 m 358.33568725 290.840 l 354.33568725 290.840 m 358.33568725 290.840 l 358.33568725 286.680 l S Q
+q .141176 .329412 .317647 RG .7 w 293.98217335000004 146.280 m 299.98217335000004 152.520 l 295.98217335000004 152.520 m 299.98217335000004 152.520 l 299.98217335000004 148.360 l S Q
+q .141176 .329412 .317647 RG .7 w 324.81771835 550.640 m 330.81771835 556.880 l 326.81771835 556.880 m 330.81771835 556.880 l 330.81771835 552.720 l S Q
+endstream
+endobj
+63 0 obj
+<<
+/Length 7606
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.976 TL ET
+q
+1 0 0 1 36 747.000 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (EXPERIENCE) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 745.440 m 576 745.440 l S
+q
+1 0 0 1 36 724.224 cm
+q
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (Product Designer \(Contract\) | Baragaun \(US-based company\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (Nov 2023 - Jan 2024) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 691.984 cm
+q
+BT 1 0 0 1 10 18.200 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 18.200 Tm /F3+0 10.5 Tf 14.560 TL (Conducted competitor and secondary research for a responsive website, designed layouts and handed the designs) Tj T* (over for development.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 660.784 cm
+q
+BT 1 0 0 1 10 18.200 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 18.200 Tm /F3+0 10.5 Tf 14.560 TL (Created wireframes, mockups and an interactive mobile-app prototype. Presented user flows to stakeholders for) Tj T* (review.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 635.408 cm
+q
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (Product Design Intern | Novae Avenue \(Delhi-based startup\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (Jul 2023 - Aug 2023) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 617.728 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Designed a map interface showing routes, points of interest and colour-coded traffic conditions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 601.088 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Redesigned customer-facing screens for the company's 4G dashcam app.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 569.168 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (SKILLS) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 567.608 m 576 567.608 l S
+q
+1 0 0 1 36 533.288 cm
+q
+BT 1 0 0 1 0 18.200 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (UX Design:) Tj /F3+0 10.5 Tf 14.560 TL ( Information Architecture, Interaction Design, User-Centered Design, User Interface Design, Design Systems,) Tj T* (User Flows, Design Iteration, Data Portal Design) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 485.448 cm
+q
+BT 1 0 0 1 0 32.760 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Research & Evaluation:) Tj /F3+0 10.5 Tf 14.560 TL ( User Interviews, Contextual Inquiry, User Research, Survey Design, Research Synthesis,) Tj T* (Competitive Analysis, Persona Creation, Journey Mapping, Heuristic Evaluation, Usability Testing, Eye-Tracking,) Tj T* (NASA-TLX) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 452.168 cm
+q
+BT 1 0 0 1 0 18.200 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Design Outputs:) Tj /F3+0 10.5 Tf 14.560 TL ( Wireframing, Prototyping, Interactive Prototypes, High-Fidelity Screens, Infographics, Illustrations,) Tj T* (Animations, Design Handoff) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 433.448 cm
+q
+BT 1 0 0 1 0 3.640 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Design & Research Tools:) Tj /F3+0 10.5 Tf 14.560 TL ( Figma, ProtoPie, Illustrator, Photoshop, Miro, FigJam, Google Forms) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 400.168 cm
+q
+BT 1 0 0 1 0 18.200 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (AI Tools:) Tj /F3+0 10.5 Tf 14.560 TL ( Figma Make, ChatGPT, Midjourney and NotebookLM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 396.008 cm
+q
+BT 1 0 0 1 0 3.640 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Development:) Tj /F3+0 10.5 Tf 14.560 TL ( CSS, HTML, Visual Studio Code, GitHub) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 362.728 cm
+q
+BT 1 0 0 1 0 18.200 Tm -0.02238 Tw 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Collaboration:) Tj /F3+0 10.5 Tf 14.560 TL ( Stakeholder presentations, design handoff and cross-functional teamwork) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 345.368 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (EDUCATION) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 343.808 m 576 343.808 l S
+q
+1 0 0 1 36 322.592 cm
+q
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (MIT ADT University, Pune ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (Jul 2025 - Jul 2027 \(expected\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 305.952 cm
+q
+.2 .2 .2 rg
+BT 1 0 0 1 0 3.640 Tm /F3+0 10.5 Tf 14.560 TL (M.Des in User Experience | CGPA: 8.6/10 \(current\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 285.776 cm
+q
+BT 1 0 0 1 0 4.056 Tm 16.016 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 16.016 TL (SSIPMT Raipur ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 16.016 TL (| ) Tj /F6+0 10.5 Tf 16.016 TL (2019 - 2022) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 269.136 cm
+q
+BT 1 0 0 1 0 3.640 Tm 14.560 TL .2 .2 .2 rg /F3+0 10.5 Tf 14.560 TL (B.Tech in Electronics & Telecommunication | 72.72%) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 237.216 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.120 Tm /F2+0 12 Tf 15.600 TL (CERTIFICATIONS) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 235.656 m 576 235.656 l S
+q
+1 0 0 1 36 215.896 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+BT 1 0 0 1 24 3.640 Tm 14.560 TL .2 .2 .2 rg /F5+0 10.5 Tf 14.560 TL (Google \(Coursera\):) Tj /F3+0 10.5 Tf 14.560 TL ( UX Design Process | ) Tj /F5+0 10.5 Tf 14.560 TL (Internshala:) Tj /F3+0 10.5 Tf 14.560 TL ( UI/UX Training | ) Tj /F5+0 10.5 Tf 14.560 TL (GrowthSchool:) Tj /F3+0 10.5 Tf 14.560 TL ( UX Workshop) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 195.720 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 4.056 Tm /F5+0 11.5 Tf 16.016 TL (University of Colorado Boulder \(Coursera\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 179.080 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Graphic Design Elements for Non-Designers Specialization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 162.440 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Basic Elements of Design: Design Principles and Software Overview) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 145.800 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Textual Elements of Design: Fonts, Typography, and Spacing) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 129.160 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Print and Digital Elements of Design: Branding and User Experience) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 112.520 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Graphic Elements of Design: Color Theory and Image Formats) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 92.344 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 4.056 Tm /F5+0 11.5 Tf 16.016 TL (California Institute of the Arts \(Coursera\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 75.704 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Fundamentals of Graphic Design) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 59.064 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Introduction to Imagemaking) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 42.424 cm
+q
+BT 1 0 0 1 10 3.640 Tm .2 .2 .2 rg /F4+0 9 Tf 11.232 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.640 Tm /F3+0 10.5 Tf 14.560 TL (Ideas from the History of Graphic Design) Tj T* ET
+Q
+Q
+ 
 
 endstream
 endobj
 xref
-0 57
+0 64
 0000000000 65535 f 
 0000000015 00000 n 
 0000000083 00000 n 
 0000000149 00000 n 
-0000000375 00000 n 
-0000000645 00000 n 
-0000000833 00000 n 
-0000001046 00000 n 
-0000001265 00000 n 
-0000007857 00000 n 
-0000007954 00000 n 
-0000008062 00000 n 
-0000009150 00000 n 
-0000009404 00000 n 
-0000033777 00000 n 
-0000034527 00000 n 
-0000035615 00000 n 
-0000035868 00000 n 
-0000061239 00000 n 
-0000061985 00000 n 
-0000063081 00000 n 
-0000063324 00000 n 
-0000101109 00000 n 
-0000101860 00000 n 
-0000102958 00000 n 
-0000103220 00000 n 
-0000123643 00000 n 
-0000124393 00000 n 
-0000125481 00000 n 
-0000125747 00000 n 
-0000149339 00000 n 
-0000150090 00000 n 
-0000150282 00000 n 
-0000157502 00000 n 
-0000157600 00000 n 
-0000157708 00000 n 
-0000158796 00000 n 
-0000159050 00000 n 
-0000183423 00000 n 
-0000184173 00000 n 
-0000185261 00000 n 
-0000185514 00000 n 
-0000210885 00000 n 
-0000211631 00000 n 
-0000212727 00000 n 
-0000212970 00000 n 
-0000250755 00000 n 
-0000251506 00000 n 
-0000252604 00000 n 
-0000252866 00000 n 
-0000273289 00000 n 
-0000274039 00000 n 
-0000275127 00000 n 
-0000275393 00000 n 
-0000298985 00000 n 
-0000299736 00000 n 
-0000300095 00000 n 
+0000000416 00000 n 
+0000000688 00000 n 
+0000000880 00000 n 
+0000001097 00000 n 
+0000001319 00000 n 
+0000001559 00000 n 
+0000001807 00000 n 
+0000002045 00000 n 
+0000002291 00000 n 
+0000002532 00000 n 
+0000002781 00000 n 
+0000010330 00000 n 
+0000010428 00000 n 
+0000010536 00000 n 
+0000011624 00000 n 
+0000011878 00000 n 
+0000036251 00000 n 
+0000037001 00000 n 
+0000038089 00000 n 
+0000038342 00000 n 
+0000063713 00000 n 
+0000064459 00000 n 
+0000065555 00000 n 
+0000065798 00000 n 
+0000103583 00000 n 
+0000104334 00000 n 
+0000105432 00000 n 
+0000105694 00000 n 
+0000126117 00000 n 
+0000126867 00000 n 
+0000127955 00000 n 
+0000128221 00000 n 
+0000151813 00000 n 
+0000152564 00000 n 
+0000152756 00000 n 
+0000160410 00000 n 
+0000160508 00000 n 
+0000160616 00000 n 
+0000161704 00000 n 
+0000161958 00000 n 
+0000186331 00000 n 
+0000187081 00000 n 
+0000188169 00000 n 
+0000188422 00000 n 
+0000213793 00000 n 
+0000214539 00000 n 
+0000215635 00000 n 
+0000215878 00000 n 
+0000253663 00000 n 
+0000254414 00000 n 
+0000255512 00000 n 
+0000255774 00000 n 
+0000276197 00000 n 
+0000276947 00000 n 
+0000278035 00000 n 
+0000278301 00000 n 
+0000301893 00000 n 
+0000302644 00000 n 
+0000303003 00000 n 
+0000310470 00000 n 
 trailer
 <<
-/Size 57
+/Size 64
 /Root 1 0 R
-/Info 55 0 R
+/Info 61 0 R
 /ID [ <e79e8652209d7793fc225b67e829e008> <e79e8652209d7793fc225b67e829e008> ]
 >>
 startxref
-306727
+318129
 %%EOF
