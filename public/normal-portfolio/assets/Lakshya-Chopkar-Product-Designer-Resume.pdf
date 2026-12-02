@@ -16,8 +16,8 @@ endobj
 endobj
 3 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R ]
-/Contents 55 0 R
+/Annots [ 4 0 R 5 0 R 6 0 R 55 0 R ]
+/Contents 56 0 R
 /MediaBox [ 0 0 612 792 ]
 /Parent 2 0 R
 /Resources <<
@@ -71,7 +71,7 @@ endobj
 endobj
 7 0 obj
 <<
-/Length 6337
+/Length 6446
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -112,7 +112,7 @@ q
 1 0 0 1 36 618 cm
 q
 .2 .2 .2 rg
-BT 1 0 0 1 0 31.5 Tm /F3+0 10.5 Tf 14 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. My background in) Tj T* (electronics shapes how I prototype, from testing mobile booking flows to building the controls for Giggles, our) Tj T* (award-winning learning game.) Tj T* ET
+BT 1 0 0 1 0 31.5 Tm /F3+0 10.5 Tf 14 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to design) Tj T* (through electronics and telecommunication. My work ranges from building a shared Figma library for a five-person) Tj T* (team to wiring and programming a board game for autistic children.) Tj T* ET
 Q
 Q
 q
@@ -164,11 +164,11 @@ BT 1 0 0 1 60 349.00 Tm /F3+0 10.5 Tf 14 TL (In a later accessibility review, we
 BT 1 0 0 1 36 311.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (Giggles: Interactive Learning Game & Teacher App ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (6 Weeks) Tj ET
 BT 1 0 0 1 36 294.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Arduino C++, ESP32, RFID) Tj ET
 BT 1 0 0 1 46 276.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 276.00 Tm /F3+0 10.5 Tf 14 TL (Co-designed a learning game for autistic children and led the electronics and game logic connecting cards and) Tj T* (buttons to prompts on a phone.) Tj ET
+BT 1 0 0 1 60 276.00 Tm /F3+0 10.5 Tf 14 TL (Co-designed a game to help autistic children recognise emotions and practise communication. I built the) Tj T* (electronics and game logic that connect cards and buttons to prompts on a phone.) Tj ET
 BT 1 0 0 1 46 246.00 Tm /F4+0 9 Tf (\001) Tj ET
 BT 1 0 0 1 60 246.00 Tm /F3+0 10.5 Tf 14 TL (Helped design teacher-app mockups for session setup and individual progress review. Teachers could see) Tj T* (attempts, response time and hints alongside accuracy.) Tj ET
 BT 1 0 0 1 46 216.00 Tm /F4+0 9 Tf (\001) Tj ET
-BT 1 0 0 1 60 216.00 Tm /F3+0 10.5 Tf 14 TL (During testing with teachers and children, first-time players needed help getting started. We proposed a guided) Tj T* (practice turn before the game begins.) Tj ET
+BT 1 0 0 1 60 216.00 Tm /F3+0 10.5 Tf 14 TL (When we tested the game with teachers and children, players needed help on their first turns. We proposed a) Tj T* (practice round so children could learn the controls before playing.) Tj ET
 BT 1 0 0 1 36 178.00 Tm .141176 .329412 .317647 rg /F5+0 11.5 Tf (20 cc Syringe: Human Factors Redesign ) Tj .2 .2 .2 rg /F3+0 11.5 Tf (| ) Tj /F6+0 10.5 Tf (4 Weeks) Tj ET
 BT 1 0 0 1 36 161.00 Tm /F5+0 10.5 Tf (Tools & technologies:) Tj /F3+0 10.5 Tf ( Figma, Maya, 3D printing) Tj ET
 BT 1 0 0 1 46 143.00 Tm /F4+0 9 Tf (\001) Tj ET
@@ -965,7 +965,7 @@ endobj
 30 0 obj
 <<
 /Type /Page
-/Contents 56 0 R
+/Contents 31 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font 32 0 R
@@ -979,19 +979,248 @@ endobj
 endobj
 31 0 obj
 <<
-/Filter /FlateDecode
-/Length 1900
+/Length 7167
 >>
 stream
-x⁄ÕX[W„∂~ÁWËÂÃÅ6Ò¯öKﬂBH Sò…¡Êtx∂HTl…#…a“’ﬂ-…ÇôN3ã.Xâ-)[{⁄ﬂæ»C.¸yÊ3-:N–˚©á<%∑»ù%Áhí|9ÍïAı√>,Ü1«=ØﬂCN‡C¯ç¿Lä≈Ú6≤î ◊ˇŸm$GZÓ·‰Û|r9õ|OéPÚ;J~“[˝˛ú B˜N/º†èú^ﬂç¯Ó˘˝0BóßÃÍ9*P‘oûs?Q’èœ*˚X#g®uÚ"k·ÀÜÄ⁄ëV€ÈFq˚É√π‡Yï*tB$]0"–ı·ò3%p™Æè–üËº¿ÉÒ´∏{É%…P ã≥5Ãsø˛7ªªv˘”Æ|?ÌÈY˜…ÏGæBæÎ®ã>`¶√'8>¬¢7w`·¡G_.û(¬ñC≥üÎÃ~◊ÆÎô@˙÷⁄mi~∏ëVõ‘(mUå4l5DQ≈¬,Cí§0Ö≈	"	È›Í)˝Zr&Èä†{r#©"îY–3î„5Øî4ñCjIÍyŸÄq»Wp@Z\FV$ÁeAòrZ°Í˝†k†Ó© ∑DvP¡”ª™¥ˆ¬âS¶àˆ8N¡ohN∫∏,Q)∏‚j]Õ5öLã©§∆ Á˜)é§¬wd…Ûå©ëŸ@%»äí˚vpÇ°”ˇÒúB3m.ÅücÇF+¬*|:!˘í÷î;Ñ™ ΩQÍCï7îUÛÿ
-ÖÔÔÄ¬”XÏ—MÇ/9i®ÄQÜF%
-Á`À([†/àqó¡”e%à·AZI≈}ˆ¸~û¬èÂ2≈Öˆ}Ì‡ˆﬁÿÍK≤	öÔ‡ÙˇïQyK;ª∑8’h»T¬d´u— pˆîﬂ‚_gÁÁÒwÂ∂h‡(6∑ŸÁgπ-
-á0¸úáMT±X=>åË9ñWük¬˝Rcﬁ¿Epõ+ ApÜ0ú*¶ée©éA0cÂt–ƒöÓX«'¥=jó√iêÕpÕˆx-)dgâÃÚ©Xõ53Ωïﬁ	F¥≥œç≥◊≥≠gÍ;°
-ºø’eìöﬁ°…
-Áï—•∂ìuTCtç@æ™
-¥û±/ÎóFt≈ïXëıûÕûÒöÅØK∫—∏Œ°:˛èŒ◊zÕÅ◊úadàÎØô@†AùëJP©h∫eáVC°jçìz·dM∫	Ôù~€Ï˚qè∫…˘Á6»√æ∑Ô¨O˛S•JHÙmXˇVÁI£˜ºNÅÊe∂ï&õ	ùMœËbŸù“åõc:∆◊óKöÍ∑<á b›n˙£E=÷xÁƒ~{€
-JÙÇ~&Ô|#·<ogJÆaôS≤e0ºÑaπ‰e]P¡;z˘\t–)Áãú†)p_∂⁄ÂÔÂ∞G≥◊-/±:ù'k∏ÙX3Œqï¡˜)Ug’∞¨§9WN¿®∂*˚›r¿–£Ã…W8ÚTä‹p~w~uÖ5ˆ˙h˚êOXôµ5±E¸Z+{¡3Ωù√ÔGÇ0‹äëªü≥ﬂT∞≠(≈1¯wrqﬁAˇßRáõXUÂ ÕNm⁄Ø–∑Î:ÆÔê–ÔøUı1œs|√-ï¿{„Bá–lùì6cLhÉ`V$K ÓÜﬂ‰§Ë∆<_ôÅ±‡Rvß3π÷>⁄Oáﬁ¢®H1ØçÌÆ6‡pÂ”∫ºCüƒ3*ç»sÇuÅº§e,t9-uÃÉHIX
-`∆µÙ„MZÒæˇ∏ã>πèíŸßèﬂUh°.Êl°aüüÅﬂsÇQ_Ã4:I–É–,§°Ÿºbdø≈|§˚c˚ÿﬁíØ%—ËıQÎ˘Ä¥⁄ÊJT∑µBΩp JCÉf≥˚ˆ∆]†ùüŒGø†Å”{%ÛıaZ	™]Ëÿ?‡‚x6øH–%¶e%ˆÑªÔzC¿ˆ[mÍá/ÿÙb@‹Ù±ìà«ÄÙ$ásÿ'Å«	Å◊m6Ú}Ë÷¸ˇ¥ÍyçNˇîñ„…e2õŒ,5øØ	# µ‹¥œœ∏ÈC	Ó©€Ÿ}cpØ≥£æ´∏<æ>j-åõ¶C«ÒÇ*⁄∏‘·ˆ&@.qé[ÖŒﬁÉ\(W©âÂmOøWÀ8]BπÒäû:MÈ⁄®’mºøÀ-o_ ÂC<‘˝9‰1HbG«º2If‰6≠ºaÔMªÙS[D7'¸‘eãπoÇ ãuõªSâb…ÁÙèWÛ¶7pﬂ‘¶c,u◊‘ò«S7œ˛LYJ°¬¥∑t1øU˜*ÜO+€∂◊ﬂ‘∏§nMwô7ÖŒzùd]⁄ÊRµ±Ø47+≠VÖÉ7µJüà2 û–U/ÿw,Í3ΩI“nµ.ˇ$€eìâP3.÷∆ÆY°ØßÊ*ßµ°Û<ﬂÈÌ3§çÅ›¿{F1Ù◊RQU)¢U’◊w#jkPˆú∑çj–adXCçsˆ„(◊¶˙¿}c’!è⁄Î]])n›°¿wØ∏æµﬁ¡ê6/åøúQ©¥Gø>:¯r˘JÃ
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 36 747.0 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (EXPERIENCE) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 745.5 m 576 745.5 l S
+q
+1 0 0 1 36 725.1 cm
+q
+BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (Product Designer \(Contract\) | Baragaun \(US-based company\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Nov 2023 - Jan 2024) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 694.1 cm
+q
+BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Conducted competitor and secondary research for a responsive website, designed layouts and handed the designs) Tj T* (over for development.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 664.1 cm
+q
+BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Created wireframes, mockups and an interactive mobile-app prototype. Presented user flows to stakeholders for) Tj T* (review.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 639.7 cm
+q
+BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (Product Design Intern | Novae Avenue \(Delhi-based startup\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Jul 2023 - Aug 2023) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 622.7 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Designed the customer data portal and redesigned the companion app screens for a 4G dashcam.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 606.7 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Created the product landing page and brochure for customers.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 583.7 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (SKILLS) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 582.2 m 576 582.2 l S
+q
+1 0 0 1 36 549.2 cm
+q
+BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (UX Design:) Tj /F3+0 10.5 Tf 14 TL ( Information Architecture, Interaction Design, User-Centered Design, User Interface Design, Design Systems,) Tj T* (User Flows, Design Iteration, Data Portal Design) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 503.2 cm
+q
+BT 1 0 0 1 0 31.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Research & Evaluation:) Tj /F3+0 10.5 Tf 14 TL ( User Interviews, Contextual Inquiry, User Research, Survey Design, Research Synthesis,) Tj T* (Competitive Analysis, Persona Creation, Journey Mapping, Heuristic Evaluation, Usability Testing, Eye-Tracking,) Tj T* (NASA-TLX) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 471.2 cm
+q
+BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Design Outputs:) Tj /F3+0 10.5 Tf 14 TL ( Wireframing, Prototyping, Interactive Prototypes, High-Fidelity Screens, Infographics, Illustrations,) Tj T* (Animations, Design Handoff) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 453.2 cm
+q
+BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Design & Research Tools:) Tj /F3+0 10.5 Tf 14 TL ( Figma, ProtoPie, Illustrator, Photoshop, Miro, FigJam, Google Forms) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 421.2 cm
+q
+BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (AI Tools:) Tj /F3+0 10.5 Tf 14 TL ( Figma Make, ChatGPT, Midjourney and NotebookLM) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 417.2 cm
+q
+BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Development:) Tj /F3+0 10.5 Tf 14 TL ( CSS, HTML, Visual Studio Code, GitHub) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 385.2 cm
+q
+BT 1 0 0 1 0 17.5 Tm -0.02238 Tw 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Collaboration:) Tj /F3+0 10.5 Tf 14 TL ( Stakeholder presentations, design handoff and cross-functional teamwork) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 376.2 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (EDUCATION) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 374.7 m 576 374.7 l S
+q
+1 0 0 1 36 354.3 cm
+q
+BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (MIT ADT University, Pune ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Jul 2025 - Jul 2027 \(expected\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 338.3 cm
+q
+.2 .2 .2 rg
+BT 1 0 0 1 0 3.5 Tm /F3+0 10.5 Tf 14 TL (M.Des in User Experience | CGPA: 8.6/10 \(current\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 318.9 cm
+q
+BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (SSIPMT Raipur ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (2019 - 2022) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 302.9 cm
+q
+BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F3+0 10.5 Tf 14 TL (B.Tech in Electronics & Telecommunication | 72.72%) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 279.9 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (CERTIFICATIONS) Tj T* ET
+Q
+Q
+.35 w
+.643137 .670588 .662745 RG
+n 36 278.4 m 576 278.4 l S
+q
+1 0 0 1 36 259.4 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+BT 1 0 0 1 24 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Google \(Coursera\):) Tj /F3+0 10.5 Tf 14 TL ( UX Design Process | ) Tj /F5+0 10.5 Tf 14 TL (Internshala:) Tj /F3+0 10.5 Tf 14 TL ( UI/UX Training | ) Tj /F5+0 10.5 Tf 14 TL (GrowthSchool:) Tj /F3+0 10.5 Tf 14 TL ( UX Workshop) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 240.0 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.9 Tm /F5+0 11.5 Tf 15.4 TL (University of Colorado Boulder \(Coursera\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 224.0 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Graphic Design Elements for Non-Designers Specialization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 208.0 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Basic Elements of Design: Design Principles and Software Overview) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 192.0 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Textual Elements of Design: Fonts, Typography, and Spacing) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 176.0 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Print and Digital Elements of Design: Branding and User Experience) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 160.0 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Graphic Elements of Design: Color Theory and Image Formats) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 140.6 cm
+q
+.141176 .329412 .317647 rg
+BT 1 0 0 1 0 3.9 Tm /F5+0 11.5 Tf 15.4 TL (California Institute of the Arts \(Coursera\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 124.6 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Fundamentals of Graphic Design) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 108.6 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Introduction to Imagemaking) Tj T* ET
+Q
+Q
+q
+1 0 0 1 36 92.6 cm
+q
+BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
+.2 .2 .2 rg
+BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Ideas from the History of Graphic Design) Tj T* ET
+Q
+Q
+ 
+
 endstream
 endobj
 32 0 obj
@@ -1791,7 +2020,21 @@ endobj
 endobj
 55 0 obj
 <<
-/Length 6446
+/Type /Annot
+/Subtype /Link
+/Rect [ 180.606443 560 246.867183 572 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057resource\055library\055ten\056vercel\056app\057)
+>>
+/P 3 0 R
+>>
+endobj
+56 0 obj
+<<
+/Length 6540
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -1832,7 +2075,7 @@ q
 1 0 0 1 36 618 cm
 q
 .2 .2 .2 rg
-BT 1 0 0 1 0 31.5 Tm /F3+0 10.5 Tf 14 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to design) Tj T* (through electronics and telecommunication. My work ranges from building a shared Figma library for a five-person) Tj T* (team to wiring and programming a board game for autistic children.) Tj T* ET
+BT 1 0 0 1 0 31.5 Tm /F3+0 10.5 Tf 14 TL (I'm an AI-native experience designer pursuing an M.Des in User Experience at MIT ADT University. I came to design) Tj T* (through electronics and telecommunication, and I enjoy exploring how people move between a screen and the world) Tj T* (around it. I prototype those interactions and test them with the people who will use them.) Tj T* ET
 Q
 Q
 q
@@ -1845,22 +2088,12 @@ Q
 .35 w
 .643137 .670588 .662745 RG
 n 36 593.5 m 576 593.5 l S
-q
-1 0 0 1 36 560.5 cm
-q
-BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Giggles won Best Project in User Experience Design at MERAKI 2026, the pre-graduation show organised by MIT) Tj T* (Institute of Design, MIT ADT University, Pune.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 516.5 cm
-q
-BT 1 0 0 1 10 31.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 31.5 Tm /F3+0 10.5 Tf 14 TL (The syringe redesign passed the first review and was shortlisted for research-paper presentation at Humanizing) Tj T* (Work and Work Environment 2026 \(HWWE 2026\), UPES School of Design, 9-11 Dec 2026. Publication remains) Tj T* (subject to jury review.) Tj T* ET
-Q
-Q
+BT 1 0 0 1 46 578 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 578 Tm /F3+0 10.5 Tf 14 TL (Giggles won Best Project in User Experience Design at MERAKI 2026, MIT Institute of Design, Pune.) Tj ET
+BT 1 0 0 1 46 562 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 562 Tm /F3+0 10.5 Tf 14 TL (Curated and published the ) Tj .141176 .329412 .317647 rg (Design Library) Tj .2 .2 .2 rg (, a public collection of tools and references for designers exploring) Tj T* (interface patterns, accessibility and design systems.) Tj ET
+BT 1 0 0 1 46 532 Tm .2 .2 .2 rg /F4+0 9 Tf (\001) Tj ET
+BT 1 0 0 1 60 532 Tm /F3+0 10.5 Tf 14 TL (The syringe redesign was shortlisted for research-paper presentation at HWWE 2026, UPES School of Design, 9-11) Tj T* (Dec 2026. Publication is subject to jury review.) Tj ET
 q
 1 0 0 1 36 493.5 cm
 q
@@ -1900,311 +2133,65 @@ BT 1 0 0 1 60 83.00 Tm /F3+0 10.5 Tf 14 TL (Effort ratings stayed the same and p
 
 endstream
 endobj
-56 0 obj
-<<
-/Length 7167
->>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 36 747.0 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (EXPERIENCE) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 745.5 m 576 745.5 l S
-q
-1 0 0 1 36 725.1 cm
-q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (Product Designer \(Contract\) | Baragaun \(US-based company\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Nov 2023 - Jan 2024) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 694.1 cm
-q
-BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Conducted competitor and secondary research for a responsive website, designed layouts and handed the designs) Tj T* (over for development.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 664.1 cm
-q
-BT 1 0 0 1 10 17.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 17.5 Tm /F3+0 10.5 Tf 14 TL (Created wireframes, mockups and an interactive mobile-app prototype. Presented user flows to stakeholders for) Tj T* (review.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 639.7 cm
-q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (Product Design Intern | Novae Avenue \(Delhi-based startup\) ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Jul 2023 - Aug 2023) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 622.7 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Designed the customer data portal and redesigned the companion app screens for a 4G dashcam.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 606.7 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Created the product landing page and brochure for customers.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 583.7 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (SKILLS) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 582.2 m 576 582.2 l S
-q
-1 0 0 1 36 549.2 cm
-q
-BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (UX Design:) Tj /F3+0 10.5 Tf 14 TL ( Information Architecture, Interaction Design, User-Centered Design, User Interface Design, Design Systems,) Tj T* (User Flows, Design Iteration, Data Portal Design) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 503.2 cm
-q
-BT 1 0 0 1 0 31.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Research & Evaluation:) Tj /F3+0 10.5 Tf 14 TL ( User Interviews, Contextual Inquiry, User Research, Survey Design, Research Synthesis,) Tj T* (Competitive Analysis, Persona Creation, Journey Mapping, Heuristic Evaluation, Usability Testing, Eye-Tracking,) Tj T* (NASA-TLX) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 471.2 cm
-q
-BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Design Outputs:) Tj /F3+0 10.5 Tf 14 TL ( Wireframing, Prototyping, Interactive Prototypes, High-Fidelity Screens, Infographics, Illustrations,) Tj T* (Animations, Design Handoff) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 453.2 cm
-q
-BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Design & Research Tools:) Tj /F3+0 10.5 Tf 14 TL ( Figma, ProtoPie, Illustrator, Photoshop, Miro, FigJam, Google Forms) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 421.2 cm
-q
-BT 1 0 0 1 0 17.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (AI Tools:) Tj /F3+0 10.5 Tf 14 TL ( Figma Make, ChatGPT, Midjourney and NotebookLM) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 417.2 cm
-q
-BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Development:) Tj /F3+0 10.5 Tf 14 TL ( CSS, HTML, Visual Studio Code, GitHub) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 385.2 cm
-q
-BT 1 0 0 1 0 17.5 Tm -0.02238 Tw 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Collaboration:) Tj /F3+0 10.5 Tf 14 TL ( Stakeholder presentations, design handoff and cross-functional teamwork) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 376.2 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (EDUCATION) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 374.7 m 576 374.7 l S
-q
-1 0 0 1 36 354.3 cm
-q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (MIT ADT University, Pune ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (Jul 2025 - Jul 2027 \(expected\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 338.3 cm
-q
-.2 .2 .2 rg
-BT 1 0 0 1 0 3.5 Tm /F3+0 10.5 Tf 14 TL (M.Des in User Experience | CGPA: 8.6/10 \(current\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 318.9 cm
-q
-BT 1 0 0 1 0 3.9 Tm 15.4 TL .141176 .329412 .317647 rg /F5+0 11.5 Tf 15.4 TL (SSIPMT Raipur ) Tj .2 .2 .2 rg /F3+0 11.5 Tf 15.4 TL (| ) Tj /F6+0 10.5 Tf 15.4 TL (2019 - 2022) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 302.9 cm
-q
-BT 1 0 0 1 0 3.5 Tm 14 TL .2 .2 .2 rg /F3+0 10.5 Tf 14 TL (B.Tech in Electronics & Telecommunication | 72.72%) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 279.9 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3 Tm /F2+0 12 Tf 15 TL (CERTIFICATIONS) Tj T* ET
-Q
-Q
-.35 w
-.643137 .670588 .662745 RG
-n 36 278.4 m 576 278.4 l S
-q
-1 0 0 1 36 259.4 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-BT 1 0 0 1 24 3.5 Tm 14 TL .2 .2 .2 rg /F5+0 10.5 Tf 14 TL (Google \(Coursera\):) Tj /F3+0 10.5 Tf 14 TL ( UX Design Process | ) Tj /F5+0 10.5 Tf 14 TL (Internshala:) Tj /F3+0 10.5 Tf 14 TL ( UI/UX Training | ) Tj /F5+0 10.5 Tf 14 TL (GrowthSchool:) Tj /F3+0 10.5 Tf 14 TL ( UX Workshop) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 240.0 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3.9 Tm /F5+0 11.5 Tf 15.4 TL (University of Colorado Boulder \(Coursera\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 224.0 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Graphic Design Elements for Non-Designers Specialization) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 208.0 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Basic Elements of Design: Design Principles and Software Overview) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 192.0 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Textual Elements of Design: Fonts, Typography, and Spacing) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 176.0 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Print and Digital Elements of Design: Branding and User Experience) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 160.0 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Graphic Elements of Design: Color Theory and Image Formats) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 140.6 cm
-q
-.141176 .329412 .317647 rg
-BT 1 0 0 1 0 3.9 Tm /F5+0 11.5 Tf 15.4 TL (California Institute of the Arts \(Coursera\)) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 124.6 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Fundamentals of Graphic Design) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 108.6 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Introduction to Imagemaking) Tj T* ET
-Q
-Q
-q
-1 0 0 1 36 92.6 cm
-q
-BT 1 0 0 1 10 3.5 Tm .2 .2 .2 rg /F4+0 9 Tf 10.8 TL (\001) Tj ET
-.2 .2 .2 rg
-BT 1 0 0 1 24 3.5 Tm /F3+0 10.5 Tf 14 TL (Ideas from the History of Graphic Design) Tj T* ET
-Q
-Q
- 
-
-endstream
-endobj
 xref
 0 57
 0000000000 65535 f 
 0000000015 00000 n 
 0000000083 00000 n 
 0000000149 00000 n 
-0000000369 00000 n 
-0000000639 00000 n 
-0000000827 00000 n 
-0000001040 00000 n 
-0000007429 00000 n 
-0000007525 00000 n 
-0000007632 00000 n 
-0000008720 00000 n 
-0000008974 00000 n 
-0000033347 00000 n 
-0000034097 00000 n 
-0000035185 00000 n 
-0000035438 00000 n 
-0000060809 00000 n 
-0000061555 00000 n 
-0000062651 00000 n 
-0000062894 00000 n 
-0000100679 00000 n 
-0000101430 00000 n 
-0000102528 00000 n 
-0000102790 00000 n 
-0000123213 00000 n 
-0000123963 00000 n 
-0000125051 00000 n 
-0000125317 00000 n 
-0000148909 00000 n 
-0000149660 00000 n 
-0000149852 00000 n 
-0000151826 00000 n 
-0000151924 00000 n 
-0000152032 00000 n 
-0000153120 00000 n 
-0000153374 00000 n 
-0000177747 00000 n 
-0000178497 00000 n 
-0000179585 00000 n 
-0000179838 00000 n 
-0000205209 00000 n 
-0000205955 00000 n 
-0000207051 00000 n 
-0000207294 00000 n 
-0000245079 00000 n 
-0000245830 00000 n 
-0000246928 00000 n 
-0000247190 00000 n 
-0000267613 00000 n 
-0000268363 00000 n 
-0000269451 00000 n 
-0000269717 00000 n 
-0000293309 00000 n 
-0000294060 00000 n 
-0000294419 00000 n 
-0000300918 00000 n 
+0000000376 00000 n 
+0000000646 00000 n 
+0000000834 00000 n 
+0000001047 00000 n 
+0000007545 00000 n 
+0000007641 00000 n 
+0000007748 00000 n 
+0000008836 00000 n 
+0000009090 00000 n 
+0000033463 00000 n 
+0000034213 00000 n 
+0000035301 00000 n 
+0000035554 00000 n 
+0000060925 00000 n 
+0000061671 00000 n 
+0000062767 00000 n 
+0000063010 00000 n 
+0000100795 00000 n 
+0000101546 00000 n 
+0000102644 00000 n 
+0000102906 00000 n 
+0000123329 00000 n 
+0000124079 00000 n 
+0000125167 00000 n 
+0000125433 00000 n 
+0000149025 00000 n 
+0000149776 00000 n 
+0000149968 00000 n 
+0000157188 00000 n 
+0000157286 00000 n 
+0000157394 00000 n 
+0000158482 00000 n 
+0000158736 00000 n 
+0000183109 00000 n 
+0000183859 00000 n 
+0000184947 00000 n 
+0000185200 00000 n 
+0000210571 00000 n 
+0000211317 00000 n 
+0000212413 00000 n 
+0000212656 00000 n 
+0000250441 00000 n 
+0000251192 00000 n 
+0000252290 00000 n 
+0000252552 00000 n 
+0000272975 00000 n 
+0000273725 00000 n 
+0000274813 00000 n 
+0000275079 00000 n 
+0000298671 00000 n 
+0000299422 00000 n 
+0000299781 00000 n 
+0000300001 00000 n 
 trailer
 <<
 /Size 57
@@ -2213,5 +2200,5 @@ trailer
 /ID [ <e79e8652209d7793fc225b67e829e008> <e79e8652209d7793fc225b67e829e008> ]
 >>
 startxref
-308138
+306594
 %%EOF
