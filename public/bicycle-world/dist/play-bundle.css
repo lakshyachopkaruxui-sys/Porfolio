@@ -755,10 +755,10 @@ body.hybrid-intro :is(#world-controls, #world-bottom) {
    clipping. The application only grants this class to unobscured coarse riding. */
 @media (pointer: coarse) {
   html.touch-input body.hybrid-world.hybrid-touch-riding {
-    --touch-control-size: 60px;
-    --touch-control-gap: 12px;
-    --touch-edge-gap: clamp(32px, 3.3vw, 48px);
-    --touch-bottom-gap: max(40px, calc(env(safe-area-inset-bottom) + 24px));
+    --touch-control-size: clamp(76px, 9vw, 88px);
+    --touch-control-gap: clamp(18px, 2.5vw, 24px);
+    --touch-edge-gap: clamp(40px, 5vw, 76px);
+    --touch-bottom-gap: max(clamp(56px, 8vh, 84px), calc(env(safe-area-inset-bottom) + 40px));
     --touch-controls-height: calc(var(--touch-control-size) + var(--touch-control-size) + var(--touch-control-gap));
   }
   html.touch-input body.hybrid-world.hybrid-touch-riding #touch-controls:not([hidden]) {
@@ -4105,13 +4105,17 @@ body.hybrid-world #help .play-music-level p{grid-column:1/-1;margin:0;font-size:
 /* Adjacent light and dark bands remain visible against changing 3D scenery. */
 body.hybrid-world :is(#scene,.about-canvas,.works-canvas,.personal-canvas):focus-visible{outline:3px solid #fff9ec;outline-offset:-6px;box-shadow:inset 0 0 0 3px #1e3d31}
 @media (pointer: coarse) {
-  body.hybrid-world.hybrid-touch-riding #touch-controls button{height:var(--touch-control-size);min-height:var(--touch-control-size);min-width:var(--touch-control-size);pointer-events:auto;background:#31594b;color:#fff9ec;border:1px solid #7f9b89;box-shadow:0 3px 0 #1e3d31;font:600 14px/1.3 var(--font-body);cursor:pointer}
+  body.hybrid-world.hybrid-touch-riding #touch-controls button{height:var(--touch-control-size);min-height:var(--touch-control-size);min-width:var(--touch-control-size);pointer-events:auto;background:#31594b;color:#fff9ec;border:1px solid #7f9b89;box-shadow:0 3px 0 #1e3d31;font:600 18px/1.25 var(--font-body);cursor:pointer}
   body.hybrid-world.hybrid-touch-riding #touch-controls > div{gap:var(--touch-control-gap);align-self:flex-end}
   body.hybrid-world.hybrid-touch-riding #touch-controls > .pedals{height:var(--touch-controls-height);grid-template-rows:repeat(2,var(--touch-control-size));grid-template-columns:repeat(2,minmax(var(--touch-control-size),1fr))}
-  body.hybrid-world.hybrid-touch-riding #touch-controls > #touch-help{height:var(--touch-control-size);min-width:64px;width:auto;padding:0 14px;align-self:flex-end}
+  body.hybrid-world.hybrid-touch-riding #touch-controls > #touch-help{height:var(--touch-control-size);min-width:var(--touch-control-size);width:auto;padding:0 18px;align-self:flex-end}
   body.hybrid-world.hybrid-touch-riding #touch-controls button.pressed{background:#f0ce8f;color:#243f37;border-color:#c5a15f;box-shadow:0 1px 0 #806a45}
   body.hybrid-world.hybrid-touch-riding #touch-controls button:focus-visible{outline:3px solid #fff9ec;outline-offset:4px}
   body.hybrid-world.hybrid-touch-riding > .play-music-dock{top:calc(max(24px,env(safe-area-inset-top)) + 76px);right:max(24px,env(safe-area-inset-right));bottom:auto;max-width:calc(100vw - 48px)}
+}
+
+@media (pointer: coarse) {
+  body.hybrid-world.hybrid-touch-riding #touch-controls > .steering button { font-size: 24px; }
 }
 
 /* Source: bicycle-world/dist/src/mode-selector.css */
@@ -4354,6 +4358,8 @@ html:root body .mode-selector.mode-switch > a[aria-current='page']:hover { color
 @keyframes mode-switch-pop { 0%,100% { scale:1; } 25% { scale:.88; } 60% { scale:1.14; } }
 @media (prefers-reduced-motion:reduce) { .mode-selector[data-mode-moving] .mode-selector-plate { animation:none; } }
 .reduce-motion .mode-selector[data-mode-moving] .mode-selector-plate { animation:none; }
+
+.mode-selector, .mode-selector a { -webkit-tap-highlight-color: transparent; }
 
 /* Source: bicycle-world/dist/src/play-navigation-trial.css */
 /* Local navigation trial. Scene art, reading pages and motion stay component-owned.

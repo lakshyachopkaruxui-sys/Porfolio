@@ -113,7 +113,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
       'not-playing': !active,
       'hidden-tab': document.hidden,
       'listening-room': Boolean(document.querySelector('dialog[open] #listening-experience')),
-      recording: [...document.querySelectorAll('video,audio:not([data-garden-music])')].some(media => !media.paused && !media.ended),
+      recording: [...document.querySelectorAll('video,audio:not([data-garden-music])')].some(media => !media.paused && !media.ended && !media.muted && media.volume > 0),
       'oak-narration': Boolean(document.querySelector('#oak-lab[open][data-narrating="true"]'))
     });
     syncLabels();
@@ -174,7 +174,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
   document.addEventListener('input', onLevelInput);
   document.addEventListener('change', onLevelInput);
   document.addEventListener('visibilitychange', synchronize);
-  for (const name of ['play','pause','ended','emptied']) document.addEventListener(name, onMediaState, true);
+  for (const name of ['play','pause','ended','emptied','volumechange']) document.addEventListener(name, onMediaState, true);
   window.addEventListener('pagehide', pageHide);
   window.addEventListener('pageshow', pageShow);
   synchronize();
@@ -188,7 +188,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     document.removeEventListener('input', onLevelInput);
     document.removeEventListener('change', onLevelInput);
     document.removeEventListener('visibilitychange', synchronize);
-    for (const name of ['play','pause','ended','emptied']) document.removeEventListener(name, onMediaState, true);
+    for (const name of ['play','pause','ended','emptied','volumechange']) document.removeEventListener(name, onMediaState, true);
     window.removeEventListener('pagehide', pageHide);
     window.removeEventListener('pageshow', pageShow);
     controller.dispose();

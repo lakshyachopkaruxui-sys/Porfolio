@@ -237,3 +237,5 @@ html:root body .mode-selector.mode-switch > a[aria-current='page']:hover { color
 @keyframes mode-switch-pop { 0%,100% { scale:1; } 25% { scale:.88; } 60% { scale:1.14; } }
 @media (prefers-reduced-motion:reduce) { .mode-selector[data-mode-moving] .mode-selector-plate { animation:none; } }
 .reduce-motion .mode-selector[data-mode-moving] .mode-selector-plate { animation:none; }
+
+.mode-selector, .mode-selector a { -webkit-tap-highlight-color: transparent; }

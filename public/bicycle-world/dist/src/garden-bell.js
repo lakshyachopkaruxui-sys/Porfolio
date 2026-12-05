@@ -1,3 +1,4 @@
+import {audioFile} from './audio-format.js';
 import {AUDIO_MIX} from './audio-mix.js';
 
 /** One actual, finite bell recording. Nothing downloads until a manual ring;
@@ -5,7 +6,7 @@ import {AUDIO_MIX} from './audio-mix.js';
 export function createGardenBell({
   contextFactory=()=>new(globalThis.AudioContext||globalThis.webkitAudioContext)(),
   fetcher=globalThis.fetch,
-  src=new URL('../assets/bicycle-audio/bicycle-bell.ogg',import.meta.url).href,
+  src=new URL(audioFile('../assets/bicycle-audio/bicycle-bell.ogg'),import.meta.url).href,
   gain=AUDIO_MIX.bell,
   onState,
 }={}){

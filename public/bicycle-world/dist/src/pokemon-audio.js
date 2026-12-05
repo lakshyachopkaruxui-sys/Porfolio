@@ -1,3 +1,4 @@
+import {audioFile} from './audio-format.js';
 import {AUDIO_MIX} from './audio-mix.js';
 
 // Per-recording trims keep the seven calls clear at comparable listening levels.
@@ -69,7 +70,7 @@ export function createPokemonAudio({
     let pending;
     try {
       if (!buffers.has(id)) {
-        buffers.set(id, Promise.resolve(fetcher(new URL(`../assets/${file[0]}`, import.meta.url), {signal: controller.signal})).then(response => {
+        buffers.set(id, Promise.resolve(fetcher(new URL(`../assets/${audioFile(file[0], 'vorbis')}`, import.meta.url), {signal: controller.signal})).then(response => {
           if (!response.ok) throw new Error('Pokemon recording unavailable.');
           return response.arrayBuffer();
         }).then(bytes => context.decodeAudioData(bytes)));
@@ -102,6 +103,7 @@ export function createPokemonAudio({
   }
 
   return {
+    get needsResume(){return enabled && context?.state !== "running";},
     setEnabled, play, stop,
     get enabled() { return enabled; },
     // sourceKind describes the last successfully started call, including after it ends.

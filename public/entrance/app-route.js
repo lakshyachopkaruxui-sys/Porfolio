@@ -8,6 +8,7 @@
   if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
       (['4186','4187'].includes(location.port)||localReviewQuery)) return;
 
+  if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/')) return;
   const route = () => location.pathname + location.search + location.hash;
   if (self === top) {
     // Preserve direct case links in a new tab, including noopener tabs and reloads.

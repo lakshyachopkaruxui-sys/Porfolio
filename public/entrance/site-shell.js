@@ -107,6 +107,10 @@
       if (url.origin !== location.origin ||
           !/^\/(normal-portfolio|bicycle-world\/dist)\//.test(url.pathname) ||
           /\.[^/]+$/.test(url.pathname) && !url.pathname.endsWith('.html')) return null;
+      if (window.portfolioPlayBlocked && url.pathname.startsWith('/bicycle-world/')) {
+        const project = /^#(?:portfolio\/)?project-([a-z0-9-]+)$/.exec(url.hash);
+        return project && project[1] !== 'portfolio-world' ? '/normal-portfolio/#project-' + project[1] : '/normal-portfolio/play-on-desktop.html';
+      }
       return url.pathname + url.search + url.hash;
     } catch {
       return null;

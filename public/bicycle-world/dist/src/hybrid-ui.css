@@ -201,10 +201,10 @@ body.hybrid-intro :is(#world-controls, #world-bottom) {
    clipping. The application only grants this class to unobscured coarse riding. */
 @media (pointer: coarse) {
   html.touch-input body.hybrid-world.hybrid-touch-riding {
-    --touch-control-size: 60px;
-    --touch-control-gap: 12px;
-    --touch-edge-gap: clamp(32px, 3.3vw, 48px);
-    --touch-bottom-gap: max(40px, calc(env(safe-area-inset-bottom) + 24px));
+    --touch-control-size: clamp(76px, 9vw, 88px);
+    --touch-control-gap: clamp(18px, 2.5vw, 24px);
+    --touch-edge-gap: clamp(40px, 5vw, 76px);
+    --touch-bottom-gap: max(clamp(56px, 8vh, 84px), calc(env(safe-area-inset-bottom) + 40px));
     --touch-controls-height: calc(var(--touch-control-size) + var(--touch-control-size) + var(--touch-control-gap));
   }
   html.touch-input body.hybrid-world.hybrid-touch-riding #touch-controls:not([hidden]) {

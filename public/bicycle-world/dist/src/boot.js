@@ -1,5 +1,6 @@
 // This entry has no static dependencies: a missing helper must reach recovery.
 async function boot(){
+  if(window.portfolioPlayBlocked)return;
   const [{MOBILE_ENTRY_QUERIES,useMobileEntry},{normalPortfolioURL,legacyPortfolioHash,bindPortfolioLinks}]=await Promise.all([
     import('./mobile-entry-policy.js'),import('./portfolio-route.js'),
   ]);
@@ -15,7 +16,7 @@ async function boot(){
   if(redirectLegacyPortfolio())return;
   window.addEventListener('hashchange',redirectLegacyPortfolio);
   const entryQueries=Object.fromEntries(Object.entries(MOBILE_ENTRY_QUERIES).map(([name,query])=>[name,matchMedia(query)]));
-  const mobile=()=>useMobileEntry(Object.fromEntries(Object.entries(entryQueries).map(([name,query])=>[name,query.matches])));
+  const mobile=()=>window.portfolioPlayBlocked ?? useMobileEntry(Object.fromEntries(Object.entries(entryQueries).map(([name,query])=>[name,query.matches])));
   const initialMobile=mobile();
   document.body.dataset.entryMode=initialMobile?'mobile':'desktop';
   let reloading=false;

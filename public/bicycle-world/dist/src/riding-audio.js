@@ -140,7 +140,7 @@ export function createRidingAudio({
     }
     if(wasMoving!==moving)emit();
   }
-  return {setEnabled,stop,update,get enabled(){return enabled;},get diagnostics(){return snapshot();},dispose(){
+  return {get needsResume(){return enabled && context?.state !== "running";},setEnabled,stop,update,get enabled(){return enabled;},get diagnostics(){return snapshot();},dispose(){
     if(disposed)return;disposed=true;intent++;enabled=false;stop();buffers.clear();const closing=context;context=null;
     loopBus?.disconnect();cueBus?.disconnect();loopBus=null;cueBus=null;
     try{closing?.close()?.catch?.(()=>{});}catch{}emit();

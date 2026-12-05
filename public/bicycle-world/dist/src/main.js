@@ -413,7 +413,7 @@ function start({skipWelcome=false,resuming=false}={}){
   clearInput();
   // The explicit start gesture unlocks nearby calls. A saved mute is respected;
   // loading the page alone never requests or plays any companion recording.
-  if(resuming)pendingRideAudio=true;else {unlockRideAudio();pendingRideAudio=true;}
+  if(resuming)pendingRideAudio=true;else {playMusic.setActive(true);unlockRideAudio();pendingRideAudio=true;}
   if(skipWelcome){welcomeFlow.skip();welcomeFlow.consumeGuidance();completeWelcome(false);return;}
   const next=welcomeFlow.begin({reduced});
   if(next.phase==='departing'){cloudTransition.cover({reduced});paintClouds();}
@@ -840,9 +840,13 @@ document.addEventListener('keydown',e=>{
   if(key==='l'){e.preventDefault();overlayMotion.feedback($('ride-light'));setBicycleLight(!bicycleLight?.enabled);}
 });
 function unlockResumedAudio(event){
-  if(isRidingAudioActivation(event)&&pendingRideAudio&&ready&&running){
-    unlockRideAudio({resumeMusic:!event.target?.closest?.('[data-play-music]')});
+  if(!isRidingAudioActivation(event)||!ready||!running)return;
+  if(!pendingRideAudio){
+    if(rideAudio.needsResume && rideSoundPreference!==false)void rideAudio.setEnabled(true);
+    if(pokemonAudio.needsResume && pokemonSoundPreference!==false)void pokemonAudio.setEnabled(true);
+    return;
   }
+  unlockRideAudio({resumeMusic:!event.target?.closest?.('[data-play-music]')});
 }
 document.addEventListener('keydown',unlockResumedAudio,{capture:true});
 document.addEventListener('pointerdown',unlockResumedAudio,{capture:true});
