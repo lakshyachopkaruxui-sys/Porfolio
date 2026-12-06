@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:59:20.104Z",
+  "generatedAt": "2026-12-06T19:00:34.482Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -3215,7 +3215,7 @@
     {
       "path": "bicycle-world/dist/exhibition.html",
       "size": 21765,
-      "sha256": "bd4dff1657c79ee361cfad8336d78648fb4f90413f2f19952502e7b9bc5e5c00"
+      "sha256": "2a4c70d3405128574b0bfd46e05e2a736cc1a49cec9898e082b8c7bf0afa0519"
     },
     {
       "path": "bicycle-world/dist/exhibition.js",
@@ -3225,12 +3225,12 @@
     {
       "path": "bicycle-world/dist/index.html",
       "size": 48947,
-      "sha256": "1594de042f4060f1955a8719aad6a74d4afe8f94dcc6d01a90db08f941c9508c"
+      "sha256": "39b29a4af7d14d4b3dd6dda7c7dd93c55e25f7369b81cf1e9e7c2e88e71befe3"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
       "size": 1756,
-      "sha256": "17b50c7c121c9af5a4faabbd6981fe007ea8f1d5dcc936f81dca58a7edef2502"
+      "sha256": "7a8aad0b9655bee09bba31ed6416af54e8c4508660d24baeb951a93ef123e6c2"
     },
     {
       "path": "bicycle-world/dist/notebook/reader.js",
@@ -3244,8 +3244,8 @@
     },
     {
       "path": "bicycle-world/dist/play-bundle.css",
-      "size": 404753,
-      "sha256": "8f0e4adf6be64fe0db43531924c362ad29079be0d0a242c629ce384bb0d5d46f"
+      "size": 404764,
+      "sha256": "1fbb4541b2eae7605b389e399f7425f7dfbd5681fc8e4bdcd90cc9c7506cf358"
     },
     {
       "path": "bicycle-world/dist/pokemon-credits.html",
@@ -3255,12 +3255,12 @@
     {
       "path": "bicycle-world/dist/projects.html",
       "size": 31400,
-      "sha256": "1458cb026fe7a5d40ed0e659fb9610c0cc835509c46341aa28bd5c0e80442da9"
+      "sha256": "7b4164c8abaa1062321234829b57896b26ca04e504bc7e75739da0422d5db24e"
     },
     {
       "path": "bicycle-world/dist/sections.html",
       "size": 21882,
-      "sha256": "2edcbe34af9da995b3437367507fd0342a552e5bfa4e6ab017656ca99ebb8059"
+      "sha256": "77afd61c6fb7e9768458f9a371db1e955e9057b46a5e023128f7ca106a3ac891"
     },
     {
       "path": "bicycle-world/dist/sections.js",
@@ -3884,8 +3884,8 @@
     },
     {
       "path": "bicycle-world/dist/src/play-material.css",
-      "size": 9180,
-      "sha256": "fce8fdb7a0b017614cc62c4a36fea6d12de21e3f2f51699d591732dfc23d1ed2"
+      "size": 9191,
+      "sha256": "e0449db538831d9f819942be60387504703466ee36248a6b77e92750dbd0bee2"
     },
     {
       "path": "bicycle-world/dist/src/play-music-ui.js",
@@ -4355,7 +4355,7 @@
     {
       "path": "bicycle-world/dist/story.html",
       "size": 7214,
-      "sha256": "7c51d9f27972001695c2229afbe291055d47a23b486940920a1b42e1d97c6179"
+      "sha256": "8f31bf422d8c8415d398ed9bfdbb4de1bd887f98f403c6b6faecfad10e098b34"
     },
     {
       "path": "bicycle-world/dist/vendor/THREE-LICENSE.txt",
