@@ -1,12 +1,28 @@
 import * as THREE from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {DIRECTION_BOARDS,BOARD_WIDTH} from './wayfinding-config.js';
 
 const FACE='#e9eee6',INK='#243f37';
 const TEXTURE_WIDTH=768,TEXTURE_HEIGHT=212,CORNER_RADIUS=18;
 const BOARD_CENTER_Y=2.7,BOARD_HEIGHT=BOARD_WIDTH*TEXTURE_HEIGHT/TEXTURE_WIDTH;
 const POINTER_Y=BOARD_CENTER_Y+BOARD_HEIGHT/2+1.8;
-const POINTER_BLUE='#002a52';
+const HOVER_HEIGHT=.19,HOVER_PERIOD=2.8;
+const BRIDGE_RAIL_RED=new THREE.Color().setRGB(.8,.0927933,.0802075);
+
+// The shoulders flare on every side so a rider approaching along the road
+// can still read the direction in profile. Short fillets round both ends.
+function createPointerGeometry(){
+  const profile=new THREE.Path();
+  profile.moveTo(0,-1.13);
+  profile.lineTo(.15,-1.13);
+  profile.quadraticCurveTo(.23,-1.13,.23,-1.04);
+  profile.lineTo(.23,-.10);
+  profile.quadraticCurveTo(.23,-.02,.30,-.02);
+  profile.lineTo(.49,-.02);
+  profile.quadraticCurveTo(.64,-.02,.57,.13);
+  profile.lineTo(.14,1.05);
+  profile.quadraticCurveTo(.08,1.17,0,1.17);
+  return new THREE.LatheGeometry(profile.getPoints(4),8).rotateX(Math.PI/2).scale(1,.84,1);
+}
 
 function lettering(ctx,text,x,y,size,weight,maxWidth){
   // Measure the current font, including its fallback before web fonts arrive.
@@ -48,13 +64,8 @@ export function createWayfinding(scene){
   posts.castShadow=true;root.add(posts);
   const dummy=new THREE.Object3D();
   const views=[];
-  const shaft=new THREE.BoxGeometry(.28,.23,1.25).translate(0,0,-.24);
-  const head=new THREE.ConeGeometry(.56,1.05,4).rotateX(Math.PI/2).translate(0,0,.85);
-  const arrowGeometry=mergeGeometries([shaft,head]);shaft.dispose();head.dispose();
-  const rimGeometry=new THREE.EdgesGeometry(arrowGeometry);
-  // A fine blue rim keeps the navy silhouette readable against trees at night.
-  const rimMaterial=new THREE.LineBasicMaterial({color:'#608fbe',toneMapped:false});
-  const arrowMaterial=new THREE.MeshStandardMaterial({color:POINTER_BLUE,emissive:POINTER_BLUE,emissiveIntensity:.22,roughness:1,flatShading:true,toneMapped:false});
+  const arrowGeometry=createPointerGeometry();
+  const arrowMaterial=new THREE.MeshStandardMaterial({color:BRIDGE_RAIL_RED,emissive:BRIDGE_RAIL_RED,emissiveIntensity:.07,roughness:1,metalness:0});
   let following=false,disposed=false;
   for(const [index,board] of boards.entries()){
     const group=new THREE.Group();group.position.set(board.x,0,board.z);
@@ -72,8 +83,8 @@ export function createWayfinding(scene){
     const arrow=new THREE.Group();arrow.name=`Direction arrow: ${board.label}`;
     arrow.position.set(board.x,POINTER_Y,board.z);
     arrow.rotation.y=Math.atan2(board.pointerTarget.x-board.x,board.pointerTarget.z-board.z);
-    arrow.add(new THREE.Mesh(arrowGeometry,arrowMaterial),new THREE.LineSegments(rimGeometry,rimMaterial));root.add(arrow);
-    views.push({group,mesh,ctx,texture,board});
+    arrow.add(new THREE.Mesh(arrowGeometry,arrowMaterial));root.add(arrow);
+    views.push({group,mesh,ctx,texture,board,arrow,phase:index*2.4});
   }
   // Canvas lettering does not update itself when its initially missing font loads.
   // Reuse each texture and ignore a late font completion after world teardown.
@@ -82,7 +93,7 @@ export function createWayfinding(scene){
     if(disposed)return;
     for(const view of views){paintBoard(view.ctx,view.board);view.texture.needsUpdate=true;}
   }).catch(()=>{});
-  return {root,update(camera,{follow=false}={}){
+  return {root,update(camera,{follow=false,time=0,reduced=false}={}){
     if(disposed)return;
     if(follow!==following){
       following=follow;
@@ -92,7 +103,10 @@ export function createWayfinding(scene){
         view.mesh.position.z=follow ? .45 : 0;
       }
     }
-    for(const view of views)view.group.rotation.y=follow?Math.atan2(camera.position.x-view.group.position.x,camera.position.z-view.group.position.z):Math.atan2(12,17.5);
+    for(const view of views){
+      view.group.rotation.y=follow?Math.atan2(camera.position.x-view.group.position.x,camera.position.z-view.group.position.z):Math.atan2(12,17.5);
+      view.arrow.position.y=POINTER_Y+(reduced?0:HOVER_HEIGHT*Math.sin(time*2*Math.PI/HOVER_PERIOD+view.phase));
+    }
   },dispose(){
     if(disposed)return;disposed=true;
     const geometries=new Set(),materials=new Set(),textures=new Set();

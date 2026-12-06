@@ -220,6 +220,25 @@ let placeUI,mapUI,projectUI,personalRooms,worksExperience,oakLab,aboutExperience
 // World coordinates for the rider's planted shoe; reuse the same terrain as wheels.
 const riderGroundHeight=(x,z)=>Math.max(elevation(z,x),riverHop?.rampHeight(x,z)??0);
 let rideHintVisible=false;
+const rideStartTip=$('ride-start-tip'), dismissRideTip=$('dismiss-ride-tip');
+const quickTips=$('quick-tips');
+let tipRemainingMs=0,tipLastVisibleAt=null,quickTipsOpen=false;
+function beginRideTips(returning){
+  tipRemainingMs=returning?5000:12000;
+  tipLastVisibleAt=null;
+}
+function updateRideTips(visible,now=performance.now()){
+  if(!tipRemainingMs)return;
+  if(tipLastVisibleAt!==null&&document.activeElement!==dismissRideTip)tipRemainingMs=Math.max(0,tipRemainingMs-(now-tipLastVisibleAt));
+  const show=visible&&tipRemainingMs>0;
+  setHidden(rideStartTip,!show);
+  tipLastVisibleAt=show?now:null;
+}
+dismissRideTip.addEventListener('click',()=>{
+  tipRemainingMs=0;tipLastVisibleAt=null;rideStartTip.hidden=true;
+  sceneHost.focus({preventScroll:true});
+});
+quickTips.addEventListener('toggle',event=>{quickTipsOpen=event.newState==='open';syncRideUI();});
 let recoveryHop=null;
 let readingBackdropDrawn=false;
 const coarsePreference=matchMedia('(pointer: coarse)');
@@ -283,7 +302,7 @@ function setRidingView(value,{persist=true}={}){
   $('riding-view').value=ridingView;
   $('ride-camera').innerHTML=(ridingView==='follow'?'Overview':'Follow Woody')+' <kbd>C</kbd>';
   $('ride-camera').setAttribute('aria-label',ridingView==='follow'?'Overview C: switch to overview camera':'Follow Woody C: switch to closer third-person camera');
-  world?.wayfinding.update(camera,{follow:ridingView==='follow'});
+  world?.wayfinding.update(camera,{follow:ridingView==='follow',time:performance.now()/1000,reduced});
   if(persist)save();
 }
 function toggleRidingView(){overlayMotion.feedback($('ride-camera'));if(reduced){notify('Reduced motion keeps the overview steady. Change this preference in Guide to try Follow Woody.');return;}setRidingView(ridingView==='overview'?'follow':'overview');}
@@ -315,6 +334,7 @@ function syncRideUI(){
   document.body.classList.toggle('hybrid-reading',ui.reading);
   if(!ui.controls||riverHop?.active||cloudTransition.snapshot.active)rideObjectives?.hide();
   setHidden($('world-controls'),!ui.controls);
+  if(tipRemainingMs)updateRideTips(ui.controls&&!ridingInputBlocked()&&!quickTipsOpen);
   setHidden($('world-bottom'),!ui.controls||!$('woody-guide').hidden);
   setHidden($('ride-guide'),!ui.controls);setHidden($('ride-help'),!ui.controls);setHidden($('back'),!ui.controls);
   // Compute visibility once. Hiding and revealing this button on every frame
@@ -422,6 +442,7 @@ function showWelcomeGuidance(){
   requestWelcomeLine('arrival-guide');
 }
 function completeWelcome(showGuidance=true){
+  beginRideTips(enteredGarden);
   onboarding?.markRiding();
   running=true;inPortfolio=false;$('welcome').hidden=true;rideHintVisible=false;
   enteredGarden=true;save();
@@ -929,10 +950,16 @@ document.addEventListener('keydown',event=>{
     document.documentElement.classList.add('keyboard-hints');
   }
 }, {capture:true});
-window.addEventListener('pageshow',event=>{if(event.persisted){tourFocused=document.hasFocus();syncTourContext();}});
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted)return;
+  tourFocused=document.hasFocus();
+  if(running)beginRideTips(true);
+  syncRideUI();syncTourContext();
+});
 sceneHost.addEventListener('blur',e=>{if(!coarse&&!e.relatedTarget?.closest('#ride-status,#ride-camera,#ride-bell,#ride-light,.woody-tour')&&!(rideProfile&&e.relatedTarget?.closest('#ride-performance')))clearInput();});
 $('stop-route').addEventListener('blur',e=>{if(e.relatedTarget!==sceneHost)clearInput();});
 document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)updateRideTips(false);
   syncCaptionClock();
   renderQuality.resetSamples();
   if(document.hidden){
@@ -944,6 +971,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pagehide',save);
 window.addEventListener('pagehide',event=>{
+  updateRideTips(false);
   const deferredGuide=running&&pendingWelcomeGuide;
   departureControlsPending=false;pendingWelcomeLine=null;welcomeVoice.stop();tour?.stop();tour?.update({hidden:true});clearInput();clearWelcomeHandoff();
   if(event.persisted){pendingWelcomeGuide=deferredGuide;return;}
@@ -1293,7 +1321,7 @@ function frame(now){
     }
     if(running&&!riverHop?.active&&!cloudTransition.snapshot.active)rideObjectives?.update(state,camera,innerHeight,time,dt,reduced);
     else rideObjectives?.hide();
-    world.wayfinding.update(camera,{follow:ridingView==='follow'});
+    world.wayfinding.update(camera,{follow:ridingView==='follow',time:now/1000,reduced});
     // Pointer activation still performs an immediate, independent hit test.
     if(hoverPointer&&running&&now>=nextHoverCheck){
       nextHoverCheck=now+HOVER_INTERVAL_MS;
