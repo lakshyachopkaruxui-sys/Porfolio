@@ -56,7 +56,7 @@ export async function loadPortfolioCards(publicRoot) {
   }));
 }
 
-function renderCards(cards) {
+function renderCards(cards, html) {
   if (!Array.isArray(cards) || cards.length !== 8 || new Set(cards.map(card => card.id)).size !== 8) {
     throw new Error('Exactly eight unique portfolio cards are required.');
   }
@@ -81,7 +81,7 @@ function renderCards(cards) {
             <span class="project-case-label">Read project summary</span>
           </div>
         </a>
-        ${['connectaid','giggles'].includes(id) ? `<a class="project-evidence-link" href="#evidence-${id}">${id === 'giggles' ? 'Follow one complete turn' : 'See what testing changed'}</a>` : ''}
+        ${['connectaid','giggles'].includes(id) && html.includes(`id="evidence-${id}"`) ? `<a class="project-evidence-link" href="#evidence-${id}">${id === 'giggles' ? 'Follow one complete turn' : 'See what testing changed'}</a>` : ''}
       </article>`.replace(/^[ \t]+$/gm, '');
   }).join('\n');
 }
@@ -96,7 +96,7 @@ export function renderPortfolioFallback(html, cards) {
   if (emptyGrids.length > 1 || (ownBlocks.length && emptyGrids.length)) {
     throw new Error('Duplicate project grids.');
   }
-  const block = `${START}\n${renderCards(cards)}\n      ${END}`;
+  const block = `${START}\n${renderCards(cards, html)}\n      ${END}`;
   const outside = html.replace(managed, '');
   for (const card of cards) {
     if (new RegExp(`\\bid=["']title-${card.id}["']`).test(outside)) {

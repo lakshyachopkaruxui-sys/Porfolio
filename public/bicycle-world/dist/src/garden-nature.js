@@ -181,6 +181,7 @@ export function createGardenNature(source){
     item.x=move.to.x;item.z=move.to.z;collider.x=item.x;collider.z=item.z;
   }
   const wind={time:{value:0},strength:{value:0}};
+  const riderPosition={value:new THREE.Vector3()},cutaway={value:0};
   const foliage=material.clone();
   const depth=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
   function bend(shader){
@@ -195,17 +196,47 @@ export function createGardenNature(source){
   }
   foliage.onBeforeCompile=shader=>{
     bend(shader);
+    // Compute coverage for the foreground tree as a whole. This retains its
+    // silhouette throughout the fade and keeps the original opaque batches and shadows.
+    shader.uniforms.gardenRider=riderPosition;
+    shader.uniforms.gardenCutaway=cutaway;
+    shader.vertexShader='attribute vec2 gardenDimensions; varying float treeCoverage; uniform vec3 gardenRider; uniform float gardenCutaway;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+      treeCoverage=1.0;
+      if(gardenCutaway > 0.5){
+        vec3 root=(modelMatrix*instanceMatrix[3]).xyz;
+        vec3 boom=cameraPosition-gardenRider;
+        float along=clamp(dot(root.xz-gardenRider.xz,boom.xz)/max(dot(boom.xz,boom.xz),0.001),0.0,1.0);
+        vec3 sightline=gardenRider+along*boom;
+        vec2 shape=gardenDimensions*length(instanceMatrix[0].xyz);
+        float sideDistance=distance(root.xz,sightline.xz)-shape.x;
+        float aboveTree=sightline.y-(root.y+shape.y);
+        treeCoverage=smoothstep(0.0,1.45,max(sideDistance,aboveTree));
+      }`);
+    shader.fragmentShader='varying float treeCoverage;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+      if(treeCoverage < 1.0){
+        if(treeCoverage <= 0.0) discard;
+        float threshold=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));
+        if(threshold >= treeCoverage) discard;
+      }`);
     // Preserve the supplied atlas and its variation; bring its saturated trees
     // into the same quiet garden palette as timber, stone and the new details.
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       float gardenLuma = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(gardenLuma), .32) * vec3(.91,.92,.80);`);
   };depth.onBeforeCompile=bend;
-  foliage.customProgramCacheKey=()=> 'garden-breeze-sage-v2';depth.customProgramCacheKey=()=> 'garden-breeze-depth-v1';
+  foliage.customProgramCacheKey=()=> 'garden-breeze-rider-cutaway-v4';depth.customProgramCacheKey=()=> 'garden-breeze-depth-v1';
   const dummy=new THREE.Object3D(),cullingBatches=[];
   for(const [name,p] of batches){
     if(!p.placements.length)continue;
     const isTree=name.startsWith('Tree_');
+    if(isTree){
+      // Every instance in this mesh shares one prototype; the regular instance
+      // matrix already supplies the individual planted size after spatial culling.
+      const dimensions=new THREE.InstancedBufferAttribute(new Float32Array([p.radius,p.height]),2,false,p.placements.length);
+      p.geometry.setAttribute('gardenDimensions',dimensions);
+    }
     const batch=new THREE.InstancedMesh(p.geometry,isTree?foliage:p.material||material,p.placements.length);
     if(isTree)batch.customDepthMaterial=depth;batch.name=name;
     const items=[];p.geometry.computeBoundingSphere();
@@ -216,8 +247,11 @@ export function createGardenNature(source){
     batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();batch.boundingSphere.radius+=.18;batch.castShadow=true;batch.receiveShadow=true;root.add(batch);cullingBatches.push({mesh:batch,items});
   }
   const culling=createGardenCulling(cullingBatches);
-  return {root,placements,colliders,culling,transplants,update({time=0,reduced=false,lighter=false,camera,sun}={}){
-    if(camera)culling.update(camera,sun);
+  return {root,placements,colliders,culling,transplants,update({time=0,reduced=false,lighter=false,camera,sun,activeCulling=culling}={}){
+    if(camera)activeCulling.update(camera,sun);
+    const rider=camera?.userData.riderCenter;
+    cutaway.value=rider?1:0;
+    if(rider)riderPosition.value.copy(rider);
     wind.time.value=time;wind.strength.value=reduced||lighter?0:.12;
   },dispose(){root.removeFromParent();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();});geometries.forEach(g=>g.dispose());foliage.dispose();depth.dispose();}};
 }

@@ -30,3 +30,55 @@ export async function readReviewReceipt(response) {
   }
   return body;
 }
+
+// Branch previews have no access to production notes. Let visitors exercise the same
+// form and billboard using a small collection held by their own browser on this host.
+export const localReviewPreview = globalThis.location?.protocol === 'https:' &&
+  /^[a-z0-9-]+\.lakshyachopkar\.pages\.dev$/i.test(location.hostname);
+const previewKey = 'garden-demo-notes-v1';
+
+export function linkedInProfile(value) {
+  if (typeof value !== 'string' || !value.trim()) return '';
+  try {
+    const u = new URL(value.trim());
+    if (u.protocol === 'https:' && /^(www\.)?linkedin\.com$/i.test(u.hostname) &&
+        /^\/in\/[a-zA-Z0-9_-]+\/?$/.test(u.pathname) && !u.username && !u.password &&
+        !u.port && !u.search && !u.hash) return 'https://www.linkedin.com' + u.pathname.replace(/\/$/, '');
+  } catch {}
+  return null;
+}
+export async function readBoardNotes(signal) {
+  if (localReviewPreview) {
+    const stored = JSON.parse(localStorage.getItem(previewKey) || '[]');
+    return {reviews: visitorReviews(stored)};
+  }
+  const response = await fetch('/api/reviews', {signal, cache: 'no-store', credentials: 'same-origin'});
+  if (!response.ok) throw Error('Could not load visitor notes.');
+  const data = await response.json();
+  if (!Array.isArray(data.reviews)) throw Error('Could not read visitor notes.');
+  return data;
+}
+export async function submitBoardNote(note, signal) {
+  if (!localReviewPreview) {
+    const response = await fetch('/api/reviews', {
+      method: 'POST', headers: {'Content-Type':'application/json'}, credentials: 'same-origin', signal,
+      body: JSON.stringify(note),
+    });
+    return readReviewReceipt(response);
+  }
+  const {name, stars, feedback, consent} = note;
+  const linkedin = linkedInProfile(note.linkedin);
+  if (consent !== true || !Number.isInteger(stars) || stars < 1 || stars > 5 ||
+      typeof name !== 'string' || !name.trim() || name.length > 60 || typeof feedback !== 'string' ||
+      feedback.trim().length < 10 || feedback.length > 600 || linkedin === null) {
+    throw Error('Check your name, rating, feedback and consent before saving.');
+  }
+  const review = {id:String(Date.now()), name:name.trim(), stars, feedback:feedback.trim(), linkedin, createdAt:new Date().toISOString()};
+  try {
+    const {reviews} = await readBoardNotes(signal);
+    localStorage.setItem(previewKey, JSON.stringify([review, ...reviews].slice(0, 12)));
+  } catch {
+    throw Error('This browser could not save your preview note. Your writing is still here.');
+  }
+  return {review};
+}

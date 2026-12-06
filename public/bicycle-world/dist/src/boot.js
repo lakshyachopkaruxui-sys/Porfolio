@@ -5,6 +5,7 @@ async function boot(){
     import('./mobile-entry-policy.js'),import('./portfolio-route.js'),
   ]);
   if(document.body.dataset.startupState==='failed')return;
+  window.__playStartup?.progress();
   bindPortfolioLinks(document,location);
   function redirectLegacyPortfolio(){
     const legacyHash=legacyPortfolioHash(location.hash);

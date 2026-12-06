@@ -102,7 +102,7 @@ const pokemonAudio=createPokemonAudio({onState(status){
   }
 }});
 const pokemonProximity=createPokemonProximity({play:(id,options)=>pokemonAudio.enabled?pokemonAudio.play(id,options):false});
-const pokemonControls=mountPokemonControls(help,pokemonAudio,()=>notify('This browser could not enable Pokemon audio. The companions remain available.'),value=>{pokemonSoundPreference=value;pokemonProximity.reset();save();});
+const pokemonControls=mountPokemonControls(help,pokemonAudio,()=>notify('This browser could not enable Pokémon audio. The companions remain available.'),value=>{pokemonSoundPreference=value;pokemonProximity.reset();save();});
 const pokemonListener={x:0,y:0,z:0,heading:0,speed:0};
 const renderQuality=createRenderQuality();
 let renderSettings=renderQuality.settings(innerWidth,innerHeight,devicePixelRatio);
@@ -177,10 +177,31 @@ let landmarkFramer,cameraHeight=24;
 let running=false,inPortfolio=false,ready=false,failed=false;
 let visitorBoard=null,visitorUI=null;
 const reviewProgress=createRideReviewProgress(()=>sessionStorage);
-const feedbackInviteKey='visitor-feedback-after-hobbies';
-let feedbackInvited=false;try{feedbackInvited=sessionStorage.getItem(feedbackInviteKey)==='1';}catch{}
-function inviteFeedback(onLeave){if(feedbackInvited){onLeave?.();return;}feedbackInvited=true;tour?.emit('feedback-invited');try{sessionStorage.setItem(feedbackInviteKey,'1');}catch{}visitorUI?.invite({onLeave});}
-function openVisitorBoard(){if(!visitorUI)return;feedbackInvited=true;tour?.emit('feedback-invited');try{sessionStorage.setItem(feedbackInviteKey,'1');}catch{}cancelRoute();state.speed=0;visitorUI.open({invite:true});}
+let pauseForFeedbackAt=0,rodeThisVisit=false;
+function openVisitorBoard(event){
+  if(!visitorUI)return;
+  const trigger=event?.currentTarget instanceof HTMLElement?event.currentTarget:document.activeElement;
+  const origin=trigger?.closest('#quick-tips')?$('ride-help'):trigger;
+  visitorUI.open({origin});
+}
+function pauseForVisitorBoard(){
+  $('quick-tips').hidePopover?.();
+  clearInput();pendingWelcomeLine=null;
+  welcomeVoice.stop();tour?.update({overlay:true});tour?.stop();
+  if(tourUI)renderGuidePanel(tour.snapshot);
+  syncRideUI();
+}
+function askBeforeLeaving(onLeave,origin){
+  observeReviewProgress();
+  return Boolean(running&&reviewProgress.canInvite&&visitorUI?.invite({onLeave,origin}));
+}
+// The Play selector animates in its capturing listener. Ask first, then replay
+// that same selector once so its normal motion, audio and destination are preserved.
+document.addEventListener('click',event=>{
+  const link=event.target.closest?.('[data-mode-link="portfolio"]');
+  if(!link||link.closest('[data-mode-switch]')?.dataset.mode!=='play'||event.button>0||event.metaKey||event.altKey||event.shiftKey||event.ctrlKey)return;
+  if(askBeforeLeaving(()=>link.click(),link)){event.preventDefault();event.stopImmediatePropagation();}
+},true);
 let enteredGarden=false,pendingRideAudio=false;
 let riverHop=null,hopBoost=false,rampApproach=false;
 sceneHost.setAttribute('aria-label',sceneHost.getAttribute('aria-label')+' Ride onto River Hop to jump automatically. Riding resumes after landing. Q toggles boost.');
@@ -199,7 +220,6 @@ let placeUI,mapUI,projectUI,personalRooms,worksExperience,oakLab,aboutExperience
 // World coordinates for the rider's planted shoe; reuse the same terrain as wheels.
 const riderGroundHeight=(x,z)=>Math.max(elevation(z,x),riverHop?.rampHeight(x,z)??0);
 let rideHintVisible=false;
-let entryTipRemaining=12000,entryTipLastFrame=null;
 let recoveryHop=null;
 let readingBackdropDrawn=false;
 const coarsePreference=matchMedia('(pointer: coarse)');
@@ -218,8 +238,20 @@ const store={get(){try{return JSON.parse(localStorage.getItem('lakshya-bicycle-v
 motionPreference.addEventListener('change',e=>{if(reducedOverride===null)reduced=e.matches;if(reduced)setRidingView('overview');document.documentElement.classList.toggle('reduce-motion',reduced);});
 
 function cancelRoute(){tourDestination=null;rampApproach=false;target=null;guidedRide=null;pendingArrival=null;blockedTime=0;$('ride-status').hidden=true;if(world){world.ring.visible=false;world.setRoute(introRouteVisible?introRoutePoints:null);}}
-function clearInput({stop=true}={}){if(recoveryHop){Object.assign(state,recoveryHop.end);recoveryHop=null;}riverHop?.cancel();hopBoost=false;physicalKeys.clear();touchControlInput?.clear();keys.clear();cancelRoute();pointerDown=null;if(stop){state.speed=0;state.steering=0;}rideFeedback.reset(state);rideFeel={};contactMarker?.reset();rideAudio.stop();gardenBell.stop();pokemonAudio.stop();document.querySelectorAll('[data-key]').forEach(b=>b.classList.remove('pressed'));}
-function notify(text){$('notice').textContent=text;$('notice').classList.add('visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').classList.remove('visible'),3200);}
+function setRideBoost(enabled) {
+  hopBoost=enabled;
+  $('touch-boost').setAttribute('aria-pressed',String(enabled));
+}
+function toggleRideBoost() {
+  setRideBoost(!hopBoost);
+  notify(hopBoost?'Boost on.':'Normal riding speed.');
+}
+function clearInput({stop=true,keepBoost=false}={}){if(recoveryHop){Object.assign(state,recoveryHop.end);recoveryHop=null;}riverHop?.cancel();if(!keepBoost)setRideBoost(false);physicalKeys.clear();touchControlInput?.clear();keys.clear();cancelRoute();pointerDown=null;if(stop){state.speed=0;state.steering=0;}rideFeedback.reset(state);rideFeel={};contactMarker?.reset();rideAudio.stop();gardenBell.stop();pokemonAudio.stop();document.querySelectorAll('[data-key]').forEach(b=>b.classList.remove('pressed'));}
+function notify(text){
+  if(!target)setHidden($('ride-status-label'),true);
+  $('notice').textContent=text;$('notice').classList.add('visible');
+  clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').classList.remove('visible'),3200);
+}
 function save(){if(!riverHop?.active&&!recoveryHop)store.set();}
 function restartJourney(){
   if(!ready||!rider){notify('The garden is still preparing. Restart is available once the ride is ready.');return;}
@@ -287,7 +319,7 @@ function syncRideUI(){
   setHidden($('ride-guide'),!ui.controls);setHidden($('ride-help'),!ui.controls);setHidden($('back'),!ui.controls);
   // Compute visibility once. Hiding and revealing this button on every frame
   // removes native focus and can cancel Enter, Space or a pointer activation.
-  const guidePrompt=!nearStop&&nearTrailhead()&&ui.controls;
+  const guidePrompt=!nearStop&&nearTrailhead()&&ui.controls&&!target&&Math.abs(state.speed)<.05&&$('woody-guide').hidden&&(tourUI?.element.hidden??true);
   setHidden($('interact'),!(ui.interact||guidePrompt));setHidden($('route-hint'),!ui.hint);
   if(guidePrompt&&$('interact').querySelector('.stop-caption').textContent!=='Garden guide'){
     $('interact').querySelector('.stop-caption').textContent='Garden guide';
@@ -304,10 +336,11 @@ function syncRideUI(){
   if(sceneHost.inert!==inert)sceneHost.inert=inert;
   const status=ui.kind==='riding'?(Math.abs(state.speed)<=.05?'Stopped · Ready to explore':coarse?'Riding freely':'Riding freely · Space to brake'):null;
   if(status&&$('ride-status-label').textContent!==status)$('ride-status-label').textContent=status;
+  setHidden($('ride-status-label'),ui.kind==='riding'&&$('notice').classList.contains('visible'));
   const stopLabel='Stop';
   if($('stop-route').textContent!==stopLabel)$('stop-route').textContent=stopLabel;
 }
-function rideEntry(){return !ready?(!$('failure').hidden?$('failure-read'):$('loading-status')):running?sceneHost:$('start');}
+function rideEntry(){return !ready?(!$('failure').hidden?$('failure-retry'):$('loading-status')):running?sceneHost:$('start');}
 function restoreRideUI(){clearInput();save();syncRideUI();if(hasOverlay()||inPortfolio)return;if(renderer)resize();if(running&&ready)sceneHost.focus({preventScroll:true});else if(lastFocus?.isConnected&&!lastFocus.closest('[hidden]')&&!lastFocus.closest('dialog')&&!lastFocus.disabled)lastFocus.focus({preventScroll:true});else rideEntry().focus({preventScroll:true});}
 function prepareOverlay(kind){
   $('quick-tips').hidePopover?.();
@@ -327,7 +360,7 @@ function prepareOverlay(kind){
 }
 function setNearStop(kind){
   if(nearStop===kind)return;
-  nearStop=kind;gardenLighting?.enterSection(kind);syncRideUI();
+  nearStop=kind;if(kind==='projects')worksExperience?.prepareCover();primeDestinationVoice(kind);gardenLighting?.enterSection(kind);syncRideUI();
   const stop=STOPS[kind];
   if(stop){$('interact').querySelector('.stop-caption').textContent=destinationName(kind,stop.title);$('interact-label').innerHTML=`${kind==='cloud'?'Explore my photography':stop.action} <kbd>Enter</kbd>`;$('route-hint').hidden=true;}
 }
@@ -413,6 +446,7 @@ function start({skipWelcome=false,resuming=false}={}){
   clearInput();
   // The explicit start gesture unlocks nearby calls. A saved mute is respected;
   // loading the page alone never requests or plays any companion recording.
+  if(welcomeAudioPreference){tourAudio.prime(WOODY_TOUR_CLIPS['arrival-guide']);tourAudio.prime(WOODY_TOUR_CLIPS['ramp-airborne']);}
   if(resuming)pendingRideAudio=true;else {playMusic.setActive(true);unlockRideAudio();pendingRideAudio=true;}
   if(skipWelcome){welcomeFlow.skip();welcomeFlow.consumeGuidance();completeWelcome(false);return;}
   const next=welcomeFlow.begin({reduced});
@@ -439,8 +473,7 @@ function showPortfolio(hash='',skipFeedback=false){
   tourJumped=false;
   tour?.update({riding:false,overlay:true});
   if(hash?.preventDefault){hash.preventDefault();hash='';}
-  observeReviewProgress();
-  if(running&&visitorUI&&reviewProgress.canInvite&&!skipFeedback&&!feedbackInvited){cancelRoute();clearInput();state.speed=0;inviteFeedback(()=>showPortfolio(hash,true));return;}
+  if(!skipFeedback&&askBeforeLeaving(()=>showPortfolio(hash,true),document.activeElement))return;
   visitorUI?.close();
   playMusic.suspend('normal-portfolio',true);
   // Capture the return URL before reader cleanup changes its hash or query.
@@ -468,6 +501,7 @@ function bell(){
 }
 function openWorks(projectId){
   gardenLighting?.enterSection('projects');
+  if(ready&&welcomeAudioPreference)tourAudio.prime(WOODY_TOUR_CLIPS['room:projects']);
   if(worksExperience&&ready&&!inPortfolio){
     if(!running)start({skipWelcome:true});
     try{worksExperience.open(projectId);}
@@ -480,6 +514,7 @@ function openWorks(projectId){
   if(worksExperience?.isOpen||projectUI?.isOpen)tour?.emit('works-opened');
 }
 function openLandmark(kind){
+  if(ready&&welcomeAudioPreference&&kind!=='music')tourAudio.prime(WOODY_TOUR_CLIPS['room:'+kind]);
   gardenLighting?.enterSection(kind);
   tour?.emit('room-enter',{stopId:kind});
   if(kind==='about'){
@@ -513,12 +548,17 @@ function beginRoute(destination,preferPaths=false,onArrival=null){
   const route=planRoute(state,destination,world.colliders,{preferPaths});
   if(!route){notify('Choose clear ground. The river is crossed at either bridge.');syncTourContext();tour?.emit('action',{clipId:'route-unavailable'});return false;}
   const boosting=keys.has('shift');
-  clearInput({stop:false});if(boosting){physicalKeys.add('shift');keys.add('shift');}pendingArrival=onArrival;target={...destination};
+  clearInput({stop:false,keepBoost:true});if(boosting){physicalKeys.add('shift');keys.add('shift');}pendingArrival=onArrival;target={...destination};
   guidedRide=createGuidedRide(state,route,world.colliders,{preferPaths});
   world.ring.position.set(destination.x,elevation(destination.z,destination.x)+.05,destination.z);world.ring.visible=true;
   world.setRoute([{x:state.x,z:state.z},...guidedRide.points]);$('ride-status-label').textContent='Following your route';syncRideUI();return true;
 }
-function visitPlace(kind,onArrival=null){const stop=STOPS[kind];if(!stop)return;if(!ready){notify('The world is still preparing. You can read every story directly.');return;}if(help.open){help.close();help.inert=true;}if(!running)start({skipWelcome:true});if(beginRoute(stop.arrival,true,onArrival||(()=>notify(`Arrived at ${destinationName(kind,stop.title).toLowerCase()}. Choose the stop to explore.`)))){tourDestination=kind;syncTourContext();$('ride-status-label').textContent=`Riding to ${destinationName(kind,stop.title).toLowerCase()}`;notify('Steer or brake to take over at any time.');}sceneHost.focus({preventScroll:true});}
+function primeDestinationVoice(kind){
+  if(!welcomeAudioPreference||!kind)return;
+  for(const key of [`approach:${kind}`,`room:${kind}`])tourAudio.prime(WOODY_TOUR_CLIPS[key]);
+  if(kind==='cloud')tourAudio.prime(WOODY_TOUR_CLIPS['feedback-nearby']);
+}
+function visitPlace(kind,onArrival=null){const stop=STOPS[kind];if(!stop)return;if(!ready){notify('The world is still preparing. You can read every story directly.');return;}if(help.open){help.close();help.inert=true;}if(!running)start({skipWelcome:true});if(beginRoute(stop.arrival,true,onArrival)){tourDestination=kind;primeDestinationVoice(kind);syncTourContext();$('ride-status-label').textContent=`Riding to ${destinationName(kind,stop.title)}`;notify('Steer or brake to take over at any time.');}sceneHost.focus({preventScroll:true});}
 function rideFromRoom(kind,projectId){
   const destination=kind==='collection'||kind==='memory'?'work':kind;
   if(!STOPS[destination])return false;
@@ -531,7 +571,7 @@ function rideFromRoom(kind,projectId){
   // the visible ride. General destination choices stop outside for Enter.
   visitPlace(destination,projectId?()=>openWorks(projectId):null);return true;
 }
-function showMap(){if(inPortfolio||reader.open||placeUI?.isOpen||projectUI?.isOpen||personalRooms?.isOpen||worksExperience?.isOpen||oakLab?.isOpen||aboutExperience?.isOpen)return;mapUI.open(state);}
+function showMap(){if(inPortfolio||reader.open||placeUI?.isOpen||projectUI?.isOpen||personalRooms?.isOpen||worksExperience?.isOpen||oakLab?.isOpen||aboutExperience?.isOpen)return;worksExperience?.prepareCover();mapUI.open(state);}
 function activateLandmark(kind){const stop=STOPS[kind];if(!stop)return;if(Math.hypot(state.x-stop.x,state.z-stop.z)<=stop.radius+4)openLandmark(kind);else visitPlace(kind);}
 placeUI=createDestinationUI({
   onOpen(){prepareOverlay('place');},onClose:restoreRideUI,
@@ -574,15 +614,12 @@ for(const clip of Object.values(WOODY_TOUR_CLIPS)){
   text.textContent=clip.text;tourLines.append(title,text);
 }
 tourAudio=createWoodyTourAudio({onPlaying:playing=>{playMusic.suspend('woody-tour',playing);syncCaptionClock();},mountAudio(audio){document.body.append(audio);}});
-tour=createWoodyTour({clips:WOODY_TOUR_CLIPS,feedbackAlreadyInvited:feedbackInvited,play(clip,callbacks){return tourAudio.play(clip,callbacks);},onState(snapshot){
+tour=createWoodyTour({clips:WOODY_TOUR_CLIPS,feedbackAlreadyInvited:reviewProgress.offered,play(clip,callbacks){return tourAudio.play(clip,callbacks);},onState(snapshot){
   const ownedFocus=tourUI?.element.contains(document.activeElement);
   renderGuidePanel(snapshot);syncCaptionClock();$('tour-narration').checked=snapshot.enabled;
   if(ownedFocus&&(tourUI.element.hidden||document.activeElement.hidden))returnTourFocus();
   replayTourLine.disabled=running?!snapshot.clip:!welcomeVoice.available(entryGuideLine);
   sceneHost.dataset.tourPlayback=snapshot.status;sceneHost.dataset.tourClip=snapshot.clip?.id||'';
-  if(snapshot.feedbackInvited&&!feedbackInvited){
-    feedbackInvited=true;try{sessionStorage.setItem(feedbackInviteKey,'1');}catch{}
-  }
 }});
 tourUI=mountWoodyTourUI({onEnable:value=>setTourEnabled(value),onReplay:replayGuideVoice,onStop:stopGuideVoice,
   onVisitWorks(){tour.emit('visit-works');if(tourRoom)openLandmark('projects');else visitPlace('projects');},onStay(){tour.emit('stay');sceneHost.focus({preventScroll:true});}});
@@ -602,7 +639,7 @@ function returnTourFocus(){
   (control||sceneHost).focus({preventScroll:true});
 }
 function setTourEnabled(value,{announce=true}={}){
-  if(!value)pendingWelcomeLine=null;
+  if(!value){pendingWelcomeLine=null;tourAudio.clearPrimed();}
   welcomeAudioPreference=Boolean(value);welcomeVoice.setEnabled(value);tour.setEnabled(value,{announce:false});
   pendingTourIntro=Boolean(value&&announce);syncTourContext();if(ready)save();
 }
@@ -625,7 +662,7 @@ function replayGuideVoice(){
 function renderGuidePanel(state){
   oakLab?.syncGuideVoice();
   // The welcome card already contains the greeting in full.
-  if(!$('welcome').hidden){
+  if(!$('welcome').hidden||visitorUI?.isOpen||visitorUI?.invitationHost){
     tourUI?.render({...state,suspended:true});
     return;
   }
@@ -635,19 +672,21 @@ function renderGuidePanel(state){
   }else tourUI?.render(state);
 }
 function moveGuidePanel(){
+  if(visitorUI?.isOpen||visitorUI?.invitationHost)return;
   const modal=document.activeElement?.closest('dialog:modal')||[...document.querySelectorAll('dialog:modal')].at(-1);
   const narrationHost=modal||document.body;
   if(tourUI.element.parentElement!==narrationHost)narrationHost.append(tourUI.element);
 }
 function activeTourRoom(){
   const personal=personalRooms?.tourContext;
-  return visitorUI?.isOpen?'visitor':aboutExperience?.phase==='studio'?'about':['viewing','index'].includes(worksExperience?.phase)?'projects':personal?.ready?personal.kind:null;
+  return aboutExperience?.phase==='studio'?'about':['viewing','index'].includes(worksExperience?.phase)?'projects':personal?.ready?personal.kind:null;
 }
 function observeReviewProgress(room=activeTourRoom()){
   if(running&&!inPortfolio)reviewProgress.visit(room??(oakLab?.isOpen?'music':null));
 }
 function syncTourContext(){
   if(!tour)return;
+  if(visitorUI?.isOpen||visitorUI?.invitationHost){tour.update({overlay:true});return;}
   if(pendingWelcomeLine&&!welcomeVoice.speaking&&!tour.snapshot.speaking&&!document.hidden){
     const next=pendingWelcomeLine;
     pendingWelcomeLine=null;
@@ -664,7 +703,15 @@ function syncTourContext(){
   if(!tourUI.element.hidden)moveGuidePanel();
   if(roomId){tourRoom=roomId;
     if(roomId==='projects')tour.emit('works-opened');tour.emit('room-enter',{stopId:roomId});
-  }else if(!roomId&&tourRoom&&!hasOverlay()&&tourFocused&&!document.hidden&&!welcomeVoice.speaking){const previous=tourRoom;tourRoom=null;if(previous!=='visitor'&&previous!=='cloud')tour.emit('room-return',{stopId:previous});
+  }else if(!roomId&&tourRoom&&!hasOverlay()&&tourFocused&&!document.hidden&&!welcomeVoice.speaking){const previous=tourRoom;tourRoom=null;
+    if(rodeThisVisit){
+      reviewProgress.returnedFromStop();
+      if(reviewProgress.canSuggest)pauseForFeedbackAt=performance.now()+3200;
+    }
+    if(previous!=='visitor'&&previous!=='cloud')tour.emit('room-return',{stopId:previous});
+  }
+  if(pauseForFeedbackAt&&performance.now()>=pauseForFeedbackAt&&!overlay&&!roomId&&running&&!inPortfolio&&!document.hidden&&tourFocused&&!target&&!riverHop?.active&&Math.abs(state.speed)<.1&&!welcomeVoice.speaking&&!tour.snapshot.speaking){
+    if(!reviewProgress.canSuggest||visitorUI?.suggest())pauseForFeedbackAt=0;
   }
   if(oakLab?.isOpen)pendingTourIntro=false;
   if(pendingTourIntro&&!overlay&&running&&!welcomeVoice.speaking&&tour.emit('enable-intro'))pendingTourIntro=false;
@@ -731,7 +778,6 @@ onboarding=createWoodyOnboarding({onState:renderEntryChoice,
   }
 });
 renderEntryChoice(onboarding.snapshot);
-document.addEventListener('visibilitychange',()=>{entryTipLastFrame=null;});
 function requestEntryRide(){if(ready&&!running){if(welcomeAudioPreference!==false)setTourEnabled(true,{announce:false});start();}}
 $('start').addEventListener('click',requestEntryRide);$('back').addEventListener('click',showPortfolio);$('reader-back').addEventListener('click',showPortfolio);
 $('welcome-controls-yes').addEventListener('click',()=>onboarding.choose('yes'));
@@ -793,14 +839,14 @@ $('bicycle-light').addEventListener('change',event=>setBicycleLight(event.target
 $('riding-view').addEventListener('change',event=>setRidingView(event.target.value));
 $('night-garden').addEventListener('change',event=>setGardenNight(event.target.checked));
 $('automatic-daylight').addEventListener('change',event=>{gardenLighting?.setAutomatic(event.target.checked);save();});
-$('read-direct').addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPortfolio();});$('failure-read').addEventListener('click',()=>openLandmark('projects'));$('close-reader').addEventListener('click',closeReader);$('reader-continue').addEventListener('click',()=>{closeReader();if(!running&&ready)start({skipWelcome:true});});$('interact').addEventListener('click',interact);
+$('read-direct').addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPortfolio();});$('close-reader').addEventListener('click',closeReader);$('reader-continue').addEventListener('click',()=>{closeReader();if(!running&&ready)start({skipWelcome:true});});$('interact').addEventListener('click',interact);
 $('lighter-graphics').addEventListener('change',e=>{renderQuality.setLighter(e.target.checked);applyRenderQuality();garden?.update({time,reduced,lighter:!renderSettings.ambientMotion,camera,sun,night:gardenLighting?.progress??0});readingBackdropDrawn=false;save();});
 $('help-close').addEventListener('click',closeHelp);$('help-resume').addEventListener('click',()=>{
   if(onboarding.snapshot.phase==='guide'){
     help.close();help.inert=true;restoreRideUI();onboarding.continueFromGuide();
   }else closeHelp();
 });$('help-back').addEventListener('click',showPortfolio);$('calm-motion').addEventListener('change',e=>{reduced=e.target.checked;reducedOverride=reduced;if(reduced)setRidingView('overview');document.documentElement.classList.toggle('reduce-motion',reduced);save();});
-$('touch-help').addEventListener('click',showHelp);$('help-read').addEventListener('click',openReader);$('skip-read').addEventListener('click',()=>projectUI.open());$('help-reset').addEventListener('click',()=>{closeHelp();restartJourney();});$('help-bell').addEventListener('click',bell);
+$('help-read').addEventListener('click',openReader);$('skip-read').addEventListener('click',()=>projectUI.open());$('help-reset').addEventListener('click',()=>{closeHelp();restartJourney();});$('help-bell').addEventListener('click',bell);
 reader.addEventListener('cancel',e=>{e.preventDefault();closeReader();});help.addEventListener('cancel',e=>{e.preventDefault();closeHelp();});
 reader.querySelectorAll('.case-sections a').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();reader.querySelector(link.getAttribute('href')).scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});}));
 const workbench={
@@ -819,8 +865,9 @@ document.addEventListener('keydown',e=>{
   if(key==='escape'&&!e.repeat){consumeNavigationKey(e);stopRide();return;}
   // Keep native button/keyboard activation. Riding input belongs to the canvas.
   if(document.activeElement!==sceneHost&&!document.activeElement?.closest('#touch-controls')&&e.key!=='Escape')return;
+  if(document.activeElement===$('touch-boost')&&(key==='enter'||key===' '))return;
   if(key==='u'&&!e.repeat){e.preventDefault();recoverBike();return;}
-  if(key==='q'&&!e.repeat){e.preventDefault();hopBoost=!hopBoost;notify(hopBoost?'Boost on. Tap Q to switch it off.':'Normal riding speed.');return;}
+  if(key==='q'&&!e.repeat){e.preventDefault();toggleRideBoost();return;}
   if(key==='p'&&!e.repeat){e.preventDefault();showPortfolio();return;}
   // Shift changes pace without cancelling a click-to-ride route. Its keyup and
   // the existing blur/overlay cleanup release it just like the riding keys.
@@ -857,9 +904,27 @@ help.addEventListener('keydown',event=>{
   if(!help.open||isKeyboardShortcutBlocked(event)||event.repeat)return;
   if(event.key.toLowerCase()==='m'){consumeNavigationKey(event);showMap();}
 });
+matchMedia('(orientation: landscape)').addEventListener('change',()=>{if(coarse&&running)clearInput();});
 window.addEventListener('blur',()=>{tourFocused=false;departureControlsPending=false;clearInput();tour?.update({hidden:true});save();});
 window.addEventListener('focus',()=>{tourFocused=true;syncTourContext();});
-for(const type of ['pointerdown','keydown'])document.addEventListener(type,()=>{tourFocused=true;},{capture:true});
+document.addEventListener('pointerdown',event=>{
+  tourFocused=true;
+  if(event.pointerType==='touch'&&!event.target.closest?.('button,a,[role="button"]')){
+    document.documentElement.classList.remove('keyboard-hints');
+  }
+}, {capture:true});
+// A tap on a button already has a target when click is dispatched. Changing
+// key labels before that could rewrap the toolbar under a rider's finger.
+document.addEventListener('click',event=>{
+  if(coarse&&event.detail>0)document.documentElement.classList.remove('keyboard-hints');
+}, {capture:true});
+document.addEventListener('keydown',event=>{
+  tourFocused=true;
+  // Typing into a form can come from an onscreen keyboard.
+  if(coarse&&!event.isComposing&&!event.target?.closest?.('input,textarea,select,[contenteditable="true"]')){
+    document.documentElement.classList.add('keyboard-hints');
+  }
+}, {capture:true});
 window.addEventListener('pageshow',event=>{if(event.persisted){tourFocused=document.hasFocus();syncTourContext();}});
 sceneHost.addEventListener('blur',e=>{if(!coarse&&!e.relatedTarget?.closest('#ride-status,#ride-camera,#ride-bell,#ride-light,.woody-tour')&&!(rideProfile&&e.relatedTarget?.closest('#ride-performance')))clearInput();});
 $('stop-route').addEventListener('blur',e=>{if(e.relatedTarget!==sceneHost)clearInput();});
@@ -882,7 +947,9 @@ window.addEventListener('pagehide',event=>{
   renderer?.dispose();renderer?.domElement.remove();
 });
 touchControlInput=createTouchRidingInput({buttons:$('touch-controls').querySelectorAll('[data-key]'),keys,physicalKeys,releaseTarget:window,onStart:cancelRoute,isActive:()=>coarse&&ready&&running&&!inPortfolio&&!hasOverlay()&&!ridingInputBlocked()});
-$('touch-help').textContent='Guide';
+$('touch-boost').addEventListener('click',()=>{
+  if(coarse&&ready&&running&&!inPortfolio&&!hasOverlay()&&!ridingInputBlocked())toggleRideBoost();
+});
 function selectGround(e){
   // The guided jump owns movement until landing or explicit cancellation.
   // In-world companion picking must not silently reset an airborne rider.
@@ -962,7 +1029,7 @@ function applyRenderQuality(){
 }
 function resize(){if(!renderer)return;readingBackdropDrawn=false;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);applyRenderQuality();if(aboutExperience?.isOpen){aboutExperience.resize();return;}if(oakLab?.isOpen){oakLab.resize();return;}if(worksExperience?.isOpen){worksExperience.resize();return;}if(personalRooms?.isOpen){personalRooms.resize();return;}cameraHeight=Math.max(24,16*h/w);updateProjection();if(ready)renderBackdrop();}
 function showWorldFailure(message){
-  $('play-loading-veil')?.remove();
+  $('departing-loading-cloud')?.remove();
   departureControlsPending=false;tour?.update({riding:false,overlay:true});
   mainLoop.stop();window.__playStartup?.finish('failed');
   for(const owner of [aboutExperience,oakLab,worksExperience,personalRooms]){
@@ -974,7 +1041,7 @@ function showWorldFailure(message){
   
   readingBackdropDrawn=false;
   ready=false;clearInput();syncRideUI();$('start').disabled=true;
-  $('route-hint').hidden=true;$('failure').querySelector('h1').textContent=startupComplete?'The world paused.':'The world couldn’t start.';
+  $('route-hint').hidden=true;$('failure').querySelector('h1').textContent=startupComplete?'The garden paused':'The garden couldn’t start';
   $('loading-state').setAttribute('aria-busy','false');$('loading-status').textContent='The world needs another try.';
   $('failure-message').textContent=message;$('failure').hidden=false;$('welcome').hidden=true;
   syncRideUI();
@@ -1026,16 +1093,22 @@ async function initialize(){
         hemisphere=new THREE.HemisphereLight('#fff6df','#a5b390',1.8);scene.add(hemisphere);
         sun=new THREE.DirectionalLight('#fff1d5',2.5);sun.position.set(-12,25,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:.5,far:80});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=4;scene.add(sun,sun.target);
       }},
-      {id:'world',label:'Preparing Woody and the bicycle…',timeoutMs:35000,async run(){
+      {id:'world',label:'Preparing Woody and the bicycle…',async run(report){
         aboutExperience?.dispose();aboutExperience=null;personalRooms?.dispose();personalRooms=null;worksExperience?.dispose();worksExperience=null;oakLab?.dispose();oakLab=null;
         bicycleLight?.dispose();rider?.bell?.dispose();
-        visitorBoard?.dispose();visitorUI?.dispose();help.querySelector('[data-visitor-feedback]')?.remove();
-        world=createWorld(scene);visitorUI=createVisitorBoardUI({onOpen(){prepareOverlay('visitor');syncRideUI();},onClose:restoreRideUI,onChange(reviews){visitorBoard?.setReviews(reviews);},onDismissInvitation(){if(running&&!inPortfolio&&!hasOverlay())sceneHost.focus({preventScroll:true});}});visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});world.colliders.push({...VISITOR_BOARD_LOCATION.pole,radius:.65,height:9.4});const feedbackLink=document.createElement('button');feedbackLink.type='button';feedbackLink.dataset.visitorFeedback='';feedbackLink.textContent='Leave ride feedback';feedbackLink.addEventListener('click',openVisitorBoard);help.querySelector('.reader-top').append(feedbackLink);trailheadGuide=createTrailheadGuide(scene);world.colliders.push(...trailheadGuide.colliders);rider=createRider(THREE);
+        visitorBoard?.dispose();visitorUI?.dispose();document.querySelectorAll('[data-visitor-feedback]').forEach(button=>button.remove());
+        world=createWorld(scene);visitorUI=createVisitorBoardUI({
+          onOpen:pauseForVisitorBoard,onClose:restoreRideUI,onChange(reviews){visitorBoard?.setReviews(reviews);},
+          onOffer(){reviewProgress.record('offered');tour?.emit('feedback-invited');},
+          onDismissInvitation(){reviewProgress.record('dismissed');},onSubmitted(){reviewProgress.record('submitted');}
+        });visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});world.colliders.push({...VISITOR_BOARD_LOCATION.pole,radius:.65,height:9.4});const feedbackLink=document.createElement('button');feedbackLink.type='button';feedbackLink.dataset.visitorFeedback='';feedbackLink.textContent='Leave ride feedback';feedbackLink.addEventListener('click',openVisitorBoard);help.querySelector('.reader-top').append(feedbackLink);
+        const quickFeedback=feedbackLink.cloneNode(true);quickFeedback.addEventListener('click',openVisitorBoard);$('quick-tips').append(quickFeedback);
+        trailheadGuide=createTrailheadGuide(scene);world.colliders.push(...trailheadGuide.colliders);rider=createRider(THREE);
         gardenLighting=createGardenLighting({scene,sun,hemisphere,world});gardenLighting.setNight(saved?.gardenNight===true,{immediate:true});gardenLighting.setAutomatic((saved?.riverDaylight ?? true));
         bicycleLight=createBicycleHeadlight(rider.group,{enabled:bicycleLightPreference});
         bicycleLight.update(0,{night:gardenLighting.progress,reduced});syncBicycleLight();
         followSky=createFollowSky(scene);
-        characterAsset=await loadWoodyCharacter({signal:startupController.signal});
+        characterAsset=await loadWoodyCharacter({signal:startupController.signal,onProgress:report,requestRetry:window.__playStartup?.requestRetry});
         if(abandoned||startupController.signal.aborted){disposeCharacterAsset(characterAsset);characterAsset=null;throw new DOMException('World loading cancelled','AbortError');}
         woodyWelcome=createWoodyWelcome(THREE,characterAsset);rider.attachCharacter(characterAsset);
         scene.add(rider.group);contactMarker=createContactMarker(scene,'#29433e');
@@ -1061,12 +1134,12 @@ async function initialize(){
         rideFeedback.reset(state);focus.set(state.x-5,0,state.z+1);placeRider();resize();window.addEventListener('resize',resize);
         camera.position.copy(focus).add(cameraOffset);camera.lookAt(focus);scene.updateMatrixWorld(true);renderBackdrop();
       }},
-      {id:'assets',label:'Preparing the garden, companions and displays…',async run(){
-        garden=await loadGarden(scene,world,{signal:startupController.signal});
+      {id:'assets',label:'Preparing the garden…',async run(report){
+        garden=await loadGarden(scene,world,{signal:startupController.signal,onProgress:report,requestRetry:window.__playStartup?.requestRetry});
         riverHop=createFullGardenHop({scene,world,garden,rider,state,notify,onFinish(){if(!riverHop.manual){keys.clear();physicalKeys.clear();}rideFeedback.reset(state);contactMarker.reset();world.setRoute(null);save();tourJumped=Boolean(riverHop.pose?.done);sceneHost.dataset.riverHopResult=tourJumped?'landed':'cancelled';if(tourJumped){rideObjectives?.landed();sceneHost.dataset.riverHopLandedAt=String(performance.now());}}});
         startupController.signal.throwIfAborted();
         rideObjectives=createRideObjectives(scene,trailheadGuide);
-        cameraObstacles=createCameraObstacles(world,garden,[trailheadGuide.root]);setRidingView(saved?.ridingView,{persist:false});
+        cameraObstacles=createCameraObstacles(world,[trailheadGuide.root]);setRidingView(saved?.ridingView,{persist:false});
         try{companions=createPokemonWorld({scene,obstacles:world.colliders,trees:garden.nature.placements,onLoadTiming:profileRequested?recordCompanionLoad:undefined});}
         catch(error){console.warn('Optional garden companions unavailable:',error);}
         if(!positionIsClear(state,world.colliders,supportsDeck)){Object.assign(state,newState());focus.set(state.x-5,0,state.z+1);placeRider();}
@@ -1077,15 +1150,30 @@ async function initialize(){
       }}
     ],{
       signal:startupController.signal,onTimeout:()=>startupController.abort(),
+      onStage(id,state,label){if(state==='working')window.__playStartup?.progress(label);},
+      onProgress(id,detail){
+        const name=id==='world'?'Woody':'the garden';
+        let message;
+        if(detail.retrying)message=`Reconnecting to load ${name}…`;
+        else if(detail.decoding)message=`Getting ${name} ready…`;
+        else if(id==='world'&&detail.total)message=`Loading Woody · ${Math.min(100,Math.floor(10*detail.loaded/detail.total)*10)}%`;
+        else if(id==='world'&&detail.loaded)message=`Loading Woody · ${(detail.loaded/1048576).toFixed(1)} MB`;
+        window.__playStartup?.progress(message);
+      },
       // Yield a paint opportunity between real tasks, without an artificial delay.
       yieldControl:()=>new Promise(resolve=>setTimeout(resolve,0)),
     });
-    let veil;
-    if (!reduced && !document.hidden && typeof Element.prototype.animate === 'function') {
-      veil=document.createElement('div');veil.id='play-loading-veil';veil.setAttribute('aria-hidden','true');
-      document.body.append(veil);
-      await veil.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
-      if(abandoned||failed){veil.remove();return;}
+    // Carry the painted cloud across the handoff without obscuring the card or
+    // the first garden frame on browsers that composite WebGL on a later tick.
+    let departingCloud;
+    if(!reduced&&!document.hidden&&typeof Element.prototype.animate==='function'){
+      const clouds=$('loading-state').querySelector('.loading-clouds');
+      const rect=clouds.getBoundingClientRect();
+      if(rect.width&&rect.height){
+        departingCloud=clouds.cloneNode(true);departingCloud.id='departing-loading-cloud';
+        Object.assign(departingCloud.style,{position:'fixed',zIndex:'9',margin:'0',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+        document.body.append(departingCloud);
+      }
     }
     startupComplete=true;ready=true;$('failure').hidden=true;if(!running)$('welcome').hidden=false;$('start').disabled=false;$('start').textContent='Let’s start';
     window.__playStartup?.finish('ready');
@@ -1101,10 +1189,10 @@ async function initialize(){
     // A mode change during loading cancels a stale immersive deep link.
     if(location.hash===initialHash&&!inPortfolio){const personal=Object.keys(PERSONAL_ROUTES).find(kind=>PERSONAL_ROUTES[kind]===initialHash||(kind==='work'&&initialHash==='#memory-pavilion')||(kind==='music'&&['#music-corner','#making-of'].includes(initialHash)));if(personal)openLandmark(personal);else if(initialHash==='#works-room')openWorks();}
     mainLoop.start();
-    if(veil)requestAnimationFrame(()=>{
-      veil.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-in-out',fill:'forwards'})
-        .finished.then(()=>veil.remove(),()=>veil.remove());
-    });
+    if(departingCloud){
+      const fade=departingCloud.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-8px)'}],{duration:320,easing:'ease-out',fill:'forwards'});
+      fade.finished.then(()=>departingCloud.remove(),()=>departingCloud.remove());
+    }
     greetAtEntry();
   }catch(error){if(abandoned)return;failed=true;startupController.abort();companions?.dispose();console.error('World could not initialize',error);showWorldFailure(error.message.includes('WebGL')?'The browser lost access to 3D graphics. You can still browse the projects or try the ride again.':'The ride couldn’t finish preparing. You can open the projects now or try the ride again.');}
 }
@@ -1114,7 +1202,7 @@ function frame(now){
   // Reads the preceding completed frame's counters, aligned with its RAF interval.
   rideProfile?.sample({now,frameMs,renderer,settings:renderSettings,riding:running&&ready&&!cloudTransition.snapshot.active&&!document.hidden&&!inPortfolio&&!hasOverlay(),player:state,companions});
   if(renderQuality.sample({frameMs,active:running&&ready&&!cloudTransition.snapshot.active&&!document.hidden&&!inPortfolio&&!hasOverlay()}))applyRenderQuality();
-  if(document.hidden||inPortfolio||!ready){entryTipLastFrame=null;return;}
+  if(document.hidden||inPortfolio||!ready)return;
   const wasCloudActive=cloudTransition.snapshot.active;
   if(wasCloudActive){
     if(reduced)cloudTransition.cancel();else cloudTransition.advance(dt);
@@ -1124,14 +1212,12 @@ function frame(now){
     }
   }
   syncRideUI();
-  const showEntryTip=running && !hasOverlay() && !cloudTransition.snapshot.active && entryTipRemaining>0;
-  setHidden($('ride-start-tip'),!showEntryTip);
-  if(showEntryTip && entryTipLastFrame!==null)entryTipRemaining=Math.max(0,entryTipRemaining-(now-entryTipLastFrame));
-  entryTipLastFrame=showEntryTip?now:null;
   syncTourContext();
+  // The review panels use the already-painted garden or room as their backdrop.
+  if(visitorUI?.isOpen||visitorUI?.invitationHost){visitorBoard?.update(state,false,gardenLighting?.night);return;}
   if(aboutExperience?.isOpen){aboutExperience.update(dt);return;}
   if(oakLab?.isOpen){oakLab.update(dt);return;}
-  if(worksExperience?.isOpen){worksExperience.update(dt);return;}
+  if(worksExperience?.isOpen){worksExperience.update(Math.max(0,frameMs)/1000);return;}
   if(personalRooms?.isOpen){personalRooms.update(dt);return;}
   visitorBoard?.update(state,running&&!inPortfolio&&!hasOverlay()&&!riverHop?.active,gardenLighting?.night);
   gardenLighting?.update(dt,{paused:hasOverlay()||!running,reduced,focus});
@@ -1178,6 +1264,7 @@ function frame(now){
       rideAudioMotion.speed=state.speed;rideAudioMotion.pedaling=pedaling;rideAudioMotion.braking=Boolean(input.brake);rideAudioMotion.moved=Math.max(0,state.distance-previousDistance);rideAudioMotion.dt=dt;
       rideAudio.update(rideFeel,rideAudioMotion);contactMarker.update(state,rideFeel,input,dt,reduced);
       if(target&&(input.forward||input.reverse)&&state.contact?.blocked&&state.distance-previousDistance<.001){blockedTime+=dt;if(blockedTime>1.2){cancelRoute();state.speed=0;notify('The route is blocked. Press U to hop back onto the track.');}}else blockedTime=0;
+      if(state.distance>previousDistance+.001)rodeThisVisit=true;
       if(state.distance>7)rideHintVisible=false;
       setNearStop(nearbyStop(state,nearStop));
     }
@@ -1217,7 +1304,7 @@ function frame(now){
         let object=pick?.object;
         while(object&&!object.userData.stop&&!object.userData.pokemon&&!object.userData.gardenGuide&&!object.userData.bicycleBell&&!object.userData.bicycleLight)object=object.parent;
         sceneHost.style.cursor=object?'pointer':'';
-        if(object)sceneHost.title=object.userData.bicycleLight?(bicycleLight.enabled?'Turn bicycle light off (L)':'Turn bicycle light on (L)'):object.userData.bicycleBell?'Ring bicycle bell (R)':object.userData.gardenGuide?'Open the garden riding guide':object.userData.pokemon?'Say hello to '+object.name:`Open ${destinationName(object.userData.stop,STOPS[object.userData.stop].title).toLowerCase()}`;
+        if(object)sceneHost.title=object.userData.bicycleLight?(bicycleLight.enabled?'Turn bicycle light off (L)':'Turn bicycle light on (L)'):object.userData.bicycleBell?'Ring bicycle bell (R)':object.userData.gardenGuide?'Open the garden riding guide':object.userData.pokemon?'Say hello to '+object.name:`Open ${destinationName(object.userData.stop,STOPS[object.userData.stop].title)}`;
         else sceneHost.removeAttribute('title');
       }
     }

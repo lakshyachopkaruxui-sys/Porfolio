@@ -4,6 +4,9 @@ import {WORLD_BOUNDS,RIDER_HEADROOM,terrainHeight} from './layout.js';
 /** A stable, horizon-level chase view. It owns no scene assets or renderer. */
 export function createFollowCamera() {
   const camera=new THREE.PerspectiveCamera(54,1,.15,260);
+  // Shared by foreground decorations to keep the rider visible at the ordinary chase angle.
+  const riderCenter=new THREE.Vector3();
+  camera.userData.riderCenter=riderCenter;
   const aim=new THREE.Vector3(),eye=new THREE.Vector3(),wantedAim=new THREE.Vector3(),wantedEye=new THREE.Vector3();
   let initialized=false,heading=0,lift=0,boom=1;
   function clearBoom(state,obstacles,headY,ex,ez,span2,span,anticipate){
@@ -12,7 +15,7 @@ export function createFollowCamera() {
     for(const obstacle of obstacles){
       const ox=state.x-obstacle.x,oz=state.z-obstacle.z,distance2=ox*ox+oz*oz;
       // The established road orbit already clears distant obstructions.
-      // Restrict this fallback to wandering close to a canopy or structure.
+      // Restrict this fallback to wandering close to a structure.
       const neighbourhood=obstacle.radius+(anticipate?5.4:3);
       if(distance2>neighbourhood*neighbourhood)continue;
       const padding=anticipate?.55:.08,radius=obstacle.radius+padding;
@@ -41,9 +44,10 @@ export function createFollowCamera() {
     if(instant)heading=state.heading;
     else heading+=Math.atan2(Math.sin(state.heading-heading),Math.cos(state.heading-heading))*(1-Math.exp(-3.8*Math.max(0,dt)));
     const sx=Math.sin(heading),sz=Math.cos(heading),ground=terrainHeight(state.z,state.x);
+    riderCenter.set(state.x,ground+RIDER_HEADROOM*.5,state.z);
     wantedAim.set(state.x-sx*2.4,ground+3.1,state.z-sz*2.4);
     wantedEye.set(state.x+sx*11.5,ground+7.4,state.z+sz*11.5);
-    // Conservative canopy/building cylinders protect the line of sight. These
+    // Conservative building cylinders protect the line of sight. These
     // are separate from the smaller trunk and wheel collision boundaries.
     const dx=wantedEye.x-wantedAim.x,dz=wantedEye.z-wantedAim.z,length2=dx*dx+dz*dz;
     let needed=0;
@@ -63,7 +67,7 @@ export function createFollowCamera() {
     wantedEye.y=Math.max(wantedEye.y+lift,terrainHeight(wantedEye.z,wantedEye.x)+2.8);
     if(instant){aim.copy(wantedAim);eye.copy(wantedEye);}
     else{const ease=1-Math.exp(-6*Math.max(0,dt));aim.lerp(wantedAim,ease);eye.lerp(wantedEye,ease);}
-    // Close grass exploration can put a canopy behind the rider after the
+    // Close grass exploration can put a structure behind the rider after the
     // ordinary lift has reached its ceiling. Check the actual eased eye from
     // the rider's head, not only the point farther ahead used for composition.
     // Keep the full orbit intact so returning to open ground never accumulates
@@ -87,12 +91,13 @@ export function ridingPickIsAllowed(point,player,{perspective=false}={}){
     &&(!perspective||Math.hypot(point.x-player.x,point.z-player.z)<=65);
 }
 
-export function createCameraObstacles(world,garden,extraRoots=[]){
+export function createCameraObstacles(world,extraRoots=[]){
   const obstacles=[];
   for(const root of [...world.landmarks.roots.values(),...extraRoots]){
     const box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
     obstacles.push({x:center.x,z:center.z,radius:Math.max(size.x,size.z)/2,height:box.max.y});
   }
-  for(const tree of garden?.nature.placements??[])if(tree.kind==='tree')obstacles.push({x:tree.x,z:tree.z,radius:tree.radius,height:tree.height});
+  // Trees keep their full model and use a local sightline cutaway. Orbiting
+  // their full canopy cylinders forced the chase view above the rider’s hat.
   return obstacles;
 }

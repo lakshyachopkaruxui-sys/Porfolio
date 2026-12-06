@@ -30,6 +30,10 @@ export function createCaseTitleController(pageDocument) {
 }
 
 const caseTitles = createCaseTitleController(document);
+// A successfully rendered case qualifies for an optional note on the later garden ride.
+document.addEventListener('portfolio:project-open', () => {
+  try { sessionStorage.setItem('visitor-read-normal-case', '1'); } catch {}
+}, {once: true});
 
 function optionalFeature(mount, fallback = null) {
   try { return mount(); }
@@ -124,6 +128,70 @@ async function start() {
     return url.pathname + url.search + url.hash;
   }
 
+  // Upgrade the server-rendered cards in place. Decoded covers stay in the DOM
+  // during startup, including when the catalogue arrives over a slow connection.
+  const cards = new Map([...grid.querySelectorAll('.project-card[data-project]')]
+    .map(card => [card.dataset.project, card]));
+  const enhanced = new WeakSet();
+
+  function prepareCard(sourceProject) {
+    const project = normalProject(sourceProject);
+    const article = cards.get(project.id) || node('article', undefined, null, 'project-card');
+    let link = article.querySelector('.project-link');
+    if (!link) link = node('a', undefined, article, 'project-link');
+    link.href = projectUrl(project.id);
+    if (enhanced.has(article)) return article;
+    article.dataset.project = project.id;
+    cards.set(project.id, article);
+    link.setAttribute('aria-labelledby', `title-${project.id}`);
+    const cover = PROJECT_COVERS[project.id];
+    const artifact = cover || PROJECT_ARTIFACTS[project.id];
+    let figure = link.querySelector('.project-art');
+    if (artifact && !figure) {
+      figure = node('figure', undefined, link, `project-art art-${project.id}${cover ? ' is-project-cover' : ''}`);
+      if (cover) figure.style.aspectRatio = `${cover.width} / ${cover.height}`;
+      const image = node('img', undefined, figure);
+      image.alt = artifact.alt;
+      image.width = artifact.width;
+      image.height = artifact.height;
+      image.loading = ['connectaid', 'giggles'].includes(project.id) ? 'eager' : 'lazy';
+      image.decoding = 'async';
+      image.src = cover ? new URL(cover.src, import.meta.url).href : artPath(artifact, project.id);
+      if (project.id === 'connectaid' && !cover) {
+        image.src = new URL('./assets/cases/connectaid/home-en.png', import.meta.url).href;
+        image.alt = 'ConnectAid home screen with consultations, medicines and lab tests.';
+        image.width = 440; image.height = 850;
+        const companion = node('img', undefined, figure, 'project-companion');
+        companion.src = new URL('./assets/cases/connectaid/records.png', import.meta.url).href;
+        companion.alt = 'ConnectAid health-records screen.';
+        companion.width = 440; companion.height = 850;
+        companion.loading = 'eager'; companion.decoding = 'async';
+      }
+    }
+    if (figure && project.id === 'giggles' && cover) mountGigglesCover(figure);
+    const copy = link.querySelector('.project-copy') || node('div', undefined, link, 'project-copy');
+    copy.replaceChildren();
+    const context = contexts[project.id];
+    const heading = node('div', undefined, copy, 'project-heading');
+    node('h3', project.title, heading).id = `title-${project.id}`;
+    node('p', project.summary, copy, 'project-summary');
+    node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
+    if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
+    node('span', 'Read case study', copy, 'project-case-label');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      returnFocus = link;
+      returnScroll = window.scrollY;
+      history.pushState({normalPortfolioCase: true}, '', projectUrl(project.id));
+      // A listing cover and an evidence photograph are different images.
+      const imageOrigin = cover ? (event.detail > 0 ? {pointer: true} : null) : caseMotion.capture(link, event);
+      openProject(project.id, imageOrigin);
+    });
+    enhanced.add(article);
+    return article;
+  }
+
   function render(filter, updateUrl = false, animate = false) {
     const before = motion.captureProjects(grid);
     for (const preview of previews) preview.dispose();
@@ -135,67 +203,18 @@ async function start() {
     }
     const projects = visibleProjects(active)
       .slice().sort((a, b) => PROJECT_ORDER.indexOf(a.id) - PROJECT_ORDER.indexOf(b.id));
-    const fragment = document.createDocumentFragment();
-    for (const sourceProject of projects) {
-      const project = normalProject(sourceProject);
-      const article = node('article', undefined, fragment, 'project-card');
-      article.dataset.project = project.id;
-      const link = node('a', undefined, article, 'project-link');
-      link.href = projectUrl(project.id);
-      link.setAttribute('aria-labelledby', `title-${project.id}`);
-      const cover = PROJECT_COVERS[project.id];
-      const artifact = cover || PROJECT_ARTIFACTS[project.id];
-      if (artifact) {
-        const figure = node('figure', undefined, link, `project-art art-${project.id}${cover ? ' is-project-cover' : ''}`);
-        if (cover) figure.style.aspectRatio = `${cover.width} / ${cover.height}`;
-        const image = node('img', undefined, figure);
-        image.src = cover ? new URL(cover.src, import.meta.url).href : artPath(artifact, project.id);
-        image.alt = artifact.alt;
-        image.width = artifact.width;
-        image.height = artifact.height;
-        image.loading = ['connectaid', 'giggles'].includes(project.id) ? 'eager' : 'lazy';
-        image.decoding = 'async';
-        image.addEventListener('error', () => {
-          figure.replaceChildren();
-          node('p', 'Project image unavailable', figure);
-        }, {once: true});
-        if (project.id === 'giggles' && cover) mountGigglesCover(figure);
-        if (['pixel-mania', 'syringe'].includes(project.id)) {
-          const preview = optionalFeature(() => mountProjectPreview(link, figure, project.id));
-          if (preview) previews.push(preview);
-        }
-        if (project.id === 'connectaid' && !cover) {
-          image.src = new URL('./assets/cases/connectaid/home-en.png', import.meta.url).href;
-          image.alt = 'ConnectAid home screen with consultations, medicines and lab tests.';
-          image.width = 440; image.height = 850;
-          const companion = node('img', undefined, figure, 'project-companion');
-          companion.src = new URL('./assets/cases/connectaid/records.png', import.meta.url).href;
-          companion.alt = 'ConnectAid health-records screen.';
-          companion.width = 440; companion.height = 850;
-          companion.loading = 'eager'; companion.decoding = 'async';
-        }
-      }
-      const copy = node('div', undefined, link, 'project-copy');
-      const context = contexts[project.id];
-      const heading = node('div', undefined, copy, 'project-heading');
-      node('h3', project.title, heading).id = `title-${project.id}`;
-      node('p', project.summary, copy, 'project-summary');
-      node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
-      if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
-      node('span', 'Read case study', copy, 'project-case-label');
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
-        returnFocus = link;
-        returnScroll = window.scrollY;
-        history.pushState({normalPortfolioCase: true}, '', projectUrl(project.id));
-        // A presentation cover and a source artifact are different images.
-        // Keep the reader entrance, without flying a cover into unrelated evidence.
-        const imageOrigin = cover ? (event.detail > 0 ? {pointer: true} : null) : caseMotion.capture(link, event);
-        openProject(project.id, imageOrigin);
-      });
+    const visibleCards = projects.map(prepareCard);
+    for (const article of [...grid.children]) {
+      if (!visibleCards.includes(article)) article.remove();
     }
-    grid.replaceChildren(fragment);
+    visibleCards.forEach((article, index) => {
+      if (grid.children[index] !== article) grid.insertBefore(article, grid.children[index] || null);
+      if (['pixel-mania', 'syringe'].includes(article.dataset.project)) {
+        const preview = optionalFeature(() => mountProjectPreview(
+          article.querySelector('.project-link'), article.querySelector('.project-art'), article.dataset.project));
+        if (preview) previews.push(preview);
+      }
+    });
     motion.refreshProjects(grid, before, {animate});
     const label = PROJECT_FILTERS.find(filter => filter.id === active).label;
     count.textContent = `${projects.length} ${projects.length === 1 ? 'project' : 'projects'} · ${label}`;

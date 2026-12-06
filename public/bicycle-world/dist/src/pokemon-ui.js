@@ -2,11 +2,11 @@ import {POKEMON} from './pokemon-habitats.js';
 
 /** Optional controls stay in Help; the riding view keeps its existing space. */
 export function mountPokemonControls(help,audio,onUnavailable,onPreference){
-  const section=document.createElement('section');section.setAttribute('aria-label','Pokemon companions');
-  section.innerHTML=`<label class="motion-option"><input type="checkbox" id="pokemon-sounds" aria-describedby="pokemon-sound-note"> Nearby Pokemon voices</label>
+  const section=document.createElement('section');section.setAttribute('aria-label','Pokémon companions');
+  section.innerHTML=`<label class="motion-option"><input type="checkbox" id="pokemon-sounds" aria-describedby="pokemon-sound-note"> Nearby Pokémon voices</label>
     <p class="ride-sound-note" id="pokemon-sound-note">Hear nearby Pokémon call again as you ride around them.</p>
-    <section class="help-destinations"><h4>About the Pokemon companions </h4>
-    <p>Pokemon was part of Lakshya’s childhood. Pokemon GO brought that wish to explore a world with Pokemon a little closer.</p>
+    <section class="help-destinations"><h4>About the Pokémon companions </h4>
+    <p>Pokémon was part of Lakshya’s childhood. Pokémon GO brought that wish to explore a world with Pokémon a little closer.</p>
     <ul>${POKEMON.map(p=>`<li>${p.name} — ${p.habitat}.</li>`).join('')}</ul>
     <p>Click a companion to say hello, or ring the bicycle bell with <kbd>R</kbd> nearby. Every project is available independently of the companions.</p>
     <p><a href="${new URL('../pokemon-credits.html',import.meta.url).href}" target="_blank" rel="noopener">Model and audio credits</a></p></section>`;

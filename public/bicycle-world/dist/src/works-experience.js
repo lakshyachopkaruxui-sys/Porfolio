@@ -1,3 +1,4 @@
+import {loadAssetBytes,withinDeadline} from './loading.js';
 import {roomMapButton} from './room-map-navigation.js';
 import * as THREE from 'three';
 import {createWorksStudio,WORKS_DISPLAY_APERTURE} from './works-room-architecture.js';
@@ -115,21 +116,38 @@ export function worksProjectPose(index,count,view={width:1280,height:720}){
 export function createWorksTexturePool({load,dispose=value=>value?.dispose?.(),onChange=()=>{},max=3}){
   const cache=new Map(),pending=new Map();let wanted=new Set(),dead=false,peak=0;
   function drop(key){const value=cache.get(key);if(!value)return;cache.delete(key);onChange(key,null,'evicted');dispose(value);}
-  function request(key){
-    if(dead||cache.has(key)||pending.has(key))return;
-    const controller=new AbortController(),token={controller};pending.set(key,token);
-    Promise.resolve().then(()=>load(key,{signal:controller.signal})).then(value=>{
-      if(pending.get(key)===token)pending.delete(key);
-      if(!value){if(!dead&&wanted.has(key)&&!controller.signal.aborted)onChange(key,null,'error');return;}
-      if(dead||!wanted.has(key)||controller.signal.aborted){dispose(value);return;}
-      if(cache.has(key)){dispose(value);return;}
-      cache.set(key,value);peak=Math.max(peak,cache.size);onChange(key,value,'loaded');
-    }).catch(()=>{if(pending.get(key)===token)pending.delete(key);if(!dead&&wanted.has(key)&&!controller.signal.aborted)onChange(key,null,'error');});
+  const failures=new Set();
+  function schedule(){
+    if(dead||pending.size)return;
+    const key=[...wanted].find(key=>!cache.has(key)&&!failures.has(key));
+    if(key===undefined)return;
+    const controller=new AbortController();pending.set(key,controller);
+    (async()=>{
+      let value;
+      try{value=await load(key,{signal:controller.signal});}
+      catch{/* A retry stays available for the selected artwork. */}
+      if(pending.get(key)===controller)pending.delete(key);
+      if(dead||!wanted.has(key)||controller.signal.aborted){if(value)dispose(value);}
+      else if(value){cache.set(key,value);peak=Math.max(peak,cache.size);onChange(key,value,'loaded');}
+      else{failures.add(key);onChange(key,null,'error');}
+      schedule();
+    })();
   }
   return {
-    select(keys){if(dead)return;wanted=new Set([...new Set(keys)].slice(0,max));for(const key of cache.keys())if(!wanted.has(key))drop(key);for(const [key,token]of pending)if(!wanted.has(key)){pending.delete(key);token.controller.abort();}for(const key of wanted)request(key);},
+    select(keys){
+      if(dead)return;
+      wanted=new Set([...new Set(keys)].slice(0,max));
+      const [first]=wanted;
+      for(const key of cache.keys())if(!wanted.has(key))drop(key);
+      for(const key of failures)if(!wanted.has(key))failures.delete(key);
+      for(const [key,controller]of pending)if(!wanted.has(key)||(key!==first&&!cache.has(first))){
+        pending.delete(key);controller.abort();
+      }
+      schedule();
+    },
+    retry(key){failures.delete(key);schedule();},
     get:key=>cache.get(key)||null,
-    clear(){wanted=new Set();for(const {controller}of pending.values())controller.abort();pending.clear();for(const key of [...cache.keys()])drop(key);},
+    clear(){wanted=new Set();for(const controller of pending.values())controller.abort();pending.clear();failures.clear();for(const key of [...cache.keys()])drop(key);},
     dispose(){if(dead)return;this.clear();dead=true;},
     get stats(){return {cached:cache.size,pending:pending.size,wanted:wanted.size,peak,disposed:dead};}
   };
@@ -163,21 +181,37 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
   if(globalThis.location&&new URLSearchParams(globalThis.location.search).get('worksProfile')==='1'){
     profile=document.createElement('details');profile.className='works-profile';profile.innerHTML='<summary>Works diagnostics</summary><pre></pre>';shell.append(profile);
   }
+  const coverTimings=profile?new Map():null;
+  function stampCover(index,stage){
+    if(!coverTimings)return;
+    if(stage==='request'||!coverTimings.has(index))coverTimings.set(index,{});
+    coverTimings.get(index)[stage]=Math.round(performance.now());
+  }
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   const pool=createWorksTexturePool({
-    load(index,{signal}){return new Promise(resolve=>{
-      const artifact=PLAY_WORK_COVERS[projects[index]?.id];if(!artifact||signal.aborted){resolve(null);return;}
-      const image=new Image();let settled=false;
-      function finish(value){if(settled){value?.dispose();return;}settled=true;signal.removeEventListener('abort',abort);image.onload=null;image.onerror=null;resolve(value);}
-      const abort=()=>{image.src='';finish(null);};signal.addEventListener('abort',abort,{once:true});image.decoding='async';
-      image.onerror=()=>finish(null);image.onload=()=>{if(signal.aborted||dead){finish(null);return;}try{const canvas=document.createElement('canvas');drawWorkCoverFrame(canvas,image,WORKS_DISPLAY_APERTURE);const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities?.getMaxAnisotropy?.()||1);finish(texture);}catch{finish(null);}};
-      image.src=new URL('../'+artifact.src.replace(/^\.\//,''),import.meta.url).href;
-    });},
+    async load(index,{signal}){
+      const artifact=PLAY_WORK_COVERS[projects[index]?.id];if(!artifact)return null;
+      const url=new URL('../'+artifact.src.replace(/^\.\//,''),import.meta.url);
+      stampCover(index,'request');
+      const bytes=await loadAssetBytes(url,{signal});stampCover(index,'received');
+      signal.throwIfAborted();
+      const image=new Image(),localURL=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+      try{
+        image.src=localURL;
+        await withinDeadline(image.decode(),30000,{signal});
+        signal.throwIfAborted();stampCover(index,'decoded');
+        const canvas=document.createElement('canvas');drawWorkCoverFrame(canvas,image,WORKS_DISPLAY_APERTURE);
+        const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+        texture.anisotropy=Math.min(4,renderer.capabilities?.getMaxAnisotropy?.()||1);
+        if(coverTimings)texture.onUpdate=()=>{stampCover(index,'uploaded');texture.onUpdate=null;};
+        return texture;
+      }finally{URL.revokeObjectURL(localURL);}
+    },
     onChange(index,texture,reason){if(reason==='error')errors.add(index);else if(texture)errors.delete(index);if(room)for(const slot of room.slots)if(slot.index===index){slot.image.material.map=texture;slot.image.material.color.set(texture?'#ffffff':'#e9e5d7');slot.image.material.needsUpdate=true;}dirty=true;if(phase!=='closed')updateStatus();}
   });
   function node(tag,text,parent,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;parent.append(el);return el;}
   function ensureRoom(){if(!room)room=createWorksRoomScene(projects.length);return room;}
-  function windowIndexes(){return [selected-1,selected,selected+1].filter(value=>value>=0&&value<projects.length);}
+  function windowIndexes(){return [selected,selected-1,selected+1].filter(value=>value>=0&&value<projects.length);}
   function assignSlots(outgoing=null){
     const neighbours=windowIndexes();
     const desired=[...new Set([selected,outgoing,...neighbours].filter(i=>i!==null))].slice(0,3),available=room.slots.filter(slot=>!desired.includes(slot.index));
@@ -359,15 +393,16 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     if(dead)return false;if(phase!=='closed'){if(id){const at=projects.findIndex(project=>project.id===id);if(phase==='index'&&at>=0){selected=at;assignSlots();setCaption();}else if(phase==='reading')overview(id);else selectProject(id);}return false;}
     previousFocus=document.activeElement;
     try{
-    onOpen();ensureRoom();saveRenderer();host.append(renderer.domElement);renderer.setRenderTarget?.(null);renderer.setScissorTest?.(false);renderer.autoClear=true;
+    const index=projects.findIndex(project=>project.id===id);if(index>=0)selected=index;
+    pool.select([selected]);onOpen();ensureRoom();saveRenderer();host.append(renderer.domElement);renderer.setRenderTarget?.(null);renderer.setScissorTest?.(false);renderer.autoClear=true;
     if(rendererState.ratio!==undefined)renderer.setPixelRatio?.(Math.min(rendererState.ratio,1.5));
-    const index=projects.findIndex(project=>project.id===id);if(index>=0)selected=index;queuedSelection=null;arcIndex=selected;thresholdProgress=0;errors.clear();assignSlots();setCaption();hideSubViews();caption.hidden=true;revealCurtain(0);dialog.showModal();setPhase('entering');shell.classList.add('works-transitioning');resize();applyEntrance(selected,0);
+    queuedSelection=null;arcIndex=selected;thresholdProgress=0;errors.clear();assignSlots();setCaption();hideSubViews();caption.hidden=true;revealCurtain(0);dialog.showModal();setPhase('entering');shell.classList.add('works-transitioning');resize();applyEntrance(selected,0);
     transition={kind:'entry',elapsed:0,duration:isReduced()?0:1.42};host.focus({preventScroll:true});update(0);return true;
     }catch(error){transition=null;if(rendererState)restoreRenderer();if(dialog.open)dialog.close();setPhase('closed');pool.clear();onClose();throw error;}
   }
   function pick(event){const rect=host.getBoundingClientRect();if(!rect.width||!rect.height)return null;pointer.set((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2);raycaster.setFromCamera(pointer,room.camera);let object=raycaster.intersectObjects(room.slots.filter(slot=>slot.root.visible).map(slot=>slot.root),true)[0]?.object??null;while(object&&object.userData.worksIndex===undefined)object=object.parent;return object;}
   listen(q('[data-works-back]'),'click',()=>close());listen(q('[data-works-portfolio]'),'click',()=>{close({immediate:true,notify:false});onPortfolio();});listen(q('[data-works-prev]'),'click',()=>selectProject(selected-1));listen(q('[data-works-next]'),'click',()=>selectProject(selected+1));listen(q('button[data-works-summary]'),'click',()=>overview());
-  listen(q('[data-works-retry]'),'click',()=>{errors.delete(selected);pool.select(windowIndexes());updateStatus();host.focus({preventScroll:true});});
+  listen(q('[data-works-retry]'),'click',()=>{errors.delete(selected);pool.retry(selected);updateStatus();host.focus({preventScroll:true});});
   listen(q('[data-works-places]'),'click',showPlaces);
   listen(q('[data-works-index]'),'click',()=>showCatalogue());
   listen(q('[data-works-index-close]'),'click',enterScene);
@@ -406,7 +441,7 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
       profileClock=0;profile.querySelector('pre').textContent=`Phase: ${phase}\nRendered frames: ${renderedFrames}\nLast draw: ${renderer.info?.render?.calls??'—'} calls · ${renderer.info?.render?.triangles??'—'} triangles\nImage cache: ${pool.stats.cached}/3 · Loading: ${pool.stats.pending}\nRoom display slots: ${room.slots.length}\nRenderer resources: ${renderer.info?.memory?.geometries??'—'} geometries / ${renderer.info?.memory?.textures??'—'} textures\n${transition?'Camera moving':'Idle · render on change'}`;
     }
     if(['reading','index','places'].includes(phase)||globalThis.document.hidden)return;
-    dt=Math.max(0,Math.min(.1,Number(dt)||0));
+    dt=Math.max(0,Number(dt)||0);
     if(transition){const t=transition;
       if(t.kind!=='focus'||pool.get(selected)||errors.has(selected))t.elapsed+=dt;const p=isReduced()||t.duration===0?1:Math.min(1,t.elapsed/t.duration),blend=ease(p);
       if(t.kind==='entry'){applyEntrance(selected,p);revealCurtain(ease(Math.min(1,p*3)));if(p===1){const queued=queuedSelection;settleView();if(queued!==null&&queued!==selected){selected=queued;assignSlots();setCaption();settleView();}}}
@@ -420,9 +455,21 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
       else{applyEntrance(t.from,t.start*(1-blend));revealCurtain(t.curtainFrom*(1-ease(THREE.MathUtils.clamp((p-.7)/.3,0,1))));if(p===1){completeClose(t.notify);return;}}
     }
     if(hover){const object=pick(hover);host.style.cursor=object?'pointer':'';hover=null;}
-    if(dirty){renderer.render(room.scene,room.camera);renderedFrames++;dirty=false;}
+    if(dirty){
+      renderer.render(room.scene,room.camera);renderedFrames++;dirty=false;
+      const timing=coverTimings?.get(selected);
+      if(timing?.uploaded&&!timing.frame&&curtainOpen>=.99&&phase==='viewing'){
+        const index=selected;
+        timing.frame=Math.round(performance.now());
+        // A frame boundary after the selected textured exhibit was drawn.
+        requestAnimationFrame(()=>{
+          if(phase==='viewing'&&selected===index&&pool.get(index))dialog.dataset.coverTiming=JSON.stringify({...timing,project:projects[index].id,presented:Math.round(performance.now())});
+        });
+      }
+    }
   }
   return {open,close,update,resize,
+    prepareCover(){if(!dead&&phase==='closed')pool.select([selected]);},
     dispose(){if(dead)return;close({immediate:true,notify:false});dead=true;pool.dispose();events.forEach(off=>off());room?.dispose();room=null;dialog.remove();},
     get isOpen(){return phase!=='closed';},get phase(){return phase;},
     diagnostics(){return {phase,selected:projects[selected]?.id,thresholdProgress,renderedFrames,textures:pool.stats,resources:room?.resourceCounts||null,camera:room?{position:room.camera.position.toArray(),quaternion:room.camera.quaternion.toArray()}:null};}

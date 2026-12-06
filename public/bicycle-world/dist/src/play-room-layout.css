@@ -12,8 +12,8 @@ body.hybrid-world {
 body.hybrid-world #about-experience .about-introduction {
   inset: auto auto max(16px,env(safe-area-inset-bottom)) var(--room-content-edge);
   transform: none;
-  width: min(400px,calc(100% - 2 * var(--room-content-edge)));
-  max-height: min(50%,29rem);
+  width: min(460px,calc(100% - 2 * var(--room-content-edge)));
+  max-height: calc(100% - 10rem - env(safe-area-inset-bottom));
   overflow: auto;
   box-sizing: border-box;
   background: var(--works-paper,#f6f3ea);
