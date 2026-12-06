@@ -909,7 +909,14 @@ window.addEventListener('blur',()=>{tourFocused=false;departureControlsPending=f
 window.addEventListener('focus',()=>{tourFocused=true;syncTourContext();});
 document.addEventListener('pointerdown',event=>{
   tourFocused=true;
-  if(event.pointerType==='touch')document.documentElement.classList.remove('keyboard-hints');
+  if(event.pointerType==='touch'&&!event.target.closest?.('button,a,[role="button"]')){
+    document.documentElement.classList.remove('keyboard-hints');
+  }
+}, {capture:true});
+// A tap on a button already has a target when click is dispatched. Changing
+// key labels before that could rewrap the toolbar under a rider's finger.
+document.addEventListener('click',event=>{
+  if(coarse&&event.detail>0)document.documentElement.classList.remove('keyboard-hints');
 }, {capture:true});
 document.addEventListener('keydown',event=>{
   tourFocused=true;

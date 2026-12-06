@@ -112,7 +112,7 @@ html:root body.hybrid-world #welcome .mode-selector.mode-switch {
 
 /* Action shortcuts share the label's type; keycaps never change text hierarchy. */
 html:root body.hybrid-world :is(button,a) kbd {
-  display: inline-block !important;
+  display: inline-block;
   font-family: inherit !important;
   font-size: 1em !important;
   font-weight: 600 !important;
@@ -188,4 +188,12 @@ html.touch-input:not(.keyboard-hints) body.hybrid-world :is(#ride-tools kbd,#int
 html.touch-input.keyboard-hints body.hybrid-world :is(#interact kbd,.room-map-key,.vb-shortcut) { display: inline; }
 @media (min-width: 761px) {
   html.touch-input.keyboard-hints body.hybrid-world #ride-tools kbd { display: inline-block; }
+}
+
+/* Audio unlock can change the label during any first tap. Keep the full
+   outdoor rail stationary from pointer-down through the native click. */
+body.hybrid-world #ride-tools [data-play-music] {
+  inline-size: 11.5em;
+  min-inline-size: 11.5em;
+  flex: none;
 }
