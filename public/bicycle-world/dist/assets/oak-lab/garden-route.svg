@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="720" viewBox="0 0 840 480">
+  <title>Lakshya’s bicycle garden</title>
+  <desc>A field guide to Meet Lakshya, Works, Hobbies, Oak’s lab and The Viewfinder.</desc>
+  <rect width="840" height="480" fill="#173e48"/>
+  <rect x="428" y="18" width="395" height="444" rx="22" fill="#265f5f"/>
+  <path fill="#68b7bd" d="M428 194h395v20H428z"/>
+  <g font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="19">
+    <text x="34" y="42" fill="#90d5c1">LAKSHYA’S PORTFOLIO</text>
+    <g fill="#ecf3ee">
+      <text x="65" y="260">Meet Lakshya</text><text x="65" y="299">Works</text>
+      <text x="65" y="338">Hobbies</text><text x="65" y="377">Oak’s lab</text>
+      <text x="65" y="416">The Viewfinder</text>
+    </g>
+  </g>
+  <g fill="#fff" font-family="Georgia, serif" font-size="53">
+    <text x="31" y="121">The bicycle</text><text x="31" y="182">garden</text>
+  </g>
+  <g stroke="#f7eac5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="4.8" d="M521 139 C522 116 544 104 560 108 C581 111 581 124 582 139 C582 177 608 182 650 176 L693 169 C713 165 722 157 738 179 C758 204 745 229 725 245 C718 251 702 253 703 272 C705 291 728 292 744 311 C774 337 768 358 750 374 C729 392 693 378 673 377 C655 377 642 379 622 361 C607 347 586 337 576 346 C560 360 552 371 531 370 C511 368 505 340 509 317 C514 282 528 266 555 271 C576 276 595 285 610 270 C618 262 613 245 600 236 C590 229 566 235 553 227 C541 218 544 201 544 188 C545 177 533 166 521 145 Z"/>
+    <path stroke-width="2.8" d="M521 139 Q495 135 498 114 M578 118 Q596 101 617 107 M653 176 Q661 149 671 136 M706 288 Q731 279 751 273 M553 364 Q531 340 556 315"/>
+  </g>
+  <g stroke="#fff" stroke-width="1.8">
+    <circle cx="556" cy="315" r="7.5" fill="#f5bc64"/><circle cx="498" cy="114" r="7.5" fill="#e99480"/>
+    <circle cx="617" cy="107" r="7.5" fill="#c0a4d8"/><circle cx="671" cy="136" r="7.5" fill="#7bd5b9"/>
+    <circle cx="751" cy="273" r="7.5" fill="#8fc2ec"/>
+  </g>
+  <g>
+    <circle cx="43.5" cy="254.5" r="7.5" fill="#f5bc64"/><circle cx="43.5" cy="293.5" r="7.5" fill="#e99480"/>
+    <circle cx="43.5" cy="332.5" r="7.5" fill="#c0a4d8"/><circle cx="43.5" cy="371.5" r="7.5" fill="#7bd5b9"/>
+    <circle cx="43.5" cy="410.5" r="7.5" fill="#8fc2ec"/>
+  </g>
+</svg>

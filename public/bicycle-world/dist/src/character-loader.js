@@ -1,5 +1,6 @@
+import {WOODY_MODEL_URL} from './model-files.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {withinDeadline} from './loading.js';
+import {loadAssetBytes,withinDeadline} from './loading.js';
 
 /** Release the imported asset, including image bitmaps retained by GLTFLoader. */
 export function disposeCharacterAsset(root){
@@ -18,23 +19,29 @@ export function disposeCharacterAsset(root){
   images.forEach(image=>image.close?.());
 }
 
-/** Woody is required for this version of the ride. Reading stays independent. */
-export async function loadWoodyCharacter({signal}={}){
-  if(signal?.aborted)throw new DOMException('Character loading cancelled','AbortError');
-  let expired=false,disposed=false;
-  const release=scene=>{if(!disposed){disposed=true;disposeCharacterAsset(scene);}};
-  const work=new GLTFLoader().loadAsync(new URL('../assets/characters/woody.glb?v=69291bb05a62',import.meta.url).href);
-  work.then(gltf=>{if(expired)release(gltf.scene);},()=>{});
-  let cancel;
-  const cancelled=new Promise((_,reject)=>{
-    cancel=()=>{expired=true;reject(new DOMException('Character loading cancelled','AbortError'));};
-    signal?.addEventListener('abort',cancel,{once:true});
-  });
-  try{
-    const gltf=await withinDeadline(Promise.race([work,cancelled]),30000);
-    if(signal?.aborted||expired){release(gltf.scene);throw new DOMException('Character loading cancelled','AbortError');}
-    return gltf.scene;
+/** All imported garden models keep their original meshes and textures. */
+export async function loadModelScene(url,{signal,onProgress,onBytes,stallMs,requestRetry}={}){
+  let bytes;
+  for(;;){
+    try{bytes=await loadAssetBytes(url,{signal,onProgress,stallMs});break;}
+    catch(error){
+      if(signal?.aborted||!requestRetry)throw error;
+      onProgress?.({waiting:true});
+      await requestRetry(signal);
+      onProgress?.({waiting:false,retrying:true});
+    }
   }
-  catch(error){expired=true;if(error.name==='AbortError')throw error;throw new Error('The Woody character could not load. Retry the world or browse the projects.',{cause:error});}
-  finally{signal?.removeEventListener('abort',cancel);}
+  signal?.throwIfAborted();
+  onBytes?.();onProgress?.({decoding:true});
+  let cancelled=false;
+  const parsing=new GLTFLoader().parseAsync(bytes,new URL('.',url).href).then(({scene})=>{
+    if(cancelled||signal?.aborted){disposeCharacterAsset(scene);throw new DOMException('Model decoding cancelled','AbortError');}
+    return scene;
+  });
+  try{return await withinDeadline(parsing,75000,{signal});}
+  catch(error){cancelled=true;throw error;}
+}
+
+export function loadWoodyCharacter(options){
+  return loadModelScene(WOODY_MODEL_URL,options);
 }

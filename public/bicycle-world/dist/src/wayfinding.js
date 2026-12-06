@@ -36,7 +36,7 @@ function paintBoard(ctx,board,following){
   }
   lettering(ctx,board.label,120,63,43,600,w-120-36);
   const next=board.nextLabel?`Next: ${board.nextLabel}`:board.id==='arrival'?'Welcome to the garden.':'Explore at your own pace.';
-  lettering(ctx,next,120,157,29,400,w-120-36);
+  lettering(ctx,next,120,155,35,500,w-120-36);
 }
 
 /** Static park signs: small local textures and one instanced post batch. */
@@ -47,13 +47,22 @@ export function createWayfinding(scene){
   const root=new THREE.Group();root.name='Garden direction boards';scene.add(root);
   const postGeometry=new THREE.CylinderGeometry(.11,.14,3.7,6);
   const postMaterial=new THREE.MeshStandardMaterial({color:'#6b7051',roughness:1});
+  const postOpacity=new THREE.InstancedBufferAttribute(new Float32Array(boards.length).fill(1),1);
+  postGeometry.setAttribute('postOpacity',postOpacity);
+  postMaterial.onBeforeCompile=shader=>{
+    shader.vertexShader='attribute float postOpacity; varying float postCoverage;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n postCoverage=postOpacity;');
+    shader.fragmentShader='varying float postCoverage;\n'+shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+      if(postCoverage < 1.0 && (postCoverage <= 0.0 || fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))) >= postCoverage)) discard;`);
+  };
   const posts=new THREE.InstancedMesh(postGeometry,postMaterial,boards.length);
   posts.castShadow=true;root.add(posts);
   const dummy=new THREE.Object3D();
   const colliders=[];
   const views=[];
+  const riderView=new THREE.Vector3(),signView=new THREE.Vector3();
   const shaftGeometry=new THREE.BoxGeometry(.18,.12,1),headGeometry=new THREE.ConeGeometry(.42,.8,3);
-  const arrowMaterial=new THREE.MeshStandardMaterial({color:'#fff4d7',roughness:1});
   let following=false,disposed=false;
   for(const [index,board] of boards.entries()){
     const group=new THREE.Group();group.position.set(board.x,0,board.z);
@@ -64,22 +73,23 @@ export function createWayfinding(scene){
     const canvas=document.createElement('canvas');canvas.width=TEXTURE_WIDTH;canvas.height=TEXTURE_HEIGHT;
     const ctx=canvas.getContext('2d');paintBoard(ctx,board,following);
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
-    const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false,alphaTest:.5});
+    const material=new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false,transparent:true,alphaTest:.01});
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(BOARD_WIDTH,BOARD_WIDTH*TEXTURE_HEIGHT/TEXTURE_WIDTH),material);
     mesh.name=`Junction pointer: ${board.label}`;mesh.position.set(0,2.7,0);group.add(mesh);
     // The closer view uses a real world-bearing pointer, not an arrow baked
     // for a different projection. The readable upright plaque faces the rider.
     const arrow=new THREE.Group();arrow.position.set(board.x,3.7,board.z);
     arrow.rotation.y=Math.atan2(board.pointerTarget.x-board.x,board.pointerTarget.z-board.z);
+    const arrowMaterial=new THREE.MeshStandardMaterial({color:'#fff4d7',roughness:1,transparent:true});
     const shaft=new THREE.Mesh(shaftGeometry,arrowMaterial);shaft.position.z=-.15;
     const head=new THREE.Mesh(headGeometry,arrowMaterial);head.rotation.x=Math.PI/2;head.position.z=.7;
     arrow.add(shaft,head);arrow.visible=false;root.add(arrow);
-    views.push({group,mesh,ctx,texture,board,arrow});
+    views.push({group,mesh,ctx,texture,board,arrow,arrowMaterial,index});
   }
   // Canvas lettering does not update itself when its initially missing font loads.
   // Reuse each texture and ignore a late font completion after world teardown.
   const fonts=document.fonts;
-  if(fonts?.load)Promise.all([fonts.load('600 43px "DM Sans"'),fonts.load('400 29px "DM Sans"')]).then(()=>{
+  if(fonts?.load)Promise.all([fonts.load('600 43px "DM Sans"'),fonts.load('500 35px "DM Sans"')]).then(()=>{
     if(disposed)return;
     for(const view of views){paintBoard(view.ctx,view.board,following);view.texture.needsUpdate=true;}
   }).catch(()=>{});
@@ -96,7 +106,35 @@ export function createWayfinding(scene){
         view.texture.needsUpdate=true;
       }
     }
-    for(const view of views)view.group.rotation.y=follow?Math.atan2(camera.position.x-view.group.position.x,camera.position.z-view.group.position.z):Math.atan2(12,17.5);
+    const rider=camera.userData.riderCenter;
+    if(follow&&rider)riderView.copy(rider).applyMatrix4(camera.matrixWorldInverse);
+    for(const {group,mesh,arrow,arrowMaterial,index} of views){
+      group.rotation.y=follow?Math.atan2(camera.position.x-group.position.x,camera.position.z-group.position.z):Math.atan2(12,17.5);
+      let opacity=1,scale=1;
+      if(follow&&rider){
+        signView.copy(group.position);signView.y+=mesh.position.y;
+        signView.applyMatrix4(camera.matrixWorldInverse);
+        const depth=-signView.z;
+        if(depth>camera.near&&depth<-riderView.z){
+          const halfWidth=depth*camera.aspect/camera.projectionMatrix.elements[5];
+          scale=THREE.MathUtils.clamp(.72*halfWidth/BOARD_WIDTH,.16,1);
+          // Compare the rider and sign on the sign's depth plane. Keep the
+          // board fully readable beside the road and clear it on crossing.
+          const ratio=signView.z/riderView.z;
+          const xGap=Math.abs(signView.x-riderView.x*ratio)-BOARD_WIDTH*scale/2;
+          const yGap=Math.abs(signView.y-riderView.y*ratio)-BOARD_WIDTH*scale*TEXTURE_HEIGHT/TEXTURE_WIDTH/2;
+          opacity=THREE.MathUtils.smoothstep(Math.max(xGap-1.05*ratio,yGap-1.8*ratio),-.4,.65);
+        }
+      }
+      mesh.scale.setScalar(scale);
+      mesh.material.opacity=opacity;
+      mesh.visible=opacity>.015;
+      arrow.visible=follow&&mesh.visible;
+      arrowMaterial.opacity=opacity;
+      if(Math.abs(postOpacity.getX(index)-opacity)>.002){
+        postOpacity.setX(index,opacity);postOpacity.needsUpdate=true;
+      }
+    }
   },dispose(){
     if(disposed)return;disposed=true;
     const geometries=new Set(),materials=new Set(),textures=new Set();

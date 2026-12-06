@@ -1,3 +1,4 @@
+import {isPlayBundle} from './bundle-play-entry.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -15,13 +16,13 @@ async function moduleFiles(directory, prefix) {
   for (const entry of entries) {
     if (entry.isSymbolicLink()) throw Error('Publishing modules must not be symbolic links.');
     if (entry.isDirectory()) result.push(...await moduleFiles(path.join(directory, entry.name), prefix + entry.name + '/'));
-    else if (entry.isFile() && entry.name.endsWith('.js')) result.push(prefix + entry.name);
+    else if (entry.isFile() && entry.name.endsWith('.js') && !isPlayBundle(entry.name)) result.push(prefix + entry.name);
   }
   return result.sort();
 }
 
 /** Version the Play entry graph without changing runtime source or media URLs. */
-export async function versionPlayAssets({html, publicRoot, htmlPath = playRoot + 'index.html'}) {
+export async function versionPlayAssets({html, publicRoot, htmlPath = playRoot + 'index.html', playEntry}) {
   if (!htmlPath.startsWith(playRoot) || !htmlPath.endsWith('.html')) return html;
   const base = new URL('/' + htmlPath, origin);
   const hashes = new Map();
@@ -56,12 +57,15 @@ export async function versionPlayAssets({html, publicRoot, htmlPath = playRoot +
   if (importMapMatch) {
   const map = JSON.parse(importMapMatch[1]);
   map.imports ??= {};
+  const gameEntry = htmlPath === playRoot + 'index.html' && playEntry;
+  const main = '/' + playRoot + 'src/main.js';
+  if (gameEntry) map.imports[main] = main;
   const originalEntries = Object.entries(map.imports);
   for (const [specifier, target] of originalEntries) {
     if (typeof target === 'string') map.imports[specifier] = await version(target);
   }
   for (const file of files) {
-    map.imports[file] = await version(file);
+    map.imports[file] = gameEntry && file === main ? gameEntry : await version(file);
     // A bare prefix mapping resolves once: add exact aliases so addon imports are versioned too.
     for (const [specifier, target] of originalEntries) {
       if (!specifier.endsWith('/') || typeof target !== 'string' || !target.endsWith('/')) continue;

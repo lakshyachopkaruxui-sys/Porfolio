@@ -1,9 +1,11 @@
+import {loadAssetBytes} from './loading.js';
+
 /** Use the legitimate Play ticket's resumed Web Audio context after model loading.
  * Direct visits retain the native media path and its readable gesture fallback. */
 export function sharedWelcomeContext(host=globalThis){
  try {const context=host.parent?.__portfolioNarrationContext;return context?.state==='running'?context:null;}catch{return null;}
 }
-export function createBufferedWelcomeAudio(context,{AudioClass=globalThis.Audio,fetchAudio=globalThis.fetch}={}){
+export function createBufferedWelcomeAudio(context,{AudioClass=globalThis.Audio,loadBytes=loadAssetBytes}={}){
  const audio=new AudioClass();let source=null,controller=null,revision=0,startedAt=0,offset=0,paused=true,ended=false,duration=0;
  const stop=()=>{
   revision++;controller?.abort();controller=null;context.removeEventListener?.('statechange',contextStateChanged);
@@ -26,8 +28,10 @@ export function createBufferedWelcomeAudio(context,{AudioClass=globalThis.Audio,
   stop();ended=false;const token=revision;
   if(context.state!=='running')throw new Error('The welcome audio context requires a user gesture.');
   controller=new AbortController();
-  const response=await fetchAudio(audio.src,{signal:controller.signal});if(!response.ok)throw new Error('Welcome recording unavailable.');
-  const buffer=await context.decodeAudioData(await response.arrayBuffer());
+  const bytes=await loadBytes(audio.src,{signal:controller.signal,retries:0,onProgress:()=>audio.onprogress?.()});
+  if(token!==revision)return;
+  audio.onprogress?.();
+  const buffer=await context.decodeAudioData(bytes);
   if(token!==revision)return;
   if(context.state!=='running')throw new Error('Welcome audio paused before playback.');
   const voice=context.createBufferSource();voice.buffer=buffer;voice.connect(context.destination);source=voice;
@@ -40,6 +44,6 @@ export function createBufferedWelcomeAudio(context,{AudioClass=globalThis.Audio,
 }
 export function createWelcomeAudioClass(host=globalThis){
  return class WelcomeAudio {
-  constructor(){const context=sharedWelcomeContext(host);return context?createBufferedWelcomeAudio(context,{AudioClass:host.Audio,fetchAudio:host.fetch.bind(host)}):new host.Audio();}
+  constructor(){const context=sharedWelcomeContext(host);return context?createBufferedWelcomeAudio(context,{AudioClass:host.Audio}):new host.Audio();}
  };
 }

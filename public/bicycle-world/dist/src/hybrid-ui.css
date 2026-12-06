@@ -229,6 +229,20 @@ body.hybrid-intro :is(#world-controls, #world-bottom) {
   }
 }
 
+/* iPad Split View can be narrower than an iPhone while the physical tablet
+   still supports the garden. Reserve space for both two-button clusters. */
+@media (pointer: coarse) and (max-width: 540px) {
+  html.touch-input body.hybrid-world.hybrid-touch-riding {
+    --touch-control-size: clamp(54px, 15vw, 76px);
+    --touch-control-gap: clamp(10px, 3.4vw, 18px);
+    --touch-edge-gap: 16px;
+    --touch-bottom-gap: max(32px, calc(env(safe-area-inset-bottom) + 16px));
+  }
+  html.touch-input body.hybrid-world.hybrid-touch-riding #touch-controls:not([hidden]) {
+    inset-inline: max(var(--touch-edge-gap), env(safe-area-inset-left)) max(var(--touch-edge-gap), env(safe-area-inset-right)) !important;
+  }
+}
+
 /* Holding a riding control must not open Safari's text-selection callout.
    Reading panels retain normal text selection. */
 body.hybrid-world :is(#touch-controls, #ride-tools) button,

@@ -13,7 +13,7 @@ export function createFullGardenHop({scene,world,garden,rider,state,notify,onFin
  // Remove the selected tree from camera/companion obstacle metadata as well.
  const index=garden.nature.placements.indexOf(planting.tree);if(index>=0)garden.nature.placements.splice(index,1);
  const oldUpdate=garden.nature.update;
- garden.nature.update=options=>{oldUpdate({...options,camera:undefined});if(options.camera)planting.culling.update(options.camera,options.sun);};
+ garden.nature.update=options=>oldUpdate({...options,activeCulling:planting.culling});
  const secondModel=model.root.clone(true);secondModel.name='Return bridge River Hop';const secondSign=secondModel.getObjectByName('River Hop instruction sign');secondSign?.removeFromParent();transformRoot(secondModel,HOP_SITES[1]);scene.add(secondModel);
  const originalRunways=scene.children.find(o=>o.name==='Optional ramp approach branches');
  const secondRunways=originalRunways.clone(true);secondRunways.name='Return bridge ramp approaches';transformRoot(secondRunways,HOP_SITES[1]);scene.add(secondRunways);

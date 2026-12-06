@@ -1,18 +1,21 @@
-const key = 'visitor-ride-review-progress';
-const destinations = new Set(['about', 'projects', 'music', 'cloud']);
+const progressKey = 'visitor-ride-review-progress';
+const offerKey = 'visitor-board-offer-state';
+const caseKey = 'visitor-read-normal-case';
 
-// Keep progress when the visitor briefly switches to Portfolio and comes back.
 export function createRideReviewProgress(storage) {
-  let stage = '';
-  try { stage = storage()?.getItem(key) ?? ''; } catch {}
+  function read(key) { try { return storage()?.getItem(key); } catch { return null; } }
+  function write(key, value) { try { storage()?.setItem(key, value); } catch {} }
+  let hobbies = ['hobbies', 'ready'].includes(read(progressKey));
+  let offer = read(offerKey);
+  let completedStop = false;
   return {
-    get canInvite() { return stage === 'ready'; },
+    get canInvite() { return hobbies && !offer; },
+    get canSuggest() { return completedStop && !offer && read(caseKey) === '1'; },
+    get offered() { return Boolean(offer); },
     visit(stop) {
-      const next = stop === 'work' && stage !== 'ready' ? 'hobbies'
-        : stage === 'hobbies' && destinations.has(stop) ? 'ready' : stage;
-      if (next === stage) return;
-      stage = next;
-      try { storage()?.setItem(key, stage); } catch {}
+      if (stop === 'work' && !hobbies) { hobbies = true; write(progressKey, 'hobbies'); }
     },
+    returnedFromStop() { completedStop = true; },
+    record(value) { offer = value; write(offerKey, value); },
   };
 }

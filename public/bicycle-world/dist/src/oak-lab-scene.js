@@ -106,7 +106,7 @@ export function createOakLabScene({onChange=()=>{},onAssetState=()=>{}}={}){
     };
     image.src=url('assets/oak-lab/'+file);
   }
-  framedPrint('Lakshya’s bicycle garden','garden-route-field.webp',-4.30,3.18,3.43,1.96);
+  framedPrint('Lakshya’s bicycle garden','garden-route.svg',-4.30,3.18,3.43,1.96);
   framedPrint('Pikachu, CP 506','pg027-field.webp',-7.62,3.23,.79,1.02);
   framedPrint('Bulbasaur, CP 860','pg003-field.webp',-6.60,3.23,.79,1.02);
   // Recess the plinth beneath the lacquered cabinet and give the worktop

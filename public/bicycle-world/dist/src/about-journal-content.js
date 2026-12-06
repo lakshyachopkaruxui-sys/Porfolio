@@ -15,7 +15,7 @@ export const ABOUT_JOURNAL=freeze({
   intro:'My journey, my approach and the tools behind my work.',
   chapters:[
     {
-      id:'meet',label:'Meet me',title:'Hi, I’m Lakshya.',
+      id:'meet',label:'Meet me',title:'How I found design',
       lead:'Hi, I’m Lakshya. I came to design through electronics. I like watching someone try something I’ve made, especially the little pause before they decide what to do next.',
       pages:[
         {blocks:[

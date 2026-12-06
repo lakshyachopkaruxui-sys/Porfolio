@@ -66,13 +66,3 @@ body:is([data-garden-entry="preparing"],[data-garden-entry="resume"]) #welcome-p
 }
 
 #welcome .welcome-copy:has(#loading-state[aria-busy="true"]) #read-direct { display: none; }
-
-/* The sky stays continuous while the loader gives way to the garden. */
-#play-loading-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  background: #dce9e5;
-  pointer-events: none;
-}
-@media (forced-colors: active) { #play-loading-veil { background: Canvas; } }

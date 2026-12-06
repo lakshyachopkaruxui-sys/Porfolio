@@ -1,4 +1,4 @@
-import {visitorReviews} from './visitor-reviews.js';
+import {visitorReviews,readBoardNotes} from './visitor-reviews.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {disposeCharacterAsset} from './character-loader.js';
@@ -28,7 +28,7 @@ export function createVisitorBoard(scene,{onOpen=()=>{},onPass=()=>{}}={}){
  const faceMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});
  const face=new THREE.Mesh(new THREE.PlaneGeometry(918.4,334.6),faceMaterial);face.rotation.y=-Math.PI/2;face.position.set(-56.4,480,-90);face.name='Read visitor notes';
  let source=null,dead=false,near=false,passed=false,approached=false,reviews=[],loadState='loading';
- const open=document.createElement('button');open.type='button';open.className='vb-near';open.textContent='Open the visitor board · Enter';open.hidden=true;document.body.append(open);open.addEventListener('click',()=>onOpen());
+ const open=document.createElement('button');open.type='button';open.className='vb-near';open.innerHTML='Open visitor board <span class="vb-shortcut">· Enter</span>';open.hidden=true;document.body.append(open);open.addEventListener('click',onOpen);
  function fitLine(text,x,y,width,font){ctx.font=font;if(ctx.measureText(text).width>width){while(text.length&&ctx.measureText(text+'…').width>width)text=text.slice(0,-1);text+='…';}ctx.fillText(text,x,y);}
  function quote(text,x,y,width){
   ctx.font='500 62px "DM Sans"';
@@ -56,7 +56,7 @@ export function createVisitorBoard(scene,{onOpen=()=>{},onPass=()=>{}}={}){
   else{ctx.font='600 80px "DM Sans"';ctx.fillText('Be the first',0,237);ctx.fillText('to leave a note.',0,335);ctx.font='400 47px "DM Sans"';ctx.fillText('What should the next',0,464);ctx.fillText('visitor know?',0,529);}
   ctx.restore();texture.needsUpdate=true;
  }
- async function refresh(){try{const r=await fetch('/api/reviews',{cache:'no-store'});if(!r.ok)throw Error();const data=await r.json();if(!dead){reviews=visitorReviews(data.reviews);loadState='ready';draw();}}catch{if(!dead){loadState='error';draw();}}}
+ async function refresh(){try{const data=await readBoardNotes();if(!dead){reviews=visitorReviews(data.reviews);loadState='ready';draw();}}catch{if(!dead){loadState='error';draw();}}}
  draw();
  const ready=new GLTFLoader().loadAsync(new URL('../assets/visitor-board/billboard.glb',import.meta.url).href).then(gltf=>{if(dead){disposeCharacterAsset(gltf.scene);return;}source=gltf.scene;source.position.set(55,15,90);const display=source.getObjectByName('b');display.material=new THREE.MeshStandardMaterial({color:'#463b40',roughness:1});display.geometry=display.geometry.clone();display.geometry.translate(0,-405,90).scale(1,1.4,1.6).translate(0,305,-90);source.add(face);const canonical=new THREE.Group();canonical.rotation.y=Math.PI/2;canonical.add(source);source.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});root.add(canonical);void document.fonts.ready.then(()=>{if(!dead)draw();});void refresh();}).catch(e=>console.warn('Visitor board model unavailable; feedback remains in Guide.',e));
  return {ready,root,refresh,setReviews(items){reviews=visitorReviews(items);loadState='ready';draw();},get near(){return near;},get available(){return Boolean(source&&!dead&&root.children.length);},pick(raycaster){return source?raycaster.intersectObject(root,true).length>0:false;},update(state,active,night){if(dead)return;const next=visitorBoardPresence(state,{approached,passed},active);near=next.near;approached=next.approached;passed=next.passed;open.hidden=!near;if(next.invite)onPass();},dispose(){dead=true;open.remove();source&&disposeCharacterAsset(source);face.geometry.dispose();faceMaterial.dispose();texture.dispose();root.removeFromParent();}};

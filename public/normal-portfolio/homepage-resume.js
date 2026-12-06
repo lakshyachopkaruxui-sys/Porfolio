@@ -84,7 +84,7 @@ export function mountResumeProfile(resume) {
     const masters = resume.education?.find(entry => /^M\.Des\b/i.test(entry.qualification));
     const study = masters ? ` I’m now studying User Experience at ${masters.institution.split(',')[0]}.` : '';
     element('p', 'personal-bio-intro', `My route to UX began in Electronics & Telecommunication.${study}`, bio);
-    element('p', undefined, 'I’m often the one starting a conversation. Away from design, I sing, dance Garba and photograph clouds. I performed at Junoon during my M.Des, and I still make time for Pokemon GO.', bio);
+    element('p', undefined, 'I’m often the one starting a conversation. Away from design, I sing, dance Garba and photograph clouds. I performed at Junoon during my M.Des, and I still make time for Pokémon GO.', bio);
     const recognition = element('p', 'resume-recognition', undefined, bio);
     profileLink('Giggles', '#project-giggles', recognition);
     recognition.append(document.createTextNode(' received Best Project at Meraki, our college’s pre-grad show.'));

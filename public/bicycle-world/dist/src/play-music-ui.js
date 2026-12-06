@@ -32,7 +32,8 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     if (!current) return;
     const retry = current.status === 'error' || current.status === 'blocked';
     const text = retry ? 'Retry music' : current.enabled
-      ? current.status === 'paused' ? 'Music paused' : 'Music on'
+      ? ['starting','buffering'].includes(current.status) ? 'Music loading…'
+        : ['paused','between-tracks'].includes(current.status) ? 'Music paused' : 'Music on'
       : 'Music off';
     for (const button of document.querySelectorAll('[data-play-music]')) {
       if (button.textContent !== text) button.textContent = text;
@@ -67,7 +68,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     input.min = '0'; input.max = '100'; input.step = '5'; input.dataset.playMusicLevel = '';
     input.setAttribute('aria-describedby', 'music-level-note');
     const note = document.createElement('p'); note.className = 'ride-sound-note'; note.id = 'music-level-note';
-    note.textContent = 'Adjust music without changing Pokemon or bicycle sounds.';
+    note.textContent = 'Adjust music without changing Pokémon or bicycle sounds.';
     levelControl.append(label, output, input, note);
     (select.closest('label') || select).after(levelControl);
   }
@@ -76,7 +77,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     if (disposed) return;
     ensureLevelControl();
     const dialogs = [...document.querySelectorAll('dialog[open]')];
-    const dialog = dialogs.at(-1);
+    const dialog = dialogs.find(node => node.id === 'visitor-board' || node.classList.contains('vb-invite')) || dialogs.at(-1);
     const activeLayer = dialog?.querySelector('#about-journal-photo:not([hidden]),.about-places:not([hidden]),.cloud-photo-gallery:not([hidden]),#listening-photo-viewer:not([hidden]),#pokemon-viewer:not([hidden]),#pokemon-index:not([hidden]),#garba-viewer:not([hidden]),.personal-media:not([hidden]),.personal-reading:not([hidden]),.personal-places:not([hidden]),.works-reading:not([hidden]),.works-index:not([hidden]),.works-inspect:not([hidden]),.works-places:not([hidden]),.oak-places:not([hidden])');
     const childRoom = (dialog || document).querySelector('#pokemon-experience,#listening-experience,#garba-experience');
     const exhibitionLayer = childRoom?.id === 'pokemon-experience'

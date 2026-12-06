@@ -1,3 +1,5 @@
+import {bundlePlayEntry} from './bundle-play-entry.mjs';
+import {buildModelTransfers} from './build-model-transfers.mjs';
 import {buildReaderData} from './build-reader-data.mjs';
 import {prerenderPortfolio} from './prerender-portfolio.mjs';
 import {bundlePortfolioCSS, bundlePlayCSS} from './bundle-portfolio-css.mjs';
@@ -60,6 +62,8 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   if (!siteRoot) throw Error('A publishing repository is required.');
   const config = resolveConfiguration(JSON.parse(await fs.readFile(path.join(siteRoot,'config.json'),'utf8')),env);
   const publicRoot = path.join(siteRoot,'public');
+  await buildModelTransfers(publicRoot);
+  const playEntry = await bundlePlayEntry(publicRoot);
   await buildReaderData(publicRoot);
   const files = await listFiles(publicRoot);
   const sitemap = [];
@@ -75,7 +79,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     if (file === 'bicycle-world/dist/index.html') {
       ({html} = await bundlePlayCSS({siteRoot, html}));
     }
-    html = await versionPlayAssets({html, publicRoot, htmlPath:file});
+    html = await versionPlayAssets({html, publicRoot, htmlPath:file, playEntry});
     // Some existing generated attribution pages use a valid implicit HTML head.
     if (!/<\/head>/i.test(html) && !/<title\b/i.test(html)) throw Error(`Missing metadata insertion point in ${file}`);
     const noindex = isNoindex(html);
@@ -143,7 +147,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   if (headers.split('\n').some(line=>line.length>2000)) throw Error('Cloudflare header line exceeds its 2,000 character limit.');
   await fs.writeFile(path.join(publicRoot,'_headers'),headers);
   await fs.writeFile(path.join(publicRoot,'_redirects'),'/normal-portfolio /normal-portfolio/ 308\n/bicycle-world/dist /bicycle-world/dist/ 308\n');
-  await fs.writeFile(path.join(publicRoot,'_routes.json'),JSON.stringify({version:1,include:['/api/*'],exclude:[]},null,2)+'\n');
+  await fs.writeFile(path.join(publicRoot,'_routes.json'),JSON.stringify({version:1,include:['/api/*','/garden-models/*'],exclude:[]},null,2)+'\n');
   // Crawlers must be allowed to read the preview's noindex response/meta directive.
   await fs.writeFile(path.join(publicRoot,'robots.txt'),config.preview ? 'User-agent: *\nAllow: /\nDisallow: /api/\n' : `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${config.publicOrigin}/sitemap.xml\n`);
   await fs.writeFile(path.join(publicRoot,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map(url=>`  <url><loc>${escapeHTML(url)}</loc></url>`).join('\n')}\n</urlset>\n`);

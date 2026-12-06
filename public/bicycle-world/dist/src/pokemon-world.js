@@ -1,8 +1,6 @@
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
-import {disposeCharacterAsset} from './character-loader.js';
-import {withinDeadline} from './loading.js';
+import {loadModelScene,disposeCharacterAsset} from './character-loader.js';
 import {choosePokemonHabitats,pokemonMotion} from './pokemon-habitats.js';
 import {createPokemonPose,getPokemonAnchor} from './pokemon-pose.js';
 import {createPikachuGait} from './pikachu-gait.js';
@@ -26,28 +24,14 @@ function reportLoadTiming(observer,phase,startedAt,id,key=null){
 }
 
 export async function loadPokemonAsset(id,signal,{onLoadTiming}={}){
-  let expired=false,asset,released=false;
-  const requestController=new AbortController(),cancel=()=>requestController.abort();
-  if(signal?.aborted)cancel();else signal?.addEventListener('abort',cancel,{once:true});
-  const release=()=>{if(asset&&!released){released=true;disposeCharacterAsset(asset);}};
   const url=new URL(`../assets/pokemon/${id}.glb`,import.meta.url);
   const fetchStart=onLoadTiming?loadClock():0;
-  const work=fetch(url,{signal:requestController.signal}).then(response=>{
-    if(!response.ok)throw new Error(`${id} could not load.`);return response.arrayBuffer();
-  }).then(bytes=>{
-    reportLoadTiming(onLoadTiming,'fetch-body',fetchStart,id);
-    const parseStart=onLoadTiming?loadClock():0;
-    return new GLTFLoader().parseAsync(bytes,new URL('./',url).href).then(gltf=>{
-      reportLoadTiming(onLoadTiming,'gltf-parse-images',parseStart,id);return gltf;
-    });
-  }).then(gltf=>{
-    asset=gltf.scene;if(expired||signal?.aborted)release();return asset;
-  });
-  try{
-    const scene=await withinDeadline(work,15000);
-    if(signal?.aborted)throw new DOMException('Companion loading cancelled','AbortError');return scene;
-  }catch(error){expired=true;requestController.abort();release();throw error;}
-  finally{signal?.removeEventListener('abort',cancel);}
+  let parseStart;
+  const scene=await loadModelScene(url,{signal,onBytes(){
+    reportLoadTiming(onLoadTiming,'fetch-body',fetchStart,id);parseStart=onLoadTiming?loadClock():0;
+  }});
+  reportLoadTiming(onLoadTiming,'gltf-parse-images',parseStart,id);
+  return scene;
 }
 
 /** Optional inhabitants: small, bounded habitats; never a condition of reading. */

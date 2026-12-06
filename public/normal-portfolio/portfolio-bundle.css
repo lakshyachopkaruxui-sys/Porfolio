@@ -4542,3 +4542,69 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
 .project-email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 #contact .project-email-actions a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
 #contact .project-email-actions .email-app-link { background: transparent; color: var(--ink); text-decoration: underline; padding-inline: 0; }
+
+/* Peer calls to action use one touch target and rhythm in both Normal palettes. */
+.editorial-portfolio {
+  --normal-action-height: 48px;
+  --normal-action-gap: 12px;
+  --normal-action-inline: clamp(16px, 2vw, 22px);
+}
+#top .hero-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  width: min(100%, 20rem);
+  gap: var(--normal-action-gap);
+}
+:is(#top .hero-actions a, #resources .resources-actions a, #explore-play .portfolio-primary-action,
+    #contact .contact-ai button, #contact .project-email-actions [data-project-email],
+    #case-reader .case-design-jump, #case-reader .reader-end-actions button, .project-cover-recovery button) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--normal-action-height);
+  max-width: 100%;
+  padding: 10px var(--normal-action-inline);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+:is(#top .hero-actions a, #resources .resources-actions a, #explore-play .portfolio-primary-action,
+    #contact .contact-ai button, #contact .project-email-actions a, #case-reader .story-hero-actions a,
+    #case-reader .reader-end-actions button, .project-cover-recovery button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#work .project-card { position: relative; }
+#work .project-cover-recovery {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--normal-action-gap);
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+#work .project-cover-recovery button {
+  color: var(--accent);
+  background: var(--action-tint);
+  border: 1px solid var(--action-line);
+  cursor: pointer;
+  pointer-events: auto;
+}
+#work .project-cover-recovery button[aria-disabled="true"] { cursor: progress; }
+@media (max-width: 699px) {
+  #work .project-cover-recovery { border-radius: 18px; }
+}

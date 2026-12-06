@@ -8,5 +8,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node ../audit-preview-server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

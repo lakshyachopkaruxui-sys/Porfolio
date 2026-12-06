@@ -357,3 +357,19 @@ body[data-garden-entry="welcome"][data-welcome-layout="panorama"][data-welcome-c
     background:Canvas;border-color:CanvasText;box-shadow:none;
   }
 }
+
+/* A narrow iPad window still opens the garden. Reserve the top of the scene
+   for Woody and give the welcome actions the full usable reading width. */
+@media (max-width: 700px) {
+  body[data-garden-entry="welcome"][data-welcome-layout="panorama"][data-welcome-card] #welcome.woody-welcome .welcome-copy {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    width: auto;
+    max-width: none;
+    max-height: min(65dvh, calc(100dvh - 80px));
+    box-sizing: border-box;
+    padding: 20px;
+    overflow: auto;
+    scroll-padding-block: 12px;
+  }
+}

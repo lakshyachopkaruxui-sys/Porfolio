@@ -783,6 +783,20 @@ body.hybrid-intro :is(#world-controls, #world-bottom) {
   }
 }
 
+/* iPad Split View can be narrower than an iPhone while the physical tablet
+   still supports the garden. Reserve space for both two-button clusters. */
+@media (pointer: coarse) and (max-width: 540px) {
+  html.touch-input body.hybrid-world.hybrid-touch-riding {
+    --touch-control-size: clamp(54px, 15vw, 76px);
+    --touch-control-gap: clamp(10px, 3.4vw, 18px);
+    --touch-edge-gap: 16px;
+    --touch-bottom-gap: max(32px, calc(env(safe-area-inset-bottom) + 16px));
+  }
+  html.touch-input body.hybrid-world.hybrid-touch-riding #touch-controls:not([hidden]) {
+    inset-inline: max(var(--touch-edge-gap), env(safe-area-inset-left)) max(var(--touch-edge-gap), env(safe-area-inset-right)) !important;
+  }
+}
+
 /* Holding a riding control must not open Safari's text-selection callout.
    Reading panels retain normal text selection. */
 body.hybrid-world :is(#touch-controls, #ride-tools) button,
@@ -1426,6 +1440,22 @@ body[data-garden-entry="welcome"][data-welcome-layout="panorama"][data-welcome-c
   }
 }
 
+/* A narrow iPad window still opens the garden. Reserve the top of the scene
+   for Woody and give the welcome actions the full usable reading width. */
+@media (max-width: 700px) {
+  body[data-garden-entry="welcome"][data-welcome-layout="panorama"][data-welcome-card] #welcome.woody-welcome .welcome-copy {
+    position: fixed;
+    inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    width: auto;
+    max-width: none;
+    max-height: min(65dvh, calc(100dvh - 80px));
+    box-sizing: border-box;
+    padding: 20px;
+    overflow: auto;
+    scroll-padding-block: 12px;
+  }
+}
+
 /* Source: bicycle-world/dist/src/clouds.css */
 /* The existing WebGL canvas draws lit clouds above the welcome HTML only
    during entry. No second canvas/context, blur, texture or permanent effect. */
@@ -1495,16 +1525,6 @@ body:is([data-garden-entry="preparing"],[data-garden-entry="resume"]) #welcome-p
 }
 
 #welcome .welcome-copy:has(#loading-state[aria-busy="true"]) #read-direct { display: none; }
-
-/* The sky stays continuous while the loader gives way to the garden. */
-#play-loading-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  background: #dce9e5;
-  pointer-events: none;
-}
-@media (forced-colors: active) { #play-loading-veil { background: Canvas; } }
 
 /* Source: bicycle-world/dist/src/mobile-entry.css */
 /* The phone catalogue shares the Works Room's artwork, palette and type roles.
@@ -3957,7 +3977,9 @@ body.hybrid-world #world-map[data-presentation="side"] .map-heading p:last-child
 body.hybrid-world #world-map[data-presentation="side"] .map-fold-label {display:none;}
 body.hybrid-world #world-map[data-presentation="side"] .map-layout {grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px;}
 body.hybrid-world #world-map[data-presentation="side"] .plan-view {position:relative;top:auto;margin:0;padding:8px;}
-body.hybrid-world #world-map[data-presentation="side"] .plan-view svg {width:100%;height:220px;max-height:none;}
+body.hybrid-world #world-map[data-presentation="side"] .plan-view svg {width:100%;height:clamp(242px,35vh,290px);max-height:none;}
+#world-map[data-presentation="side"] .map-pin-disc {r:6.2px;}
+#world-map[data-presentation="side"] .map-pin-number {font-size:7.4px;}
 body.hybrid-world #world-map[data-presentation="side"] .plan-view figcaption {padding-top:8px;font-size:12px;gap:5px 10px;}
 body.hybrid-world #world-map[data-presentation="side"] .map-destinations {gap:12px;}
 body.hybrid-world #world-map[data-presentation="side"] .map-stop {padding:14px;}
@@ -4105,10 +4127,10 @@ body.hybrid-world #help .play-music-level p{grid-column:1/-1;margin:0;font-size:
 /* Adjacent light and dark bands remain visible against changing 3D scenery. */
 body.hybrid-world :is(#scene,.about-canvas,.works-canvas,.personal-canvas):focus-visible{outline:3px solid #fff9ec;outline-offset:-6px;box-shadow:inset 0 0 0 3px #1e3d31}
 @media (pointer: coarse) {
-  body.hybrid-world.hybrid-touch-riding #touch-controls button{height:var(--touch-control-size);min-height:var(--touch-control-size);min-width:var(--touch-control-size);pointer-events:auto;background:#31594b;color:#fff9ec;border:1px solid #7f9b89;box-shadow:0 3px 0 #1e3d31;font:600 18px/1.25 var(--font-body);cursor:pointer}
+  body.hybrid-world.hybrid-touch-riding #touch-controls button{height:var(--touch-control-size);min-height:var(--touch-control-size);min-width:var(--touch-control-size);padding-inline:8px;pointer-events:auto;background:#31594b;color:#fff9ec;border:1px solid #7f9b89;box-shadow:0 3px 0 #1e3d31;font:600 18px/1.25 var(--font-body);cursor:pointer}
   body.hybrid-world.hybrid-touch-riding #touch-controls > div{gap:var(--touch-control-gap);align-self:flex-end}
-  body.hybrid-world.hybrid-touch-riding #touch-controls > .pedals{height:var(--touch-controls-height);grid-template-rows:repeat(2,var(--touch-control-size));grid-template-columns:repeat(2,minmax(var(--touch-control-size),1fr))}
-  body.hybrid-world.hybrid-touch-riding #touch-controls > #touch-help{height:var(--touch-control-size);min-width:var(--touch-control-size);width:auto;padding:0 18px;align-self:flex-end}
+  body.hybrid-world.hybrid-touch-riding #touch-controls > .pedals{height:var(--touch-controls-height);grid-template-rows:repeat(2,var(--touch-control-size));grid-template-columns:repeat(2,var(--touch-control-size))}
+  body.hybrid-world.hybrid-touch-riding #touch-controls > .pedals [data-key="w"]{grid-column:auto}
   body.hybrid-world.hybrid-touch-riding #touch-controls button.pressed{background:#f0ce8f;color:#243f37;border-color:#c5a15f;box-shadow:0 1px 0 #806a45}
   body.hybrid-world.hybrid-touch-riding #touch-controls button:focus-visible{outline:3px solid #fff9ec;outline-offset:4px}
   body.hybrid-world.hybrid-touch-riding > .play-music-dock{top:calc(max(24px,env(safe-area-inset-top)) + 76px);right:max(24px,env(safe-area-inset-right));bottom:auto;max-width:calc(100vw - 48px)}
@@ -4116,6 +4138,10 @@ body.hybrid-world :is(#scene,.about-canvas,.works-canvas,.personal-canvas):focus
 
 @media (pointer: coarse) {
   body.hybrid-world.hybrid-touch-riding #touch-controls > .steering button { font-size: 24px; }
+}
+
+@media (pointer: coarse) and (max-width: 540px) {
+  body.hybrid-world.hybrid-touch-riding #touch-controls > .pedals button { padding-inline: 4px; font-size: 16px; }
 }
 
 /* Source: bicycle-world/dist/src/mode-selector.css */
@@ -5204,7 +5230,7 @@ html.touch-input body.hybrid-world.river-hop-near #world-bottom {
     box-shadow: var(--action-depth, var(--play-warm-depth)) !important;
     border: 0 !important;
     border-radius: 9px !important;
-    min-height: 44px !important;
+    min-height: var(--play-button-min-height,44px) !important;
     box-sizing: border-box;
     filter: none !important;
   }
@@ -5274,7 +5300,6 @@ html.touch-input body.hybrid-world.river-hop-near #world-bottom {
     ):hover:not(:disabled), #mobile-play-notice .mobile-work-link:hover .mobile-work-action {
       background: var(--action-hover, linear-gradient(175deg, #f8f1dc, #e5d9b9)) !important;
     }
-    [data-mode-switch] a:hover {color: #396747 !important;}
   }
   /* Every header row uses one box model, including the exhibition's nested
      tools, the music dock and the switch. Labels determine control width. */
@@ -5282,6 +5307,9 @@ html.touch-input body.hybrid-world.river-hop-near #world-bottom {
     --play-bar-gap: 6px;
     --play-bar-inset: 6px;
     --play-bar-control-height: 44px;
+    --play-action-height: 48px;
+    --play-action-gap: 12px;
+    --play-action-padding: clamp(14px, 2vw, 24px);
     --play-bar-radius: 15px;
   }
   body.hybrid-world :is(#ride-tools, .reader-top, .room-action-bar, .cloud-gallery-header-actions, nav:has(> [data-room-map])) {
@@ -5302,7 +5330,7 @@ html.touch-input body.hybrid-world.river-hop-near #world-bottom {
     --mode-height: var(--play-bar-control-height) !important;
     box-sizing: border-box !important;
     min-height: var(--play-bar-control-height) !important;
-    height: var(--play-bar-control-height) !important;
+    height: auto !important;
     margin: 0 !important;
     align-self: center !important;
     translate: none !important;
@@ -5346,47 +5374,36 @@ html.touch-input body.hybrid-world.river-hop-near #world-bottom {
   body.hybrid-world #world-bottom :is(#ride-status, #notice) {
     border: 0 !important;
   }
+  /* Room actions use the same thumb targets and rhythm as the welcome card.
+     Toolbars retain their compact geometry. Artwork and the mode switch have
+     their own interaction treatment. */
+  body.hybrid-world :is(.works-actions, .personal-actions, .personal-sound-actions,
+    .personal-sky-actions, .oak-build-actions, .place-footer-actions, .gallery-actions) {
+    gap: var(--play-action-gap) !important;
+    flex-wrap: wrap;
+  }
+  body.hybrid-world :is(.works-actions, .personal-actions, .personal-sound-actions,
+    .personal-sky-actions, .oak-build-actions, .place-footer-actions, .gallery-actions)
+    > :is(button, a.primary, a.text-button) {
+    box-sizing: border-box;
+    min-height: var(--play-action-height) !important;
+    padding: .5em var(--play-action-padding) !important;
+    font: 600 .9375rem/1.35 var(--font-body, sans-serif) !important;
+    white-space: normal;
+  }
+  body.hybrid-world :is(.gallery-actions, .works-actions)
+    > :is([aria-label^="Previous"], [aria-label^="Next"], [data-works-prev], [data-works-next]) {
+    min-inline-size: 6.5em;
+  }
+  @media (max-width: 760px) {
+    body.hybrid-world .gallery-actions { --play-action-padding: 12px; }
+  }
   @media (forced-colors: active) {
     :where(body.hybrid-world, #mobile-play-notice, body.portfolio-static) :is(button, a.primary, a.text-button, .mobile-work-action, .mobile-play-footer a) {
       outline: 1px solid ButtonText;
     }
   }
 }
-
-/* Ride readouts sit under the navigation rail. Input passes through to the road. */
-body.hybrid-world #world-controls #ride-readouts {
-  position:absolute; top:calc(100% + 10px); inset-inline:0; display:grid;
-  justify-items:center; gap:6px; pointer-events:none;
-}
-#ride-start-tip {
-  box-sizing:border-box; width:min(100%, 42rem); padding:18px 26px;
-  background:#233e32; color:#fffdf3; border-radius:12px; text-align:start;
-  box-shadow:0 2px 8px #15281d2e; font:500 15px/1.45 var(--font-body,sans-serif);
-}
-#ride-start-tip strong {display:block; margin:0 0 14px; font-size:18px;}
-#ride-start-tip .ride-shortcuts {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 24px;
-  list-style:none; padding:0; margin:0;
-}
-#ride-start-tip .ride-shortcuts li {display:flex; align-items:center; gap:9px; margin:0; padding:0;}
-#ride-start-tip .ride-long-keys {margin-top:16px;}
-#ride-start-tip .ride-key-pair {display:inline-flex; gap:3px;}
-#ride-start-tip kbd {
-  display:inline-grid; place-items:center; box-sizing:border-box; min-width:26px; min-height:25px;
-  padding:2px 6px; background:#f6f3ea; color:#213c30; border:0; border-radius:4px;
-  font:700 14px/1.3 var(--font-body,sans-serif);
-}
-#ride-start-tip .ride-pointer-tip {margin:14px 0 0; color:inherit; font:inherit;}
-@media(max-width:620px) {
-  #ride-start-tip {padding:14px 18px;}
-  #ride-start-tip .ride-shortcuts {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px;}
-}
-.ride-touch-tip {display:none;}
-#ride-readouts [hidden] {display:none;}
-
-@media(hover:none) and (pointer:coarse){.ride-keyboard-tip{display:none;}.ride-touch-tip{display:block;}#ride-start-tip{max-width:32rem;}}
-@media(prefers-reduced-motion:no-preference){html:not(.reduce-motion) #ride-start-tip:not([hidden]){animation:ride-guide-arrival .18s ease-out;}}
-@keyframes ride-guide-arrival {from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
 
 /* Play-only softly modelled controls. Normal portfolio does not load this file. */
 body.hybrid-world {
@@ -5447,7 +5464,7 @@ html:root body.hybrid-world :is(
   #about-experience, #works-experience, #personal-experience, #oak-lab,
   #personal-experience #listening-experience, .woody-tour, #quick-tips, .play-music-dock
 ) button:is([aria-pressed='true'],[aria-selected='true'],[aria-current='page'],[aria-current='step'],.primary,.works-primary,.gr-primary,.pgr-primary,.cloud-gallery-primary,[data-map-ride],[data-oak-next],[data-oak-collection],[data-oak-build-next],.about-open-notebook,[data-journal-next]):where(:not(:has(img)):not(.cloud-photo-card):not(.journal-photo-button):not(.hobby-photo-open)),
-html:root body.hybrid-world #touch-controls button.pressed {
+html:root body.hybrid-world #touch-controls button:is(.pressed,[aria-pressed="true"]) {
   background: linear-gradient(175deg, var(--control-primary-start), var(--control-primary-end)) !important;
   color: var(--control-primary-ink) !important;
   border-color: transparent !important;
@@ -5526,6 +5543,59 @@ body.hybrid-world :is(#ride-tools,#help,#world-map,#woody-guide,#world-bottom) k
   box-shadow:none !important; opacity:1 !important; padding-inline:.2em;
 }
 
+/* The entry actions share a single measure across both welcome steps. */
+#welcome.woody-welcome .welcome-actions:not([hidden]),
+#welcome.woody-welcome .welcome-choice-actions,
+#failure .recovery-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#welcome.woody-welcome :is(.welcome-actions,.welcome-choice-actions,#welcome-audio),
+#failure .recovery-actions {
+  width: min(100%, 24rem);
+}
+body.hybrid-intro #welcome.woody-welcome :is(#start,#read-direct,#welcome-replay,.welcome-choice-actions button),
+#failure :is(#failure-retry,#failure-portfolio) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  --play-button-min-height: max(48px, 3rem);
+  min-height: var(--play-button-min-height);
+  width: 100%;
+  margin: 0;
+  padding: .6rem .75rem;
+  text-align: center;
+  text-decoration: none;
+  font: 600 1rem/1.35 var(--font-body, 'DM Sans', sans-serif);
+}
+body.hybrid-intro #welcome.woody-welcome #welcome-replay[hidden] { display: none; }
+html body[data-garden-entry="welcome"] #welcome.woody-welcome #welcome-audio:not([hidden]) { margin-top: 12px; }
+#failure {
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+#failure #failure-title { margin: 0; }
+#failure #failure-message { margin: .75rem 0 1.5rem; }
+#failure .recovery-actions { width: 100%; }
+#failure #failure-portfolio,
+body.hybrid-intro #welcome.woody-welcome #read-direct {
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(175deg,var(--control-face-start),var(--control-face-end));
+  color: var(--control-ink);
+  box-shadow: inset 0 1px 0 #ffffff70, 0 2px 5px #18342824;
+}
+
+/* Present keyboard cues when a rider actually uses a keyboard on iPad. */
+html.touch-input:not(.keyboard-hints) body.hybrid-world :is(#ride-tools kbd,#interact kbd,.room-map-key,.vb-shortcut) { display: none; }
+html.touch-input.keyboard-hints body.hybrid-world :is(#interact kbd,.room-map-key,.vb-shortcut) { display: inline; }
+@media (min-width: 761px) {
+  html.touch-input.keyboard-hints body.hybrid-world #ride-tools kbd { display: inline-block; }
+}
+
 /* Source: bicycle-world/dist/src/visitor-board.css */
 /* Visitor board owns these surfaces only; no existing garden or theme tokens change. */
 .vb-dialog{--vb-ink:#213d35;--vb-muted:#526258;--vb-paper:#fffaf0;--vb-edge:#c6c9b7;color:var(--vb-ink);background:var(--vb-paper);width:min(1120px,calc(100vw - 48px));max-width:calc(100vw - 48px);max-height:calc(100dvh - 48px);margin:auto;padding:0;border:1px solid var(--vb-edge);border-radius:18px;box-shadow:0 22px 90px #132b2855;font:16px/1.55 'DM Sans',sans-serif;overscroll-behavior:contain}.vb-dialog::backdrop{background:#132a257d;backdrop-filter:blur(4px)}.vb-shell{padding:28px 32px 32px}.vb-header{display:flex;gap:30px;justify-content:space-between;align-items:start}.vb-header>div{max-width:680px}.vb-dialog h1{font:400 clamp(26px,3vw,38px)/1.35 'Mochiy Pop P One',sans-serif;margin:4px 0 14px}.vb-dialog h2{font:400 20px/1.4 'Mochiy Pop P One',sans-serif;margin:0 0 18px}.vb-dialog h3{font:600 17px/1.4 'DM Sans',sans-serif;margin:0;overflow-wrap:anywhere}.vb-dialog p{margin:0 0 14px}.vb-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em}.vb-dialog button,.vb-invite button{font:600 14px/1.4 'DM Sans',sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid #a8b6a5;background:#fffdf7;color:#213d35;cursor:pointer}.vb-dialog button:hover,.vb-invite button:hover{background:#e9efdf}.vb-dialog :is(button,input,textarea,a):focus-visible,.vb-invite button:focus-visible{outline:3px solid #286aa5;outline-offset:3px}.vb-close{flex-shrink:0}.vb-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,1fr);gap:36px;margin-top:26px}.vb-section-title{display:flex;gap:16px;justify-content:space-between;align-items:start}.vb-preview{padding:12px 15px;margin-top:20px!important;border-radius:8px;background:#ecead9;font-size:14px}.vb-load-status,.vb-help,.vb-optional,.vb-note-bottom{font-size:13px;color:var(--vb-muted)}.vb-list{display:grid;gap:16px}.vb-note{padding:20px 22px;background:#f2ead7;border:1px solid #d8cfb8;border-radius:4px;box-shadow:0 3px 8px #273d2b0c;overflow-wrap:anywhere}.vb-note:nth-child(even){background:#eef0e0}.vb-note-meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px}.vb-note-rating{font-weight:700;font-size:14px;white-space:nowrap}.vb-note-body{margin:12px 0 18px!important;white-space:pre-wrap}.vb-note-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.vb-note a{color:#254c3b;text-underline-offset:3px}.vb-empty{padding:25px;border:1px dashed #b8c0ad;border-radius:8px}.vb-write{background:#f7f2e6;border-radius:12px;padding:24px}.vb-form{display:grid;gap:9px}.vb-form>label{font-weight:600}.vb-form :is(input:not([type=radio]):not([type=checkbox]),textarea){width:100%;min-height:44px;border:1px solid #899c89;border-radius:7px;background:#fffdf7;color:#213d35;padding:10px 12px;font:400 16px/1.5 'DM Sans',sans-serif}.vb-form textarea{resize:vertical;min-height:110px}.vb-form input::placeholder{color:#647267}.vb-help{margin:0 0 12px!important;line-height:1.5}.vb-rating{padding:0;border:0;margin:10px 0 12px;min-width:0}.vb-rating legend{font-weight:600;margin-bottom:9px}.vb-rating>div{display:flex;gap:8px;flex-wrap:wrap}.vb-star{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:50px;min-height:48px;border:1px solid #a4b39d;border-radius:7px;padding:8px;background:#fffdf7;cursor:pointer;font-size:19px}.vb-star input{position:absolute;opacity:0;width:1px;height:1px}.vb-star:has(input:checked){background:#254b3b;color:#fffaf0;border-color:#254b3b}.vb-star:has(input:focus-visible){outline:3px solid #286aa5;outline-offset:3px}.vb-star-number{font:600 14px 'DM Sans',sans-serif}.vb-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.vb-consent{display:flex;align-items:flex-start;gap:11px;margin:8px 0;font-size:14px;line-height:1.5;font-weight:400!important}.vb-consent input{width:20px;height:20px;flex:0 0 20px;margin:2px 0;accent-color:#254b3b}.vb-dialog .vb-submit,.vb-invite [data-vb-invite-write]{background:#254b3b;color:#fffaf0;border-color:#254b3b}.vb-dialog .vb-submit:hover,.vb-invite [data-vb-invite-write]:hover{background:#17392b}.vb-dialog button:disabled{opacity:.6;cursor:wait}.vb-submit-status{font-size:14px;line-height:1.5;margin:3px 0!important;min-height:0}.vb-submit-status:empty{display:none}.vb-submit-status:not(:empty){padding:11px 12px;border-radius:7px;background:#e3ead9}.vb-invite{position:fixed;z-index:120;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(650px,calc(100vw - 48px));padding:18px 22px;border:1px solid #b1bfaa;border-radius:14px;background:#fffaf0;box-shadow:0 12px 45px #1229213d;color:#213d35;font:15px/1.5 'DM Sans',sans-serif}.vb-invite[hidden]{display:none}.vb-invite strong{font-weight:700;font-size:18px}.vb-invite p{margin:5px 0 14px}.vb-invite-actions{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:800px){.vb-dialog{width:calc(100vw - 28px);max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px)}.vb-shell{padding:22px}.vb-header{gap:14px;flex-wrap:wrap}.vb-columns{grid-template-columns:1fr;gap:28px}.vb-write{padding:20px}.vb-invite{bottom:max(110px,env(safe-area-inset-bottom));width:calc(100vw - 40px)}}@media(prefers-reduced-motion:reduce){.vb-dialog::backdrop{backdrop-filter:none}}
@@ -5539,6 +5609,56 @@ body.hybrid-world :is(#ride-tools,#help,#world-map,#woody-guide,#world-bottom) k
 /* The exit prompt also opens above destination dialogs. */
 dialog.vb-invite { top: auto; right: auto; margin: 0; max-height: calc(100dvh - 140px); }
 dialog.vb-invite::backdrop { background: transparent; }
+
+/* Keep the title and exit stationary while the keyboard or long notes resize the reading area. */
+dialog.vb-dialog { overflow: hidden; }
+.vb-dialog .vb-shell { display: flex; flex-direction: column; max-height: inherit; padding: 0; }
+.vb-dialog .vb-header { padding: 16px clamp(16px, 3vw, 32px); align-items: center; flex-wrap: nowrap; gap: 16px; border-bottom: 1px solid #dedfd1; }
+.vb-dialog .vb-header > div:first-child { flex: 1 1 auto; min-width: 0; }
+.vb-dialog .vb-header h1 { margin: 0; font-size: clamp(20px, 2.6vw, 32px); line-height: 1.3; }
+.vb-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px clamp(16px, 3vw, 32px) 28px; }
+.vb-columns { margin-top: 18px; }
+.vb-dialog .vb-close { flex: 0 1 auto; }
+dialog.vb-invite { inset: 0; margin: auto; transform: none; height: fit-content; width: min(34rem, calc(100% - 32px)); max-height: calc(100dvh - 32px); }
+dialog.vb-invite::backdrop { background: #132a257d; }
+.vb-invite .vb-invite-actions { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; }
+.vb-invite .play-music-dock { display: none; }
+.vb-cue {
+  position: absolute; inset-block-start: calc(100% + 10px); inset-inline: 0; margin-inline: auto; width: fit-content;
+  display: flex; align-items: center; gap: 14px; max-width: 100%; flex-wrap: wrap;
+  padding: 10px 14px; border-radius: 12px; background: #fffaf0; color: #243e34;
+  box-shadow: 0 4px 18px #18342824; pointer-events: auto;
+  font: 600 15px/1.4 'DM Sans', sans-serif;
+}
+.vb-cue[hidden] { display: none; }
+.vb-cue button { padding: 8px 12px; }
+.vb-cue [data-vb-cue-write] { --action-face: var(--play-green-face); --action-ink: var(--play-green-ink); --action-depth: var(--play-green-depth); }
+@media (max-width: 800px) {
+  .vb-dialog .vb-write { order: -1; }
+  .vb-dialog .vb-header { padding: 12px 16px; gap: 10px; }
+}
+@media (max-width: 600px), (max-height: 540px) {
+  .vb-dialog .vb-header .play-music-dock { display: none; }
+  .vb-body { padding-block: 12px 20px; }
+}
+@media (pointer: coarse) {
+  .vb-shortcut { display: none; }
+  .hybrid-touch-riding .vb-near { bottom: calc(var(--touch-bottom-gap, 48px) + var(--touch-controls-height, 144px) + 16px); }
+}
+@media (max-width: 420px) {
+  .vb-dialog .vb-header h1 { font-size: 18px; }
+  .vb-invite .vb-invite-actions { grid-template-columns: 1fr; }
+}
+
+/* On iPad the keyboard reduces the visual viewport while the layout viewport can stay tall. */
+.vb-dialog[open] {
+  --vb-screen-gap: clamp(10px, 2.5dvh, 24px);
+  position: fixed;
+  inset-block-start: calc(var(--vb-view-top, 0px) + var(--vb-screen-gap));
+  inset-block-end: auto;
+  margin-block: 0;
+  max-height: calc(var(--vb-view-height, 100dvh) - 2 * var(--vb-screen-gap));
+}
 
 /* Source: bicycle-world/dist/src/award-play-craft.css */
 /* Garden field-guide refinement. Reference basis: the recorded Merouane map
@@ -5883,8 +6003,8 @@ body.hybrid-world {
 body.hybrid-world #about-experience .about-introduction {
   inset: auto auto max(16px,env(safe-area-inset-bottom)) var(--room-content-edge);
   transform: none;
-  width: min(400px,calc(100% - 2 * var(--room-content-edge)));
-  max-height: min(50%,29rem);
+  width: min(460px,calc(100% - 2 * var(--room-content-edge)));
+  max-height: calc(100% - 10rem - env(safe-area-inset-bottom));
   overflow: auto;
   box-sizing: border-box;
   background: var(--works-paper,#f6f3ea);

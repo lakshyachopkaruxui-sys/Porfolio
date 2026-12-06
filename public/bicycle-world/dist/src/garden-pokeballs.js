@@ -1,10 +1,9 @@
+import {POKEBALL_MODEL_URL} from './model-files.js';
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {treeTransplantClearance} from './garden-nature.js';
-import {disposeCharacterAsset} from './character-loader.js';
-import {withinDeadline} from './loading.js';
+import {loadModelScene,disposeCharacterAsset} from './character-loader.js';
 
-export const GARDEN_POKEBALL_URL = new URL('../assets/oak-lab/pokeballs-variety.glb', import.meta.url).href;
+export const GARDEN_POKEBALL_URL = POKEBALL_MODEL_URL;
 export const GARDEN_POKEBALL_VARIANTS = Object.freeze(['ClassicBall','UltraBall','MasterBall','GreatBall','HeavyBall','HealBall','LoveBall','DiveBall','LureBall','CherishBall']);
 
 // Contact height and radius were measured from the final rotated model vertices.
@@ -107,25 +106,9 @@ export function createGardenPokeballs(source, {naturePlacements=[]} = {}) {
 /** Optional garden dressing. Failure can be caught without blocking the ride.
  * No character file is requested here; Oak remains a lazy interior asset. */
 export async function loadGardenPokeballs(scene, {signal,deadline=6000,naturePlacements=[]} = {}) {
-  if (signal?.aborted) throw new DOMException('Ball loading cancelled', 'AbortError');
-  let expired = false, source = null, released = false, cancel;
-  const release = () => {if (source && !released) {released = true; disposeCharacterAsset(source);}};
-  const work = new GLTFLoader().loadAsync(GARDEN_POKEBALL_URL).then(gltf => {
-    source = gltf.scene; if (expired) release(); return source;
-  });
-  const cancelled = new Promise((_, reject) => {
-    cancel = () => {expired = true; release(); reject(new DOMException('Ball loading cancelled', 'AbortError'));};
-    signal?.addEventListener('abort', cancel, {once: true});
-  });
-  let display;
-  try {
-    source = await withinDeadline(Promise.race([work, cancelled]), deadline);
-    if (signal?.aborted) throw new DOMException('Ball loading cancelled', 'AbortError');
-    // createGardenPokeballs assumes ownership, including construction failure.
-    released = true; display = createGardenPokeballs(source, {naturePlacements});
-    scene.add(display.root); return display;
-  } catch (error) {
-    expired = true; display?.dispose(); release(); throw error;
-  } finally {signal?.removeEventListener('abort', cancel);}
+  const source=await loadModelScene(GARDEN_POKEBALL_URL,{signal,stallMs:deadline});
+  if(signal?.aborted){disposeCharacterAsset(source);signal.throwIfAborted();}
+  const display=createGardenPokeballs(source,{naturePlacements});
+  try{scene.add(display.root);return display;}
+  catch(error){display.dispose();throw error;}
 }
-

@@ -4,3 +4,5 @@
 /.dev.vars*
 /*.log
 /publishing-report.json
+/public/garden-models/
+/public/bicycle-world/dist/src/garden-bundle-*.js

@@ -58,6 +58,10 @@ export function createRideObjectives(scene, guide) {
   const ramp = makeMarker('Ride up to jump');
   for (const sprite of [board,ramp]) if (sprite) scene.add(sprite);
   if (board) {
+    // This is an interface label anchored to a projected sign, so leaves
+    // crossing its screen-space text must not mask part of the word.
+    board.material.depthTest = false;
+    board.renderOrder = 10;
     board.userData.gardenGuide = true;
     const hit = board.raycast.bind(board);
     board.raycast = (ray, hits) => {
@@ -73,7 +77,6 @@ export function createRideObjectives(scene, guide) {
   for (const x of [-2.23,2.23]) for (const y of [0,4.66]) for (const z of [-.18,.44]) {
     boardCorners.push(new THREE.Vector3(x,y,z).applyMatrix4(guide.root.matrixWorld));
   }
-  const entryTip = document.getElementById('ride-start-tip');
   let currentLip = null, boardRead = false, jumped = false;
 
   function updateVisibility(sprite, distance, range, dt, reduced) {
@@ -106,13 +109,8 @@ export function createRideObjectives(scene, guide) {
     const x = right + 6;
     const width = Math.min(174,viewportWidth-x-8);
     const height = width * board.material.map.image.height/W;
-    let y = (1-signCenter.y)*viewportHeight/2;
+    const y = (1-signCenter.y)*viewportHeight/2;
     if (width < 112 || x < 0) { board.visible = false; return; }
-    if (entryTip && !entryTip.hidden) {
-      const tip = entryTip.getBoundingClientRect();
-      if (x < tip.right+8 && x+width > tip.left-8 && y+height/2 > tip.top-8)
-        y = Math.max(y,tip.bottom+8+height/2);
-    }
     // When the sign is leaving the screen, omit the callout rather than point away from it.
     if (y > bottom || y+height/2 > viewportHeight-4 || y-height/2 < 0) { board.visible = false; return; }
     board.position.set(2*x/viewportWidth-1,1-2*y/viewportHeight,signCenter.z).unproject(camera);

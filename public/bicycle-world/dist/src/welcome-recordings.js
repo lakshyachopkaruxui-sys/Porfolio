@@ -1,13 +1,12 @@
+import {watchMediaProgress} from './media-progress.js';
+
 /** Plays only supplied recordings. Missing clips remain a silent, readable UI. */
 export function createWelcomeRecordings({clips = {}, AudioClass = globalThis.Audio, mountAudio = () => {}, onState = () => {}, onEnded = () => {},
-  setTimeout: setTimer = globalThis.setTimeout, clearTimeout: clearTimer = globalThis.clearTimeout, startDeadlineMs = 8000} = {}) {
+  setTimeout: setTimer = globalThis.setTimeout, clearTimeout: clearTimer = globalThis.clearTimeout, startDeadlineMs = 12000} = {}) {
   const supported = typeof AudioClass === 'function';
   let enabled = false, speaking = false, disposed = false, active = null, kind = null, error = null, generation = 0, playback = 'idle';
-  let startTimer = null;
-  function clearDeadlines() {
-    if (startTimer !== null) clearTimer(startTimer);
-    startTimer = null;
-  }
+  let watchdog;
+  function clearDeadlines(){watchdog?.stop();watchdog=null;}
 
   function clipFor(name) {
     const clip = clips?.[name];
@@ -19,7 +18,7 @@ export function createWelcomeRecordings({clips = {}, AudioClass = globalThis.Aud
   }
   function release(audio) {
     if (!audio) return;
-    audio.onplaying = null; audio.onwaiting = null; audio.onended = null; audio.onerror = null; audio.onpause = null;
+    audio.onprogress = null; audio.onloadedmetadata = null; audio.onplaying = null; audio.onwaiting = null; audio.onended = null; audio.onerror = null; audio.onpause = null;
     try { audio.pause(); } catch {}
     try { audio.currentTime = 0; } catch {}
     try {
@@ -69,13 +68,14 @@ export function createWelcomeRecordings({clips = {}, AudioClass = globalThis.Aud
       audio.src = clip.src.trim();
       audio.onplaying = () => {
         if (!current()) return;
-        if (startTimer !== null) { clearTimer(startTimer); startTimer = null; }
+        watchdog?.playing();
         speaking = true; playback = 'playing'; emit();
       };
       // Buffering does not pause HTML media or release its current owner. Stop
       // the mouth/gesture clock until native playing resumes at the same time.
       audio.onwaiting = () => {
         if (!current()) return;
+        if(playback!=='buffering')watchdog?.progress();
         playback = 'buffering'; emit();
       };
       audio.onended = () => finish(null, true);
@@ -83,7 +83,8 @@ export function createWelcomeRecordings({clips = {}, AudioClass = globalThis.Aud
       audio.onerror = () => finish('recording-unavailable');
       active = audio; speaking = true; kind = name; playback = 'loading';
       mountAudio(audio, name);
-      startTimer = setTimer(() => finish('recording-timeout'), Number.isFinite(startDeadlineMs) && startDeadlineMs > 0 ? startDeadlineMs : 8000);
+      watchdog=watchMediaProgress(audio,{stallMs:startDeadlineMs,setTimer,clearTimer,expire:()=>finish('recording-timeout')});
+      audio.onprogress=audio.onloadedmetadata=watchdog.progress;
       const playbackPromise = audio.play();
       // Invocation remains synchronous so a click retains its browser audio
       // permission. A rejected promise updates captions, never navigation.

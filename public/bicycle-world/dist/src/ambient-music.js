@@ -1,3 +1,4 @@
+import {watchMediaProgress} from './media-progress.js';
 import {MUSIC_TRACKS,DEFAULT_MUSIC_TRACK_ID} from './music-catalog.js';
 import {AUDIO_MIX} from './audio-mix.js';
 const STORAGE_KEY = 'lakshya-ambient-music-enabled';
@@ -47,13 +48,15 @@ export function createAmbientMusic({
     || tracks.find(track => track.id === DEFAULT_MUSIC_TRACK_ID) || tracks[0];
   let selectedSource = source ?? selectedTrack.source;
   let audio = null, enabled = false, disposed = false, status = 'off', error = null;
+  let watchdog;
+  function stopWatchdog(){watchdog?.stop();watchdog=null;}
   let generation = 0, frame = null, timer = null, tailFading = false, retryStatus = null;
   const listeners = [];
 
   function snapshot() {
     return {
       enabled, status, rememberedPreference, trackId:selectedTrack.id, suspendedReasons: [...reasons], error,
-      created: Boolean(audio), playing: Boolean(audio && !audio.paused),
+      created: Boolean(audio), playing: Boolean(status==='playing' && audio && !audio.paused),
       pendingFade: frame !== null, pendingRepeat: timer !== null, retryRequired: retryStatus !== null,
       level: musicLevel, musicGain: targetVolume()
     };
@@ -67,7 +70,7 @@ export function createAmbientMusic({
   function cancelFade() { if (frame !== null) cancelFrame(frame); frame = null; }
   function cancelRepeat() { if (timer !== null) clearTimer(timer); timer = null; }
   function pauseImmediately() {
-    cancelFade(); cancelRepeat(); tailFading = false;
+    stopWatchdog();cancelFade(); cancelRepeat(); tailFading = false;
     if (audio) { audio.volume = 0; audio.pause(); }
   }
   function fadeTo(value, duration = fadeMs, complete = () => {}) {
@@ -104,8 +107,16 @@ export function createAmbientMusic({
     audio.preload = 'none'; audio.loop = loop; audio.volume = 0;
     const listen = (name, callback) => { audio.addEventListener(name, callback); listeners.push([name, callback]); };
     listen('error', () => { if (wantsPlayback()) failure(audio.error); });
+    listen('progress',()=>watchdog?.progress());
+    listen('waiting',()=>{
+      if(watchdog&&wantsPlayback()&&status==='playing'){watchdog.progress();publish('buffering');}
+    });
+    listen('playing',()=>{
+      if(!watchdog||!wantsPlayback())return;
+      watchdog.playing();if(status==='buffering')publish('playing');
+    });
     listen('pause', () => {
-      if (!wantsPlayback() || !audio.paused || audio.ended || !['starting','playing'].includes(status)) return;
+      if (!wantsPlayback() || !audio.paused || audio.ended || !['starting','playing','buffering'].includes(status)) return;
       requireRetry('Your browser paused the music. Select Retry music to try again.');
     });
     listen('timeupdate', () => {
@@ -118,7 +129,7 @@ export function createAmbientMusic({
     });
     listen('ended', () => {
       if (loop || retryStatus) return;
-      cancelFade(); audio.volume = 0; tailFading = false;
+      stopWatchdog();cancelFade(); audio.volume = 0; tailFading = false;
       if (!wantsPlayback()) return;
       cancelRepeat();
       publish('between-tracks');
@@ -141,6 +152,10 @@ export function createAmbientMusic({
       const current = ensureAudio();
       if (current.ended) current.currentTime = 0;
       current.volume = 0;
+      stopWatchdog();
+      watchdog=watchMediaProgress(current,{stallMs:20000,setTimer,clearTimer,expire:()=>{
+        if(attempt===generation&&wantsPlayback())requireRetry('The music connection stopped responding. Select Retry music to continue.','error');
+      }});
       publish('starting');
       // Calling play here keeps the first attempt within the user's activation.
       await current.play();
@@ -165,7 +180,7 @@ export function createAmbientMusic({
     }
     enabled = next; remember(next); error = null; retryStatus = null;
     if (!next) {
-      generation++; cancelRepeat(); tailFading = false;
+      generation++;stopWatchdog();cancelRepeat(); tailFading = false;
       publish('off');
       if (audio && !audio.paused) fadeTo(0, fadeMs, () => { audio.pause(); });
       else pauseImmediately();

@@ -1,31 +1,14 @@
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {withinDeadline} from './loading.js';
-import {disposeCharacterAsset} from './character-loader.js';
+import {disposeCharacterAsset,loadModelScene} from './character-loader.js';
 import {createGardenNature} from './garden-nature.js';
 import {createGardenBridges} from './garden-bridge.js';
 import {GARDEN_POKEBALL_PLACEMENTS,loadGardenPokeballs} from './garden-pokeballs.js';
 import {createGardenRiver} from './garden-river.js';
 
-async function loadAsset(url,signal,timeoutMs=30000){
-  if(signal?.aborted)throw new DOMException('Garden loading cancelled','AbortError');
-  let expired=false,asset=null,released=false,cancel;
-  const release=()=>{if(asset&&!released){released=true;disposeCharacterAsset(asset);}};
-  const work=new GLTFLoader().loadAsync(url).then(gltf=>{asset=gltf.scene;if(expired)release();return asset;});
-  const cancelled=new Promise((_,reject)=>{cancel=()=>{expired=true;release();reject(new DOMException('Garden loading cancelled','AbortError'));};signal?.addEventListener('abort',cancel,{once:true});});
-  try{
-    const result=await withinDeadline(Promise.race([work,cancelled]),timeoutMs);
-    if(signal?.aborted||expired){release();throw new DOMException('Garden loading cancelled','AbortError');}
-    return result;
-  }
-  catch(error){expired=true;release();throw error;}
-  finally{signal?.removeEventListener('abort',cancel);}
-}
-
 /** A single owner for source textures and derived/instanced garden geometry. */
-export async function loadGarden(scene,world,{signal}={}){
+export async function loadGarden(scene,world,{signal,onProgress,requestRetry}={}){
   const results=await Promise.allSettled([
-    loadAsset(new URL('../assets/garden/nature-pack-runtime.glb?v=e35521829b9b',import.meta.url).href,signal),
-    loadAsset(new URL('../assets/garden/japanese-bridge-runtime.glb',import.meta.url).href,signal),
+    loadModelScene(new URL('../assets/garden/nature-pack-runtime.glb?v=e35521829b9b',import.meta.url).href,{signal,onProgress,requestRetry}),
+    loadModelScene(new URL('../assets/garden/japanese-bridge-runtime.glb',import.meta.url).href,{signal,onProgress,requestRetry}),
   ]);
   if(results.some(r=>r.status==='rejected')||signal?.aborted){
     results.forEach(r=>{if(r.status==='fulfilled')disposeCharacterAsset(r.value);});
