@@ -5393,7 +5393,7 @@ html.touch-input body.hybrid-world.river-hop-near #world-bottom {
   }
   body.hybrid-world :is(.gallery-actions, .works-actions)
     > :is([aria-label^="Previous"], [aria-label^="Next"], [data-works-prev], [data-works-next]) {
-    min-inline-size: 6.5em;
+    min-inline-size: 5.5em !important;
   }
   @media (max-width: 760px) {
     body.hybrid-world .gallery-actions { --play-action-padding: 12px; }
