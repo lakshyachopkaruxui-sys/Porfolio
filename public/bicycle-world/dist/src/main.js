@@ -436,6 +436,7 @@ function completeWelcome(showGuidance=true){
   syncRideUI();if(!hasOverlay())sceneHost.focus({preventScroll:true});
 }
 function unlockRideAudio({resumeMusic=true}={}){
+  if(welcomeAudioPreference)tourAudio.unlockStunt(WOODY_TOUR_CLIPS['ramp-airborne']);
   if(resumeMusic)playMusic.resumePreference();
   if(pokemonSoundPreference!==false)void pokemonAudio.setEnabled(true);
   if(rideSoundPreference!==false)void rideAudio.setEnabled(true).catch(()=>{});
@@ -687,7 +688,10 @@ function observeReviewProgress(room=activeTourRoom()){
 function syncTourContext(){
   if(!tour)return;
   if(visitorUI?.isOpen||visitorUI?.invitationHost){tour.update({overlay:true});return;}
-  if(pendingWelcomeLine&&!welcomeVoice.speaking&&!tour.snapshot.speaking&&!document.hidden){
+  const inAir=Boolean(riverHop?.active&&riverHop.pose?.air);
+  const takeoff=inAir&&!tourAirborne;
+  if(takeoff&&welcomeVoice.speaking&&!hasOverlay())welcomeVoice.stop();
+  if(!inAir&&pendingWelcomeLine&&!welcomeVoice.speaking&&!tour.snapshot.speaking&&!document.hidden){
     const next=pendingWelcomeLine;
     pendingWelcomeLine=null;
     welcomeVoice.play(next);
@@ -698,7 +702,7 @@ function syncTourContext(){
   if(roomId&&roomId!=='visitor'||state.distance>35)tourExplored=true;
   if(running&&onboarding?.snapshot.phase==='choice'&&(roomId||overlay||target||Math.abs(state.speed)>.3)){dismissWelcomeGuide();}
   tour.update({stopId:nearStop,destinationId:tourDestination,roomId,stopped:Math.abs(state.speed)<.3,
-    riding:Boolean(ready&&running&&!inPortfolio),overlay:overlay||welcomeVoice.speaking,hidden:document.hidden||!tourFocused,jumping:Boolean(riverHop?.active&&riverHop.pose?.air),explorationStarted:tourExplored});
+    riding:Boolean(ready&&running&&!inPortfolio),overlay:overlay||welcomeVoice.speaking,hidden:document.hidden||!tourFocused,jumping:inAir,explorationStarted:tourExplored});
   sceneHost.dataset.tourExplored=String(tourExplored);
   if(!tourUI.element.hidden)moveGuidePanel();
   if(roomId){tourRoom=roomId;
@@ -725,8 +729,7 @@ function syncTourContext(){
   }
   // Landing is a moment, never a queued speech waiting behind a room or guide.
   if(tourJumped&&!riverHop?.active)tourJumped=false;
-  const inAir=Boolean(riverHop?.active&&riverHop.pose?.air);
-  if(inAir&&!tourAirborne){sceneHost.dataset.riverHopAirborneAt=String(performance.now());if(!overlay)tour.emit('ramp-airborne');}
+  if(takeoff){sceneHost.dataset.riverHopAirborneAt=String(performance.now());if(!overlay)tour.emit('ramp-airborne');}
   tourAirborne=inAir;
   if(ready&&running&&welcomeAudioPreference&&!riverHop?.active)tourAudio.prime(WOODY_TOUR_CLIPS['ramp-airborne']);
 }
@@ -889,6 +892,7 @@ document.addEventListener('keydown',e=>{
 function unlockResumedAudio(event){
   if(!isRidingAudioActivation(event)||!ready||!running)return;
   if(!pendingRideAudio){
+    if(welcomeAudioPreference)tourAudio.unlockStunt(WOODY_TOUR_CLIPS['ramp-airborne']);
     if(rideAudio.needsResume && rideSoundPreference!==false)void rideAudio.setEnabled(true);
     if(pokemonAudio.needsResume && pokemonSoundPreference!==false)void pokemonAudio.setEnabled(true);
     return;
@@ -1089,7 +1093,7 @@ async function initialize(){
           if(!inPortfolio&&!hasOverlay())(running?sceneHost:$('start')).focus({preventScroll:true});
         });
         scene=new THREE.Scene();scene.background=new THREE.Color(GARDEN_PALETTE.outer);scene.fog=new THREE.Fog(GARDEN_PALETTE.outer,WORLD_FOG_NEAR,WORLD_FOG_FAR);
-        camera=overviewCamera=new THREE.OrthographicCamera(-15,15,10,-10,WORLD_CAMERA_NEAR,WORLD_CAMERA_FAR);followView=createFollowCamera();
+        camera=overviewCamera=new THREE.OrthographicCamera(-15,15,10,-10,WORLD_CAMERA_NEAR,WORLD_CAMERA_FAR);
         hemisphere=new THREE.HemisphereLight('#fff6df','#a5b390',1.8);scene.add(hemisphere);
         sun=new THREE.DirectionalLight('#fff1d5',2.5);sun.position.set(-12,25,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:.5,far:80});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=4;scene.add(sun,sun.target);
       }},
@@ -1139,6 +1143,7 @@ async function initialize(){
         riverHop=createFullGardenHop({scene,world,garden,rider,state,notify,onFinish(){if(!riverHop.manual){keys.clear();physicalKeys.clear();}rideFeedback.reset(state);contactMarker.reset();world.setRoute(null);save();tourJumped=Boolean(riverHop.pose?.done);sceneHost.dataset.riverHopResult=tourJumped?'landed':'cancelled';if(tourJumped){rideObjectives?.landed();sceneHost.dataset.riverHopLandedAt=String(performance.now());}}});
         startupController.signal.throwIfAborted();
         rideObjectives=createRideObjectives(scene,trailheadGuide);
+        followView=createFollowCamera(garden.nature.placements);
         cameraObstacles=createCameraObstacles(world,[trailheadGuide.root]);setRidingView(saved?.ridingView,{persist:false});
         try{companions=createPokemonWorld({scene,obstacles:world.colliders,trees:garden.nature.placements,onLoadTiming:profileRequested?recordCompanionLoad:undefined});}
         catch(error){console.warn('Optional garden companions unavailable:',error);}

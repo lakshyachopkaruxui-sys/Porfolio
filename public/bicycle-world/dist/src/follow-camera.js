@@ -2,13 +2,45 @@ import * as THREE from 'three';
 import {WORLD_BOUNDS,RIDER_HEADROOM,terrainHeight} from './layout.js';
 
 /** A stable, horizon-level chase view. It owns no scene assets or renderer. */
-export function createFollowCamera() {
+export function createFollowCamera(placements=[]) {
   const camera=new THREE.PerspectiveCamera(54,1,.15,260);
-  // Shared by foreground decorations to keep the rider visible at the ordinary chase angle.
-  const riderCenter=new THREE.Vector3();
-  camera.userData.riderCenter=riderCenter;
   const aim=new THREE.Vector3(),eye=new THREE.Vector3(),wantedAim=new THREE.Vector3(),wantedEye=new THREE.Vector3();
+  const trees=placements.filter(item=>item.kind==='tree'),nearbyTrees=[];
+  let scanX=Infinity,scanZ=Infinity,orbit=0;
   let initialized=false,heading=0,lift=0,boom=1;
+  function canopyClearance(state,yaw){
+    const sx=Math.sin(yaw),sz=Math.cos(yaw);
+    let gap=1;
+    for(const tree of nearbyTrees){
+      const x=tree.x-state.x,z=tree.z-state.z;
+      const along=Math.max(1.5,Math.min(11.5,x*sx+z*sz));
+      const dx=x-sx*along,dz=z-sz*along;
+      gap=Math.min(gap,Math.sqrt(dx*dx+dz*dz)-tree.radius-.25);
+    }
+    return gap;
+  }
+  // Check a small neighborhood only after the bicycle has travelled two units.
+  // The extra margin covers the chase boom and the distance until the next scan.
+  function treeOffset(state,angle){
+    if((state.x-scanX)**2+(state.z-scanZ)**2>4){
+      scanX=state.x;scanZ=state.z;nearbyTrees.length=0;
+      for(const tree of trees){
+        if((tree.x-scanX)**2+(tree.z-scanZ)**2 < (14.5+tree.radius)**2)nearbyTrees.push(tree);
+      }
+    }
+    let best=0,score=canopyClearance(state,angle);
+    if(score>=.5)return 0;
+    // Prefer a short shoulder orbit. Favor the current side when both routes
+    // clear the same tree so the view stays steady as the bicycle turns.
+    for(let step=1;step<=5;step++){
+      for(let sign=-1;sign<=1;sign+=2){
+        const offset=sign*step*Math.PI/8;
+        const candidate=canopyClearance(state,angle+offset)-.09*step-.12*Math.abs(offset-orbit);
+        if(candidate>score){score=candidate;best=offset;}
+      }
+    }
+    return best;
+  }
   function clearBoom(state,obstacles,headY,ex,ez,span2,span,anticipate){
     if(span<1e-6)return 1;
     let limit=1;
@@ -41,12 +73,15 @@ export function createFollowCamera() {
   }
   function update(state,obstacles=[],dt=0,{snap=false}={}) {
     const instant=snap||!initialized;
-    if(instant)heading=state.heading;
+    if(instant){heading=state.heading;orbit=0;}
     else heading+=Math.atan2(Math.sin(state.heading-heading),Math.cos(state.heading-heading))*(1-Math.exp(-3.8*Math.max(0,dt)));
     const sx=Math.sin(heading),sz=Math.cos(heading),ground=terrainHeight(state.z,state.x);
-    riderCenter.set(state.x,ground+RIDER_HEADROOM*.5,state.z);
     wantedAim.set(state.x-sx*2.4,ground+3.1,state.z-sz*2.4);
-    wantedEye.set(state.x+sx*11.5,ground+7.4,state.z+sz*11.5);
+    const offset=treeOffset(state,heading);
+    // Limit angular speed when the clear side changes in a dense grove.
+    const turn=Math.min(2*Math.max(0,dt),Math.abs(offset-orbit)*(1-Math.exp(-6*Math.max(0,dt))));
+    orbit=instant?offset:orbit+Math.sign(offset-orbit)*turn;
+    wantedEye.set(state.x+Math.sin(heading+orbit)*11.5,ground+7.4,state.z+Math.cos(heading+orbit)*11.5);
     // Conservative building cylinders protect the line of sight. These
     // are separate from the smaller trunk and wheel collision boundaries.
     const dx=wantedEye.x-wantedAim.x,dz=wantedEye.z-wantedAim.z,length2=dx*dx+dz*dz;
@@ -97,7 +132,5 @@ export function createCameraObstacles(world,extraRoots=[]){
     const box=new THREE.Box3().setFromObject(root),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
     obstacles.push({x:center.x,z:center.z,radius:Math.max(size.x,size.z)/2,height:box.max.y});
   }
-  // Trees keep their full model and use a local sightline cutaway. Orbiting
-  // their full canopy cylinders forced the chase view above the rider’s hat.
   return obstacles;
 }

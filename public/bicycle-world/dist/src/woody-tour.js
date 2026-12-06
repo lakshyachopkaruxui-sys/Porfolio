@@ -4,7 +4,7 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
   const completedApproaches = new Set();
   const automaticStarts = [];
   let enabled = false, disposed = false, generation = 0, active = null, playback = null, quietContext = null;
-  let lastLanding=-Infinity, feedbackInvited=Boolean(feedbackAlreadyInvited);
+  let cheeredThisFlight=false,lastLanding=-Infinity, feedbackInvited=Boolean(feedbackAlreadyInvited);
   let lastClip = null, lastAutomatic = -Infinity, choice = false, choiceOffered = false, worksOpened = false, error = null;
   let context = {stopId: null, destinationId: null, roomId: null, stopped: false, riding: true, overlay: false, hidden: false, jumping: false,feedbackNear:false,explorationStarted:false}, publishedState = '', arrivedStop = null;
   const blocked = (key=null) => !context.riding || context.overlay || context.hidden || (context.jumping && key!=='ramp-airborne');
@@ -31,7 +31,7 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
     error = failure ? 'Voice unavailable. The caption is still available.' : null;
     publish();
   }
-  function speak(key, {manual = false, interrupt = false, automatic = !manual, stopId = null, destinationId = null, roomId = null} = {}) {
+  function speak(key, {manual = false, interrupt = false, stuntEvent = false, automatic = !manual, stopId = null, destinationId = null, roomId = null} = {}) {
     if (disposed || !enabled || (active && !interrupt)) return false;
     const clip = key === 'room:music' && clips[key] ? {...clips[key],captionOnly:true} : clips[key];
     if (!clip || typeof clip.text !== 'string' || !clip.text.trim()) return false;
@@ -56,7 +56,7 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
     if (!interrupt && destinationId && context.destinationId !== destinationId) return false;
     cancel(); error = null;
     const token = generation;
-    lastClip = {...clip, id: clip.id || key}; active = {clip: lastClip, key, ...scope, playing:false};
+    lastClip = {...clip, id: clip.id || key}; active = {clip: lastClip, key, ...scope, playing:false, stuntEvent};
     // An explicit arrival/replay also satisfies that contextual line. It may be
     // replayed manually, but the frame loop must not repeat it automatically.
     seen.add(key);
@@ -113,8 +113,9 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
       return speak('feedback-nearby');
     }
     if(event==='ramp-airborne'){
-      if(!enabled||!context.jumping||blocked('ramp-airborne')||isQuiet()||now()-lastLanding<3000)return false;
-      const accepted=speak('ramp-airborne',{automatic:false,interrupt:true});if(accepted)lastLanding=now();return accepted;
+      if(!enabled||!context.jumping||cheeredThisFlight||blocked('ramp-airborne')||isQuiet())return false;
+      const accepted=speak('ramp-airborne',{automatic:false,interrupt:true,stuntEvent:true});
+      if(accepted){cheeredThisFlight=true;lastLanding=now();}return accepted;
     }
     if (event === 'manual') return speak(payload.clipId, {manual: true,interrupt:true});
     if (event === 'action') return isQuiet()?false:speak(payload.clipId,{automatic:false});
@@ -150,6 +151,8 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
       const oldStop = context.stopId;
       const oldContext = contextKey();
       context = {...context, ...next};
+      if(!context.jumping)cheeredThisFlight=false;
+      if(active?.stuntEvent&&(blocked('ramp-airborne')||(!context.jumping&&!active.playing)))cancel();
       // Identical sign copy is one continuous introduction as a guided ride
       // becomes an actual arrival; changing scope must not restart its audio.
       if(active?.key.startsWith('approach:')&&context.stopped&&!context.roomId&&context.stopId===active.destinationId&&clips[`arrive:${context.stopId}`]?.text===active.clip.text){

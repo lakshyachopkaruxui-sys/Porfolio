@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {loadAssetBytes,runLoadingStages} from '../public/bicycle-world/dist/src/loading.js';
+import {createWoodyTour} from '../public/bicycle-world/dist/src/woody-tour.js';
 import {createWoodyTourAudio} from '../public/bicycle-world/dist/src/woody-tour-audio.js';
 import {createWelcomeRecordings} from '../public/bicycle-world/dist/src/welcome-recordings.js';
 
@@ -79,6 +80,36 @@ for(const kind of ['tour','welcome']){
     assert.equal(failed,true);assert.equal(playing,false);owner.dispose();
   });
 }
+
+test('the stunt recording can start after a delayed decode, once per flight, with mute respected',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let media, starts=0;
+  const clip={id:'ramp-airborne',text:'Woo-hoo!',src:'https://example.test/ramp-airborne.mp3'};
+  const audio=createWoodyTourAudio({AudioClass:Media,mountAudio:element=>{media=element;starts++;}});
+  const tour=createWoodyTour({clips:{[clip.id]:clip},play:(line,events)=>audio.play(line,events)});
+  const takeoff=()=>{tour.update({jumping:true});return tour.emit(clip.id);};
+
+  assert.equal(takeoff(),false);
+  tour.update({jumping:false});
+  tour.setEnabled(true,{announce:false});
+  assert.equal(takeoff(),true);
+  assert.equal(tour.emit(clip.id),false);
+  t.mock.timers.tick(700);
+  media.dispatchEvent(new Event('playing'));
+  assert.equal(tour.snapshot.playing,true);
+  tour.update({jumping:false});
+  assert.equal(tour.snapshot.playing,true);
+  media.dispatchEvent(new Event('ended'));
+  assert.equal(takeoff(),true);
+  await flush();
+  tour.update({jumping:false});
+  media.dispatchEvent(new Event('playing'));
+  assert.equal(tour.snapshot.speaking,false);
+  tour.setEnabled(false);
+  assert.equal(takeoff(),false);
+  assert.equal(starts,2);
+  tour.dispose();audio.dispose();
+});
 
 test('music reports a stalled track and releases its timer while the tab is hidden',async t=>{
   const {createAmbientMusic}=await import('../public/bicycle-world/dist/src/ambient-music.js');
