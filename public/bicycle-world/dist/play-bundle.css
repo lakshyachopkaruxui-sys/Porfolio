@@ -5446,6 +5446,54 @@ html.touch-input .ride-touch-tip {display:block;}
 #ride-start-tip[hidden] {display:none;}
 @keyframes ride-guide-arrival {from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
 
+/* Pocket guide: use the garden palette and reserve the opening spread for riding. */
+html body.hybrid-world #help {width:min(850px,calc(100vw - 32px));padding:20px clamp(18px,3vw,32px);border:2px solid #987c58;border-radius:17px;background:#faf6eb;box-shadow:0 5px 0 #80684d,0 14px 52px #19352644;}
+html body.hybrid-world #help>.reader-top {position:static;background:transparent;padding:0;min-height:44px;}
+html body.hybrid-world #help h2 {margin:12px 0 14px;font-size:clamp(24px,3vw,34px);line-height:1.2;}
+#help .pocket-tabs {display:flex;gap:5px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid #c8cbb6;padding-bottom:10px;}
+html:root body.hybrid-world #help .pocket-tabs button {color:#344e40;background:transparent;border:1px solid transparent;box-shadow:none;min-height:42px;padding:7px 12px;border-radius:8px;font-weight:650;}
+html:root body.hybrid-world #help .pocket-tabs button[aria-selected="true"] {color:#fffcf0;background:#31594b;}
+html:root body.hybrid-world #help .pocket-tabs button:hover {border-color:#809b88;}
+#help [role=tabpanel][hidden]{display:none!important;}
+#help .pocket-spread {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(16px,3vw,32px);}
+#help .practice-art {position:relative;background:#dbe2bf;border:1px solid #b4bea4;border-radius:13px;overflow:hidden;}
+#practice-path{display:block;width:100%;height:auto;cursor:pointer;}
+#help .practice-stops {position:absolute;inset:auto 0 7px;display:flex;justify-content:space-around;pointer-events:none;}
+html:root body.hybrid-world #help .practice-stops button {pointer-events:auto;min-height:36px;padding:5px 13px;color:#284636;background:#fffaf0;border:1px solid #7d9077;border-radius:20px;box-shadow:0 2px 0 #435c3b30;}
+html body.hybrid-world #help [role=tabpanel] h3 {font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin:0 0 10px;}
+html body.hybrid-world #help [role=tabpanel] p {line-height:1.48;margin:7px 0 13px;}
+html body.hybrid-world #help .practice-status {font-size:14px;color:#45674f;font-weight:650;}
+#help .pocket-recap {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 0;}
+html body.hybrid-world #help .pocket-recap p {display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:8px 0;margin:0;border-top:1px solid #c7ceb8;}
+#help .guide-touch,html.touch-input #help .guide-keys{display:none;}
+html.touch-input #help .guide-touch{display:block;}
+#help .pocket-footer {display:flex;justify-content:flex-end;margin-top:14px;}
+html body.hybrid-world #help #help-resume {width:auto;margin:0;min-width:146px;}
+#help .pocket-shortcuts {margin:10px 0 18px;}
+#help .pocket-shortcuts>div {display:grid;grid-template-columns:minmax(112px,1fr) 2fr;gap:15px;padding:7px 0;border-bottom:1px solid #d9d8c6;}
+#help .pocket-shortcuts dt {font-weight:650;}
+#help .pocket-shortcuts dd {margin:0;}
+#help #guide-page-places .place-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin:16px 0;}
+#help #guide-page-places .place-shortcuts button{display:grid;justify-items:start;text-align:left;gap:3px;padding:11px 15px;}
+#help #guide-page-places .place-shortcuts span {font-size:13px;font-weight:500;}
+#help [role=tabpanel] .help-actions{display:flex;flex-wrap:wrap;gap:8px;}
+html body.hybrid-world #help .field-guide-settings {padding:14px 18px;}
+#help #help-reset{margin-top:15px;}
+#help #guide-page-voice dl>div {padding:7px 0;}
+html:root body.hybrid-world #ride-start-tip #tip-open-guide{pointer-events:auto;color:#fffdf3;background:transparent;text-decoration:underline;border:0;box-shadow:none;padding:4px 0;min-height:36px;}
+@media(max-width:680px) {
+ #help .pocket-spread {grid-template-columns:1fr;}
+ #help .pocket-lesson {order:-1;}
+ html body.hybrid-world #help .pocket-lesson p {margin:4px 0;}
+ #help .practice-art {max-width:420px;width:100%;justify-self:center;}
+ #help .pocket-recap {gap:6px;}
+ html:root body.hybrid-world #help .pocket-tabs button {padding:5px 9px;}
+}
+
+html.touch-input #quick-tips .ride-keyboard-tip{display:none;}
+html.touch-input #quick-tips .ride-touch-tip{display:block;}
+html.touch-input #help .practice-stops button{min-height:44px;}
+
 /* Play-only softly modelled controls. Normal portfolio does not load this file. */
 body.hybrid-world {
   --control-face-start: #fffdf5;

@@ -1,3 +1,4 @@
+import {mountGardenGuide} from './garden-guide.js';
 import {createWelcomeAudioClass} from './welcome-context-audio.js';
 import {createCaptionClock} from './woody-caption.js';
 import {sampleSpeechOpening} from './woody-speech.js';
@@ -229,7 +230,7 @@ function beginRideTips(returning){
 }
 function updateRideTips(visible,now=performance.now()){
   if(!tipRemainingMs)return;
-  if(tipLastVisibleAt!==null&&document.activeElement!==dismissRideTip)tipRemainingMs=Math.max(0,tipRemainingMs-(now-tipLastVisibleAt));
+  if(tipLastVisibleAt!==null&&!rideStartTip.contains(document.activeElement))tipRemainingMs=Math.max(0,tipRemainingMs-(now-tipLastVisibleAt));
   const show=visible&&tipRemainingMs>0;
   setHidden(rideStartTip,!show);
   tipLastVisibleAt=show?now:null;
@@ -512,7 +513,9 @@ function showPortfolio(hash='',skipFeedback=false){
     location.assign(destination);
   }
 }
-function showHelp(){if(hasOverlay()||inPortfolio)return;if(running)rideObjectives?.readBoard();prepareOverlay('help');$('calm-motion').checked=reduced;$('lighter-graphics').checked=renderQuality.lighter;rideSoundControl.sync();pokemonControls.sync();$('help-resume').textContent=!running&&onboarding?.snapshot.phase==='guide'?'Start the ride':running?'Back to the ride':'Back to Woody';help.inert=false;help.showModal();help.scrollTop=0;$('help-close').focus({preventScroll:true});}
+const resetGuidePage=mountGardenGuide(help,()=>reduced);
+$('tip-open-guide').addEventListener('click',showHelp);
+function showHelp(){if(hasOverlay()||inPortfolio)return;if(running){rideObjectives?.readBoard();pendingWelcomeLine=null;welcomeVoice.stop();}prepareOverlay('help');$('calm-motion').checked=reduced;$('lighter-graphics').checked=renderQuality.lighter;rideSoundControl.sync();pokemonControls.sync();$('help-resume').textContent=!running&&onboarding?.snapshot.phase==='guide'?'Start the ride':running?'Back to the ride':'Back to Woody';resetGuidePage();help.inert=false;help.showModal();help.scrollTop=0;$('help-close').focus({preventScroll:true});}
 function closeHelp(){if(running){dismissWelcomeGuide();onboarding?.markRiding();}else onboarding?.leaveGuide();help.close();help.inert=true;restoreRideUI();}
 function bell(){
   overlayMotion.feedback($('ride-bell'));
@@ -605,7 +608,7 @@ mapUI=createMapUI({onOpen(){prepareOverlay('map');},onClose:restoreRideUI,onRide
 // One optional guide, separate from music and from Oak's existing voice owner.
 const tourPreference=document.createElement('label');tourPreference.className='check';
 tourPreference.innerHTML='<input type="checkbox" id="tour-narration"> Woody’s tour narration';
-help.querySelector('.field-guide-settings h3').after(tourPreference);
+$('guide-voice-options').append(tourPreference);
 const tourHelp=document.createElement('div');tourHelp.className='woody-tour-help';
 const tourTopicLabel=document.createElement('label');tourTopicLabel.className='music-choice';tourTopicLabel.textContent='Guide topic';
 const tourTopic=document.createElement('select');tourTopic.id='tour-topic';
@@ -630,11 +633,20 @@ tourTranscript.className='woody-tour-transcript';tourSummary.textContent='Read t
 const tourPlaces={about:'Meet Lakshya',projects:'Works',work:'Hobbies',music:'Oak’s lab',cloud:'The Viewfinder',visitor:'the visitor board'};
 const entryTourLabels={'controls-offer':'Inside the garden: choosing the guide','controls-yes':'Choosing to read controls','controls-no':'Choosing to ride straight away'};
 const tourStages={approach:'On the way to',arrive:'Arriving at',room:'Inside',return:'Returning from'};
+const transcriptLabel=document.createElement('label'),transcriptSelect=document.createElement('select');
+transcriptLabel.className='music-choice';transcriptLabel.textContent='Choose a line';
+transcriptLabel.append(transcriptSelect);tourSummary.after(transcriptLabel);
+const transcriptPairs=[];
 for(const clip of Object.values(WOODY_TOUR_CLIPS)){
   const [stage,id]=clip.id.split(':'),title=document.createElement('dt'),text=document.createElement('dd');
   title.textContent=entryTourLabels[clip.id]||(tourStages[stage]?`${tourStages[stage]} ${tourPlaces[id]}`:clip.id==='feedback-nearby'?'Passing the visitor board':clip.id==='works-skipped'?'Choosing whether to visit Works':clip.id==='ramp-airborne'?'In the air':clip.id==='ramp-landed'?'After a safe landing':clip.id==='welcome'?'Welcome':clip.id==='departure'?'Setting off':clip.id==='controls'?'Riding controls':clip.id==='controls-takeover'?'Taking over':clip.id==='arrival-guide'?'The garden guide':clip.id==='route-unavailable'?'When a route is unavailable':clip.id==='route-cancelled'?'Stopping a ride':clip.id==='restart'?'Restarting':clip.id==='mute'?'Turning narration off':'Choosing your own route');
   text.textContent=clip.text;tourLines.append(title,text);
+  transcriptSelect.add(new Option(title.textContent,clip.id));
+  title.hidden=text.hidden=transcriptPairs.length>0;transcriptPairs.push([title,text]);
 }
+transcriptSelect.addEventListener('change',()=>transcriptPairs.forEach(([title,line],i)=>{
+  title.hidden=line.hidden=i!==transcriptSelect.selectedIndex;
+}));
 tourAudio=createWoodyTourAudio({onPlaying:playing=>{playMusic.suspend('woody-tour',playing);syncCaptionClock();},mountAudio(audio){document.body.append(audio);}});
 tour=createWoodyTour({clips:WOODY_TOUR_CLIPS,feedbackAlreadyInvited:reviewProgress.offered,play(clip,callbacks){return tourAudio.play(clip,callbacks);},onState(snapshot){
   const ownedFocus=tourUI?.element.contains(document.activeElement);
@@ -1133,7 +1145,7 @@ async function initialize(){
           onOpen:pauseForVisitorBoard,onClose:restoreRideUI,onChange(reviews){visitorBoard?.setReviews(reviews);},
           onOffer(){reviewProgress.record('offered');tour?.emit('feedback-invited');},
           onDismissInvitation(){reviewProgress.record('dismissed');},onSubmitted(){reviewProgress.record('submitted');}
-        });visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});world.colliders.push({...VISITOR_BOARD_LOCATION.pole,radius:.65,height:9.4});const feedbackLink=document.createElement('button');feedbackLink.type='button';feedbackLink.dataset.visitorFeedback='';feedbackLink.textContent='Leave ride feedback';feedbackLink.addEventListener('click',openVisitorBoard);help.querySelector('.reader-top').append(feedbackLink);
+        });visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});world.colliders.push({...VISITOR_BOARD_LOCATION.pole,radius:.65,height:9.4});const feedbackLink=document.createElement('button');feedbackLink.type='button';feedbackLink.dataset.visitorFeedback='';feedbackLink.textContent='Leave ride feedback';feedbackLink.addEventListener('click',openVisitorBoard);$('guide-page-places').querySelector('.help-actions').append(feedbackLink);
         const quickFeedback=feedbackLink.cloneNode(true);quickFeedback.addEventListener('click',openVisitorBoard);$('quick-tips').append(quickFeedback);
         trailheadGuide=createTrailheadGuide(scene);world.colliders.push(...trailheadGuide.colliders);rider=createRider(THREE);
         gardenLighting=createGardenLighting({scene,sun,hemisphere,world});gardenLighting.setNight(saved?.gardenNight===true,{immediate:true});gardenLighting.setAutomatic((saved?.riverDaylight ?? true));

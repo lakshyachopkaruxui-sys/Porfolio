@@ -70,8 +70,8 @@ export function createTrailheadGuide(scene,{
       if(path.closed)ctx.closePath();ctx.stroke();
     }
     dots.forEach((p,index)=>{const q=project(p);ctx.fillStyle=index===0?'#294c3d':'#a67c55';ctx.beginPath();ctx.arc(q.x,q.y,9,0,Math.PI*2);ctx.fill();});
-    ctx.fillStyle='#294c3d';ctx.font='600 32px "DM Sans", sans-serif';ctx.fillText('First stop: Meet Lakshya',384,432);
-    ctx.fillStyle='#4c6051';ctx.font='400 28px "DM Sans", sans-serif';ctx.fillText('Select for riding guide',384,477);
+    ctx.fillStyle='#294c3d';ctx.font='600 32px "DM Sans", sans-serif';ctx.fillText('Open the garden guide',384,432);
+    ctx.fillStyle='#4c6051';ctx.font='400 28px "DM Sans", sans-serif';ctx.fillText('First stop: Meet Lakshya',384,477);
   }
   paint();
 
