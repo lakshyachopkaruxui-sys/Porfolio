@@ -5417,7 +5417,7 @@ body.hybrid-world #world-controls #ride-readouts {
 }
 #ride-start-tip .ride-tip-heading {display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;}
 #ride-start-tip strong {font-size:18px;}
-#dismiss-ride-tip {pointer-events:auto; padding:6px 14px; font:600 14px/1.3 var(--font-body,sans-serif);}
+#dismiss-ride-tip, #tip-open-guide {pointer-events:auto; padding:6px 14px; font:600 14px/1.3 var(--font-body,sans-serif);}
 #dismiss-ride-tip:focus-visible {outline:3px solid #ecc7a6; outline-offset:3px;}
 #ride-start-tip .ride-shortcuts {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 24px;
@@ -5480,7 +5480,6 @@ html body.hybrid-world #help #help-resume {width:auto;margin:0;min-width:146px;}
 html body.hybrid-world #help .field-guide-settings {padding:14px 18px;}
 #help #help-reset{margin-top:15px;}
 #help #guide-page-voice dl>div {padding:7px 0;}
-html:root body.hybrid-world #ride-start-tip #tip-open-guide{pointer-events:auto;color:#fffdf3;background:transparent;text-decoration:underline;border:0;box-shadow:none;padding:4px 0;min-height:36px;}
 @media(max-width:680px) {
  #help .pocket-spread {grid-template-columns:1fr;}
  #help .pocket-lesson {order:-1;}
