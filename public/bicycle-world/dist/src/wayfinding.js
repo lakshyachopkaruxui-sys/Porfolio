@@ -4,7 +4,8 @@ import {DIRECTION_BOARDS,BOARD_WIDTH} from './wayfinding-config.js';
 const FACE='#e9eee6',INK='#243f37';
 const TEXTURE_WIDTH=768,TEXTURE_HEIGHT=212,CORNER_RADIUS=18;
 const BOARD_CENTER_Y=2.7,BOARD_HEIGHT=BOARD_WIDTH*TEXTURE_HEIGHT/TEXTURE_WIDTH;
-const POINTER_Y=BOARD_CENTER_Y+BOARD_HEIGHT/2+1.8;
+const POINTER_Y=BOARD_CENTER_Y+BOARD_HEIGHT/2+1.55;
+const POINTER_SCALE=.90;
 const HOVER_HEIGHT=.19,HOVER_PERIOD=2.8;
 const BRIDGE_RAIL_RED=new THREE.Color().setRGB(.8,.0927933,.0802075);
 
@@ -82,6 +83,7 @@ export function createWayfinding(scene){
     // same world bearing in both camera views and on either side of the sign.
     const arrow=new THREE.Group();arrow.name=`Direction arrow: ${board.label}`;
     arrow.position.set(board.x,POINTER_Y,board.z);
+    arrow.scale.setScalar(POINTER_SCALE);
     arrow.rotation.y=Math.atan2(board.pointerTarget.x-board.x,board.pointerTarget.z-board.z);
     arrow.add(new THREE.Mesh(arrowGeometry,arrowMaterial));root.add(arrow);
     views.push({group,mesh,ctx,texture,board,arrow,phase:index*2.4});

@@ -1185,12 +1185,10 @@ async function initialize(){
       signal:startupController.signal,onTimeout:()=>startupController.abort(),
       onStage(id,state,label){if(state==='working')window.__playStartup?.progress(label);},
       onProgress(id,detail){
-        const name=id==='world'?'Woody':'the garden';
-        let message;
-        if(detail.retrying)message=`Reconnecting to load ${name}…`;
-        else if(detail.decoding)message=`Getting ${name} ready…`;
-        else if(id==='world'&&detail.total)message=`Loading Woody · ${Math.min(100,Math.floor(10*detail.loaded/detail.total)*10)}%`;
-        else if(id==='world'&&detail.loaded)message=`Loading Woody · ${(detail.loaded/1048576).toFixed(1)} MB`;
+        const woody=id==='world';
+        const message=detail.retrying?'Reconnecting to the garden…'
+          :woody?(detail.decoding?'Woody’s getting ready…':'Woody’s getting his bike ready…')
+          :(detail.decoding?'Putting the finishing touches on the garden…':'Getting the trail ready…');
         window.__playStartup?.progress(message);
       },
       // Yield a paint opportunity between real tasks, without an artificial delay.
