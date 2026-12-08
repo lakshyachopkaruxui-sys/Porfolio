@@ -92,11 +92,11 @@ export const TEAR_PROCESS = {
   ]
 };
 export const TEAR_COVER = {
-  "src": "./assets/project-covers/evidence/tear-editorial.webp",
+  "src": "./assets/project-covers/evidence/tear-hands-editorial.webp",
   "width": 1280,
   "height": 670,
-  "alt": "The starting room in TEAR, with the project title over the window side.",
-  "caption": "The opening room from the TEAR prototype, with the project title overlaid."
+  "alt": "Two hands pull apart a room like paper, revealing a sunlit forest.",
+  "caption": "AI-generated concept cover illustrating the two-handed gesture in TEAR."
 };
 export const TEAR_STORY = {
   "prototype": {

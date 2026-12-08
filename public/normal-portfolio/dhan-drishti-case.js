@@ -8865,9 +8865,9 @@ export const DHAN_STORY = {
   ]
 };
 export const DHAN_COVER = {
-  "src": "./assets/project-covers/evidence/dhan-drishti-editorial.webp",
+  "src": "./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp",
   "width": 1280,
   "height": 670,
-  "alt": "Rice panicles in a field beside the words Dhan Drishti.",
+  "alt": "Rice panicles bend above green leaves in a paddy field.",
   "caption": "Rice paddies closeup view by Sandhiya Rangasami. Cropped for this cover."
 };

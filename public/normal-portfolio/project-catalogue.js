@@ -177,17 +177,17 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "A photograph from our field research on access to medicines."
   },
   "tear": {
-    "src": "./assets/project-covers/evidence/tear-editorial.webp",
+    "src": "./assets/project-covers/evidence/tear-hands-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "The starting room in TEAR, with the project title over the window side.",
-    "caption": "The opening room from the TEAR prototype, with the project title overlaid."
+    "alt": "Two hands pull apart a room like paper, revealing a sunlit forest.",
+    "caption": "AI-generated concept cover illustrating the two-handed gesture in TEAR."
   },
   "dhan-drishti": {
-    "src": "./assets/project-covers/evidence/dhan-drishti-editorial.webp",
+    "src": "./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "Rice panicles in a field beside the words Dhan Drishti.",
+    "alt": "Rice panicles bend above green leaves in a paddy field.",
     "caption": "Rice paddies closeup view by Sandhiya Rangasami. Cropped for this cover."
   }
 };
@@ -235,17 +235,17 @@ export const PROJECT_COVERS = {
     "caption": "A photograph from our field research on access to medicines."
   },
   "tear": {
-    "src": "./assets/project-covers/evidence/tear-editorial.webp",
+    "src": "./assets/project-covers/evidence/tear-hands-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "The starting room in TEAR, with the project title over the window side.",
-    "caption": "The opening room from the TEAR prototype, with the project title overlaid."
+    "alt": "Two hands pull apart a room like paper, revealing a sunlit forest.",
+    "caption": "AI-generated concept cover illustrating the two-handed gesture in TEAR."
   },
   "dhan-drishti": {
-    "src": "./assets/project-covers/evidence/dhan-drishti-editorial.webp",
+    "src": "./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "Rice panicles in a field beside the words Dhan Drishti.",
+    "alt": "Rice panicles bend above green leaves in a paddy field.",
     "caption": "Rice paddies closeup view by Sandhiya Rangasami. Cropped for this cover."
   }
 };
