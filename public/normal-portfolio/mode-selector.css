@@ -212,30 +212,4 @@ html:root body .mode-selector.mode-switch > a:hover {
 }
 html:root body .mode-selector.mode-switch > a[aria-current='page'],
 html:root body .mode-selector.mode-switch > a[aria-current='page']:hover { color: var(--mode-current) !important; }
-.mode-particle-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2147483646; overflow: hidden; }
-.mode-particle { position: absolute; display: block; opacity: 0; animation: mode-particle-fall 650ms cubic-bezier(.3,0,.65,1) both; }
-.mode-particle svg { display: block; width: 100%; height: 100%; }
-@keyframes mode-particle-fall {
- 0% { opacity: 0; transform: translate(-50%,-50%) scale(.25) rotate(0); }
- 18% { opacity: 1; }
- 72% { opacity: 1; }
- 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)),var(--dy)) scale(1.15) rotate(var(--spin)); }
-}
-@media (prefers-reduced-motion: reduce) { .mode-particle-layer { display: none; } }
-
-/* Popper impulse, a visible arc, then gravity; only transforms and opacity move. */
-.mode-particle { animation: mode-particle-burst 960ms linear both; }
-@keyframes mode-particle-burst {
-  0% { opacity: 0; transform: translate(-50%,-50%) scale(.35) rotate(0); }
-  12% { opacity: 1; transform: translate(calc(-50% + var(--dx)*.25),calc(var(--rise)*-.7)) scale(.8) rotate(calc(var(--spin)*.1)); }
-  28% { opacity: 1; transform: translate(calc(-50% + var(--dx)*.52),calc(var(--rise)*-1)) scale(1.05) rotate(calc(var(--spin)*.28)); }
-  48% { opacity: 1; transform: translate(calc(-50% + var(--dx)*.74),0px) scale(1.22) rotate(calc(var(--spin)*.48)); }
-  76% { opacity: 1; transform: translate(calc(-50% + var(--dx)*.92),calc(var(--dy)*.48)) scale(1.4) rotate(calc(var(--spin)*.76)); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)),var(--dy)) scale(1.55) rotate(var(--spin)); }
-}
-.mode-selector[data-mode-moving] .mode-selector-plate { animation: mode-switch-pop 360ms ease-out; }
-@keyframes mode-switch-pop { 0%,100% { scale:1; } 25% { scale:.88; } 60% { scale:1.14; } }
-@media (prefers-reduced-motion:reduce) { .mode-selector[data-mode-moving] .mode-selector-plate { animation:none; } }
-.reduce-motion .mode-selector[data-mode-moving] .mode-selector-plate { animation:none; }
-
 .mode-selector, .mode-selector a { -webkit-tap-highlight-color: transparent; }
