@@ -52,7 +52,7 @@ const labList = () => screen('review-lab-test-list.webp',
 export function enrichConnectAidStory(story) {
   return {
     ...story,
-    intro: 'ConnectAid is a mobile healthcare prototype for consultations, medicines, lab tests and health records. In our eight-week, five-person project, I built the core Figma design system and coordinated remote usability testing. We later reviewed parts of the design again in October 2026.',
+    intro: 'People trying our healthcare prototype searched for doctors by specialty. We added that option alongside category browsing. In our five-person team, I built the shared Figma design system and coordinated remote testing. Six people attempted 11 tasks, and nine findings informed six changes to the prototype.',
     outcome: {
       title: 'Current outcome',
       text: 'We built a healthcare prototype, tested it remotely with six people across 11 tasks, and made six refinements from nine findings. The revised tasks still need a comparable retest; no improvement in task completion or live service performance has been measured.',
@@ -161,7 +161,7 @@ export function enrichConnectAidStory(story) {
         paragraph('The affinity map groups research notes and proposed features into 12 topics. Booking was only one part of the activity: reports from a lab could be needed at a follow-up, and prescriptions needed to remain available after the consultation.'),
         figure('affinity-map-original.webp', 3894, 4875,
           'Original affinity board grouping notes and ideas around doctor information, medicines, consultations, profiles, waiting, search, lab tests and support.',
-          'Original team synthesis board · The notes include research interpretation and ideas explored, rather than a list of delivered features.'),
+          'Our affinity map groups the team’s interview notes and early ideas.'),
         heading('Two personas to guide decisions'),
         paragraph('We used two fictional personas to consider independence, language preference and time constraints. Their names and profiles are synthesised design tools, not identified research participants.'),
         points([
@@ -373,7 +373,7 @@ export function enrichConnectAidStory(story) {
         heading('Proposed payment readiness'),
         paragraph('In the payment-readiness proposal, Confirm & Pay becomes available after a payment method is selected. The specimen separates the ₹1,000 clinic consultation and ₹49 service charge, for a total of ₹1,049. UPI is an illustrative option; the specimen does not process payments.'),
         figure('later-payment-proposal.svg', 1200, 1030,
-          'Approved payment-readiness specimen showing consultation and service charges, a total of 1,049 rupees, unselected UPI and an unavailable Confirm and Pay control.',
+          'Payment selection in the prototype, showing consultation and service charges, a total of 1,049 rupees, unselected UPI and an unavailable Confirm and Pay control.',
           'Payment proposal · Static design; interaction not yet tested.'),
         points([
           { title: 'No method selected', body: 'Explain that a payment method is needed before continuing. Keep Confirm & Pay unavailable.' },

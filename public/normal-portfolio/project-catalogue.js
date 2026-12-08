@@ -31,7 +31,7 @@ export const NORMAL_PROJECTS = [
     "title": "Dhan Drishti",
     "status": "Speculative design · Rice farming",
     "summary": "A secondary-research study of future rice farming, explored through four scenarios and four cultivation concepts.",
-    "role": "",
+    "role": "I completed this case study independently, from the secondary research to the four future scenarios and cultivation concepts.",
     "available": true,
     "sections": []
   }
@@ -135,46 +135,46 @@ export const NORMAL_PROJECT_CATEGORIES = {
 };
 export const NORMAL_PROJECT_ARTIFACTS = {
   "connectaid": {
-    "src": "./assets/project-covers/approved-20261116b/connectaid.webp",
-    "width": 1733,
-    "height": 907,
-    "alt": "AI-generated ConnectAid cover: two healthcare phone mockups on navy and cyan, with the project name and Care beyond the booking.",
-    "caption": "Owner-approved AI-generated presentation cover. Original interface screens, research and testing evidence remain in the case study."
+    "src": "./assets/project-covers/evidence/connectaid.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "ConnectAid prototype screens showing care services and the review of an in-clinic booking.",
+    "caption": "Our prototype shows where a patient chooses a service and reviews a clinic visit."
   },
   "giggles": {
-    "src": "./assets/project-covers/approved-20261116b/giggles.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated Giggles cover: a cream learning board with blue shape buttons, a phone, cards and a die on coral, with the project name and Learning through play.",
-    "caption": "Owner-approved AI-generated presentation cover based on the board, cards and interface designs. Actual build and testing photographs remain in the case study."
+    "src": "./assets/project-covers/evidence/giggles.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "During a Giggles play session, a player holds a card over the reader beside the phone and shape buttons.",
+    "caption": "A player tries the card reader during a Giggles session."
   },
   "pixel-mania": {
     "src": "./assets/project-covers/approved-20261116b/pixel-mania.webp",
     "width": 1733,
     "height": 908,
     "alt": "AI-generated Pixel Mania cover: a five-colour pixel drawing board on neon purple, with the project name and Click. Colour. Create.",
-    "caption": "Owner-approved AI-generated presentation cover illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
+    "caption": "AI-generated illustration illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
   },
   "syringe": {
     "src": "./assets/project-covers/approved-20261116b/syringe.webp",
     "width": 1734,
     "height": 907,
     "alt": "AI-generated 20 cc Syringe cover: a transparent syringe with teal plunger and finger-flange close-up, with the project name and Rethinking grip and control.",
-    "caption": "Owner-approved AI-generated presentation cover of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
+    "caption": "AI-generated illustration of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/approved-20261116b/workplace-mode.webp",
     "width": 1734,
     "height": 907,
     "alt": "AI-generated Workplace Mode cover: a navigation and music concept display with amber Pending feedback, with the project name and Making playback feedback clear.",
-    "caption": "Owner-approved AI-generated high-fidelity concept presentation. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
+    "caption": "AI-generated concept illustration. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
   },
   "jan-aushadhi": {
     "src": "./assets/project-covers/approved-20261116b/jan-aushadhi.webp",
     "width": 1733,
     "height": 908,
     "alt": "AI-generated Jan Aushadhi cover: a prescription concept screen and a clearly marked demo health card, with the project name and Connecting medicine access.",
-    "caption": "Owner-approved AI-generated cover for the selected health card and app concept, with demo data. The project also explored a kiosk and RFID packaging. These are concepts, not a deployed platform or built dispensing hardware."
+    "caption": "AI-generated illustration for the selected health card and app concept, with demo data. The project also explored a kiosk and RFID packaging. These are concepts, not a deployed platform or built dispensing hardware."
   },
   "tear": {
     "src": "./assets/project-covers/approved-20261116b/tear.webp",
@@ -193,46 +193,46 @@ export const NORMAL_PROJECT_ARTIFACTS = {
 };
 export const PROJECT_COVERS = {
   "connectaid": {
-    "src": "./assets/project-covers/approved-20261116b/connectaid.webp",
-    "width": 1733,
-    "height": 907,
-    "alt": "AI-generated ConnectAid cover: two healthcare phone mockups on navy and cyan, with the project name and Care beyond the booking.",
-    "caption": "Owner-approved AI-generated presentation cover. Original interface screens, research and testing evidence remain in the case study."
+    "src": "./assets/project-covers/evidence/connectaid.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "ConnectAid prototype screens showing care services and the review of an in-clinic booking.",
+    "caption": "Our prototype shows where a patient chooses a service and reviews a clinic visit."
   },
   "giggles": {
-    "src": "./assets/project-covers/approved-20261116b/giggles.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated Giggles cover: a cream learning board with blue shape buttons, a phone, cards and a die on coral, with the project name and Learning through play.",
-    "caption": "Owner-approved AI-generated presentation cover based on the board, cards and interface designs. Actual build and testing photographs remain in the case study."
+    "src": "./assets/project-covers/evidence/giggles.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "During a Giggles play session, a player holds a card over the reader beside the phone and shape buttons.",
+    "caption": "A player tries the card reader during a Giggles session."
   },
   "pixel-mania": {
     "src": "./assets/project-covers/approved-20261116b/pixel-mania.webp",
     "width": 1733,
     "height": 908,
     "alt": "AI-generated Pixel Mania cover: a five-colour pixel drawing board on neon purple, with the project name and Click. Colour. Create.",
-    "caption": "Owner-approved AI-generated presentation cover illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
+    "caption": "AI-generated illustration illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
   },
   "syringe": {
     "src": "./assets/project-covers/approved-20261116b/syringe.webp",
     "width": 1734,
     "height": 907,
     "alt": "AI-generated 20 cc Syringe cover: a transparent syringe with teal plunger and finger-flange close-up, with the project name and Rethinking grip and control.",
-    "caption": "Owner-approved AI-generated presentation cover of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
+    "caption": "AI-generated illustration of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/approved-20261116b/workplace-mode.webp",
     "width": 1734,
     "height": 907,
     "alt": "AI-generated Workplace Mode cover: a navigation and music concept display with amber Pending feedback, with the project name and Making playback feedback clear.",
-    "caption": "Owner-approved AI-generated high-fidelity concept presentation. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
+    "caption": "AI-generated concept illustration. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
   },
   "jan-aushadhi": {
     "src": "./assets/project-covers/approved-20261116b/jan-aushadhi.webp",
     "width": 1733,
     "height": 908,
     "alt": "AI-generated Jan Aushadhi cover: a prescription concept screen and a clearly marked demo health card, with the project name and Connecting medicine access.",
-    "caption": "Owner-approved AI-generated cover for the selected health card and app concept, with demo data. The project also explored a kiosk and RFID packaging. These are concepts, not a deployed platform or built dispensing hardware."
+    "caption": "AI-generated illustration for the selected health card and app concept, with demo data. The project also explored a kiosk and RFID packaging. These are concepts, not a deployed platform or built dispensing hardware."
   },
   "tear": {
     "src": "./assets/project-covers/approved-20261116b/tear.webp",
@@ -252,10 +252,10 @@ export const PROJECT_COVERS = {
 export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=4feb5d15f796",
   "syringe": "./reader-data/syringe.json?v=a5a1ab126a95",
-  "connectaid": "./reader-data/connectaid.json?v=d796d92ee246",
+  "connectaid": "./reader-data/connectaid.json?v=18a3f11767dd",
   "giggles": "./reader-data/giggles.json?v=8a0122d2e178",
   "workplace-mode": "./reader-data/workplace-mode.json?v=bd2ed5099ada",
   "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=ae7d8bfcc395",
   "tear": "./reader-data/tear.json?v=d74dc0c15020",
-  "dhan-drishti": "./reader-data/dhan-drishti.json?v=818c0dbb58ff"
+  "dhan-drishti": "./reader-data/dhan-drishti.json?v=310a4fa17294"
 };

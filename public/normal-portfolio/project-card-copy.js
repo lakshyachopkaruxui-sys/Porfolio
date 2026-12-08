@@ -1,6 +1,7 @@
 // Source: the existing case contexts and authored card details in portfolio.js.
 // These describe contribution, not proficiency ratings or measured outcomes.
 export const PROJECT_CARD_CONTRIBUTIONS = Object.freeze({
+  'dhan-drishti': 'My part: I completed the whole case study independently.',
   connectaid: 'My part: core design system and remote testing coordination.',
   giggles: 'My part: electronics, game logic and the working prototype.',
   'pixel-mania': 'My part: visual system, interface and interaction prototyping.',

@@ -50,7 +50,7 @@ export async function loadPortfolioCards(publicRoot) {
     return {
       id, title: project.title, summary: project.summary,
       type: contexts[id]?.type || project.subtitle || project.status,
-      contribution: id === 'dhan-drishti' ? '' : projectContribution(id, contexts[id]?.role || project.role),
+      contribution: projectContribution(id, contexts[id]?.role || project.role),
       cover: {...cover}, href: id === 'dhan-drishti' ? './dhan-drishti-reading.html' : `../bicycle-world/dist/projects.html#project-${id}`,
     };
   }));
@@ -62,7 +62,7 @@ function renderCards(cards, html) {
   }
   return cards.map(card => {
     const {id, title, summary, type, contribution, cover, href} = card;
-    if (!/^[a-z0-9-]+$/.test(id) || [title, summary, type, ...(id === 'dhan-drishti' ? [] : [contribution]), cover?.alt].some(value => typeof value !== 'string' || !value.trim())
+    if (!/^[a-z0-9-]+$/.test(id) || [title, summary, type, contribution, cover?.alt].some(value => typeof value !== 'string' || !value.trim())
         || !/^\.\/assets\/[a-zA-Z0-9/_.-]+$/.test(cover?.src)
         || !Number.isInteger(cover?.width) || cover.width <= 0 || !Number.isInteger(cover?.height) || cover.height <= 0
         || href !== (id === 'dhan-drishti' ? './dhan-drishti-reading.html' : `../bicycle-world/dist/projects.html#project-${id}`)) {

@@ -4,7 +4,7 @@ export const DHAN_PROJECT = {
   "title": "Dhan Drishti",
   "status": "Speculative design · Rice farming",
   "summary": "A secondary-research study of future rice farming, explored through four scenarios and four cultivation concepts.",
-  "role": "",
+  "role": "I completed this case study independently, from the secondary research to the four future scenarios and cultivation concepts.",
   "available": true,
   "sections": []
 };
@@ -59,7 +59,6 @@ export const DHAN_PROCESS = {
   ]
 };
 export const DHAN_STORY = {
-  "omitContribution": true,
   "intro": "Dhan Drishti examines how rice farming could change through secondary research, futures methods and four speculative cultivation concepts. The study considers water use, farming work and farmers' control over decisions.",
   "readingTime": 18,
   "overviewBlocks": [
