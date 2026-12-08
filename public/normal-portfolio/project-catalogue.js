@@ -163,11 +163,11 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
-    "src": "./assets/project-covers/evidence/workplace-mode-editorial.webp",
+    "src": "./assets/project-covers/evidence/workplace-drive-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "Workplace Mode with a close view of its dashboard showing route guidance and music playback.",
-    "caption": "Navigation and media controls in the working dashboard prototype."
+    "alt": "From the back seat, the road ahead and the illuminated stereo are visible together.",
+    "caption": "Road and stereo seen from the back seat. Context photograph by Eugene Krasnaok on Unsplash."
   },
   "jan-aushadhi": {
     "src": "./assets/project-covers/evidence/jan-aushadhi-work.webp",
@@ -221,11 +221,11 @@ export const PROJECT_COVERS = {
     "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
-    "src": "./assets/project-covers/evidence/workplace-mode-editorial.webp",
+    "src": "./assets/project-covers/evidence/workplace-drive-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "Workplace Mode with a close view of its dashboard showing route guidance and music playback.",
-    "caption": "Navigation and media controls in the working dashboard prototype."
+    "alt": "From the back seat, the road ahead and the illuminated stereo are visible together.",
+    "caption": "Road and stereo seen from the back seat. Context photograph by Eugene Krasnaok on Unsplash."
   },
   "jan-aushadhi": {
     "src": "./assets/project-covers/evidence/jan-aushadhi-work.webp",
