@@ -149,18 +149,18 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "A player tries the card reader during a Giggles session."
   },
   "pixel-mania": {
-    "src": "./assets/project-covers/approved-20261116b/pixel-mania.webp",
-    "width": 1733,
-    "height": 908,
-    "alt": "AI-generated Pixel Mania cover: a five-colour pixel drawing board on neon purple, with the project name and Click. Colour. Create.",
-    "caption": "AI-generated illustration illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
+    "src": "./assets/project-covers/evidence/pixel-mania.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "The Pixel Mania drawing board with a pixel heart, five colour controls and the Reset button.",
+    "caption": "A heart drawn on the playable Pixel Mania board."
   },
   "syringe": {
-    "src": "./assets/project-covers/approved-20261116b/syringe.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated 20 cc Syringe cover: a transparent syringe with teal plunger and finger-flange close-up, with the project name and Rethinking grip and control.",
-    "caption": "AI-generated illustration of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
+    "src": "./assets/project-covers/evidence/syringe.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "A hand holding the 3D-printed 20 cc syringe prototype, with the thumb rest and finger supports visible.",
+    "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/approved-20261116b/workplace-mode.webp",
@@ -170,11 +170,11 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "AI-generated concept illustration. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
   },
   "jan-aushadhi": {
-    "src": "./assets/project-covers/approved-20261116b/jan-aushadhi.webp",
-    "width": 1733,
-    "height": 908,
-    "alt": "AI-generated Jan Aushadhi cover: a prescription concept screen and a clearly marked demo health card, with the project name and Connecting medicine access.",
-    "caption": "AI-generated illustration for the selected health card and app concept, with demo data. The project also explored a kiosk and RFID packaging. These are concepts, not a deployed platform or built dispensing hardware."
+    "src": "./assets/project-covers/evidence/jan-aushadhi.webp",
+    "width": 760,
+    "height": 398,
+    "alt": "The Jan Aushadhi project team gathered around a table during a brainstorming session.",
+    "caption": "Our team discussing ideas for the medicine-access service."
   },
   "tear": {
     "src": "./assets/project-covers/approved-20261116b/tear.webp",
@@ -207,18 +207,18 @@ export const PROJECT_COVERS = {
     "caption": "A player tries the card reader during a Giggles session."
   },
   "pixel-mania": {
-    "src": "./assets/project-covers/approved-20261116b/pixel-mania.webp",
-    "width": 1733,
-    "height": 908,
-    "alt": "AI-generated Pixel Mania cover: a five-colour pixel drawing board on neon purple, with the project name and Click. Colour. Create.",
-    "caption": "AI-generated illustration illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
+    "src": "./assets/project-covers/evidence/pixel-mania.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "The Pixel Mania drawing board with a pixel heart, five colour controls and the Reset button.",
+    "caption": "A heart drawn on the playable Pixel Mania board."
   },
   "syringe": {
-    "src": "./assets/project-covers/approved-20261116b/syringe.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated 20 cc Syringe cover: a transparent syringe with teal plunger and finger-flange close-up, with the project name and Rethinking grip and control.",
-    "caption": "AI-generated illustration of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
+    "src": "./assets/project-covers/evidence/syringe.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "A hand holding the 3D-printed 20 cc syringe prototype, with the thumb rest and finger supports visible.",
+    "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/approved-20261116b/workplace-mode.webp",
@@ -228,11 +228,11 @@ export const PROJECT_COVERS = {
     "caption": "AI-generated concept illustration. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
   },
   "jan-aushadhi": {
-    "src": "./assets/project-covers/approved-20261116b/jan-aushadhi.webp",
-    "width": 1733,
-    "height": 908,
-    "alt": "AI-generated Jan Aushadhi cover: a prescription concept screen and a clearly marked demo health card, with the project name and Connecting medicine access.",
-    "caption": "AI-generated illustration for the selected health card and app concept, with demo data. The project also explored a kiosk and RFID packaging. These are concepts, not a deployed platform or built dispensing hardware."
+    "src": "./assets/project-covers/evidence/jan-aushadhi.webp",
+    "width": 760,
+    "height": 398,
+    "alt": "The Jan Aushadhi project team gathered around a table during a brainstorming session.",
+    "caption": "Our team discussing ideas for the medicine-access service."
   },
   "tear": {
     "src": "./assets/project-covers/approved-20261116b/tear.webp",
