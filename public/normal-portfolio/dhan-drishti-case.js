@@ -8865,9 +8865,9 @@ export const DHAN_STORY = {
   ]
 };
 export const DHAN_COVER = {
-  "src": "./assets/project-covers/approved-20261116b/dhan-drishti.webp",
-  "width": 1733,
-  "height": 907,
-  "alt": "AI-generated Dhan Drishti cover: rice plants above a misted root chamber in a greenhouse, with the project name and Futures of rice farming.",
-  "caption": "AI-generated cover of the speculative aeroponic rice concept. The study explores alternative futures; this is not a built or validated cultivation system."
+  "src": "./assets/project-covers/evidence/dhan-drishti-work.webp",
+  "width": 1280,
+  "height": 670,
+  "alt": "The Dhan Drishti futures cone maps alternative rice-farming futures from a shared present.",
+  "caption": "My futures cone shows how the preferred direction relates to the other possible futures."
 };

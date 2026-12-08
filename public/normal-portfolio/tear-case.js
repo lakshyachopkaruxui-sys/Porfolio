@@ -92,11 +92,11 @@ export const TEAR_PROCESS = {
   ]
 };
 export const TEAR_COVER = {
-  "src": "./assets/project-covers/approved-20261116b/tear.webp",
-  "width": 1734,
-  "height": 907,
-  "alt": "AI-generated TEAR cover: hands opening a glowing seam between a room, ocean and sunlit forest, with the project name and Pull reality apart.",
-  "caption": "Owner-selected AI-generated presentation artwork; actual prototype captures and iteration evidence appear below."
+  "src": "./assets/project-covers/evidence/tear-work.webp",
+  "width": 1280,
+  "height": 670,
+  "alt": "A forest clearing in the running TEAR prototype, with sunlight falling between the trees.",
+  "caption": "The forest scene captured inside the TEAR prototype."
 };
 export const TEAR_STORY = {
   "prototype": {

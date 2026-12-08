@@ -163,32 +163,32 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
-    "src": "./assets/project-covers/approved-20261116b/workplace-mode.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated Workplace Mode cover: a navigation and music concept display with amber Pending feedback, with the project name and Making playback feedback clear.",
-    "caption": "AI-generated concept illustration. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
+    "src": "./assets/project-covers/evidence/workplace-mode-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "The Workplace Mode prototype with route guidance, the schematic map and media controls on one display.",
+    "caption": "The working infotainment prototype keeps route guidance visible beside the media controls."
   },
   "jan-aushadhi": {
-    "src": "./assets/project-covers/evidence/jan-aushadhi.webp",
-    "width": 760,
-    "height": 398,
-    "alt": "The Jan Aushadhi project team gathered around a table during a brainstorming session.",
-    "caption": "Our team discussing ideas for the medicine-access service."
+    "src": "./assets/project-covers/evidence/jan-aushadhi-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "Outdoor field-visit photograph of the Jan Aushadhi researcher and participants.",
+    "caption": "A photograph from our field research on access to medicines."
   },
   "tear": {
-    "src": "./assets/project-covers/approved-20261116b/tear.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated TEAR cover: hands opening a glowing seam between a room, ocean and sunlit forest, with the project name and Pull reality apart.",
-    "caption": "Owner-selected AI-generated presentation artwork; actual prototype captures and iteration evidence appear below."
+    "src": "./assets/project-covers/evidence/tear-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "A forest clearing in the running TEAR prototype, with sunlight falling between the trees.",
+    "caption": "The forest scene captured inside the TEAR prototype."
   },
   "dhan-drishti": {
-    "src": "./assets/project-covers/approved-20261116b/dhan-drishti.webp",
-    "width": 1733,
-    "height": 907,
-    "alt": "AI-generated Dhan Drishti cover: rice plants above a misted root chamber in a greenhouse, with the project name and Futures of rice farming.",
-    "caption": "AI-generated cover of the speculative aeroponic rice concept. The study explores alternative futures; this is not a built or validated cultivation system."
+    "src": "./assets/project-covers/evidence/dhan-drishti-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "The Dhan Drishti futures cone maps alternative rice-farming futures from a shared present.",
+    "caption": "My futures cone shows how the preferred direction relates to the other possible futures."
   }
 };
 export const PROJECT_COVERS = {
@@ -221,32 +221,32 @@ export const PROJECT_COVERS = {
     "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
-    "src": "./assets/project-covers/approved-20261116b/workplace-mode.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated Workplace Mode cover: a navigation and music concept display with amber Pending feedback, with the project name and Making playback feedback clear.",
-    "caption": "AI-generated concept illustration. Illustrative interface only; no Maruti firmware, Android Auto integration or live playback is shown."
+    "src": "./assets/project-covers/evidence/workplace-mode-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "The Workplace Mode prototype with route guidance, the schematic map and media controls on one display.",
+    "caption": "The working infotainment prototype keeps route guidance visible beside the media controls."
   },
   "jan-aushadhi": {
-    "src": "./assets/project-covers/evidence/jan-aushadhi.webp",
-    "width": 760,
-    "height": 398,
-    "alt": "The Jan Aushadhi project team gathered around a table during a brainstorming session.",
-    "caption": "Our team discussing ideas for the medicine-access service."
+    "src": "./assets/project-covers/evidence/jan-aushadhi-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "Outdoor field-visit photograph of the Jan Aushadhi researcher and participants.",
+    "caption": "A photograph from our field research on access to medicines."
   },
   "tear": {
-    "src": "./assets/project-covers/approved-20261116b/tear.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated TEAR cover: hands opening a glowing seam between a room, ocean and sunlit forest, with the project name and Pull reality apart.",
-    "caption": "Owner-selected AI-generated presentation artwork; actual prototype captures and iteration evidence appear below."
+    "src": "./assets/project-covers/evidence/tear-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "A forest clearing in the running TEAR prototype, with sunlight falling between the trees.",
+    "caption": "The forest scene captured inside the TEAR prototype."
   },
   "dhan-drishti": {
-    "src": "./assets/project-covers/approved-20261116b/dhan-drishti.webp",
-    "width": 1733,
-    "height": 907,
-    "alt": "AI-generated Dhan Drishti cover: rice plants above a misted root chamber in a greenhouse, with the project name and Futures of rice farming.",
-    "caption": "AI-generated cover of the speculative aeroponic rice concept. The study explores alternative futures; this is not a built or validated cultivation system."
+    "src": "./assets/project-covers/evidence/dhan-drishti-work.webp",
+    "width": 1280,
+    "height": 670,
+    "alt": "The Dhan Drishti futures cone maps alternative rice-farming futures from a shared present.",
+    "caption": "My futures cone shows how the preferred direction relates to the other possible futures."
   }
 };
 export const READER_URLS = {
