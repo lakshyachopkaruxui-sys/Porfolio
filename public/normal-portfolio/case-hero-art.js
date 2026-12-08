@@ -41,6 +41,16 @@ export function mountCaseHeroArt(figure, {project, artifact, artifactUrl}) {
   const stage = element('div', 'case-hero-stage');
   figure.replaceChildren(stage);
 
+  if (artifact.src?.endsWith('-editorial.webp')) {
+    stage.style.aspectRatio = `${artifact.width} / ${artifact.height}`;
+    const link = element('a', 'case-hero-mockup-link', stage);
+    link.dataset.caseImage = '';
+    link.href = artifactUrl;
+    link.setAttribute('aria-label', `Open full-size ${project.title} cover`);
+    sourceImage(link, {...artifact, src: artifactUrl}, 'case-hero-source');
+    return {caption: artifact.caption};
+  }
+
   if (/\/project-covers\/approved-\d{8}[a-z]*\//.test(artifact.src || '')) {
     figure.dataset.presentation = 'generated';
     const ratio = artifact.width / artifact.height;

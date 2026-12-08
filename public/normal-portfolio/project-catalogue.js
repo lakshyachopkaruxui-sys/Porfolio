@@ -163,11 +163,11 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
-    "src": "./assets/project-covers/evidence/workplace-mode-work.webp",
+    "src": "./assets/project-covers/evidence/workplace-mode-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "The Workplace Mode prototype with route guidance, the schematic map and media controls on one display.",
-    "caption": "The working infotainment prototype keeps route guidance visible beside the media controls."
+    "alt": "Workplace Mode with a close view of its dashboard showing route guidance and music playback.",
+    "caption": "Navigation and media controls in the working dashboard prototype."
   },
   "jan-aushadhi": {
     "src": "./assets/project-covers/evidence/jan-aushadhi-work.webp",
@@ -177,18 +177,18 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "A photograph from our field research on access to medicines."
   },
   "tear": {
-    "src": "./assets/project-covers/evidence/tear-work.webp",
+    "src": "./assets/project-covers/evidence/tear-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "A forest clearing in the running TEAR prototype, with sunlight falling between the trees.",
-    "caption": "The forest scene captured inside the TEAR prototype."
+    "alt": "The starting room in TEAR, with the project title over the window side.",
+    "caption": "The opening room from the TEAR prototype, with the project title overlaid."
   },
   "dhan-drishti": {
-    "src": "./assets/project-covers/evidence/dhan-drishti-work.webp",
+    "src": "./assets/project-covers/evidence/dhan-drishti-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "The Dhan Drishti futures cone maps alternative rice-farming futures from a shared present.",
-    "caption": "My futures cone shows how the preferred direction relates to the other possible futures."
+    "alt": "Rice panicles in a field beside the words Dhan Drishti.",
+    "caption": "Rice paddies closeup view by Sandhiya Rangasami. Cropped for this cover."
   }
 };
 export const PROJECT_COVERS = {
@@ -221,11 +221,11 @@ export const PROJECT_COVERS = {
     "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
   },
   "workplace-mode": {
-    "src": "./assets/project-covers/evidence/workplace-mode-work.webp",
+    "src": "./assets/project-covers/evidence/workplace-mode-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "The Workplace Mode prototype with route guidance, the schematic map and media controls on one display.",
-    "caption": "The working infotainment prototype keeps route guidance visible beside the media controls."
+    "alt": "Workplace Mode with a close view of its dashboard showing route guidance and music playback.",
+    "caption": "Navigation and media controls in the working dashboard prototype."
   },
   "jan-aushadhi": {
     "src": "./assets/project-covers/evidence/jan-aushadhi-work.webp",
@@ -235,18 +235,18 @@ export const PROJECT_COVERS = {
     "caption": "A photograph from our field research on access to medicines."
   },
   "tear": {
-    "src": "./assets/project-covers/evidence/tear-work.webp",
+    "src": "./assets/project-covers/evidence/tear-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "A forest clearing in the running TEAR prototype, with sunlight falling between the trees.",
-    "caption": "The forest scene captured inside the TEAR prototype."
+    "alt": "The starting room in TEAR, with the project title over the window side.",
+    "caption": "The opening room from the TEAR prototype, with the project title overlaid."
   },
   "dhan-drishti": {
-    "src": "./assets/project-covers/evidence/dhan-drishti-work.webp",
+    "src": "./assets/project-covers/evidence/dhan-drishti-editorial.webp",
     "width": 1280,
     "height": 670,
-    "alt": "The Dhan Drishti futures cone maps alternative rice-farming futures from a shared present.",
-    "caption": "My futures cone shows how the preferred direction relates to the other possible futures."
+    "alt": "Rice panicles in a field beside the words Dhan Drishti.",
+    "caption": "Rice paddies closeup view by Sandhiya Rangasami. Cropped for this cover."
   }
 };
 export const READER_URLS = {

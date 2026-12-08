@@ -162,7 +162,12 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
   const heroPresentation = mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
   const heroCaption = heroPresentation?.caption || context.artifactCaption || artifact.caption;
-  if (heroCaption) node('figcaption', heroCaption, heroArt);
+  if (project.id === 'dhan-drishti') {
+    const credit = node('figcaption', 'Paddy photograph by Sandhiya Rangasami (cropped). ', heroArt);
+    node('a', 'Original photograph', credit).href = 'https://commons.wikimedia.org/wiki/File:Rice_paddies_closeup_view.jpg';
+    credit.append(' / ');
+    node('a', 'CC BY 4.0', credit).href = 'https://creativecommons.org/licenses/by/4.0/';
+  } else if (heroCaption) node('figcaption', heroCaption, heroArt);
   const heroCopy = node('div', undefined, hero, 'story-hero-copy');
   node('p', project.status, heroCopy, 'story-status');
   const title = node('h2', project.title, heroCopy); title.id = 'case-title'; title.tabIndex = -1;

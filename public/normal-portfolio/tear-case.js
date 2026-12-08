@@ -92,11 +92,11 @@ export const TEAR_PROCESS = {
   ]
 };
 export const TEAR_COVER = {
-  "src": "./assets/project-covers/evidence/tear-work.webp",
+  "src": "./assets/project-covers/evidence/tear-editorial.webp",
   "width": 1280,
   "height": 670,
-  "alt": "A forest clearing in the running TEAR prototype, with sunlight falling between the trees.",
-  "caption": "The forest scene captured inside the TEAR prototype."
+  "alt": "The starting room in TEAR, with the project title over the window side.",
+  "caption": "The opening room from the TEAR prototype, with the project title overlaid."
 };
 export const TEAR_STORY = {
   "prototype": {

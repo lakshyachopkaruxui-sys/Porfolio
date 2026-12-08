@@ -8865,9 +8865,9 @@ export const DHAN_STORY = {
   ]
 };
 export const DHAN_COVER = {
-  "src": "./assets/project-covers/evidence/dhan-drishti-work.webp",
+  "src": "./assets/project-covers/evidence/dhan-drishti-editorial.webp",
   "width": 1280,
   "height": 670,
-  "alt": "The Dhan Drishti futures cone maps alternative rice-farming futures from a shared present.",
-  "caption": "My futures cone shows how the preferred direction relates to the other possible futures."
+  "alt": "Rice panicles in a field beside the words Dhan Drishti.",
+  "caption": "Rice paddies closeup view by Sandhiya Rangasami. Cropped for this cover."
 };
