@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:49:53.746Z",
+  "generatedAt": "2026-12-11T06:07:50.220Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -7134,8 +7134,8 @@
     },
     {
       "path": "normal-portfolio/case-reader.js",
-      "size": 24364,
-      "sha256": "4f03f83f21e7c2be31b4bc9f513163b02f1f1dc3c7638349e2af7d2693f4ca90"
+      "size": 24076,
+      "sha256": "29b4f48e98a32b045974b7b50f01ff7267e48f2cf63fbb494aebd936a93ae45a"
     },
     {
       "path": "normal-portfolio/case-section-nav.js",
@@ -7159,8 +7159,8 @@
     },
     {
       "path": "normal-portfolio/connectaid-evidence.js",
-      "size": 14861,
-      "sha256": "d83802b999d6ea996fa601fa82f2092877eaf6aa86fa8850a154a9a337099e66"
+      "size": 21061,
+      "sha256": "d533d68699760b0d8b1176398306cbaaed424ee2fecf3eaa43ce8be887e19bcd"
     },
     {
       "path": "normal-portfolio/cover-artwork.css",
@@ -7504,8 +7504,8 @@
     },
     {
       "path": "normal-portfolio/process-data.js",
-      "size": 7756,
-      "sha256": "bbb6af727ca052367ab0a95edb97b384558ddbfac993f46adc66d194d76c936b"
+      "size": 7495,
+      "sha256": "8a6947297e3ad5e63375a29efc3d53cc3ccc0de168bfa78fe076e2c0dbe83d2b"
     },
     {
       "path": "normal-portfolio/project-card-copy.js",
@@ -7515,7 +7515,7 @@
     {
       "path": "normal-portfolio/project-catalogue.js",
       "size": 11470,
-      "sha256": "2f28ed07aa55c15d106fa27147fc305d44c5bb26c0d0f55cdb8b447a8d71d9a0"
+      "sha256": "29245293ea3fb00b3cbda92ada953a8f5986377fb9ffd4a7e63736162825df3d"
     },
     {
       "path": "normal-portfolio/project-cover-recovery.js",
@@ -7544,8 +7544,8 @@
     },
     {
       "path": "normal-portfolio/reader-data/connectaid.json",
-      "size": 17595,
-      "sha256": "4f7ff77629e910c86a224430860846c78ce0ed010522fcd9f66f7f1a6f10e564"
+      "size": 23738,
+      "sha256": "80d4a11bda0e45c0b204b00e4cc45ad4d7d2a7446dadb0183832ad5f1fbf40dd"
     },
     {
       "path": "normal-portfolio/reader-data/dhan-drishti.json",

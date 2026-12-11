@@ -243,22 +243,6 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   });
   // Project-specific context belongs with the overview, before the evidence chapters.
   if (story?.overviewBlocks?.length) evidenceBlocks(overview, story.overviewBlocks, {reader, cleanups});
-  // Tools follow the story so project decisions and evidence appear first.
-  const toolsFragment = document.createDocumentFragment();
-  const toolSection = section('tools', 'Tools and methods');
-  toolsFragment.append(toolSection);
-  const toolEntry = entries.pop();
-  const toolJump = toolEntry.jump;
-  toolJump.remove();
-  const tools = node('dl', undefined, toolSection, 'story-tools story-tools-visible');
-  process.tools.forEach(([name, description]) => {
-    const row = node('div', undefined, tools, 'story-tool-row');
-    node('dt', name, row);
-    node('dd', description, row);
-  });
-  const methodList = node('ul', undefined, toolSection, 'story-methods');
-  context.methods.forEach(method => node('li', method, methodList));
-
   const sections = story?.sections || project.sections;
   for (const item of sections) {
     const panel = section(item.id, item.title);
@@ -344,9 +328,17 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     if (item.evidence) node('p', item.evidence, panel, 'story-note');
     if (item.limitation) node('p', item.limitation, panel, 'story-note');
   }
-  main.append(toolsFragment);
-  nav.append(toolJump);
-  entries.push(toolEntry);
+  if (!story?.methodsInChapters) {
+    const toolSection = section('tools', 'Tools and methods');
+    const tools = node('dl', undefined, toolSection, 'story-tools story-tools-visible');
+    process.tools.forEach(([name, description]) => {
+      const row = node('div', undefined, tools, 'story-tool-row');
+      node('dt', name, row);
+      node('dd', description, row);
+    });
+    const methodList = node('ul', undefined, toolSection, 'story-methods');
+    context.methods.forEach(method => node('li', method, methodList));
+  }
   const topLink = node('a', 'Top', aside, 'story-top-link');
   node('span', '↑', topLink, 'story-top-arrow').setAttribute('aria-hidden', 'true');
   topLink.href = location.href;

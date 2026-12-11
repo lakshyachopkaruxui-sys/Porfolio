@@ -22,11 +22,11 @@ export const PROJECT_PROCESS = {
   },
   connectaid: {
     steps: [
-      ['Understand how people choose care', 'Interviews and survey responses showed why people wanted to compare doctors and keep an in-person option.'],
-      ['Design a journey through follow-up', 'We sketched how a patient could choose a service, book care and find the record afterwards. I built the shared Figma components.'],
-      ['Watch where people look first', 'Six people tried 11 tasks. When participants searched by specialty, we added that route alongside category browsing.'],
+      ['Research and findings', 'Interview people about arranging care, survey their concerns and compare four healthcare apps.'],
+      ['Adapted five-day sprint', 'Choose a problem, sketch alternatives, storyboard a care journey and build a prototype.'],
+      ['Design, test and refine', 'Build the shared Figma components, try the booking tasks with participants and revise the screens.'],
     ],
-    tools: [['Figma', 'I built the core design system: tokens, reusable components and interaction states used across shared screens.'], ['FigJam, Miro + Google Forms', 'Collecting, organising and synthesising the research with the team.'], ['Remote usability study', 'Six participants worked through eleven tasks; the team used their feedback to make six prototype changes.']],
+    tools: [['Figma', 'Shared colour and type styles, component variants and the interactive prototype.'], ['FigJam, Miro and Google Forms', 'Survey collection, research synthesis and collaborative sprint boards.']],
     visuals: [
       {src:'assets/process/connectaid-storyboards.png',width:379,height:490,alt:'Original ConnectAid storyboard overview with sketched home, language, profile, lab, medicine and appointment flows.',caption:'Original storyboard overview. This small source is kept at its native display size.',note:'The team sketched connected service flows before presenting the high-fidelity interface.',compact:true},
       {src:'assets/process/connectaid-home.png',width:440,height:850,alt:'Pre-refinement ConnectAid home prototype with consultation, medicines and lab-test entry points.',caption:'Pre-refinement prototype: Home as the service hub. Sample offers are interface content, not a live service.',note:'Consultation, medicines and tests share one starting point. This version belongs to the documented pre-refinement scope.',phone:true},
