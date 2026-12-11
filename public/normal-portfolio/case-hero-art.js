@@ -42,6 +42,11 @@ export function mountCaseHeroArt(figure, {project, artifact, artifactUrl}) {
   figure.replaceChildren(stage);
 
   if (artifact.src?.endsWith('-editorial.webp')) {
+    if (project.id === 'connectaid') {
+      stage.style.height = 'auto';
+      stage.style.minHeight = '0';
+      stage.style.maxHeight = 'none';
+    }
     stage.style.aspectRatio = `${artifact.width} / ${artifact.height}`;
     const link = element('a', 'case-hero-mockup-link', stage);
     link.dataset.caseImage = '';

@@ -112,7 +112,7 @@ NORMAL_PROJECT_STORIES['jan-aushadhi'] = enrichJanConceptStory(NORMAL_PROJECT_ST
 // Owner-approved consistent-hierarchy thumbnails selected on 16 November 2026.
 // Originals and deterministic derivative hashes live beside the cover files.
 export const PROJECT_COVERS = {
-  connectaid: {src: './assets/project-covers/evidence/connectaid.webp', width: 1280, height: 670, alt: 'ConnectAid prototype screens showing care services and the review of an in-clinic booking.', caption: 'Our prototype shows where a patient chooses a service and reviews a clinic visit.'},
+  connectaid: {src: './assets/project-covers/evidence/connectaid-phone-editorial.webp', width: 1600, height: 838, alt: 'The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.', caption: 'The home screen brings the four main care services together.'},
   giggles: {src: './assets/project-covers/evidence/giggles.webp', width: 1280, height: 670, alt: 'During a Giggles play session, a player holds a card over the reader beside the phone and shape buttons.', caption: 'A player tries the card reader during a Giggles session.'},
   'pixel-mania': {src: './assets/project-covers/evidence/pixel-mania.webp', width: 1280, height: 670, alt: 'The Pixel Mania drawing board with a pixel heart, five colour controls and the Reset button.', caption: 'A heart drawn on the playable Pixel Mania board.'},
   syringe: {src: './assets/project-covers/evidence/syringe.webp', width: 1280, height: 670, alt: 'A hand holding the 3D-printed 20 cc syringe prototype, with the thumb rest and finger supports visible.', caption: 'The printed prototype shows how the thumb rest and finger supports sit in the hand.'},
