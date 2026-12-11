@@ -12,11 +12,11 @@ export const NORMAL_WORK_ORDER=[
 ];
 export const NORMAL_WORK_COVERS={
   "connectaid": {
-    "src": "../../normal-portfolio/assets/project-covers/approved-20261116b/connectaid.webp",
-    "width": 1733,
-    "height": 907,
-    "alt": "AI-generated ConnectAid cover: two healthcare phone mockups on navy and cyan, with the project name and Care beyond the booking.",
-    "caption": "Owner-approved AI-generated presentation cover. Original interface screens, research and testing evidence remain in the case study."
+    "src": "../../normal-portfolio/assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
     "src": "../../normal-portfolio/assets/project-covers/approved-20261116b/giggles.webp",

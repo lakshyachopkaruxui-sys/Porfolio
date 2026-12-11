@@ -135,11 +135,11 @@ export const NORMAL_PROJECT_CATEGORIES = {
 };
 export const NORMAL_PROJECT_ARTIFACTS = {
   "connectaid": {
-    "src": "./assets/project-covers/evidence/connectaid.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "ConnectAid prototype screens showing care services and the review of an in-clinic booking.",
-    "caption": "Our prototype shows where a patient chooses a service and reviews a clinic visit."
+    "src": "./assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
     "src": "./assets/project-covers/evidence/giggles.webp",
@@ -193,11 +193,11 @@ export const NORMAL_PROJECT_ARTIFACTS = {
 };
 export const PROJECT_COVERS = {
   "connectaid": {
-    "src": "./assets/project-covers/evidence/connectaid.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "ConnectAid prototype screens showing care services and the review of an in-clinic booking.",
-    "caption": "Our prototype shows where a patient chooses a service and reviews a clinic visit."
+    "src": "./assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
     "src": "./assets/project-covers/evidence/giggles.webp",
