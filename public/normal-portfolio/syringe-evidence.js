@@ -42,7 +42,7 @@ export function enrichSyringeStory(story) {
   const existingReflection = story.sections.find(section => section.id === 'reflection');
   return {
     ...story,
-    intro: 'We redesigned a 20 cc syringe for Indian healthcare practitioners, focusing on how they hold, operate and read it. I developed the selected concept; Varun Panda and I shared the research and 3D-printed prototype work over four weeks. My teammate created the Maya model.',
+    intro: 'This project redesigns a standard 20 cc syringe for healthcare practitioners, with particular attention to people with smaller hands. The 3D-printed concept uses a concave thumb rest, a wider finger flange and a textured, transparent barrel grip with clearer dose markings. These features aim to support a steadier hold while drawing or dispensing fluid and make the dose easier to read.',
     outcome: {
       title: 'Current outcome',
       text: 'We built and piloted a physical form. Effort ratings were unchanged; smoothness and perceived dosage accuracy fell, while grip ratings improved. The mean across 21 attributes rose from 4.14 to 5.62/10. Pilot size and counterbalancing remain unconfirmed; a working fluid path and measured performance are not established.',

@@ -251,8 +251,8 @@ export const PROJECT_COVERS = {
 };
 export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=4feb5d15f796",
-  "syringe": "./reader-data/syringe.json?v=a5a1ab126a95",
-  "connectaid": "./reader-data/connectaid.json?v=18a3f11767dd",
+  "syringe": "./reader-data/syringe.json?v=3c19101642fa",
+  "connectaid": "./reader-data/connectaid.json?v=2ee9aed4e532",
   "giggles": "./reader-data/giggles.json?v=8a0122d2e178",
   "workplace-mode": "./reader-data/workplace-mode.json?v=bd2ed5099ada",
   "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=ae7d8bfcc395",

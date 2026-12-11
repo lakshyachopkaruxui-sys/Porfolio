@@ -52,7 +52,7 @@ const labList = () => screen('review-lab-test-list.webp',
 export function enrichConnectAidStory(story) {
   return {
     ...story,
-    intro: 'People trying our healthcare prototype searched for doctors by specialty. We added that option alongside category browsing. In our five-person team, I built the shared Figma design system and coordinated remote testing. Six people attempted 11 tasks, and nine findings informed six changes to the prototype.',
+    intro: 'ConnectAid is a mobile healthcare app prototype that brings everyday care into one place. Patients can find a doctor by specialty, book an in-person or online consultation, order medicines, book lab tests and return to their health records for follow-up care.',
     outcome: {
       title: 'Current outcome',
       text: 'We built a healthcare prototype, tested it remotely with six people across 11 tasks, and made six refinements from nine findings. The revised tasks still need a comparable retest; no improvement in task completion or live service performance has been measured.',

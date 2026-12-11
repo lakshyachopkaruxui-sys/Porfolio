@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T09:08:41.674Z",
+  "generatedAt": "2026-12-11T05:39:19.528Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -7159,8 +7159,8 @@
     },
     {
       "path": "normal-portfolio/connectaid-evidence.js",
-      "size": 39677,
-      "sha256": "2d63054603ce97fa4543ea4fc50a0303082492df8edcfad31c6b35d62dff3528"
+      "size": 39586,
+      "sha256": "2113946aa15d0840ee100a803e46dc00b4eacbaa866107115372f68212330311"
     },
     {
       "path": "normal-portfolio/cover-artwork.css",
@@ -7374,8 +7374,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 39007,
-      "sha256": "98c81794f4174c27bbfd35508921fc5d32fdf919a47a95de1a0e0f4dd19a86de"
+      "size": 38619,
+      "sha256": "348357f04b21dbff35c7b50b4e125972975a9d2a6fde7b56470dc461b9907154"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -7514,8 +7514,8 @@
     },
     {
       "path": "normal-portfolio/project-catalogue.js",
-      "size": 13801,
-      "sha256": "6289e7db9463e6c3005c767a9381dc5e38ffab9cb3ad5d51590759cef77ac670"
+      "size": 11470,
+      "sha256": "c22140d6e51b92a3546f5aa099fdb85b66bef3ace6ea0bfc7307a1768508abf3"
     },
     {
       "path": "normal-portfolio/project-cover-recovery.js",
@@ -7544,8 +7544,8 @@
     },
     {
       "path": "normal-portfolio/reader-data/connectaid.json",
-      "size": 43477,
-      "sha256": "d796d92ee246c7ab48afa958b0a1d683aaea74c3308a341bd623839b11669498"
+      "size": 43386,
+      "sha256": "2ee9aed4e532a4099d07026194efb96857b5d8a50a8e16aecac3def354aa42cf"
     },
     {
       "path": "normal-portfolio/reader-data/dhan-drishti.json",
@@ -7569,8 +7569,8 @@
     },
     {
       "path": "normal-portfolio/reader-data/syringe.json",
-      "size": 29472,
-      "sha256": "a5a1ab126a95e8c2df803ddfd0ee5e09c316cd48a1909b5e82daac290a324987"
+      "size": 29590,
+      "sha256": "3c19101642facf834e7f582c7c5032f06b22540a2a2db9163d8db5bd084072d2"
     },
     {
       "path": "normal-portfolio/reader-data/tear.json",
@@ -7624,8 +7624,8 @@
     },
     {
       "path": "normal-portfolio/syringe-evidence.js",
-      "size": 28832,
-      "sha256": "aa35f9d1a79f8e8b5e70f76e4b193cd37d1bdcfb17208bb85105f75b759263f6"
+      "size": 28950,
+      "sha256": "61c166e5d6d6df40c98803ab210bc58aa1c2ac1b494caef9fd2f8754c0ce6b9c"
     },
     {
       "path": "normal-portfolio/tear-case.js",
