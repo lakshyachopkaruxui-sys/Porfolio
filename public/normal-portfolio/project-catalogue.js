@@ -142,25 +142,25 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/project-covers/evidence/giggles.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "During a Giggles play session, a player holds a card over the reader beside the phone and shape buttons.",
-    "caption": "A player tries the card reader during a Giggles session."
+    "src": "./assets/project-covers/evidence/giggles-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
+    "caption": "A player tries the card reader during a Giggles play session."
   },
   "pixel-mania": {
-    "src": "./assets/project-covers/evidence/pixel-mania.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "The Pixel Mania drawing board with a pixel heart, five colour controls and the Reset button.",
-    "caption": "A heart drawn on the playable Pixel Mania board."
+    "src": "./assets/project-covers/evidence/pixel-mania-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "A graphite iPad displays the Pixel Mania drawing board with a blue, pink and orange pixel heart.",
+    "caption": "A heart drawn on the Pixel Mania board, where each tap changes a square’s colour."
   },
   "syringe": {
-    "src": "./assets/project-covers/evidence/syringe.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "A hand holding the 3D-printed 20 cc syringe prototype, with the thumb rest and finger supports visible.",
-    "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
+    "src": "./assets/project-covers/evidence/syringe-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "A hand holds the printed syringe prototype sideways, showing the flared finger grip and black plunger.",
+    "caption": "The printed prototype shows how the finger grip and plunger sit in the hand."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/evidence/workplace-drive-editorial.webp",
@@ -200,25 +200,25 @@ export const PROJECT_COVERS = {
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/project-covers/evidence/giggles.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "During a Giggles play session, a player holds a card over the reader beside the phone and shape buttons.",
-    "caption": "A player tries the card reader during a Giggles session."
+    "src": "./assets/project-covers/evidence/giggles-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
+    "caption": "A player tries the card reader during a Giggles play session."
   },
   "pixel-mania": {
-    "src": "./assets/project-covers/evidence/pixel-mania.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "The Pixel Mania drawing board with a pixel heart, five colour controls and the Reset button.",
-    "caption": "A heart drawn on the playable Pixel Mania board."
+    "src": "./assets/project-covers/evidence/pixel-mania-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "A graphite iPad displays the Pixel Mania drawing board with a blue, pink and orange pixel heart.",
+    "caption": "A heart drawn on the Pixel Mania board, where each tap changes a square’s colour."
   },
   "syringe": {
-    "src": "./assets/project-covers/evidence/syringe.webp",
-    "width": 1280,
-    "height": 670,
-    "alt": "A hand holding the 3D-printed 20 cc syringe prototype, with the thumb rest and finger supports visible.",
-    "caption": "The printed prototype shows how the thumb rest and finger supports sit in the hand."
+    "src": "./assets/project-covers/evidence/syringe-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "A hand holds the printed syringe prototype sideways, showing the flared finger grip and black plunger.",
+    "caption": "The printed prototype shows how the finger grip and plunger sit in the hand."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/evidence/workplace-drive-editorial.webp",

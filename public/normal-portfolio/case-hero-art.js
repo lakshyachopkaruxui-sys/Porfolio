@@ -42,7 +42,7 @@ export function mountCaseHeroArt(figure, {project, artifact, artifactUrl}) {
   figure.replaceChildren(stage);
 
   if (artifact.src?.endsWith('-editorial.webp')) {
-    if (project.id === 'connectaid') {
+    if (['connectaid', 'giggles', 'pixel-mania', 'syringe'].includes(project.id)) {
       stage.style.height = 'auto';
       stage.style.minHeight = '0';
       stage.style.maxHeight = 'none';

@@ -19,25 +19,25 @@ export const NORMAL_WORK_COVERS={
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "../../normal-portfolio/assets/project-covers/approved-20261116b/giggles.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated Giggles cover: a cream learning board with blue shape buttons, a phone, cards and a die on coral, with the project name and Learning through play.",
-    "caption": "Owner-approved AI-generated presentation cover based on the board, cards and interface designs. Actual build and testing photographs remain in the case study."
+    "src": "../../normal-portfolio/assets/project-covers/evidence/giggles-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
+    "caption": "A player tries the card reader during a Giggles play session."
   },
   "pixel-mania": {
-    "src": "../../normal-portfolio/assets/project-covers/approved-20261116b/pixel-mania.webp",
-    "width": 1733,
-    "height": 908,
-    "alt": "AI-generated Pixel Mania cover: a five-colour pixel drawing board on neon purple, with the project name and Click. Colour. Create.",
-    "caption": "Owner-approved AI-generated presentation cover illustrating the open drawing board and colour cycle. Original screens, live game and exhibition evidence remain in the case study."
+    "src": "../../normal-portfolio/assets/project-covers/evidence/pixel-mania-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "A graphite iPad displays the Pixel Mania drawing board with a blue, pink and orange pixel heart.",
+    "caption": "A heart drawn on the Pixel Mania board, where each tap changes a square’s colour."
   },
   "syringe": {
-    "src": "../../normal-portfolio/assets/project-covers/approved-20261116b/syringe.webp",
-    "width": 1734,
-    "height": 907,
-    "alt": "AI-generated 20 cc Syringe cover: a transparent syringe with teal plunger and finger-flange close-up, with the project name and Rethinking grip and control.",
-    "caption": "Owner-approved AI-generated presentation cover of the 20 cc syringe redesign concept. It is not testing footage or evidence of clinical or ergonomic benefit."
+    "src": "../../normal-portfolio/assets/project-covers/evidence/syringe-editorial.webp",
+    "width": 1600,
+    "height": 838,
+    "alt": "A hand holds the printed syringe prototype sideways, showing the flared finger grip and black plunger.",
+    "caption": "The printed prototype shows how the finger grip and plunger sit in the hand."
   },
   "workplace-mode": {
     "src": "../../normal-portfolio/assets/project-covers/approved-20261116b/workplace-mode.webp",
