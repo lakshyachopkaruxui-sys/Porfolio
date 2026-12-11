@@ -76,6 +76,12 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
     if (block.type === 'dhan-content') { mountDhanContent(parent, block.nodes, {reader, cleanups}); }
     else if (block.type === 'paragraph') node('p', block.text, parent, block.sourceNote ? 'story-body story-source-note' : 'story-body');
     else if (block.type === 'heading') node('h4', block.text, parent, 'story-block-heading');
+    else if (block.type === 'supporting-artifacts') {
+      const details = node('details', undefined, parent, 'story-disclosure');
+      node('summary', block.title, details);
+      const body = node('div', undefined, details, 'story-disclosure-body');
+      evidenceBlocks(body, block.blocks, {reader, cleanups});
+    }
     else if (block.type === 'details') {
       const disclosure = node('section', undefined, parent, 'story-disclosure');
       node('h4', block.title, disclosure);

@@ -93,7 +93,7 @@ export const WORK_OVERVIEW_CONTENT = {
       },
       {
         id: 'pilot', title: 'A better grip is only part of the problem',
-        body: ['Nurses tried the prototype and rated its feel. Grip impressions improved, but perceived effort stayed unchanged and dosage-accuracy ratings fell. Those mixed findings made the next design questions clearer. The case connects the sketches, dimensions and pilot feedback.'],
+        body: ['Three healthcare practitioners compared the standard syringe with our printed prototype. They rated the grip more favourably, felt the same effort and were less confident in dose precision. The prototype leaked under pressure. The next step is to test the force needed to move the plunger and measure the volume it delivers.'],
       },
     ],
     coverCaption: '',

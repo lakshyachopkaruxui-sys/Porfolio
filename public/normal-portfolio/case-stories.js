@@ -86,9 +86,9 @@ export const CASE_STORIES = {
       {
         id: 'evaluation', title: 'Subjective ratings and their limits',
         body: [
-          'Across 21 Kansei attributes, nurses rated the redesign 5.62/10 on average, compared with 4.14 for the existing syringe. Those are reported subjective impressions, not a measured reduction in risk or physical effort.',
-          'Effort ratings were unchanged, and perceived dose accuracy scored lower. The aggregate score therefore cannot stand in for the questions that matter most during use. The rater count, rating order and the exact prototype form used in that exercise remain unspecified.',
-          'The physical prototype shown at Meraki and the artifact used for the rating exercise should not be assumed to be the same without that link being documented.',
+          'Three healthcare practitioners compared the two devices across 21 attributes. The mean rating rose from 4.14 to 5.62 out of 10.',
+          'Effort ratings stayed the same and perceived dose precision fell. All three practitioners tried the devices in the same order, so order may have influenced their impressions.',
+          'The printed prototype dispensed fluid and its channel leaked under pressure. The pilot did not measure delivered volume or actuation force.',
         ],
       },
       {

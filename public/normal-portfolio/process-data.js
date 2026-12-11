@@ -13,20 +13,18 @@ export const PROJECT_PROCESS = {
   },
   syringe: {
     steps: [
-      ['Investigate use and fit', 'Combine literature, practitioner questionnaire and observational exposure assessment.'],
-      ['Audit the dimensions', 'Separate hand-contact geometry from the force required to move the plunger.'],
-      ['Compare form directions', 'Explore component changes alongside a more extensive palmar-wing concept.'],
-      ['Choose the form', 'Select the butterfly flange, thumb rest, transparent ridges and dose markings.'],
-      ['Compare pilot impressions', 'Compare nurses’ ratings of 21 attributes; force and task accuracy need further testing.'],
-      ['Measure task performance', 'Measure force, posture and dose-setting across hand sizes.', true],
+      ['Find the difficult movement', 'Practitioners described thumb pain and slipping. We measured how far the 20 cc plunger travels.'],
+      ['Choose where to change the shape', 'We compared my contact-point sketches with a palm-support wing and selected the thumb rest, flange and barrel changes for the prototype.'],
+      ['Try the printed form', 'Three practitioners compared both devices. They rated grip more favourably, effort the same and dose precision lower.'],
+      ['Test force and delivered volume', 'Repair the leaking channel, then measure what happens when people draw and dispense a set dose.', true],
     ],
     tools: [['Dimensional audit', 'Measured geometry and anthropometric references inform the redesign.'], ['3D modelling by my teammate + shared 3D printing', 'My teammate created the Maya model from the selected concept. We worked on the printed prototype together.']],
   },
   connectaid: {
     steps: [
-      ['Research and findings', 'Interviews, a survey, a four-app review and grouped notes established the care priorities.'],
-      ['Adapted five-day sprint', 'Frame, sketch, storyboard, prototype and prepare for testing. The sprint was one part of the wider project.'],
-      ['Design, test and refine', 'Build and review screens, run six remote usability sessions and make six prototype refinements.'],
+      ['Understand how people choose care', 'Interviews and survey responses showed why people wanted to compare doctors and keep an in-person option.'],
+      ['Design a journey through follow-up', 'We sketched how a patient could choose a service, book care and find the record afterwards. I built the shared Figma components.'],
+      ['Watch where people look first', 'Six people tried 11 tasks. When participants searched by specialty, we added that route alongside category browsing.'],
     ],
     tools: [['Figma', 'I built the core design system: tokens, reusable components and interaction states used across shared screens.'], ['FigJam, Miro + Google Forms', 'Collecting, organising and synthesising the research with the team.'], ['Remote usability study', 'Six participants worked through eleven tasks; the team used their feedback to make six prototype changes.']],
     visuals: [

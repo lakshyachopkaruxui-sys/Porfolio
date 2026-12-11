@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:39:19.528Z",
+  "generatedAt": "2026-12-11T05:49:53.746Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -3254,8 +3254,8 @@
     },
     {
       "path": "bicycle-world/dist/projects.html",
-      "size": 31400,
-      "sha256": "7f677b9233bc6c3c4ef13e472d2c4ccfe5bab6fa9975c29138696da432dd3d8c"
+      "size": 31455,
+      "sha256": "ec8f29b9e574113f3c72b555062d0eec7e47ad0b2382664abb8e2a483835b050"
     },
     {
       "path": "bicycle-world/dist/sections.html",
@@ -4024,8 +4024,8 @@
     },
     {
       "path": "bicycle-world/dist/src/project-data.js",
-      "size": 25870,
-      "sha256": "58c6724bf031c5adef1c3045586c223c72ddabcbf5b2009e8e3c42a27b46dad8"
+      "size": 25886,
+      "sha256": "05774f9ac5e032068701bbda4fb1a4d04919287ede43397a34444be24d7dd44f"
     },
     {
       "path": "bicycle-world/dist/src/project-ui.js",
@@ -4329,8 +4329,8 @@
     },
     {
       "path": "bicycle-world/dist/src/work-overview-content.js",
-      "size": 10308,
-      "sha256": "93d2fdf19c94f64239714d57e4efe1740d6a16c9405b96e2a631432230288767"
+      "size": 10363,
+      "sha256": "6dcadd6290d6706bdba60c40871315dd186a2751a8519ffb3af6f42fa9941413"
     },
     {
       "path": "bicycle-world/dist/src/works-experience.css",
@@ -4409,8 +4409,8 @@
     },
     {
       "path": "bicycle-world/src/project-data.js",
-      "size": 25867,
-      "sha256": "06b7f1cad185335c96b7eac60f0b858273a2f5f5516cc41f477d57196bf7852a"
+      "size": 25883,
+      "sha256": "1b0692a516d92f1cd18ec191812d1277556ce2113b1b1b918f5fa0baea97653e"
     },
     {
       "path": "bicycle-world/src/welcome-fonts.css",
@@ -6399,8 +6399,8 @@
     },
     {
       "path": "normal-portfolio/assets/cases/syringe/evidence/pilot-rating-comparison.svg",
-      "size": 3904,
-      "sha256": "1f33ab3f5a07110cced3f2f3ee80dcf3e76bfc91a860ebdb15e1779fb83f398e"
+      "size": 3917,
+      "sha256": "5c09137936d30c71c023ce4e54d6a30fa5a07bf90affbc8fc8dcca3cc73f3004"
     },
     {
       "path": "normal-portfolio/assets/cases/syringe/evidence/printed-prototype-alternate.webp",
@@ -7134,8 +7134,8 @@
     },
     {
       "path": "normal-portfolio/case-reader.js",
-      "size": 23653,
-      "sha256": "561d76828b5d856bd2c74df9b01538d4b751c19959212f0aa52df6b94e4348e9"
+      "size": 24364,
+      "sha256": "4f03f83f21e7c2be31b4bc9f513163b02f1f1dc3c7638349e2af7d2693f4ca90"
     },
     {
       "path": "normal-portfolio/case-section-nav.js",
@@ -7144,8 +7144,8 @@
     },
     {
       "path": "normal-portfolio/case-stories.js",
-      "size": 21100,
-      "sha256": "42e4bfbe512ddf76f6bf1be90f8ca8830273e26534c0596b67d123d0ec7af2d3"
+      "size": 20902,
+      "sha256": "9ea281fc0db1a3c5674643e4faf7f13fe8ec8f6df717572aa7890f87c2891f9a"
     },
     {
       "path": "normal-portfolio/case-video.js",
@@ -7159,8 +7159,8 @@
     },
     {
       "path": "normal-portfolio/connectaid-evidence.js",
-      "size": 39586,
-      "sha256": "2113946aa15d0840ee100a803e46dc00b4eacbaa866107115372f68212330311"
+      "size": 14861,
+      "sha256": "d83802b999d6ea996fa601fa82f2092877eaf6aa86fa8850a154a9a337099e66"
     },
     {
       "path": "normal-portfolio/cover-artwork.css",
@@ -7504,8 +7504,8 @@
     },
     {
       "path": "normal-portfolio/process-data.js",
-      "size": 7737,
-      "sha256": "3d080eeb600f1aa921bf8717a676e8a4d9fdce6d82aef5dc0faea454522ace9e"
+      "size": 7756,
+      "sha256": "bbb6af727ca052367ab0a95edb97b384558ddbfac993f46adc66d194d76c936b"
     },
     {
       "path": "normal-portfolio/project-card-copy.js",
@@ -7515,7 +7515,7 @@
     {
       "path": "normal-portfolio/project-catalogue.js",
       "size": 11470,
-      "sha256": "c22140d6e51b92a3546f5aa099fdb85b66bef3ace6ea0bfc7307a1768508abf3"
+      "sha256": "2f28ed07aa55c15d106fa27147fc305d44c5bb26c0d0f55cdb8b447a8d71d9a0"
     },
     {
       "path": "normal-portfolio/project-cover-recovery.js",
@@ -7544,8 +7544,8 @@
     },
     {
       "path": "normal-portfolio/reader-data/connectaid.json",
-      "size": 43386,
-      "sha256": "2ee9aed4e532a4099d07026194efb96857b5d8a50a8e16aecac3def354aa42cf"
+      "size": 17595,
+      "sha256": "4f7ff77629e910c86a224430860846c78ce0ed010522fcd9f66f7f1a6f10e564"
     },
     {
       "path": "normal-portfolio/reader-data/dhan-drishti.json",
@@ -7569,8 +7569,8 @@
     },
     {
       "path": "normal-portfolio/reader-data/syringe.json",
-      "size": 29590,
-      "sha256": "3c19101642facf834e7f582c7c5032f06b22540a2a2db9163d8db5bd084072d2"
+      "size": 11001,
+      "sha256": "2ceba0d71609ce6156ae278cf8cf78b1313dcb91ff4f87b4b0fdd70975e61833"
     },
     {
       "path": "normal-portfolio/reader-data/tear.json",
@@ -7624,8 +7624,8 @@
     },
     {
       "path": "normal-portfolio/syringe-evidence.js",
-      "size": 28950,
-      "sha256": "61c166e5d6d6df40c98803ab210bc58aa1c2ac1b494caef9fd2f8754c0ce6b9c"
+      "size": 10454,
+      "sha256": "08464d5be43ab040a64232864547abc9cb2d016c0feb1338167788f20c5fd755"
     },
     {
       "path": "normal-portfolio/tear-case.js",

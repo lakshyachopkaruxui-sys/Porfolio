@@ -81,7 +81,7 @@ const SOURCE_PROJECTS = [
         title: 'A promising grip direction, with unresolved evidence',
         body: [
           'The paper reports a small comparative rating exercise: grip-related impressions improved, while force-related ratings did not show the same benefit. Some control and dosage-related ratings became worse.',
-          'The paper itself leaves the number of raters and the form of the evaluated prototype unconfirmed. Those ratings therefore remain provisional in this portfolio.'
+          'Three healthcare practitioners rated both the standard syringe and our printed prototype. The prototype dispensed fluid and leaked under pressure. The study collected impressions of dose precision. It did not measure the volume delivered.'
         ],
         limitation: 'This is a redesign concept, not a clinically validated device. No reduction in injury, required force or dosing error is claimed.'
       },
@@ -126,7 +126,7 @@ const SOURCE_PROJECTS = [
         id: 'evidence',
         title: 'Follow where people actually look',
         body: [
-          'Six moderated, in-person usability sessions covered eleven scenario tasks. The documented findings include overlooked bottom navigation, difficulty finding specialisations and tests, date-of-birth friction and cart placement.',
+          'Six moderated, remote usability sessions covered eleven scenario tasks. The documented findings include overlooked bottom navigation, difficulty finding specialisations and tests, date-of-birth friction and cart placement.',
           'The case study records corresponding refinements to navigation emphasis, search routes, the date input, cart position and side-panel content.'
         ],
         limitation: 'The refined screens received informal review; a formal second usability round is still proposed. No conversion, adoption or clinical-impact improvement is claimed.'
@@ -242,16 +242,16 @@ const SOURCE_PROJECTS = [
 export const PROJECTS=SOURCE_PROJECTS.map(project=>{
   const shared={...project,caseStudyUrl:null};
   if(project.id==='connectaid'){
-    shared.role=null;
-    shared.contributionNote='Five-person collaborative project. Individual responsibilities are being confirmed.';
+    shared.role='Co-design, Figma design system and remote usability-test coordination';
+    shared.contributionNote='I co-designed the app, built its core Figma design system and coordinated remote usability testing.';
     shared.sections=project.sections.map(section=>{
       if(section.id==='evidence')return {...section,body:[
-        'Six moderated, in-person usability sessions covered eleven scenario tasks. The documented findings include overlooked bottom navigation, difficulty finding specialisations and tests, date-of-birth friction and cart placement.',
-        'The later case presentation shows refinements to these issues. The confirmed five-person group scope ends at usability testing; later small refinements are not attributed to that group here.'
+        'Six moderated, remote usability sessions covered eleven scenario tasks. The documented findings include overlooked bottom navigation, difficulty finding specialisations and tests, date-of-birth friction and cart placement.',
+        'The team documented nine findings and six prototype changes, including search by specialty alongside browsing.'
       ]};
       if(section.id==='reflection')return {...section,body:[
         'A meaningful next check is whether revised routes improve task success and time on task in a comparable study.',
-        'The five-person group worked through research, prototyping and usability testing. Later small refinements sit outside that confirmed group scope.'
+        'A later design review revisited button contrast, patient selection and payment. The booking proposals still need testing.'
       ]};
       return section;
     });
@@ -317,10 +317,10 @@ const GARDEN_OVERVIEWS={
         "body": [
           "The prototype connects service discovery, patient context and health records. Six documented moderated sessions informed navigation, search and input recommendations."
         ],
-        "limitation": "The confirmed group scope ends at usability testing. Later refined artwork is not attributed to that group; no clinical or business impact is claimed."
+        "limitation": "The prototype changes still need a comparable retest to measure their effect on the booking tasks."
       }
     ],
-    "contributionNote": "Five-person collaborative project. Individual responsibilities are being confirmed."
+    "contributionNote": "I co-designed the app, built its core Figma design system and coordinated remote usability testing."
   },
   "giggles": {
     "sections": [
