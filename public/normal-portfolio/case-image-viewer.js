@@ -42,7 +42,9 @@ export function mountCaseImageViewer({root, reader} = {}) {
     cleanups.push(() => target.removeEventListener(name, handler));
   }
 
+  let enlargement;
   function setMode(actual) {
+    enlargement?.cancel();
     actualSize = actual;
     stage.dataset.view = actual ? 'actual' : 'fit';
     modeButton.textContent = actual ? 'Fit image' : 'Actual size';
@@ -58,6 +60,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
 
   function finishClose({restoreFocus = true} = {}) {
     if (!opened) return;
+    enlargement?.cancel();
     opened = false;
     if (viewer.open) viewer.close();
     if (reader.open) {
@@ -162,9 +165,21 @@ export function mountCaseImageViewer({root, reader} = {}) {
       : sourceCaption?.textContent?.trim();
     caption.textContent = captionText || original.alt;
     setMode(false);
+    const start = original.getBoundingClientRect();
     try { viewer.showModal(); }
     catch { returnLink = null; link.focus({preventScroll: true}); return; }
     opened = true;
+    if (ready && image.animate && start.width > 0 && start.bottom > 0 && start.top < view.innerHeight &&
+        !view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const end = image.getBoundingClientRect();
+      const dx = start.left + start.width / 2 - end.left - end.width / 2;
+      const dy = start.top + start.height / 2 - end.top - end.height / 2;
+      const scale = Math.min(1, start.width / end.width, start.height / end.height);
+      if (end.width && end.height) enlargement = image.animate([
+        {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')'},
+        {transform: 'none'},
+      ], {duration: 320, easing: 'cubic-bezier(.22,.75,.2,1)'});
+    }
     if (!ready) status.textContent = 'This image could not load. An original image link is available.';
   }
 

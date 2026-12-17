@@ -1,75 +1,119 @@
-// Let the print a visitor chose connect the work index to its case-study opener.
+// The paper and the print have separate lifetimes. The print stays opaque
+// until it is resting over the photograph that will replace it.
 export function mountCaseMotion(reader) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const effects = new Set();
-  let sheet;
   const quiet = () => reduced.matches || document.documentElement.classList.contains('reduce-motion');
+  const ease = 'cubic-bezier(.25,.75,.2,1)';
+  let active;
 
   function cancel() {
-    for (const effect of effects) effect.cancel();
-    effects.clear();
-    sheet?.remove();
-    sheet = null;
+    const run = active;
+    active = null;
+    if (!run) return;
+    for (const effect of run.effects) effect.cancel();
+    run.layer.remove();
   }
-  function animate(element, frames, duration, finish) {
-    if (!element?.animate || quiet()) return;
-    const effect = element.animate(frames, {duration, easing: 'cubic-bezier(.22,.75,.2,1)'});
-    effects.add(effect);
-    effect.onfinish = () => { effects.delete(effect); finish?.(); };
+  function motion(run, element, frames, duration) {
+    const effect = element.animate(frames,{duration,easing:ease,fill:'both'});
+    run.effects.push(effect);
+    return effect.finished.catch(() => {});
   }
   function photoAt(link) {
-    const card = link?.closest('.project-card, .story-related-card');
-    if (card) return card.querySelector('.project-art img, img');
-    const bench = link?.closest('#project-workbench');
-    return bench?.querySelector('.bench-print[data-place="front"] img');
+    const card = link?.closest('.project-card,.story-related-card');
+    return card?.querySelector('.project-art img,img') ||
+      link?.closest('#project-workbench')?.querySelector('.bench-print[data-place="front"] img');
   }
-  function visible(rect) {
-    return rect?.width > 12 && rect.height > 12 && rect.bottom > 16 &&
-      rect.top < innerHeight - 16 && rect.right > 0 && rect.left < innerWidth;
+  function visible(r) {
+    return r?.width > 12 && r.height > 12 && r.bottom > 12 && r.top < innerHeight-12 &&
+      r.right > 0 && r.left < innerWidth;
   }
   function take(image) {
-    const rect = image?.getBoundingClientRect();
-    return !quiet() && image?.complete && image.naturalWidth && visible(rect)
-      ? {url: image.currentSrc, rect} : null;
+    const rect=image?.getBoundingClientRect();
+    if (!image?.complete || !image.naturalWidth || !visible(rect)) return null;
+    return {url:image.currentSrc,rect,fit:getComputedStyle(image).objectFit};
   }
-  function travel(source, target, host) {
-    const dest = target?.getBoundingClientRect();
-    if (!source || !visible(dest) || quiet()) return;
-    const from = source.rect;
-    const frame = document.createElement('div');
-    frame.className = 'project-print-flight';
-    frame.setAttribute('aria-hidden','true');
-    const print = new Image();
-    print.src = source.url;
-    frame.append(print);
-    Object.assign(frame.style,{left:dest.left+'px',top:dest.top+'px',width:dest.width+'px',height:dest.height+'px'});
-    host.append(frame);
-    sheet = frame;
-    const start = 'translate('+ (from.left-dest.left) +'px,'+(from.top-dest.top)+'px) scale('+ from.width/dest.width +','+from.height/dest.height+')';
-    animate(frame,[{transform:start,opacity:1},{opacity:.98,offset:.46},{transform:'none',opacity:0}],460,()=>frame.remove());
+  function box(r) {
+    return {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'};
   }
-  const interrupt = [[reader,'wheel'],[reader,'touchstart'],[window,'resize'],[window,'pagehide']];
-  for (const [target,type] of interrupt) target.addEventListener(type,cancel,{passive:true});
+  function make(source,host) {
+    const layer=document.createElement('div');
+    layer.className='case-paper';
+    layer.setAttribute('aria-hidden','true');
+    const paper=document.createElement('div');
+    paper.className='case-paper-surface';
+    layer.append(paper);
+    let print;
+    if (source) {
+      print=new Image();
+      print.alt='';
+      print.className='project-print-flight';
+      print.src=source.url;
+      Object.assign(print.style,box(source.rect),{objectFit:source.fit});
+      layer.append(print);
+    }
+    host.append(layer);
+    active={layer,paper,print,source,effects:[]};
+    return active;
+  }
+  async function cover(link) {
+    cancel();
+    if (quiet() || !Element.prototype.animate) return;
+    const run=make(take(photoAt(link)),reader.open?reader:document.body);
+    run.layer.dataset.phase='cover';
+    await motion(run,run.paper,[{opacity:0},{opacity:1}],150);
+  }
+  async function land(run,target,host) {
+    // Reparent before the browser paints the new modal, keeping the same print.
+    host.append(run.layer);
+    const dest=target?.getBoundingClientRect();
+    run.layer.dataset.phase='land';
+    const jobs=[motion(run,run.paper,[{opacity:1},{opacity:0}],300)];
+    if (run.print && visible(dest)) {
+      jobs.push(motion(run,run.print,[box(run.source.rect),box(dest)],370));
+      // If the case image is slow, keep this real image behind it at the destination.
+      if (!target.complete || !target.naturalWidth) {
+        const frame=target.parentElement;
+        frame.style.backgroundImage='url('+JSON.stringify(run.source.url)+')';
+        frame.style.backgroundSize='contain';
+        frame.style.backgroundRepeat='no-repeat';
+        frame.style.backgroundPosition='center';
+        target.addEventListener('load',()=>frame.style.removeProperty('background-image'),{once:true});
+      }
+    } else if (run.print) {
+      // The artifact is below the fold. Let the sheet itself carry the change.
+      jobs.push(motion(run,run.print,[{opacity:1},{opacity:0}],300));
+    }
+    await Promise.all(jobs);
+    if (active!==run) return;
+    if (run.print && visible(dest)) {
+      run.layer.dataset.phase='settle';
+      await motion(run,run.print,[{opacity:1},{opacity:0}],150);
+    }
+    if (active===run) cancel();
+  }
+  const interrupts=[[reader,'wheel'],[reader,'touchstart'],[window,'resize'],[window,'pagehide']];
+  for (const [target,type] of interrupts) target.addEventListener(type,cancel,{passive:true});
   reduced.addEventListener('change',cancel);
   return {
-    cancel,
-    enter(link) {
-      cancel();
-      if (!reader.open || reader.scrollTop > 1 || quiet()) return;
-      travel(take(photoAt(link)),reader.querySelector('.story-hero-art img'),reader);
-      animate(reader.querySelector('.story-hero-copy'),[{transform:'translateY(18px)'},{transform:'none'}],380);
+    cover,cancel,
+    enter() {
+      if (!active) return;
+      void land(active,reader.querySelector('.story-hero-art img'),reader);
     },
-    departing() { return take(reader.querySelector('.story-hero-art img')); },
-    returnTo(link, source) {
+    departing() {return take(reader.querySelector('.story-hero-art img'));},
+    returnTo(link,source) {
       cancel();
-      if (reader.open || quiet()) return;
-      travel(source,photoAt(link),document.body);
-      animate(link.closest('.project-copy,.bench-copy') || link,[{transform:'translateY(-7px)'},{transform:'none'}],260);
+      const target=photoAt(link);
+      if (quiet() || !Element.prototype.animate || !source || !visible(target?.getBoundingClientRect())) return;
+      const run=make(source,document.body);
+      // Return comes from an already-open reader. Keep the restored list visible.
+      run.paper.hidden=true;
+      void land(run,target,document.body);
     },
     destroy() {
       cancel();
       reduced.removeEventListener('change',cancel);
-      for (const [target,type] of interrupt) target.removeEventListener(type,cancel);
+      for(const [target,type] of interrupts) target.removeEventListener(type,cancel);
     }
   };
 }

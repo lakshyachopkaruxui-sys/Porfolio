@@ -3,7 +3,7 @@ import {mountDhanContent} from './dhan-drishti-content.js';
 import {mountCaseSectionNav} from './case-section-nav.js?v=efabce796bf1';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountCaseImageViewer} from './case-image-viewer.js?v=3507f14fb7f4';
+import {mountCaseImageViewer} from './case-image-viewer.js?v=d2d49b657f17';
 import {mountCaseVideo} from './case-video.js?v=20261104-project-evidence';
 import {mountPixelManiaSpecimen} from './pixel-mania-presentation.js?v=20261109-state-trace';
 
@@ -118,7 +118,18 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
     frame.dataset.fit = view.fit || 'contain';
     if (decodedImage && decodedImage !== image) {
       decodedImage.className = image.className;
+      const previous = image;
       image.replaceWith(decodedImage);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && previous.complete && previous.naturalWidth && previous.animate) {
+        frame.querySelector('.artifact-wipe')?.remove();
+        previous.classList.add('artifact-wipe');
+        previous.alt = '';
+        previous.setAttribute('aria-hidden','true');
+        frame.append(previous);
+        const wipe = previous.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],
+          {duration:260,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
+        wipe.finished.then(()=>previous.remove(),()=>previous.remove());
+      }
       image = decodedImage;
     }
     image.alt = view.alt;
