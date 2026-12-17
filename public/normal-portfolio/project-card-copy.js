@@ -1,6 +1,4 @@
-export const FEATURED_PROJECTS = new Set(['connectaid', 'giggles', 'syringe']);
-export const COMPACT_FILTER_LABELS = {research: 'Research', interaction: 'Interaction', physical: 'Physical'};
-export const VR_FILTER = Object.freeze({id: 'ar-vr', label: 'AR / VR'});
+export {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=e940a183d138';
 
 // Project roles, observations and evidence are drawn from the eight authored case studies.
 export const PROJECT_CARD_CONTRIBUTIONS = Object.freeze({

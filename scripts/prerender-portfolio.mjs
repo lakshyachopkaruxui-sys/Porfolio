@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {PROJECT_FILTERS, projectsForFilter} from '../public/bicycle-world/src/project-catalog.js';
-import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from '../public/normal-portfolio/project-card-copy.js';
+import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from '../public/normal-portfolio/work-filter-options.js';
 import {projectEvidencePeek} from '../public/normal-portfolio/project-evidence-peek.js';
 
 const filters = [...PROJECT_FILTERS, VR_FILTER];
