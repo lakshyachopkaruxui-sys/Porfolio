@@ -5,6 +5,10 @@ const PREVIEWS = {
     src: './assets/cases/pixel-mania/evidence/homepage-to-heart.mp4',
     width: 1440, height: 1024,
   },
+  giggles: {
+    src: './assets/cases/giggles/tutorial/shape-turn.mp4',
+    width: 576, height: 576,
+  },
   syringe: {
     src: './assets/cases/syringe/evidence/syringe-showcase.mp4',
     width: 1280, height: 720,
@@ -15,6 +19,8 @@ export function mountProjectPreview(link, figure, projectId) {
   const config = PREVIEWS[projectId];
   if (!config || !link || !figure) return {pause() {}, dispose() {}};
 
+  // The image and its case-study link occupy separate parts of the same card.
+  const card = figure.closest('.project-card') || link;
   const doc = link.ownerDocument;
   const win = doc.defaultView;
   const reduced = win.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -110,13 +116,13 @@ export function mountProjectPreview(link, figure, projectId) {
     }
   }
 
-  listen(link, 'pointerenter', event => {
+  listen(card, 'pointerenter', event => {
     if (event.isTrusted === false || !hover?.matches
       || !['mouse', 'pen'].includes(event.pointerType)) return;
     pointerIntent = true;
     start();
   });
-  listen(link, 'pointerleave', () => {
+  listen(card, 'pointerleave', () => {
     pointerIntent = false;
     if (!focusIntent) stopMedia();
   });

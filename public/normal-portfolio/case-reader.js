@@ -1,4 +1,4 @@
-import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=5174c6b990f4';
+import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=79bc2c9f36e4';
 import {mountDhanContent} from './dhan-drishti-content.js';
 import {mountCaseSectionNav} from './case-section-nav.js?v=10a83040cdb6';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
@@ -420,6 +420,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   }
   const overview = section('overview', story?.overviewTitle || 'Overview');
   node('p', story?.intro || project.summary, overview, 'story-body story-overview-intro');
+  if (story?.introBlocks?.length) evidenceBlocks(overview, story.introBlocks, {reader, cleanups});
   if (story?.communicationTurn?.length && mountCardTurn) mountCardTurn(overview, story.communicationTurn);
   const processSection = node('div', undefined, overview, 'story-process-summary');
   node('h4', 'Process at a glance', processSection);

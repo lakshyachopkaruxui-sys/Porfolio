@@ -1,3 +1,4 @@
+import {measures, SYRINGE_RATINGS} from './syringe-pilot.js';
 // The three original photographs remain mounted while visitors move between them.
 const bench = document.getElementById('project-workbench');
 if (bench) {
@@ -5,6 +6,29 @@ if (bench) {
   const panels = [...bench.querySelectorAll('[data-bench-panel]')];
   const prints = [...bench.querySelectorAll('[data-bench-print]')];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pilot = bench.querySelector('.bench-pilot');
+  const controls = pilot.querySelector('.pilot-controls');
+  const buttons = measures.map((measure, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = measure.label;
+    button.addEventListener('click', () => showRating(index));
+    controls.append(button);
+    return button;
+  });
+
+  function showRating(index) {
+    const measure = measures[index];
+    const [, standard, prototype] = SYRINGE_RATINGS.find(row => row[0] === measure.attribute);
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    for (const [name, value] of Object.entries({standard, prototype})) {
+      const output = pilot.querySelector('[data-reading="' + name + '"]');
+      output.textContent = value;
+      output.parentElement.style.setProperty('--rating', Number(value) / 10);
+    }
+    pilot.querySelector('.pilot-note').textContent = measure.observation;
+  }
+  showRating(0);
   let lift;
   let entrance;
 

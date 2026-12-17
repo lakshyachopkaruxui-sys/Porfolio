@@ -8,15 +8,15 @@ import {mountPortfolioAssistant} from './portfolio-extras.js?v=ce293b5f0178';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
 import {mountCaseMotion} from './case-motion.js?v=589f3469d589';
-import {getWelcomeIntro} from './welcome-intro.js?v=91791bdec3e1';
+import {getWelcomeIntro} from './welcome-intro.js?v=3abc6f9c3003';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=2df3757f830f';
+} from './project-catalogue.js?v=ae5e32f4edfb';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountProjectPreview} from './project-preview.js?v=20261110-space';
+import {mountProjectPreview} from './project-preview.js?v=78ae06f24136';
 
 /** Keep browser tabs and the optional shell title aligned with the visible reader. */
 export function createCaseTitleController(pageDocument) {
@@ -121,7 +121,7 @@ async function start() {
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=822e662860ce'),
+        import('./case-reader.js?v=89b9805cfa18'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -260,7 +260,7 @@ async function start() {
     }
     visibleCards.forEach((article, index) => {
       if (grid.children[index] !== article) grid.insertBefore(article, grid.children[index] || null);
-      if (['pixel-mania', 'syringe'].includes(article.dataset.project)) {
+      if (['pixel-mania', 'syringe', 'giggles'].includes(article.dataset.project)) {
         const preview = optionalFeature(() => mountProjectPreview(
           article.querySelector('.project-link'), article.querySelector('.project-art'), article.dataset.project));
         if (preview) previews.push(preview);

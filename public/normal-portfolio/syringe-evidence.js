@@ -1,3 +1,5 @@
+import {SYRINGE_RATINGS} from './syringe-pilot.js';
+export {SYRINGE_RATINGS};
 // Adapted from the owner's preserved nine-section HFID interactive case study.
 // Source and transfer record: docs/serene-source-coverage-20261104.md.
 const paragraph = text => ({type: 'paragraph', text});
@@ -9,29 +11,7 @@ const figure = (file, width, height, alt, caption, preview) => ({
 const gallery = visuals => ({type: 'gallery', visuals: visuals.map(item => item.visual)});
 const chapter = (id, title, blocks) => ({id, title, body: [], blocks});
 
-export const SYRINGE_RATINGS = [
-  ['Grip security against slipping', '2.3', '7.0', '+4.7'],
-  ['Thumb strain', '2.0', '6.7', '+4.7'],
-  ['Glove usability', '2.0', '6.0', '+4.0'],
-  ['Finger strain', '3.0', '6.3', '+3.3'],
-  ['Secure hold', '3.7', '6.7', '+3.0'],
-  ['One-hand use', '2.7', '5.7', '+3.0'],
-  ['Hand stability', '3.3', '6.0', '+2.7'],
-  ['Measurement readability', '4.0', '6.0', '+2.0'],
-  ['Pain level', '4.0', '5.7', '+1.7'],
-  ['Hand fatigue', '3.3', '5.0', '+1.7'],
-  ['Wrist posture', '3.7', '5.3', '+1.6'],
-  ['Overall comfort', '4.3', '5.7', '+1.4'],
-  ['Overall design', '5.7', '6.3', '+0.6'],
-  ['User confidence', '5.7', '6.0', '+0.3'],
-  ['Physical effort', '4.0', '4.0', '0.0'],
-  ['Safety feeling', '5.7', '5.7', '0.0'],
-  ['Plunger force', '4.3', '4.0', '−0.3'],
-  ['Usage strain', '5.0', '4.7', '−0.3'],
-  ['Plunger control', '5.3', '5.0', '−0.3'],
-  ['Plunger smoothness', '6.3', '5.3', '−1.0'],
-  ['Perceived dose-setting precision', '6.7', '5.0', '−1.7'],
-];
+
 
 /** Retain the full HFID research, concept, prototype and evaluation arc. */
 export function enrichSyringeStory(story) {

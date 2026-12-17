@@ -1,18 +1,5 @@
 // Use the same pilot rows as the full case-study table.
-const measures = [
-  {
-    attribute: 'Grip security against slipping', label: 'Grip security', origin: '43% 41%', zoom: 1.16,
-    observation: 'The three practitioners rated the printed grip more secure against slipping.',
-  },
-  {
-    attribute: 'Physical effort', label: 'Physical effort', origin: '50% 50%', zoom: 1,
-    observation: 'The extra finger support did not change how much effort the three practitioners felt they used.',
-  },
-  {
-    attribute: 'Perceived dose-setting precision', label: 'Dose precision', origin: '64% 44%', zoom: 1.32,
-    observation: 'Practitioners felt less precise setting a dose with the print. The pilot did not measure the amount delivered.',
-  },
-];
+import {measures} from './syringe-pilot.js';
 
 export function mountSyringeRatingStudy(content, story) {
   const chart = content.querySelector('#case-evaluation .story-figure');
