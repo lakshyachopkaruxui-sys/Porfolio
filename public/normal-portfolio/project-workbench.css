@@ -146,7 +146,7 @@
 @media (max-width: 480px) {
   .bench-bar { display: block; margin: 0 1rem; padding-top: 1rem; }
   .bench-label { display: block; margin-bottom: .4rem; font-size: .84rem; }
-  .bench-tabs { display: grid; grid-template-columns: .9fr 1fr 1.06fr; gap: .15rem; }
+  .bench-tabs { display: grid; grid-template-columns: .9fr .82fr 1.24fr; gap: .15rem; }
   /* The site-wide action rule adds 48px of inline padding to ordinary buttons. */
   .bench-tabs button {
     --action-inset: 3px;
