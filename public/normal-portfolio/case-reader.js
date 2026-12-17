@@ -412,17 +412,36 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   node('p', project.role, contribution);
   }
   const spreads = {
+    'pixel-mania': ['One square becomes a drawing', [
+      ['figma-exports/sketch-board.webp','Make room for the drawing','My early sketch puts the canvas in the centre and moves the controls to its edges.'],
+      ['figma-exports/game-tutorial.webp','Teach one rule','The tutorial shows how repeated taps change the colour of a square.'],
+      ['figma-exports/game-board.webp','Hand over the board','The same rule works across the grid. The player decides what to draw and when to stop.']]],
+    'workplace-mode': ['What plays when the reply goes missing?', [
+      ['audio-refinement/unconfirmed-track-detail.webp','A request goes unanswered','The driver asks for Open coast. With no reply, my prototype keeps City morning as the last confirmed track.'],
+      ['audio-refinement/verified-track-detail.webp','Check without skipping again','Checking playback asks the simulated player what is playing. Its reply confirms Open coast without a second skip.']]],
+    'jan-aushadhi': ['Before a patient makes the trip', [
+      ['fieldwork/interview-visit.webp','Listen at the pharmacy','During fieldwork, one caregiver described calling ahead before travelling for medicines.'],
+      ['evidence/purchase-sequence.webp','Find the point of uncertainty','Our purchase map shows what happens when stock runs out: wait, look elsewhere, or ask about an alternative.'],
+      ['evidence/stock-confirmation-detail.webp','Confirm before collection','In our proposed service, the operator checks and prepares the medicine before sending a pickup message.']]],
+    tear: ['Building a forest you can step into', [
+      ['forest-ground-early.jpg','The first clearing','Tall grasses left bare strips across the foreground. Crossing the threshold exposed the gaps.'],
+      ['forest-ground-revised.jpg','Bring the ground closer','Shorter grasses fill the gaps around the pond, carrying the landscape towards the viewer.'],
+      ['final-forest-20261110.png','Inside the world','In the desktop prototype, water, rocks and deer give the clearing landmarks to explore.']]],
+    'dhan-drishti': ['Who controls the water?', [
+      ['visuals/era-present-v2.webp','The starting condition','This illustration places a farmer beside a dry inlet. The equipment is there, but water is out of reach.'],
+      ['visuals/future-probable-v2.webp','A future of dependence','In one scenario, the farmer waits at a locked pump while a service operator checks the system.'],
+      ['visuals/future-preferred-v2.webp','A future with local control','In my preferred scenario the farmer operates the handwheel. An advisor can help while the decision stays in the field.']]],
     syringe: ['From my sketch to the printed grip', [
-      ['lakshya-sketches-1600.webp','Sketching the contact points','I explored where the thumb could rest and how two fingers could steady the barrel.'],
-      ['maya-contact-detail-1200.webp','Giving the grip a shape','Varun modelled the curved thumb rest and the four-lobed finger support.'],
-      ['prototype-contact.webp','Holding the printed part','We printed the grip so practitioners could try the support with their own hands.']]],
+      ['evidence/lakshya-sketches-1600.webp','Sketching the contact points','I explored where the thumb could rest and how two fingers could steady the barrel.'],
+      ['evidence/maya-contact-detail-1200.webp','Giving the grip a shape','Varun modelled the curved thumb rest and the four-lobed finger support.'],
+      ['evidence/prototype-contact.webp','Holding the printed part','We printed the grip so practitioners could try the support with their own hands.']]],
     giggles: ['One turn on the Giggles board', [
       ['field-visit/session-board-reader.jpg','Read the question','The phone gives the prompt. For a communication turn, the answer is a physical card.'],
       ['final-documentation/communication-cards.webp','Choose a response','The child chooses a phrase and taps its card on the reader beside the phone.'],
       ['evidence/child-correct.webp','See what happens','The phone confirms a correct response before the turn passes on.']]],
     connectaid: ['Entering a birth date', [
-      ['birth-date-calendar.webp','The original form','Moving from the current month to a birth year meant stepping back through the calendar.'],
-      ['birth-date-wheels.webp','The revised form','Separate day, month and year controls let patients go straight to the year they need.']]]
+      ['evidence/birth-date-calendar.webp','The original form','Moving from the current month to a birth year meant stepping back through the calendar.'],
+      ['evidence/birth-date-wheels.webp','The revised form','Separate day, month and year controls let patients go straight to the year they need.']]]
   };
   if (spreads[project.id]) {
     const [heading, plates] = spreads[project.id];
@@ -432,8 +451,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     for (const [file, label, detail] of plates) {
       const plate = node('figure', undefined, row);
       const link = node('a', undefined, plate);
-      const folder = project.id === 'giggles' ? '' : 'evidence/';
-      link.href = contentURL('assets/cases/' + project.id + '/' + folder + file, {asset:true}).href;
+      link.href = contentURL('assets/cases/' + project.id + '/' + file, {asset:true}).href;
       link.dataset.caseImage = '';
       link.target = '_blank';
       link.rel = 'noopener';
