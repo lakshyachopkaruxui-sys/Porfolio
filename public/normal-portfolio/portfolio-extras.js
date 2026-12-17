@@ -249,11 +249,12 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
     }
   }
 
-  function answerArticle(text, sources) {
+  function answerArticle(text, sources, fromPortfolio = false) {
     const article = element('article', 'assistant-message assistant-message-answer', undefined, transcript);
-    element('h3', 'assistant-speaker', 'Portfolio assistant', article);
+    element('h3', 'assistant-speaker', fromPortfolio ? 'From the portfolio' : 'Portfolio assistant', article);
     // Model output is text, never HTML. Source URLs receive an independent check.
     element('p', 'assistant-message-text', text, article);
+    if (fromPortfolio) element('p', 'assistant-excerpt-note', 'Live AI is unavailable. These sources are from Lakshya’s portfolio.', article);
     if (Array.isArray(sources) && sources.length) {
       const sourceGroup = element('div', 'assistant-sources', undefined, article);
       element('p', 'assistant-sources-label', 'Explore the source', sourceGroup);
@@ -323,16 +324,23 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
       });
       const payload = await response.json().catch(() => null);
       if (destroyed || version !== requestVersion) return;
-      const failure = assistantResponseError(response.status, payload);
-      if (failure) throw new Error(failure);
-      const text = payload.text.trim();
+      const fromPortfolio = response.status === 503 && payload?.configured === false;
+      let answer = payload;
+      if (fromPortfolio) {
+        const {portfolioExcerpt} = await import('./assistant-source-excerpt.js?v=a4cceb56ea8a');
+        answer = await portfolioExcerpt(question, location.hash.replace(/^#project-/, ''), controller.signal);
+        if (destroyed || version !== requestVersion) return;
+      } else {
+        const failure = assistantResponseError(response.status, payload);
+        if (failure) throw new Error(failure);
+        history.push({role: 'user', content: question}, {role: 'assistant', content: payload.text.trim()});
+      }
       currentTurn.loading.remove();
       currentTurn.error.remove();
       currentTurn = null;
-      history.push({role: 'user', content: question}, {role: 'assistant', content: text});
-      answerArticle(text, payload.sources);
+      answerArticle(answer.text.trim(), answer.sources, fromPortfolio);
       updateBusy(false);
-      status.textContent = 'Answer ready.';
+      status.textContent = fromPortfolio ? 'Portfolio source ready.' : 'Answer ready.';
       transcript.scrollTop = transcript.scrollHeight;
     } catch (error) {
       if (destroyed || version !== requestVersion) return;

@@ -78,6 +78,11 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   const previewOrigin = verifiedPreview && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(branch)
     ? 'https://' + branch + '.' + config.projectName + '.pages.dev' : verifiedPreview ? caseOrigin : null;
   const resumeName = await prepareResume({publicRoot, productionOrigin: config.publicOrigin, previewOrigin});
+  const normalAssetVersion = async name => createHash('sha256')
+    .update(await fs.readFile(path.join(publicRoot, 'normal-portfolio', name))).digest('hex').slice(0, 12);
+  const [assistantEntryVersion, assistantStyleVersion] = await Promise.all([
+    normalAssetVersion('assistant-standalone.js'), normalAssetVersion('assistant-fab.css'),
+  ]);
   const files = await listFiles(publicRoot);
   const sitemap = [];
   const hashes = new Set();
@@ -132,9 +137,9 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
         ...(!homepage && !caseEntry ? [
           '<link rel="stylesheet" href="/normal-portfolio/portfolio-extras.css">',
           '<link rel="stylesheet" href="/normal-portfolio/assistant-ui.css">',
-          '<script type="module" src="/normal-portfolio/assistant-standalone.js?v=20261217"></script>',
+          `<script type="module" src="/normal-portfolio/assistant-standalone.js?v=${assistantEntryVersion}"></script>`,
         ] : []),
-        '<link rel="stylesheet" href="/normal-portfolio/assistant-fab.css?v=20261217">',
+        `<link rel="stylesheet" href="/normal-portfolio/assistant-fab.css?v=${assistantStyleVersion}">`,
       ] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/visit-session.js"></script>'] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/simple-analytics.js?v=20261114"></script>'] : []),

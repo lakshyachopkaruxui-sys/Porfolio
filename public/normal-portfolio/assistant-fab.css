@@ -139,3 +139,10 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
 @layer portfolio-control-geometry {
   #portfolio-assistant > button.portfolio-assistant-launcher { padding: 0 !important; }
 }
+
+#portfolio-assistant .assistant-excerpt-note {
+  margin: .6rem 0 0;
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
