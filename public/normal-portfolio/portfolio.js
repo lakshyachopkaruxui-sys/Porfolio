@@ -121,7 +121,7 @@ async function start() {
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=336b504c39e6'),
+        import('./case-reader.js?v=06559c9b5a41'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();

@@ -411,6 +411,42 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   node('h3', 'My contribution', contribution);
   node('p', project.role, contribution);
   }
+  const spreads = {
+    syringe: ['From my sketch to the printed grip', [
+      ['lakshya-sketches-1600.webp','Sketching the contact points','I explored where the thumb could rest and how two fingers could steady the barrel.'],
+      ['maya-contact-detail-1200.webp','Giving the grip a shape','Varun modelled the curved thumb rest and the four-lobed finger support.'],
+      ['prototype-contact.webp','Holding the printed part','We printed the grip so practitioners could try the support with their own hands.']]],
+    giggles: ['One turn on the Giggles board', [
+      ['field-visit/session-board-reader.jpg','Read the question','The phone gives the prompt. For a communication turn, the answer is a physical card.'],
+      ['final-documentation/communication-cards.webp','Choose a response','The child chooses a phrase and taps its card on the reader beside the phone.'],
+      ['evidence/child-correct.webp','See what happens','The phone confirms a correct response before the turn passes on.']]],
+    connectaid: ['Entering a birth date', [
+      ['birth-date-calendar.webp','The original form','Moving from the current month to a birth year meant stepping back through the calendar.'],
+      ['birth-date-wheels.webp','The revised form','Separate day, month and year controls let patients go straight to the year they need.']]]
+  };
+  if (spreads[project.id]) {
+    const [heading, plates] = spreads[project.id];
+    const spread = node('section', undefined, content, 'field-spread');
+    node('h3', heading, spread);
+    const row = node('div', undefined, spread, 'field-plates');
+    for (const [file, label, detail] of plates) {
+      const plate = node('figure', undefined, row);
+      const link = node('a', undefined, plate);
+      const folder = project.id === 'giggles' ? '' : 'evidence/';
+      link.href = contentURL('assets/cases/' + project.id + '/' + folder + file, {asset:true}).href;
+      link.dataset.caseImage = '';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', 'Enlarge image: ' + label);
+      const img = node('img', undefined, link);
+      img.alt = label;
+      img.loading = 'lazy';
+      img.src = link.href;
+      const caption = node('figcaption', undefined, plate);
+      node('strong', label, caption);
+      caption.append(detail);
+    }
+  }
   const layout = node('div', undefined, content, 'story-layout');
   const aside = node('aside', undefined, layout, 'story-index');
   node('p', 'Jump to', aside);
