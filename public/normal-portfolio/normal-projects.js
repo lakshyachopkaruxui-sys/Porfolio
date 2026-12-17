@@ -25,10 +25,10 @@ export const NORMAL_PROJECT_CONTEXT = {
     role: NORMAL_PROJECTS[0].role,
     methods: ['Contextual inquiry', 'Stakeholder interviews and questionnaires', 'Journey and ecosystem mapping', 'Concept exploration', 'Proposed service-flow mapping', 'New AI-assisted interface walkthroughs'],
     question: 'What makes buying affordable medicines difficult beyond their price?',
-    artifactCaption: 'AI-generated high-fidelity concept mockup · November 2026. Card styling follows our original report design with demo fields. All three are concepts, not a deployed platform or built dispensing hardware.',
+    artifactCaption: 'AI-generated illustration of our proposed health card and a collection app with fictional prescription details.',
     overviewSections: [
       {id: 'context', title: 'Medicine access beyond the price', body: ['Our four-person team studied prescription information, medicine prices, stock uncertainty and repeated visits. We shared research and concept development; Lakshya helped guide the discussions.']},
-      {id: 'direction', title: 'Three directions, one selected service concept', body: ['We developed a unified health card and app, a dispensing kiosk alternative, and RFID-enabled packaging. The report took the card/app further. New November 2026 interface walkthroughs explore collection and a separate kiosk-learning exercise.'], limitation: 'Service concept only; new walkthroughs use simulated data and have not been evaluated with participants. No live prescription, stock, payment or dispensing service is connected.'},
+      {id: 'direction', title: 'Three directions, one selected service concept', body: ['We developed a unified health card and app, a dispensing kiosk alternative, and RFID-enabled packaging. We developed the shared card and app further. New November 2026 interface walkthroughs explore collection and a separate kiosk-learning exercise.'], limitation: 'Service concept only; new walkthroughs use simulated data and have not been evaluated with participants. No live prescription, stock, payment or dispensing service is connected.'},
     ],
   },
 };
@@ -43,7 +43,7 @@ export const NORMAL_PROJECT_PROCESS = {
       ['Evaluate with people', 'Review the service with pharmacy staff, then observe patients and caregivers. Participant evaluation is still ahead.', true],
     ],
     tools: [
-      ['Research synthesis', 'The team report brings together contextual inquiry, interviews, questionnaires and recurring service issues.'],
+      ['Research synthesis', 'We compared interviews, observations and questionnaire responses to find recurring problems in medicine purchases.'],
       ['Journey and ecosystem maps', 'Mapping connects the purchase experience to caregivers, pharmacy teams and stock availability.'],
       ['Concept-flow exploration', 'A proposed card, prescription, selection and payment journey gives the next design phase a starting point.'],
       ['HTML, CSS and JavaScript · November 2026', 'New AI-assisted interface explorations use fictional data and controlled service states. Software checks are separate from participant evaluation.'],
@@ -73,14 +73,14 @@ export const NORMAL_PROJECT_STORIES = {
       {
         id: 'direction', title: 'Service concepts',
         body: [
-          'We explored fifteen early ideas and developed three concept directions. The report selected a unified health card and app, while kiosk dispensing and RFID packaging remained alternatives.',
+          'We explored fifteen early ideas and developed three concept directions. Our team selected the health card and app. Kiosk dispensing and RFID packaging remained alternatives.',
           'The later kiosk interface exercise was chosen to broaden my experience with an unfamiliar interface type, not because research had proved it better than the card/app concept.',
         ],
-        limitation: 'The report contains proposed services and illustrative concept artwork. The later interface walkthroughs do not establish a deployed service or working dispensing hardware.',
+        limitation: 'The concepts use illustrations and simulated interface tasks. Field evaluation with patients and pharmacy staff is still ahead.',
       },
       {
         id: 'proposed-journey', title: 'Kiosk learning exploration',
-        body: ['I chose a separate kiosk interface exercise because I had less experience designing for that format and wanted to broaden my design perspective. The new November 2026 AI-assisted prototype models a prepared account, prescription selection, stock review, simulated payment and collection or help. It is separate from our original team’s selected card/app concept.'],
+        body: ['I chose a separate kiosk interface exercise because I had less experience designing for that format and wanted to broaden my design perspective. My AI-assisted prototype simulates choosing prescription items, checking stock, paying and collecting an order or asking for help. It is separate from our original team’s selected card/app concept.'],
         flow: {
           label: 'New interface simulation · November 2026',
           steps: [
@@ -94,7 +94,7 @@ export const NORMAL_PROJECT_STORIES = {
       },
       {
         id: 'next', title: 'What needs a field pilot',
-        body: ['We produced field research, service maps and three concept directions, then developed the unified card/app further in our report. The later interface walkthroughs make a bounded part of the service reviewable. Next, pharmacy staff need to check the assumptions, followed by patient/caregiver sessions and revisions. No improvement in cost or waiting time has been measured.'],
+        body: ['We developed the health-card and app concept from our fieldwork. My later walkthrough tests the logic of a collection request using fictional data. A field pilot would start with pharmacy staff, then patients and caregivers. We have yet to measure changes in cost or waiting time.'],
         points: [
           {title: 'Review the concepts with pharmacy staff', body: 'Compare the card/app, kiosk and package-identity roles. Check stock ownership, staff handoffs, permitted collection and the reliability of each information source.'},
           {title: 'Evaluate the selected journey', body: 'Observe patients and caregivers using the prepared card/app collection task. Keep concept comprehension, interface usability and the separate kiosk learning tasks distinct.'},

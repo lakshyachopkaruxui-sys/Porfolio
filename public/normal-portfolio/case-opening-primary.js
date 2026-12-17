@@ -7,9 +7,8 @@ export const PRIMARY_CASE_OPENINGS = {
     views: [
       {
         label: 'The app', src: 'assets/project-covers/evidence/connectaid-phone-editorial.webp',
-        fullSrc: 'assets/cases/connectaid/evidence/review-home.webp',
         alt: 'ConnectAid on a phone, with options on Home for booking an online or in-clinic consultation.',
-        caption: 'From Home, a patient can choose a consultation, order medicine or book a lab test.',
+        caption: 'Home begins with a choice between an online consultation and a clinic visit.',
         width: 1600, height: 838, fit: 'cover',
       },
       {
@@ -27,13 +26,13 @@ export const PRIMARY_CASE_OPENINGS = {
     views: [
       {
         label: 'The working board', src: 'assets/cases/giggles/field-visit/session-board-reader.jpg',
-        alt: 'A hand holds an answer card beside the phone. The printed Giggles board has four raised shapes and a track for the players’ pawns.',
-        caption: 'The phone holds the question. The reader beside it picks up the answer card.',
+        alt: 'A player reaches for the card reader beside the phone. Four raised shapes sit above the printed track.',
+        caption: 'The question stays on the phone while the player answers on the board.',
         width: 614, height: 460,
       },
       {
         label: 'Board in assembly', src: 'assets/cases/giggles/build-photos/IMG-20261007-WA0008.jpg',
-        alt: 'The unfinished board on a workshop table, with orange holders, switches and exposed wiring.',
+        alt: 'The unfinished board on a workshop table, with orange holders, four blue shapes and wiring visible below its edge.',
         caption: 'During assembly, the phone and card reader had their places before the printed artwork went on.',
         width: 960, height: 1280,
       },
@@ -53,7 +52,7 @@ export const PRIMARY_CASE_OPENINGS = {
       {
         label: 'CAD detail', src: 'assets/cases/syringe/evidence/maya-contact-detail-1200.webp',
         alt: 'CAD detail of the syringe thumb rest and four-lobed flange.',
-        caption: 'Varun’s Maya model shows how the rest and four-lobed flange meet the hand.',
+        caption: 'Varun’s close-up shows the curved thumb rest in front of the four-lobed finger flange.',
         width: 1200, height: 675,
       },
     ],

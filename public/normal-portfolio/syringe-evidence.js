@@ -86,15 +86,15 @@ export function enrichSyringeStory(story) {
         gallery([
           figure('maya-contact-detail-2400.webp', 2400, 1350,
             'Maya close-up of the curved thumb rest and four-lobed flange.',
-            'Varun’s Maya model shows the intended thumb and finger contact.', 'maya-contact-detail-1200.webp'),
+            'Varun’s model places a curved thumb rest behind the finger flange.', 'maya-contact-detail-1200.webp'),
           figure('prototype-contact.webp', 720, 1280,
-            'A hand pressing the black thumb rest while two fingers steady the printed transparent flange.',
-            'The physical print shows how those features fit between the fingers.'),
+            'Fingers hold the translucent, lobed flange around the black plunger.',
+            'On the printed prototype, the lobes give the fingers a surface to brace against.'),
         ]),
         {
           type: 'video', src: base + 'syringe-showcase.mp4', poster: base + 'syringe-video-poster.jpg', width: 1280, height: 720,
           alt: 'Concept film showing the syringe from several angles and in a hand.',
-          caption: 'The syringe concept in motion.',
+          caption: 'The concept film moves from the barrel markings to the grip in a hand.',
         },
       ]),
       chapter('evaluation', 'Testing the grip with three practitioners', [

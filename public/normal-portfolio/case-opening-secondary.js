@@ -60,7 +60,7 @@ export const SECONDARY_CASE_OPENINGS = {
         label: 'Purchase map',
         src: 'assets/cases/jan-aushadhi/evidence/purchase-sequence.webp',
         alt: 'The team’s purchase map branches from a stockout to waiting, visiting another pharmacy or asking about an alternative.',
-        caption: 'Our original purchase map shows what a stockout could mean for the next step. Project report, page 16.',
+        caption: 'When a medicine was unavailable, a purchase could branch into waiting, looking elsewhere or asking about an alternative.',
         width: 1840, height: 1875,
       },
     ],

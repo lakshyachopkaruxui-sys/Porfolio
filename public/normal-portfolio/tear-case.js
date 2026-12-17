@@ -107,8 +107,8 @@ export const TEAR_STORY = {
           "src": "assets/cases/tear/submission-forest.png",
           "width": 1838,
           "height": 995,
-          "alt": "Early low-poly Forest concept preserved in the original course assignment.",
-          "caption": "Early Forest concept from my course documentation. Angular trees frame a stream and a clearing."
+          "alt": "A stream, a clearing and angular trees in the first Forest environment.",
+          "caption": "I used a low-poly woodland to give visitors a recognisable destination beyond the doorway."
         }
       ]
     },
@@ -162,15 +162,6 @@ export const TEAR_STORY = {
           "title": "The whale was memorable",
           "body": "I kept Ocean’s upward attention and scale as a reference for the quality of presence I wanted elsewhere."
         }
-      ],
-      "figures": [
-        {
-          "src": "assets/cases/tear/final-guidance-20261110.png",
-          "width": 1280,
-          "height": 720,
-          "alt": "Current live desktop field notes explain movement, gripping, crossing, voice and replay.",
-          "caption": "Current live desktop guidance · 10 November 2026. This is the desktop counterpart to in-world help, not a capture of the headset fingertip target or a participant test."
-        }
       ]
     },
     {
@@ -191,6 +182,15 @@ export const TEAR_STORY = {
         {
           "title": "Review from inside the experience",
           "body": "Ground detail, movement, sound, captions and interruptions all matter when the visitor is surrounded by the scene."
+        }
+      ],
+      "figures": [
+        {
+          "src": "assets/cases/tear/final-guidance-20261110.png",
+          "width": 1280,
+          "height": 720,
+          "alt": "Field notes for desktop visitors, opened over the Ocean scene.",
+          "caption": "On desktop, visitors can open Field notes for controls and help at any point in a world."
         }
       ]
     },
@@ -230,31 +230,6 @@ export const TEAR_STORY = {
         {
           "type": "paragraph",
           "text": "For interaction logic, I worked through what should happen when the visitor holds, releases, crosses or returns. For the story, I compared alternatives and listened to delivery options. The value of the AI-assisted process was making these ideas concrete enough to inspect and challenge; design judgment still required looking at the experience again."
-        },
-        {
-          "type": "comparison",
-          "beforeTitle": "An excerpt from my design review",
-          "before": "“the change is very minimal”",
-          "afterTitle": "Make the next review more concrete",
-          "after": "The ground sample needed to be identifiable before I could judge it. I asked to mark the area, review the detail at that scale, and keep refining density and naturalness before extending it.",
-          "note": "Short verbatim excerpt from my development conversation; the decision summary is paraphrased."
-        },
-        {
-          "type": "details",
-          "title": "Review artifact: the temporary 5 × 5 metre marker",
-          "blocks": [
-            {
-              "type": "figure",
-              "visual": {
-                "src": "assets/cases/tear/sample-review-marker.png",
-                "width": 512,
-                "height": 640,
-                "compact": true,
-                "alt": "Temporary review marker labelled FOREST SAMPLE 5 by 5 metres with a downward arrow.",
-                "caption": "Actual temporary review-marker artwork from the prototype. It identified the sample during review and was removed from the experience after rollout."
-              }
-            }
-          ]
         }
       ]
     },
@@ -302,29 +277,29 @@ export const TEAR_STORY = {
       "comparison": {
         "before": "The distant woodland carried the forest identity while the near ground felt sparse or disconnected.",
         "after": "The review moved into grass coverage, height variation, soil, light, animal movement and the pond—details at the visitor’s own scale.",
-        "note": "The earlier sample captures and current live view belong to different iterations and viewpoints; this is a progression, not a controlled visual experiment."
+        "note": "The first two images are landscape renders. The third shows how the revised forest looks inside the desktop experience."
       },
       "figures": [
         {
-          "src": "assets/cases/tear/forest-before.jpg",
+          "src": "assets/cases/tear/forest-ground-early.jpg",
           "width": 1100,
-          "height": 760,
+          "height": 720,
           "alt": "Sparse ground coverage in an earlier Forest iteration.",
-          "caption": "Earlier intermediate offline composition preview. Materials and lighting are approximate; this is not a browser or headset capture. The live current view follows below."
+          "caption": "First landscape study. Tall grass leaves bare strips across the foreground."
         },
         {
-          "src": "assets/cases/tear/forest-after.jpg",
+          "src": "assets/cases/tear/forest-ground-revised.jpg",
           "width": 1100,
-          "height": 760,
+          "height": 720,
           "alt": "Denser varied grass in a later Forest review.",
-          "caption": "Later intermediate offline composition preview. Materials and lighting are approximate; this is not a browser or headset capture. The live current view follows below."
+          "caption": "Second landscape study. Shorter grasses fill those gaps around the pond."
         },
         {
           "src": "assets/cases/tear/final-forest-20261110.png",
           "width": 1280,
           "height": 720,
           "alt": "Current live Forest environment with layered grass, deer, a pond and the next seam.",
-          "caption": "Current prototype · live desktop capture, 10 November 2026. The ground, light, animals and water were reviewed as one environment."
+          "caption": "In the desktop prototype, grass, rocks, deer and water carry the woodland right up to the visitor."
         }
       ]
     },
@@ -345,7 +320,7 @@ export const TEAR_STORY = {
               "alt": "Early violet low-poly landscape with angular forms and floating platforms.",
               "width": 2048,
               "height": 689,
-              "caption": "This image from my course documentation shows the early direction for Shadow."
+              "caption": "I first built Shadow as a violet landscape with angular hills and floating forms."
             },
             {
               "label": "Revised Shadow",
@@ -369,16 +344,16 @@ export const TEAR_STORY = {
       "body": [
         "I explored several researched story directions with ChatGPT. An archive concept was initially selected and developed, but hearing it in the experience made its distance from the visitor clear. I rejected that direction and the robotic delivery. Repetition and echo also pulled attention toward the narration itself.",
         "The new premise became more immediate: I thought I had woken up, but a cut in the air led somewhere impossible. The voice was now the dreamer’s own reaction. Ocean made breathing underwater a discovery; Shadow turned the wish to stay into a need to wake; Forest allowed relief without settling whether the dream had ended.",
-        "I kept refining the performance after the words improved. I asked for fear in the voice and breathing, compared two stronger directions and selected B: trying not to be heard. Shadow and return became more strained and hushed; Ocean kept wonder and Forest relief. Pauses gave the unanswered questions space.",
+        "I kept refining the performance after the words improved. I asked for fear in the voice and breathing, compared two stronger directions and chose a hushed delivery, as if the dreamer were trying not to be heard. Shadow and return became more strained and hushed; Ocean kept wonder and Forest relief. Pauses gave the unanswered questions space.",
         "I also replaced destination-style labels with thoughts such as How Am I Breathing? and Is This Finally Real? Captions follow the final phrases, voice can be muted, and replay is a deliberate action. Crossing stops the previous speech so one world’s voice does not compete with the next."
       ],
       "figures": [
         {
-          "src": "assets/cases/tear/dream-forest.png",
-          "width": 1280,
-          "height": 720,
-          "alt": "Dream narration caption displayed over the Forest prototype.",
-          "caption": "Desktop functional check of the new dream narration. This is not a headset listening study."
+          "src": "assets/cases/tear/forest-narration-detail.webp",
+          "width": 960,
+          "height": 400,
+          "alt": "The words “If I open it again…” appear over a wooded clearing in Forest.",
+          "caption": "“If I open it again…” appears over the Forest clearing as the dreamer hesitates. The caption follows the voice."
         }
       ]
     },
@@ -402,21 +377,21 @@ export const TEAR_STORY = {
           "width": 1280,
           "height": 720,
           "alt": "Current live Tear homepage with animated Ocean preview, world choices, headset and desktop entry.",
-          "caption": "Current prototype · live desktop homepage, 10 November 2026. Motion and world previews introduce the journey while the entry choices remain explicit."
+          "caption": "The opening offers desktop and headset entry alongside a preview of Ocean."
         },
         {
           "src": "assets/cases/tear/final-ocean-20261110.png",
           "width": 1280,
           "height": 720,
           "alt": "Current live Ocean environment with marine life, coral and the seam to the next world.",
-          "caption": "Current prototype · live desktop capture, 10 November 2026. Marine scale and the breathing-underwater narration support Ocean’s intended sense of wonder."
+          "caption": "Fish and sharks pass overhead. A narrow seam in the sand marks the way onward."
         },
         {
           "src": "assets/cases/tear/final-room-20261110.png",
           "width": 1280,
           "height": 720,
           "alt": "Current live room with the persistent tear between a desk and sofa.",
-          "caption": "Current prototype · live desktop return, 10 November 2026. The familiar room returns; the seam leaves the dream unresolved."
+          "caption": "The lamp and sofa are familiar when the visitor returns. The seam between them is still open."
         }
       ]
     },

@@ -18,7 +18,7 @@ export const JAN_BRAINSTORM_IDEAS = [
   'Check availability across Kendras', 'Quality-checker machine', 'Medicine arranger',
 ];
 export const JAN_DEVELOPED_CONCEPTS = [
-  {id: 'card-app', title: 'Unified health card and app', pages: [47,48,51,52,53,54,55,56,57,58,59,60,61,62,63], status: 'Selected for further development in the report'},
+  {id: 'card-app', title: 'Unified health card and app', pages: [47,48,51,52,53,54,55,56,57,58,59,60,61,62,63], status: 'Selected by our team for further development'},
   {id: 'kiosk', title: 'Medicine-dispensing kiosk', pages: [48,49], status: 'Explored alternative; later interface-learning continuation'},
   {id: 'rfid', title: 'RFID-enabled medicine packaging', pages: [50], status: 'Explored traceability concept'},
 ];
@@ -37,11 +37,11 @@ export const JAN_FUTURE_IDEAS = [
   'ABHA integration', 'Alexa / Google Home medicine reminders',
 ];
 export const JAN_STORYBOARDS = [
-  ['doctor-storyboard-source.png',794,1146,'Doctor',59],
-  ['new-user-storyboard-source.png',870,1012,'New user',60],
-  ['existing-user-storyboard-source.png',906,557,'Existing user',61],
-  ['kendra-storyboard-source.png',844,1495,'Kendra operator',62],
-  ['pharmacy-storyboard-source.png',840,1415,'Local pharmacy operator',63],
+  ['doctor-storyboard-source.png',794,1146,'Doctor','The doctor uses the card to retrieve the patient’s record during the proposed consultation.'],
+  ['new-user-storyboard-source.png',870,1012,'New user','A first visit begins at the registration desk and ends with a card linked to the patient’s account.'],
+  ['existing-user-storyboard-source.png',906,557,'Existing user','A returning user checks medicine details on a phone before arranging collection.'],
+  ['kendra-storyboard-source.png',844,1495,'Kendra operator','The operator receives a request, checks the medicine and sends a ready-for-pickup message.'],
+  ['pharmacy-storyboard-source.png',840,1415,'Local pharmacy operator','At the pharmacy counter, staff check the prescription and available medicines before collection.'],
 ];
 
 export function enrichJanConceptStory(story) {
@@ -52,9 +52,9 @@ export function enrichJanConceptStory(story) {
   const oldKioskFigures = earlier.slice(kioskStart).filter(block => block.type === 'figure');
   const selected = {
     id: 'selected-service', title: 'Selected card and app', body: [], blocks: [
-      p('We developed the unified health card and app further in the report. The card would identify the account; the app would bring prescription information, medicine details and collection planning together. These were proposed service functions, not a launched platform or measured improvement.'),
-      {type: 'sources', items: [{title: 'Try the new card/app collection walkthrough', href: './design/jan-kiosk-lab-20261108/card-app.html', note: 'New November 2026 AI-assisted interface exploration. Prepared fictional data and a local collection request, not live inventory, a medical record or a confirmed reservation.'}]},
-      figure({src: 'assets/cases/jan-aushadhi/presentation-20261108/card-app-original-v2.webp', width: 1536, height: 1024, alt: 'High-fidelity original-layout blue demo health card beside a phone showing fictional prescription items and a check-availability action.', caption: 'AI-generated high-fidelity concept mockup · November 2026. Card styling follows our original report design with demo fields; the app is illustrative, not an original or tested screenshot.'}),
+      p('We chose a shared health card and app. The card would identify the account, and the app would bring together the prescription, medicine details and a request to collect an order. We developed the service as a concept.'),
+      {type: 'sources', items: [{title: 'Try the collection walkthrough', href: './design/jan-kiosk-lab-20261108/card-app.html', note: 'An AI-assisted simulation with fictional prescriptions. Stock and collection requests are simulated.'}]},
+      figure({src: 'assets/cases/jan-aushadhi/presentation-20261108/card-app-original-v2.webp', width: 1536, height: 1024, alt: 'Blue concept health card beside a phone displaying fictional prescription items and a stock-check action.', caption: 'AI-generated illustration of our proposed health card beside an example collection screen. The prescription details are fictional.'}),
       h('Who can promise a medicine is ready?'),
       {
         "type": "decision-spread",
@@ -66,7 +66,7 @@ export function enrichJanConceptStory(story) {
             "alt": "Original storyboard panels show an order placed by phone and the pharmacy operator receiving the request.",
             "width": 844,
             "height": 490,
-            "caption": "One caregiver already contacted the pharmacy before travelling. Our team’s proposed app gives that question a route to the Kendra operator. Report storyboard, page 62."
+            "caption": "One caregiver already contacted the pharmacy before travelling. Our team’s proposed app gives that question a route to the Kendra operator."
           },
           {
             "label": "The pharmacy confirms",
@@ -91,43 +91,42 @@ export function enrichJanConceptStory(story) {
       ]},
       h('Where the service still needs a person'),
       {type: 'points', items: [
-        {title: 'An availability result needs an owner', body: 'The source pharmacy flow assigns stock checking to the operator. A real pre-travel result would need someone responsible for its accuracy and freshness. The new walkthrough supplies fictional results; an unknown result routes to help.'},
+        {title: 'An availability result needs an owner', body: 'Our proposed pharmacy flow assigns stock checking to the operator. A real pre-travel result would need someone responsible for its accuracy and freshness. The new walkthrough supplies fictional results; an unknown result routes to help.'},
         {title: 'A request is not a reservation', body: 'The walkthrough creates a local reference awaiting store review. Staff would need to agree who receives it, when they confirm it and whether stock is held before anyone travels. No request in this prototype contacts a pharmacy.'},
-        {title: 'The handoff must be completed', body: 'The source flow places prescription review, stock checks and fulfilment with pharmacy staff. Passing a reference to the help screen only marks that dependency; it does not mean staff accepted the request or authorised collection.'},
+        {title: 'The handoff must be completed', body: 'Our service design places prescription review, stock checks and fulfilment with pharmacy staff. Passing a reference to the help screen only marks that dependency; it does not mean staff accepted the request or authorised collection.'},
       ]},
       h('What the card and app were intended to contain'),
       list(JAN_APP_FEATURES),
-      p('The source also proposes AI-assisted reading and quantity calculation. These functions were not implemented or evaluated. The new walkthrough uses prepared fictional items and fixed limits; it does not interpret a prescription or recommend a medicine.'),
-      disclosure('Inspect the original enrolment and service flows', [
+      p('We also proposed AI-assisted reading and quantity calculation. These functions were not implemented or evaluated. The new walkthrough uses prepared fictional items and fixed limits; it does not interpret a prescription or recommend a medicine.'),
+      disclosure('How enrolment and prescription collection would work', [
         figure(JAN_SOURCE_MODELS.selectedService),
-        p('The original enrolment order places biometric capture before consent. Page 51 also proposes up to ten years of medical history and approximately a month for card issue. These substantial first-use requirements need revision and staff review; this is a present design judgment, not a finding validated by this project. The current walkthrough starts with a prepared account and does not test enrolment.'),
-        sourceFigure('doctor-flow-source.png',510,1261,'Original proposed doctor and record-access flow from the report.','Proposed doctor interaction · Report p.54, Figure70. Source concept flow; not an implemented database or medical-record service.'),
-        sourceFigure('pharmacy-flow-source.png',1041,1453,'Original proposed Kendra and local-pharmacy prescription and collection flow.','Proposed pharmacy interaction · Report p.56, Figure71. Native summary above explains the main route; open the source for its full branches.'),
+        p('Our first enrolment flow placed biometric capture before consent, asked for up to ten years of medical history and allowed about a month to issue a card. I would revisit that burden and the timing of consent with staff and patients. The walkthrough starts after enrolment, with a prepared account.'),
+        sourceFigure('doctor-flow-source.png',510,1261,'Diagram of the proposed doctor visit and access to prescription records.','The proposed doctor visit links identity verification with access to the patient’s prescription record.'),
+        sourceFigure('pharmacy-flow-source.png',1041,1453,'Original proposed Kendra and local-pharmacy prescription and collection flow.','The pharmacy flow branches according to prescription and stock availability. Staff are responsible for fulfilment.'),
       ]),
-      disclosure('See all five original service storyboards', [
-        p('These are illustrative storyboards in the report, not field photographs, participant sessions or recordings of a working service. They show the proposed roles across the same card/app concept.'),
-        list(JAN_STORYBOARDS.map(([, , , actor, page]) => `${actor} interaction · Report p.${page}`)),
-        ...JAN_STORYBOARDS.map(([file,width,height,actor,page]) => sourceFigure(file,width,height,`${actor} interaction in an illustrative storyboard from the original report.`,`${actor} storyboard · Report p.${page}. Original illustrative proposal, not an observed outcome.`)),
+      disclosure('Five perspectives on the service', [
+        p('We storyboarded how five people might use the proposed card and app. These scenes illustrate the concept.'),
+        ...JAN_STORYBOARDS.map(([file,width,height,actor,caption]) => sourceFigure(file,width,height,`Illustrated storyboard of the proposed service from the ${actor.toLowerCase()} perspective.`,caption)),
       ]),
     ],
   };
   return {...story, sections: story.sections.flatMap(section => {
     if (section.id === 'direction') return [{...section, body: [], blocks: [
-      p('We generated fifteen early ideas and developed three directions: a unified health card and app, a dispensing kiosk, and RFID-enabled packaging. The report took the card/app direction further. The kiosk and packaging remain visible as explored alternatives, rather than being presented as rejected or proven inferior.'),
+      p('We generated fifteen early ideas and developed three directions: a unified health card and app, a dispensing kiosk, and RFID-enabled packaging. We developed the card and app further. The kiosk and packaging remained alternatives.'),
       {type: 'points', items: JAN_DEVELOPED_CONCEPTS.map(concept => ({title: concept.title, body: concept.status + '.'}))},
       h('Why develop a shared card and app?'),
-      p('The report connects the selected direction to keeping prescriptions together, making medicine information accessible and checking availability before a visit (pages 47 and 57–58). This is the proposed mechanism behind the choice, not evidence that it performed better than the alternatives.'),
+      p('We chose the card and app because they could help someone find their prescription and ask about stock before leaving home. We have yet to compare these concepts with patients or pharmacy staff.'),
       {type: 'points', items: [
         {title: 'Reach the decision before travel', body: 'The mapped purchase already involved contacting the pharmacy for availability. An app or another remote channel could support that earlier step; a machine at the pharmacy cannot solve it on its own.'},
         {title: 'Carry information between people', body: 'The proposed card links a patient account to doctor and pharmacy interactions. The packaging concept instead identifies a package record. Those are different service roles, so one is not a direct replacement for the other.'},
         {title: 'Accept the coordination cost', body: 'The card/app depends on reliable records, current stock and participating staff. Its broader feature list does not remove those dependencies. The present walkthrough therefore concentrates on checking and requesting collection, with other functions left as proposed scope.'},
       ]},
       disclosure('See all fifteen brainstorming ideas', [
-        p('Complete idea inventory from report p.46. These are early team proposals, not delivered features or demonstrated medical capabilities.'),
+        p('Our early ideas explored where people might get information, store a prescription or collect an order.'),
         list(JAN_BRAINSTORM_IDEAS), figure(JAN_SOURCE_MODELS.brainstorming), figure(JAN_SOURCE_MODELS.team),
       ]),
       h('Unified health card and app'),
-      p('We proposed one route for keeping prescription information accessible, understanding medicine options and planning a collection. The report selected this direction and developed enrolment, doctor and pharmacy interactions. The next chapter shows its full proposed scope.'),
+      p('We proposed one route for keeping prescription information accessible, understanding medicine options and planning a collection. We mapped what registration staff, doctors and pharmacy operators would each need to do.'),
       h('Medicine-dispensing kiosk'),
       p('We explored a machine beside a pharmacy to guide identification, prescription selection, stock checks, payment and collection. It would still depend on reliable stock, staff support and clear recovery when a purchase fails. Its illustrations are concept artwork, not hardware photographs.'),
       ...oldKioskFigures,
@@ -135,8 +134,8 @@ export function enrichJanConceptStory(story) {
       h('RFID-enabled medicine packaging'),
       p('We proposed a unique package identity linked to batch, expiry, billing and supporting quality records. The intended route was tagging, a recorded bill, and access through a shared link. The tag and the records behind it were not implemented; the illustration does not establish authenticity or medicine quality.'),
       {type: 'sources', items: [{title: 'Inspect the fictional package-record example', href: './design/jan-kiosk-lab-20261108/rfid-preview.html', note: 'New explanatory interaction · No tag reader or verified product record. It separates a record’s fields from evidence that a medicine is authentic.'}]},
-      sourceFigure('rfid-packaging-source.png',1039,734,'Original concept illustration of a medicine carton and strips with package identity labels.','RFID packaging proposal · Report p.50, Figure67. Original illustrative artwork; no working tag or verified traceability system is demonstrated.'),
-      p('The report records the selected direction and its intended benefits, but no formal comparative test or complete selection deliberation. The three directions remain part of the project. My later kiosk exercise is a separate learning choice, explained in its own chapter.'),
+      sourceFigure('rfid-packaging-source.png',1039,734,'Original concept illustration of a medicine carton and strips with package identity labels.','Concept illustration of a tagged medicine package. We explored how a package identifier could lead to batch and expiry information.'),
+      p('We did not run a comparative test of the three concepts. I later returned to the kiosk as a separate exercise in designing for an unfamiliar interface.'),
     ]}, selected];
     if (section.id === 'proposed-journey') return [{...section, body: [], blocks: [
       ...(section.body || []).map(p),
@@ -145,10 +144,10 @@ export function enrichJanConceptStory(story) {
     if (section.id === 'next') return [{...section, body: [], points: undefined, blocks: [
       ...(section.body || []).map(p), ...(section.blocks || []),
       h('A lesson from the mapped purchase'),
-      p('The caregiver sequence already used phone or WhatsApp contact to check a pharmacy before travelling. That account gives the current continuation a concrete priority: make the stock result, request status and staff handoff understandable before adding more account or AI functions. This is a present design judgment grounded in that source account, not a newly observed improvement.'),
+      p('The caregiver sequence already used phone or WhatsApp contact to check a pharmacy before travelling. That experience shaped my next priority: make the stock result, request status and handoff to staff understandable before adding account features.'),
       ...(section.points?.length ? [{type: 'points', items: section.points}] : []),
-      disclosure('See all fourteen future ideas from the report', [
-        p('Complete future-scope inventory, report p.64. Some entries extend earlier feature ideas. None is presented as a built integration, demonstrated health prediction or achieved benefit.'),
+      disclosure('Fourteen ideas for future exploration', [
+        p('These ideas came out of brainstorming. Each would need a separate service, privacy and feasibility assessment before development.'),
         list(JAN_FUTURE_IDEAS),
       ]),
     ]}];

@@ -27,9 +27,9 @@ export const PROJECT_PROCESS = {
     ],
     tools: [['Figma', 'Shared colour and type styles, component variants and the interactive prototype.'], ['FigJam, Miro and Google Forms', 'Survey collection, research synthesis and collaborative sprint boards.']],
     visuals: [
-      {src:'assets/process/connectaid-storyboards.png',width:379,height:490,alt:'Original ConnectAid storyboard overview with sketched home, language, profile, lab, medicine and appointment flows.',caption:'Original storyboard overview. This small source is kept at its native display size.',note:'The team sketched connected service flows before presenting the high-fidelity interface.',compact:true},
-      {src:'assets/process/connectaid-home.png',width:440,height:850,alt:'Pre-refinement ConnectAid home prototype with consultation, medicines and lab-test entry points.',caption:'Pre-refinement prototype: Home as the service hub. Sample offers are interface content, not a live service.',note:'Consultation, medicines and tests share one starting point. This version belongs to the documented pre-refinement scope.',phone:true},
-      {src:'assets/process/connectaid-findings.png',width:1221,height:733,alt:'Original usability synthesis notes describe date input, overlooked bottom navigation, search, cart and lab-booking difficulties.',caption:'Original synthesis from the documented usability study. This is feedback, not measured improvement.',note:'The observations include difficult date entry, overlooked bottom navigation, search problems and repeated clicks while a side panel loaded.'},
+      {src:'assets/process/connectaid-storyboards.png',width:379,height:490,alt:'Original ConnectAid storyboard overview with sketched home, language, profile, lab, medicine and appointment flows.',caption:'The team sketched the steps from choosing a service to finishing a booking.',note:'The team sketched connected service flows before presenting the high-fidelity interface.',compact:true},
+      {src:'assets/process/connectaid-home.png',width:440,height:850,alt:'Pre-refinement ConnectAid home prototype with consultation, medicines and lab-test entry points.',caption:'The first Home prototype brings doctor visits, medicines and lab tests together.',note:'Patients could choose one of four services from Home.',phone:true},
+      {src:'assets/process/connectaid-findings.png',width:1221,height:733,alt:'Original usability synthesis notes describe date input, overlooked bottom navigation, search, cart and lab-booking difficulties.',caption:'These notes record where participants hesitated or lost track of their task.',note:'The observations include difficult date entry, overlooked bottom navigation, search problems and repeated clicks while a side panel loaded.'},
     ],
   },
   giggles: {
@@ -47,8 +47,16 @@ export const PROJECT_PROCESS = {
       ['Choose a dashboard task', 'Group the reported difficulties and compare them with existing research and platform guidance.'],
       ['Compare design directions', 'Review eight concepts and select a track change that keeps route guidance visible.'],
       ['Build a desktop prototype', 'Give both versions the same map, media controls and simulated playback responses.'],
-      ['Plan the driver sessions', 'The observation sheet is ready. Compare both versions with drivers after checking the controls in the actual vehicle.', true],
+      ['Plan the driver sessions', 'Check the controls in the actual vehicle, then compare both versions with drivers.', true],
     ],
-    tools: [['Google Forms · original study', 'Adapted questionnaires captured reported HMI experiences, agreement responses and open-ended material.'], ['Original affinity artifact', 'Preserved project synthesis. Its seven clusters and the paper’s four themes remain separately attributed.'], ['5W1H + branching Five Whys · new analysis', 'Narrow the task and stop causal chains at missing evidence.'], ['Job stories + provisional HTA · new analysis', 'Separate desired outcomes, task goals and conditional plans from unobserved click paths.'], ['Opportunity and assumption mapping · new analysis', 'Link each mechanism to a requirement and a test that could reject it.'], ['Concept selection + failure-mode review · new analysis', 'Apply hard gates before weighted trade-offs; examine unknown, stale and unintended states.'], ['HTML, CSS, JavaScript + editable SVG · new prototype', 'A deterministic desktop wireframe and source-grounded diagrams. No car, live navigation or provider is connected.']],
+    tools: [
+      ['Google Forms', 'We gathered ratings and open responses about using in-car displays.'],
+      ['Affinity mapping', 'We grouped field notes by the kinds of difficulty drivers described.'],
+      ['5W1H and Five Whys', 'I examined several explanations for delayed playback.'],
+      ['Job stories and task analysis', 'I mapped what a driver needs to know before leaving or returning to a task.'],
+      ['Opportunity and assumption mapping', 'I paired each design direction with a question that could rule it out.'],
+      ['Concept comparison and failure review', 'I looked at delayed, unknown and out-of-order responses.'],
+      ['HTML, CSS, JavaScript and SVG', 'I built a desktop comparison with simulated route guidance and playback.'],
+    ],
   },
 };

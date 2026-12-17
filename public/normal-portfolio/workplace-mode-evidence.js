@@ -12,11 +12,11 @@ const chapter = (id, title, blocks) => ({id, title, body: [], blocks});
 export const WORKPLACE_SOURCES = [
   {title: '[1] NHTSA · Visual–Manual Driver Distraction Guidelines (2013), Section V.J', href: 'https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm', note: 'Voluntary US guidance for original-equipment visual–manual secondary tasks. Interruptibility and retained input are established recommendations, not a novelty claim or Indian approval.'},
   {title: '[2] Cooper et al. · Age-Related Differences in IVIS Demands (2020)', href: 'https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.01154/full', note: 'Original on-road study, 125 participants and six vehicles. Voice preference, duration and demand were different questions. US context; age is not digital literacy.'},
-  {title: '[3] Louveton, McCall & Engel · Touchscreen Menu Depth, Breadth and Tasks', href: 'https://arxiv.org/html/2404.11469v1', note: 'Inspected arXiv manuscript, 28 drivers in a simulator, four layouts and three tasks. Task-dependent effects; no universal menu optimum or verified journal-publication claim.'},
-  {title: '[4] Villing · Now, Where Was I? (2010)', href: 'https://aclanthology.org/P10-1082.pdf', note: 'Eight-person human dialogue study, ACL pp.798–805. Informs resumption questions; did not test this prototype or an automated return card.'},
+  {title: '[3] Louveton, McCall & Engel · Touchscreen Menu Depth, Breadth and Tasks', href: 'https://arxiv.org/html/2404.11469v1', note: 'In a simulator study, 28 drivers tried four layouts across three tasks. The effect of each menu depended on the task.'},
+  {title: '[4] Villing · Now, Where Was I? (2010)', href: 'https://aclanthology.org/P10-1082.pdf', note: 'An eight-person study of spoken dialogue informed my questions about returning to an interrupted task.'},
   {title: '[5] Transport Canada · Visual Display Distraction Guidelines (2019)', href: 'https://tc.canada.ca/en/road-transportation/stay-safe-when-driving/transport-canada-guidelines-limit-distraction-visual-displays-vehicles', note: 'Official voluntary guidance on driver-paced tasks, feedback, interruption and resumption. Stopped in traffic still counts as driving; this is not a desktop compliance test.'},
   {title: '[6] Google · Templated App Requirements', href: 'https://developers.google.com/cars/design/create-apps/ux-requirements/templated-apps', note: 'Platform requirements checked November 2026. Task exits, explicit route changes and scope-specific limits; not proof of a vehicle integration.'},
-  {title: '[7] NEXA · Baleno Variant Specifications', href: 'https://www.nexaexperience.com/content/dam/msil/nexa/in/en/assets/documents/brochure/NEXA-Baleno-Brochure-15-07.pdf', note: 'PDF page 8 identifies Zeta’s 7-inch SmartPlay Pro and steering audio controls. Current retrieved specifications do not establish the hardware or firmware in the participant’s 2024 car.'},
+  {title: '[7] NEXA · Baleno Variant Specifications', href: 'https://www.nexaexperience.com/content/dam/msil/nexa/in/en/assets/documents/brochure/NEXA-Baleno-Brochure-15-07.pdf', note: 'The Baleno specifications list the Zeta’s 7-inch SmartPlay Pro and steering audio controls. Current retrieved specifications do not establish the hardware or firmware in the participant’s 2024 car.'},
   {title: '[8] Google · Android Auto System Widgets', href: 'https://developers.google.com/cars/design/android-auto/product-experience/system-ui/widgets', note: 'Media controls and navigation context already exist. These capabilities inform a competent comparison, rather than a claim that another Next button is a new invention.'},
   {title: '[9] Google · Media Design Responsibilities', href: 'https://developers.google.com/cars/design/create-apps/media-apps/overview', note: 'Google and car makers control important parts of the media interface; media-app developers have bounded responsibilities. The desktop prototype is not permission or an API for changing Android Auto’s system UI.'},
 ];
@@ -31,32 +31,32 @@ const WORKPLACE_SOURCE_STORY = {
       p('The original Workplace Mode concept looked at how an in-car display might support people who drive for work. Before adding functions, we wanted to understand what driving with the existing controls was already like.'),
       p('Our paper compares 20 digitally confident drivers with 14 commercial drivers in Indian driving conditions. Their occupation, age and experience also differ, so digital familiarity alone cannot explain the differences between the groups.'),
       points([
-        ['Original work', 'A four-author academic study and an earlier Workplace Mode concept. Neither established that the proposed interface improved driving performance.'],
-        ['Current continuation · November 2026', 'Source review, secondary research, explicit synthesis, competing concepts and a desktop comparison prototype. Framework outputs below were created during this continuation.'],
-        ['What the project can deliver now', 'A traceable interaction hypothesis and a testable prototype. Vehicle signals, provider integration and real driving benefits remain outside the demonstrated work.'],
+        ['Our team’s work', 'Four of us studied how drivers used existing displays. The findings shaped the first Workplace Mode concept.'],
+        ['My follow-up in November 2026', 'I compared eight design directions, chose music playback and built two versions of the same dashboard task.'],
+        ['What the prototype explores', 'Can a driver see whether a track change is still pending while keeping route guidance in view? The desktop model simulates both the journey and playback.'],
       ]),
     ]),
     chapter('research', 'User research', [
-      p('We used two adapted questionnaires with agreement ratings, categorical questions and open responses. Our paper records 34 survey responses. The earlier project handoff separately records 13 interviews; the overlap between those groups is unknown. I keep those method counts separate rather than reporting 47 participants.'),
-      p('The digital-comfort topics include smartphone-use frequency, exploring unfamiliar features and connecting unfamiliar devices. The private-driver instrument describes six stress/context items, four interaction-friction items and three safety/preference items. These topics make the questionnaire inspectable; the paper does not fully specify a validated literacy measure or the thresholds used to classify drivers. (Paper pp.9–10.)'),
-      graphic('study-scope.svg', 1000, 820, 'Two separate source records: the paper reports 34 surveys, 20 digitally confident and 14 commercial drivers; the handoff reports 13 interviews, six private and seven commercial. Overlap is unknown.', 'Study scope · New source diagram. Paper pp.8–14 and earlier handoff. Methods are shown separately; these are not 47 unique participants.'),
-      table('How collection affects interpretation', ['Source detail', 'What it means for this case'], [
+      p('We used two questionnaires with ratings and open questions. They produced 34 responses. We also interviewed 13 drivers. Some people may have taken part in both activities.'),
+      p('We asked about smartphone use, trying unfamiliar features and connecting devices. The private-driver form also covered stress, friction and safety preferences. These answers describe people’s experience in their own words.'),
+      graphic('study-scope.svg', 1000, 820, 'Surveys included 20 digitally confident drivers and 14 commercial drivers. Separate interviews included six private and seven commercial drivers.', 'Survey responses helped us find recurring themes. Interviews gave us examples of what happened at the wheel.'),
+      table('How we gathered the responses', ['Method', 'How we interpreted it'], [
         ['Private-driver form · English, online', 'Digital comfort and interface experience are self-reported; no objective literacy or attention test is established.'],
         ['Commercial-driver form · English/Hindi adaptation', 'Simplified functional wording helps contextual fit. Equivalent measurement across forms is not established merely by using the same response scale.'],
-        ['Thematic analysis · paper pp.11–18', 'The report describes a six-phase process and four core themes. The original affinity board uses seven clusters. These are different documented groupings; their exact coding relationship is not recorded.'],
-        ['Numerical summaries', 'Several chart/prose values and percentage denominators need reconciliation with raw responses. They are not used here as precise effect sizes or concept-selection scores.'],
+        ['Grouping the findings', 'Our study surfaced four themes. The team also organised its field notes into the seven groups shown on the research board.'],
+        ['Interpreting the numbers', 'We used recurring patterns to choose a task. The survey alone could not tell us how often individual problems occurred.'],
       ]),
-      p('The earlier handoff describes private-driver interviews by video and commercial-driver conversations around refuelling queues, with questions read aloud in Hindi or English where needed. These collection details come from that record, rather than being inferred from the paper. Different settings and administration modes matter when interpreting group differences.'),
-      p('The study is small, cross-sectional and largely self-reported. It offers useful accounts of difficulty; it does not provide eye-tracking results, crash outcomes or a test of these concept screens. The paper’s “representative quotes” lack stable participant identifiers, so they are not reproduced here as verified verbatim interviews.'),
+      p('We interviewed private drivers by video and spoke to commercial drivers near refuelling queues. Where helpful, we read questions aloud in Hindi or English. Those settings may have influenced how each group answered.'),
+      p('The findings reflect the drivers’ accounts. We did not track their eyes, measure driving performance or evaluate the proposed screens in this study.'),
     ]),
     chapter('findings', 'Research findings', [
-      p('The report groups the findings into context-related stress, interaction depth, physical or visual displacement, and a preference for useful simplicity. A lower reported error count can coexist with avoiding the screen. That makes “more completed tasks” an incomplete definition of success.'),
-      {type: 'figure', visual: {src: 'assets/cases/workplace-mode/evidence/affinity-map-original.jpg', previewSrc: 'assets/cases/workplace-mode/evidence/affinity-map-preview.webp', width: 2000, height: 2301, alt: 'Original project affinity board groups research notes into seven clusters.', caption: 'Original affinity artifact · Seven clusters from the earlier case; the paper reports four themes. Their exact coding relationship is not recorded. Notes are research excerpts, not newly verified verbatim quotations.'}},
-      table('Reported pattern → interpretation to investigate', ['Reported in the paper', 'Interpretation and boundary'], [
-        ['Menu steps and switching · pp.17–18', 'Task structure may create unnecessary search. The exact task and existing shortest route still need inspection.'],
-        ['Freezing, lag or unexpected responses · pp.14, 19', 'Feedback uncertainty is one possible mechanism. Network delay, a frozen display and a wrong action need different remedies.'],
-        ['Leaning or reaching · pp.18, 25', 'The seat, display and target arrangement matter. A desktop screen cannot establish a physical reach improvement.'],
-        ['Avoiding interaction · p.24', 'Leaving the screen alone can be an adaptive response. It must not automatically be counted as failure.'],
+      p('We grouped the findings into context-related stress, interaction depth, physical or visual displacement, and a preference for useful simplicity. A lower reported error count can coexist with avoiding the screen. That makes “more completed tasks” an incomplete definition of success.'),
+      {type: 'figure', visual: {src: 'assets/cases/workplace-mode/evidence/affinity-map-original.jpg', previewSrc: 'assets/cases/workplace-mode/evidence/affinity-map-preview.webp', width: 2000, height: 2301, alt: 'Colour-coded research notes grouped in seven columns on the team’s affinity board.', caption: 'We grouped the field notes into seven clusters. This board let us compare problems that appeared in different driving contexts.'}},
+      table('Reported pattern → interpretation to investigate', ['What drivers described', 'Interpretation and boundary'], [
+        ['Menu steps and switching', 'Task structure may create unnecessary search. The exact task and existing shortest route still need inspection.'],
+        ['Freezing, lag or unexpected responses', 'Feedback uncertainty is one possible mechanism. Network delay, a frozen display and a wrong action need different remedies.'],
+        ['Leaning or reaching', 'The seat, display and target arrangement matter. A desktop screen cannot establish a physical reach improvement.'],
+        ['Avoiding interaction', 'Leaving the screen alone can be an adaptive response. It must not automatically be counted as failure.'],
       ]),
       p('Preferences also resist a single answer. The paper reports mixed responses to physical controls and voice, rather than a universal replacement for touch. The redesign therefore starts from a specific task, not a rule that one modality suits everyone.'),
     ]),
@@ -76,8 +76,8 @@ const WORKPLACE_SOURCE_STORY = {
       p('These sources inform a new design direction. They do not establish that Workplace Mode reduces distraction, works for every Indian driver, or meets an automotive approval process.'),
     ]),
     chapter('synthesis', 'Design requirements', [
-      p('I grouped the findings by the work they create: finding a function, understanding its response, reaching it, or deciding whether to continue. That gave me five requirements for the comparison below. This is new synthesis, not fresh coding of raw survey rows or one journey followed by every participant.'),
-      graphic('evidence-to-requirements.svg', 1000, 1050, 'Four evidence-to-requirement links: menu search to predictable access; unreliable response to truthful state; reaching to physical verification; avoidance to voluntary disengagement.', 'New synthesis · Each requirement keeps its source and its unresolved question. This diagram does not represent a completed intervention test.'),
+      p('I grouped the difficulties by what drivers had to do: find a control, understand its response, reach it or decide whether to carry on. I turned those patterns into questions each concept would have to answer.'),
+      graphic('evidence-to-requirements.svg', 1000, 1050, 'Four research patterns connect to design questions about finding controls, interpreting a response, reaching the screen and leaving a task.', 'A driver who stops using a display may be making a deliberate choice. That became a requirement: let people leave a task without losing their place.'),
       table('Requirements that can fail a concept', ['ID / requirement', 'Acceptance question'], [
         ['R1 · Predictable access', 'Does the comparison retain the shortest supported route and necessary context without adding another navigation detour?'],
         ['R2 · Truthful state', 'Can someone distinguish a received command, pending response, confirmed playback and an unknown result?'],
@@ -97,7 +97,7 @@ const WORKPLACE_SOURCE_STORY = {
         ['How?', 'Compare ordinary clear feedback with an explicit action receipt, using the same task, controls and simulated response states.'],
       ]),
       h('Five Whys: follow different explanations'),
-      graphic('causal-branches.svg', 1000, 1020, 'Four bounded causal branches stop at missing evidence: menu structure, response layer, physical geometry and value of returning to a task.', 'New branching Five Whys analysis · A branch stops when its next answer is unknown. Five confident answers are not manufactured.'),
+      graphic('causal-branches.svg', 1000, 1020, 'Four branches explore menu structure, delayed feedback, physical reach and the choice to leave a task.', 'A delayed song change might come from the network, the display or the player. Each would call for different feedback.'),
       p('The recorded song-change account supports examining response clarity. It does not establish the cause of the lag or prove that more status text will help. The candidate must improve understanding beyond the existing controls without adding another task.'),
     ]),
     chapter('opportunities', 'Task goals', [
@@ -114,18 +114,18 @@ const WORKPLACE_SOURCE_STORY = {
         ['4 · Leave or return', 'Does navigation remain available? Returning must not repeat the relative Next command.'],
       ]),
       p('This is a proposed goal model with conditional plans, not an observed click path. The opportunity map follows three distinct branches: remove unnecessary search; make known and unknown state understandable; preserve useful context. Physical reach remains a separate investigation because a desktop preference test cannot settle it.'),
-      graphic('opportunity-map.svg', 1000, 980, 'Proposed outcome branches into predictable access, truthful state and useful continuity, with a candidate mechanism and a disconfirming test for each.', 'New opportunity hypothesis map · Links explain what each mechanism would test. Importance and satisfaction were not measured, so no numerical opportunity score is implied.'),
+      graphic('opportunity-map.svg', 1000, 980, 'Three ways to reduce effort: predictable controls, understandable responses and the freedom to leave.', 'I considered easier access, clearer responses and continuity. Each needed a different test.'),
     ]),
     chapter('task', 'Choosing the task', [
-      p('I chose music/navigation switching because GD02 described both frustrating switching and repeated checking after a delayed song change. I combined those related accounts into a test scenario. The notes do not establish that both happened in one episode, or that repeated checking meant repeated tapping.'),
-      audioGraphic('task-evidence.svg', 1000, 1010, 'GD02 interview-derived account and the paper’s task-switching theme support a newly synthesized music/navigation comparison task, with private-to-commercial transfer still to test.', 'Task selection · The combined scenario is new analysis. GD02 is a private driver in a shared-household Maruti context; the exact car for each episode is not recorded.'),
+      p('One private driver described frustrating switches between music and navigation. They also remembered checking repeatedly after a delayed song change. I brought those two observations together in a design scenario.'),
+      audioGraphic('task-evidence.svg', 1000, 1010, 'Private-driver interview observations and the wider study informed a scenario about changing a track while keeping the route visible.', 'A delayed song change gave me a concrete question: how can the display acknowledge a request before it knows which track is playing?'),
       table('Task choice and boundaries', ['Evidence or decision', 'What changes in the prototype'], [
         ['Primary task · change music and retain guidance', 'Use an unwanted-track change and a delayed response. Do not inflate this into playlist search or a reconstructed commercial ride incident.'],
         ['Current comparison context · existing Android Auto patterns', 'Keep widgets, recent-app access and steering controls. A real unit/version check is still needed before claiming a faithful product baseline.'],
-        ['Provisional manufacturer reference · Baleno Zeta', 'The paper lists a 2024 Zeta; the current brochure identifies 7-inch SmartPlay Pro. That is a documentation choice, not proof of the participant’s installed firmware.'],
+        ['Provisional manufacturer reference · Baleno Zeta', 'The paper lists a 2024 Zeta; the current brochure identifies 7-inch SmartPlay Pro. I used it as a reference. The driver’s installed firmware is unknown.'],
         ['Competing task · parked phone/projection setup', 'GD01’s Fronx account gives this a concrete basis. Investigate it if current playback controls already solve the primary task.'],
       ]),
-      p('The commercial affinity artifact mentions GPS and passenger-requested music, but it does not establish the same delayed-song episode. Transfer to commercial drivers needs follow-up. Reported difficulty also does not provide an objective task-by-task cognitive-load ranking.'),
+      p('Commercial drivers mentioned GPS and music requested by passengers. I would need to ask whether they also experience delayed playback before extending this scenario to them.'),
       p('Maruti’s native shell, Android Auto’s projected interface and the playback app have different responsibilities. This is a system-level interaction exploration. Shipping it would require the relevant platform owners and reliable playback-state interfaces; a browser drawing is not an Android Auto extension API. [9]'),
     ]),
     chapter('alternatives', 'Concept alternatives', [
@@ -197,9 +197,7 @@ const WORKPLACE_SOURCE_STORY = {
       ]),
     ]),
     chapter('reflection', 'What still needs testing with drivers', [
-      p('I narrowed a broad work-layer idea to one source-backed task and built two functional feedback approaches. That is the completed design output; there are no new participant results yet. Drivers from the original study are available for follow-up, and I still need to arrange and conduct those sessions.'),
-      p('A separate observation sheet now follows the same tasks, response conditions and approach labels. It records the person’s actual explanation, assistance and misunderstandings without treating a simulated response or a blank field as a result. The original Maruti decision and task choice are retained; exact participant firmware and a real baseline walkthrough remain unverified.'),
-      {type: 'sources', items: [{title: 'Open the driver-session observation sheet', href: './design/workplace-audio-lab-20261108/session-sheet.html', note: 'Researcher tool · Blank, local-only records. Use the existing stationary protocol; no participant sessions have been conducted.'}]},
+      p('I built two versions of the same playback task. My next step is to compare them with drivers, beginning with the controls they already use in their own vehicles.'),
       table('Planned formative evaluation · not conducted', ['Check', 'Method and decision'], [
         ['Problem and baseline fit', 'Reconstruct a real recent task with an intended driver, inspect the actual product and record its existing shortcuts, persistence and failure states. Drop a concept whose problem is absent.'],
         ['Matched desktop tasks', 'Use the same unwanted track, navigation context, shortcuts and response conditions. Alternate A/B order; record familiarity, assistance and the actual participants.'],
@@ -212,10 +210,8 @@ const WORKPLACE_SOURCE_STORY = {
       p('The change in direction is deliberate: a broad work layer became one source-backed task, and a destination-draft demo became a comparison of playback feedback. If the best existing controls already meet the need, the parked phone-connection problem remains a stronger next investigation than adding another layer.'),
     ]),
     chapter('sources', 'Sources', [
-      p('Our primary study is Cognitive Load Across Automobile HMI Systems in Indian Driving Conditions, a 28-page academic paper by Ayushi Gupta, Lakshya Chopkar, Pranali Kasar and Vibha Shree MS. Study scope: pp.8–14; themes: pp.17–18; avoidance: p.24; limitations: pp.25–26. Publication and peer-review status are not established.'),
-      p('Earlier project records: HMI_Case_Study_Handoff.md, MASTER_CONCEPT.md and the standalone Workplace Mode case, including its original affinity board. These preserve the earlier research and concept history; they do not establish that the November continuation was part of the original study.'),
+      p('We wrote Cognitive Load Across Automobile HMI Systems in Indian Driving Conditions as a team: Ayushi Gupta, Lakshya Chopkar, Pranali Kasar and Vibha Shree MS. I returned to this research independently to design the playback comparison.'),
       {type: 'sources', items: WORKPLACE_SOURCES},
-      p('The original study, external publications, new analytical diagrams and proposed evaluation are separate evidence layers. Secondary research supplies context and constraints; it does not add participants to our study or become a measured result for this prototype.'),
     ]),
   ],
 };
@@ -231,10 +227,10 @@ export const WORKPLACE_STORY = {
   sections: WORKPLACE_SOURCE_STORY.sections.filter(section => !['framing', 'opportunities'].includes(section.id)).map(section => {
     if (section.id === 'research') return {...section, blocks: [
       section.blocks[0],
-      table('What each research record establishes', ['Record', 'Known base', 'Use and boundary'], [
-        ['Academic paper · pp.8–14', '34 survey responses: 20 digitally confident and 14 commercial drivers', 'Reported experience and broad themes; group differences also involve occupation, age and experience.'],
-        ['Earlier interview handoff', '13 interviews: six private and seven commercial drivers', 'Collection context and surviving accounts. Overlap with survey respondents is unknown; these are not 47 unique participants.'],
-        ['GD02 task account', 'One private driver; related accounts, not one verified combined episode', 'Reason to investigate delay and switching, not a task-frequency ranking or a commercial-driver result.'],
+      table('Who took part', ['Method', 'Participants', 'What we learned'], [
+        ['Driver survey', '34 responses: 20 digitally confident and 14 commercial drivers', 'Recurring themes across groups that also differed in age, occupation and experience.'],
+        ['Driver interviews', 'Six private and seven commercial drivers', 'Examples of how drivers used their own controls. Participation may overlap with the survey.'],
+        ['Choosing the playback task', 'One private driver', 'Two related observations about switching screens and checking a delayed song change informed the task.'],
       ]),
       section.blocks[2],
       disclosure('Questionnaires, collection and interpretation limits', [section.blocks[1], ...section.blocks.slice(3)]),

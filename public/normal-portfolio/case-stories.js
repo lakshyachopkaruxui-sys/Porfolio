@@ -93,7 +93,7 @@ export const CASE_STORIES = {
       },
       {
         id: 'reflection', title: 'Jury feedback and planned task evaluation',
-        figures: [{src: '../bicycle-world/assets/personal/stories/syringe-redesign-at-meraki.webp', width: 1600, height: 1200, personal: true, alt: 'Lakshya beside his syringe redesign display at Meraki.', caption: 'Presenting the syringe redesign at Meraki. Photo from my project presentation.'}],
+        figures: [{src: '../bicycle-world/assets/personal/stories/syringe-redesign-at-meraki.webp', width: 1600, height: 1200, personal: true, alt: 'Lakshya beside his syringe redesign display at Meraki.', caption: 'Presenting our printed prototype and research at Meraki.'}],
         body: [
           'We presented the project and 3D-printed prototype at Meraki. Jury feedback was positive about the depth of the work and our explanation of the design. That was presentation feedback, distinct from clinical or ergonomic validation.',
           'The redesign was also shortlisted after the first review round for research-paper presentation at HWWE 2026. The December 2026 event is still ahead at the time of this case update, and publication remains subject to jury review.',

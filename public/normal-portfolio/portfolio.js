@@ -1,7 +1,7 @@
 import {copyText} from './clipboard-copy.js?v=20261110-contact-copy';
 import {projectCardOpening, projectContribution} from './project-card-copy.js?v=727e83ad2377';
 // This proposal consumes the audited catalog without changing shared source.
-import {CASE_CONTEXT, normalProject} from './case-context.js?v=20261109-evidence-pass';
+import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
 import {mountToolkit} from './homepage-toolkit.js';
 import {mountPortfolioAssistant} from './portfolio-extras.js?v=20261113-assistant-retry';
 import {mountResumeProfile} from './homepage-resume.js';
@@ -13,7 +13,7 @@ import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=dceb81b03d1a';
+} from './project-catalogue.js?v=b3eab7f580de';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountProjectPreview} from './project-preview.js?v=20261110-space';
 
@@ -82,6 +82,7 @@ function node(tag, text, parent, className) {
 }
 
 async function start() {
+  if (!grid || !filters || !count || !reader || !content || !closeButton) return;
   const [{PROJECTS: sharedProjects}, catalog, {PROJECT_ARTIFACTS: sharedArtifacts}] = await Promise.all([
     import('../bicycle-world/src/project-data.js'),
     import('../bicycle-world/src/project-catalog.js'),
@@ -289,7 +290,7 @@ async function start() {
     let rendered = false;
     try {
       const [{renderCaseStudy}, {opening, story, process}] = await Promise.all([
-        import('./case-reader.js?v=ba01f7c8ec0e'),
+        import('./case-reader.js?v=8588db916efa'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -483,8 +484,10 @@ async function start() {
 
 start().catch(error => {
   console.error('Portfolio proposal could not load its project collection.', error);
-  count.textContent = 'Project collection unavailable';
+  if (count) count.textContent = 'Project collection unavailable';
   const fallback = document.querySelector('#load-error');
+  if (!fallback) return;
   fallback.hidden = false;
-  fallback.querySelector('[data-collection-status]').textContent = 'The interactive collection could not load.';
+  const notice = fallback.querySelector('[data-collection-status]');
+  if (notice) notice.textContent = 'The interactive collection could not load.';
 });

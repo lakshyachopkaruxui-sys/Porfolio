@@ -22,7 +22,7 @@ export const DHAN_CONTEXT = {
     "Scenario and journey construction",
     "Google NotebookLM"
   ],
-  "artifactCaption": "AI-generated aeroponic rice concept. The case study explains the research and alternative systems."
+  "artifactCaption": "Rice panicles in a paddy field. Photograph by Sandhiya Rangasami."
 };
 export const DHAN_PROCESS = {
   "steps": [
@@ -50,7 +50,7 @@ export const DHAN_PROCESS = {
     ],
     [
       "Futures methods",
-      "The report moves from weak signals through STEEP, drivers, uncertainty, the futures cone and scenarios."
+      "I used STEEP to group emerging signals, mapped the forces behind them and used uncertainty to construct four scenarios."
     ],
     [
       "Speculative design",
@@ -72,7 +72,7 @@ export const DHAN_STORY = {
             "class": "dd-scope-note story-body story-source-note"
           },
           "children": [
-            "Academic speculative-design study based on secondary research. Images and films are AI-generated illustrations; the concepts and journeys describe imagined futures."
+            "I used secondary research to imagine these futures. The historical scenes, concept illustrations and films are AI-generated. The scenarios have yet to be tested with farmers."
           ]
         },
         {
@@ -81,7 +81,7 @@ export const DHAN_STORY = {
             "class": "dd-source-note"
           },
           "children": [
-            "Course: Forecasting Design Technology · MIT Institute of Design · 23UXD5011."
+            "Forecasting Design Technology · MIT Institute of Design."
           ]
         }
       ]
@@ -200,7 +200,7 @@ export const DHAN_STORY = {
                         "class": " story-body"
                       },
                       "children": [
-                        "The study moved from weak signals to STEEP, driver mapping, uncertainty and scenarios. This presentation follows the report's sequence; the links between stages and concept questions are an editorial synthesis."
+                        "I grouped emerging signals, mapped the forces behind them and used their uncertainties to build four scenarios. I then asked what each might mean for water, work and farmer choice."
                       ]
                     }
                   ]
@@ -442,25 +442,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 1.6 to 1.7 and 3.1 to 3.6. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -526,7 +507,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Interpretive reconstruction"
+                                "AI illustration. Farmers transplant rice seedlings by hand beside an irrigation channel."
                               ]
                             }
                           ]
@@ -709,7 +690,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Interpretive reconstruction"
+                                "AI illustration. A cultivator brings sacks of paddy to a clerk beside a canal sluice."
                               ]
                             }
                           ]
@@ -833,7 +814,7 @@ export const DHAN_STORY = {
                                         "class": " story-body"
                                       },
                                       "children": [
-                                        "The report connects this reorganisation with ecological disruption."
+                                        "Changing irrigation and land use disrupted local growing conditions."
                                       ]
                                     },
                                     {
@@ -892,7 +873,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Interpretive reconstruction"
+                                "AI illustration. A pump feeds water into a field, with input sacks stored alongside."
                               ]
                             }
                           ]
@@ -1016,7 +997,7 @@ export const DHAN_STORY = {
                                         "class": " story-body"
                                       },
                                       "children": [
-                                        "The report connects intensification with groundwater dependence, chemical inputs, and ecological trade-offs."
+                                        "More intensive cultivation increased dependence on groundwater and chemical inputs."
                                       ]
                                     },
                                     {
@@ -1075,7 +1056,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Interpretive reconstruction"
+                                "AI illustration. An idle pump and dry channel sit beside a patchy stand of rice."
                               ]
                             }
                           ]
@@ -1199,7 +1180,7 @@ export const DHAN_STORY = {
                                         "class": " story-body"
                                       },
                                       "children": [
-                                        "The report highlights groundwater depletion, methane from flooded paddy, and climate variability."
+                                        "Groundwater depletion, methane from flooded fields and climate variability put pressure on cultivation."
                                       ]
                                     },
                                     {
@@ -1289,7 +1270,7 @@ export const DHAN_STORY = {
                                     "id": "dd-cf-desc"
                                   },
                                   "children": [
-                                    "A readable reconstruction of the traditional cultivation sequence in original report figure image2: land preparation, nursery preparation, transplanting, irrigation, weeding, manuring and fertilisation, pest and disease management, harvesting, threshing, and drying and storage. Read the upper row left to right, then follow the wrapping connector to the lower row and continue left to right. This describes the report's generalised sequence, not a universal schedule for every farm."
+                                    "Ten stages of traditional paddy cultivation: land preparation, nursery preparation, transplanting, irrigation, weeding, manuring and fertilisation, pest and disease management, harvesting, threshing, and drying and storage. Read the upper row left to right, then follow the wrapping connector to the lower row and continue left to right. Timing and local practices vary between farms."
                                   ]
                                 },
                                 "\n  ",
@@ -1884,7 +1865,7 @@ export const DHAN_STORY = {
                           "tag": "figcaption",
                           "attrs": {},
                           "children": [
-                            "Traditional paddy workflow, reconstructed from the report."
+                            "From preparing the soil to drying and storing the grain, the ten stages locate where water and labour enter the work."
                           ]
                         },
                         {
@@ -1999,25 +1980,6 @@ export const DHAN_STORY = {
                       },
                       "children": [
                         " The next stage examines current signals that could change these relationships."
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 1.1 to 1.4 and 2.1. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
                       ]
                     }
                   ]
@@ -2223,7 +2185,7 @@ export const DHAN_STORY = {
                                 "class": " story-body"
                               },
                               "children": [
-                                "Field water can be managed differently; the report also considers possible carbon incentives."
+                                "Changing irrigation schedules raises questions about water use and potential carbon incentives."
                               ]
                             },
                             {
@@ -2478,25 +2440,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 2.2 to 2.4. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -2523,7 +2466,7 @@ export const DHAN_STORY = {
                     "class": "dd-reading story-body"
                   },
                   "children": [
-                    "STEEP groups the signals into Social, Technological, Economic, Environmental and Political forces. The report assigns a qualitative impact of “very high” to the environmental force and “high” to the other four."
+                    "STEEP groups the signals into Social, Technological, Economic, Environmental and Political forces. In my qualitative assessment, environmental pressures had the greatest impact. I rated the other four forces high."
                   ]
                 },
                 {
@@ -2594,7 +2537,7 @@ export const DHAN_STORY = {
                                 "class": "dd-source-note story-body story-source-note"
                               },
                               "children": [
-                                "Report impact: high"
+                                "Qualitative impact: high"
                               ]
                             }
                           ]
@@ -2663,7 +2606,7 @@ export const DHAN_STORY = {
                                 "class": "dd-source-note story-body story-source-note"
                               },
                               "children": [
-                                "Report impact: high"
+                                "Qualitative impact: high"
                               ]
                             }
                           ]
@@ -2732,7 +2675,7 @@ export const DHAN_STORY = {
                                 "class": "dd-source-note story-body story-source-note"
                               },
                               "children": [
-                                "Report impact: high"
+                                "Qualitative impact: high"
                               ]
                             }
                           ]
@@ -2801,7 +2744,7 @@ export const DHAN_STORY = {
                                 "class": "dd-source-note story-body story-source-note"
                               },
                               "children": [
-                                "Report impact: very high"
+                                "Qualitative impact: very high"
                               ]
                             }
                           ]
@@ -2870,7 +2813,7 @@ export const DHAN_STORY = {
                                 "class": "dd-source-note story-body story-source-note"
                               },
                               "children": [
-                                "Report impact: high"
+                                "Qualitative impact: high"
                               ]
                             }
                           ]
@@ -2904,25 +2847,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 2.5 and 3.2. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -2949,7 +2873,7 @@ export const DHAN_STORY = {
                     "class": "dd-reading story-body"
                   },
                   "children": [
-                    "Driver mapping examines how the forces identified through STEEP interact. The report uses a PESTEL-based approach (Political, Economic, Social, Technological, Environmental and Legal) to consider impact, influence on farmers and relationships between seven drivers."
+                    "Driver mapping examines how the forces identified through STEEP interact. I used a PESTEL-based approach (Political, Economic, Social, Technological, Environmental and Legal) to consider impact, influence on farmers and relationships between seven drivers."
                   ]
                 },
                 {
@@ -2996,7 +2920,7 @@ export const DHAN_STORY = {
                                 "id": "dd-dm-desc"
                               },
                               "children": [
-                                "Seven labels given equal visual emphasis connect to a shared rice-farming context: water and climate, technology, policy, income, trust, input costs, and labour. The lines indicate a common system context. Their positions and lengths do not encode rankings, causal directions, pairwise evidence, or numerical influence scores. Full driver names are provided in the adjacent HTML legend."
+                                "Seven labels given equal visual emphasis connect to a shared rice-farming context: water and climate, technology, policy, income, trust, input costs, and labour. The lines indicate a common system context. Their positions and lengths do not encode rankings, causal directions, pairwise evidence, or numerical influence scores. The accompanying legend names all seven drivers."
                               ]
                             },
                             "\n  ",
@@ -3306,7 +3230,7 @@ export const DHAN_STORY = {
                       "tag": "figcaption",
                       "attrs": {},
                       "children": [
-                        "A qualitative relationship map, reconstructed from the report."
+                        "Seven forces shape rice cultivation. Each line connects one force to the farming system."
                       ]
                     },
                     {
@@ -3398,25 +3322,6 @@ export const DHAN_STORY = {
                       },
                       "children": [
                         " Impact and uncertainty mapping identifies relationships that could lead to different futures."
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 3.3 and 4.1. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
                       ]
                     }
                   ]
@@ -3725,7 +3630,7 @@ export const DHAN_STORY = {
                       "tag": "figcaption",
                       "attrs": {},
                       "children": [
-                        "Three qualitative tensions from the report."
+                        "Three questions compare access, economic viability and farmer autonomy."
                       ]
                     },
                     {
@@ -3825,25 +3730,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report section 3.4. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -3870,7 +3756,7 @@ export const DHAN_STORY = {
                     "class": "dd-reading story-body"
                   },
                   "children": [
-                    "The futures cone organises possible, plausible and probable futures as nested categories. A preferred future reflects a value choice across them. The report develops four narratives within this framework. ",
+                    "The futures cone organises possible, plausible and probable futures as nested categories. A preferred future reflects a value choice across them. I used this framework to write four different futures. ",
                     {
                       "tag": "a",
                       "attrs": {
@@ -4308,7 +4194,7 @@ export const DHAN_STORY = {
                                 "id": "dd-fcm-desc"
                               },
                               "children": [
-                                "From the present, three nested regions widen toward the future. Preferred is a dotted value-led path that can cross these regions. The live legend below explains each category."
+                                "From the present, three nested regions widen toward the future. Preferred is a dotted value-led path that can cross these regions."
                               ]
                             },
                             {
@@ -4603,7 +4489,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Speculative scenario"
+                                "A farmer and an intermediary meet beside shared irrigation equipment."
                               ]
                             }
                           ]
@@ -4770,7 +4656,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Speculative scenario"
+                                "A farmer checks water in a paddy by hand while other services remain out of reach."
                               ]
                             }
                           ]
@@ -4937,7 +4823,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Speculative scenario"
+                                "An operator oversees fields from a desk using several screens."
                               ]
                             }
                           ]
@@ -5104,7 +4990,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Speculative scenario"
+                                "At the field valve, the farmer can check the sensor reading and still adjust water by hand."
                               ]
                             }
                           ]
@@ -5264,7 +5150,7 @@ export const DHAN_STORY = {
                         "class": " story-body"
                       },
                       "children": [
-                        "The report also considers events and alternative arrangements that could disrupt the scenarios."
+                        "I explored four events or arrangements that could interrupt these futures."
                       ]
                     },
                     {
@@ -5301,7 +5187,7 @@ export const DHAN_STORY = {
                                   "tag": "figcaption",
                                   "attrs": {},
                                   "children": [
-                                    "Speculative wildcard"
+                                    "Floodwater cuts across a field after a climate shock."
                                   ]
                                 }
                               ]
@@ -5363,7 +5249,7 @@ export const DHAN_STORY = {
                                   "tag": "figcaption",
                                   "attrs": {},
                                   "children": [
-                                    "Speculative wildcard"
+                                    "Small indoor growing units bring equipment and technical support into the farm."
                                   ]
                                 }
                               ]
@@ -5425,7 +5311,7 @@ export const DHAN_STORY = {
                                   "tag": "figcaption",
                                   "attrs": {},
                                   "children": [
-                                    "Speculative wildcard"
+                                    "A farmer visits a service desk where an operator controls access to records."
                                   ]
                                 }
                               ]
@@ -5487,7 +5373,7 @@ export const DHAN_STORY = {
                                   "tag": "figcaption",
                                   "attrs": {},
                                   "children": [
-                                    "Speculative wildcard"
+                                    "A portable pump and seedling trays are shared through a local service point."
                                   ]
                                 }
                               ]
@@ -5556,25 +5442,6 @@ export const DHAN_STORY = {
                       },
                       "children": [
                         " The preferred scenario identifies four values for examining the concepts."
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 3.5 to 3.6 and 4.2 to 4.6. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
                       ]
                     }
                   ]
@@ -5880,25 +5747,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report section 4.5. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -6032,25 +5880,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 5.1 to 5.5 and 6.1 to 6.2. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -6072,7 +5901,7 @@ export const DHAN_STORY = {
                     "width": 1280,
                     "height": 720,
                     "alt": "Dhan Drishti concept film",
-                    "caption": "AI-generated concept film · 10 seconds · A visual proposal, not footage of a working installation.",
+                    "caption": "AI-generated concept film. A cracked paddy field gives way to an imagined tower that delivers mist to exposed roots.",
                     "tracks": []
                   }
                 },
@@ -6164,7 +5993,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Concept visualisation"
+                                "An in-field sensor and phone illustrate advisory support for an existing paddy."
                               ]
                             }
                           ]
@@ -6299,7 +6128,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Concept visualisation"
+                                "Stacked growing shelves move rice production indoors and introduce lighting and maintenance work."
                               ]
                             }
                           ]
@@ -6434,7 +6263,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Concept visualisation"
+                                "A fish tank sits beside a growing bed in the proposed aquaponic system."
                               ]
                             }
                           ]
@@ -6569,7 +6398,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Concept visualisation"
+                                "Misters spray the suspended roots while a farmer inspects the growing chamber."
                               ]
                             }
                           ]
@@ -6675,25 +6504,6 @@ export const DHAN_STORY = {
                       ]
                     }
                   ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 5.2 to 5.5. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
-                  ]
                 }
               ]
             }
@@ -6745,7 +6555,7 @@ export const DHAN_STORY = {
                       "tag": "figcaption",
                       "attrs": {},
                       "children": [
-                        "Root-zone concept visualisation"
+                        "Fine mist reaches roots suspended in the air. A pump or nozzle fault would interrupt that supply."
                       ]
                     }
                   ]
@@ -6855,7 +6665,7 @@ export const DHAN_STORY = {
                             "class": " story-body"
                           },
                           "children": [
-                            "The report identifies interrupted nutrient delivery as a risk and proposes fail-safes. Further development would need to consider fault information, repair access and recovery."
+                            "If a nozzle clogs or a pump stops, the farmer needs to know where the fault is and who can repair it. Recovery is part of the concept and still needs investigation."
                           ]
                         }
                       ]
@@ -6919,7 +6729,7 @@ export const DHAN_STORY = {
                         "width": 1280,
                         "height": 720,
                         "alt": "Aeroponic cultivation concept details",
-                        "caption": "AI-generated system concept · 10 seconds · An earlier tray, mist and sensor arrangement.",
+                        "caption": "AI-generated concept film. Follow the growing tray down to its hanging roots, mist nozzle and sensor.",
                         "tracks": []
                       }
                     },
@@ -6955,7 +6765,7 @@ export const DHAN_STORY = {
                     "class": "dd-source-note story-body story-source-note"
                   },
                   "children": [
-                    "Source concept: report section 5.4. Rice performance and resource savings remain open questions. ",
+                    "Rice performance and resource savings remain open questions. ",
                     {
                       "tag": "a",
                       "attrs": {
@@ -7219,7 +7029,7 @@ export const DHAN_STORY = {
                                         "id": "dd-jf-desc"
                                       },
                                       "children": [
-                                        "A hypothetical journey reconstructed from original report figure image19, not observed farmer research or measured outcomes. The sequence is: recognise farming challenges, discover smart-farming solutions, install with trained support, collect sensor data, analyse data and predict, receive alerts, take informed action, optimise cultivation, plan harvest, and anticipate benefits. The original figure assumes reduced resource use, improved productivity, and income; these remain speculative. Read the upper row left to right, follow the wrapping connector, then read the lower row left to right. A dotted return path represents conceptual feedback into later decisions, not an implemented learning system."
+                                        "A hypothetical farming journey based on my scenarios. The sequence is: recognise farming challenges, discover smart-farming solutions, install with trained support, collect sensor data, analyse data and predict, receive alerts, take informed action, optimise cultivation, plan harvest, and anticipate benefits. Resource use, productivity and income would all need evaluation. Read the upper row left to right, follow the wrapping connector, then read the lower row left to right. A dotted return path represents conceptual feedback into later decisions, not an implemented learning system."
                                       ]
                                     },
                                     "\n  ",
@@ -7923,7 +7733,7 @@ export const DHAN_STORY = {
                               "tag": "figcaption",
                               "attrs": {},
                               "children": [
-                                "Adapted from the original journey. Intended benefits are presented as questions for evaluation."
+                                "The imagined season runs from installing the system to planning a harvest. Each step raises a question to test with farmers."
                               ]
                             },
                             {
@@ -8067,7 +7877,7 @@ export const DHAN_STORY = {
                             "class": " story-body"
                           },
                           "children": [
-                            "A separately supplied service story explores local or cooperative contact, learning through operation, a night-time fault, repair support and the decision to plant again."
+                            "The illustrated season follows a farmer learning to run the system, dealing with a fault at night and deciding whether to plant again."
                           ]
                         },
                         {
@@ -8083,31 +7893,12 @@ export const DHAN_STORY = {
                                 "href": "./assets/cases/dhan-drishti/assets/speculative-journey.png"
                               },
                               "children": [
-                                "View the supplied story artifact"
+                                "View the illustrated season"
                               ]
                             },
                             "."
                           ]
                         }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 6.1 to 6.2. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
                       ]
                     }
                   ]
@@ -8318,7 +8109,7 @@ export const DHAN_STORY = {
                                 "href": "#case-signals"
                               },
                               "children": [
-                                "Related stage"
+                                "View the six signals"
                               ]
                             }
                           ]
@@ -8351,7 +8142,7 @@ export const DHAN_STORY = {
                                 "href": "#case-steep"
                               },
                               "children": [
-                                "Related stage"
+                                "Explore the five forces"
                               ]
                             }
                           ]
@@ -8384,7 +8175,7 @@ export const DHAN_STORY = {
                                 "href": "#case-futures"
                               },
                               "children": [
-                                "Related stage"
+                                "Read the future scenarios"
                               ]
                             }
                           ]
@@ -8417,7 +8208,7 @@ export const DHAN_STORY = {
                                 "href": "#case-futures"
                               },
                               "children": [
-                                "Related stage"
+                                "Compare the four futures"
                               ]
                             }
                           ]
@@ -8450,7 +8241,7 @@ export const DHAN_STORY = {
                                 "href": "#case-concepts"
                               },
                               "children": [
-                                "Related stage"
+                                "Explore the cultivation concepts"
                               ]
                             }
                           ]
@@ -8466,25 +8257,6 @@ export const DHAN_STORY = {
                   },
                   "children": [
                     "The study connects historical research and signals to wider forces, drivers and scenarios. The preferred values inform discussion of four concepts, while the journey explores what one proposal could mean for farmers."
-                  ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": "dd-source-note story-body story-source-note"
-                  },
-                  "children": [
-                    "Source: report sections 7.1 to 7.3. ",
-                    {
-                      "tag": "a",
-                      "attrs": {
-                        "href": "./assets/cases/dhan-drishti/research/original-report.md",
-                        "download": ""
-                      },
-                      "children": [
-                        "Original report"
-                      ]
-                    }
                   ]
                 }
               ]
@@ -8521,7 +8293,7 @@ export const DHAN_STORY = {
                         "class": " story-block-heading"
                       },
                       "children": [
-                        "Later literature review"
+                        "What published studies can tell us"
                       ]
                     },
                     "\n",
@@ -8531,7 +8303,7 @@ export const DHAN_STORY = {
                         "class": " story-body"
                       },
                       "children": [
-                        "The portfolio revision adds a literature review and source-to-concept links. These were prepared after the course and are separate from the original study."
+                        "After the course, I compared my concepts with published research. These findings describe the systems studied by the authors."
                       ]
                     },
                     "\n",
@@ -8834,7 +8606,7 @@ export const DHAN_STORY = {
                       "tag": "h4",
                       "attrs": {},
                       "children": [
-                        "Sources and original artifacts"
+                        "Research and further reading"
                       ]
                     },
                     {
@@ -8853,7 +8625,7 @@ export const DHAN_STORY = {
                                 "href": "./assets/cases/dhan-drishti/references.html"
                               },
                               "children": [
-                                "Verified literature and evidence boundaries"
+                                "Read the research references"
                               ]
                             },
                             " · ",
@@ -8874,7 +8646,7 @@ export const DHAN_STORY = {
                                 "download": ""
                               },
                               "children": [
-                                "Original report text"
+                                "Read the full study"
                               ]
                             }
                           ]
@@ -8885,7 +8657,7 @@ export const DHAN_STORY = {
                             "class": " story-body"
                           },
                           "children": [
-                            "The research archive retains the original figures. New illustrations, the literature review and source mapping were added for this portfolio presentation."
+                            "The research notes trace how the signals, scenarios and farming concepts fit together."
                           ]
                         }
                       ]

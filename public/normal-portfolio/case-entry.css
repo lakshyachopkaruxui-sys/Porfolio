@@ -19,4 +19,29 @@ body[data-case-entry] main { max-width: 52rem; margin: auto; padding: clamp(1rem
 body[data-case-entry] h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.12; margin-block: 1.25rem; }
 body[data-case-entry] p { max-width: 64ch; }
 body[data-case-entry] img { display: block; width: 100%; height: auto; border-radius: 1rem; margin: 1.25rem 0; }
-body[data-case-entry] a { color: var(--entry-link); }
+body.reading-page { background: var(--entry-paper); color: var(--entry-ink); }
+
+:is(body[data-case-entry], body.reading-page) a[href]:not(.identity-lockup, .skip-link) {
+  color: var(--entry-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+:is(body[data-case-entry], body.reading-page) a[href]:not(.identity-lockup, .skip-link)::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: .86em;
+  height: .86em;
+  margin-inline-start: .3em;
+  vertical-align: -.04em;
+  background: currentColor;
+  --link-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h12m-5-5 5 5-5 5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--link-arrow) center / contain no-repeat;
+  mask: var(--link-arrow) center / contain no-repeat;
+  transform: rotate(var(--reading-arrow-angle, 0deg));
+}
+:is(body[data-case-entry], body.reading-page) a:is([target="_blank"],[href^="https://"]) { --reading-arrow-angle: -45deg; }
+:is(body[data-case-entry], body.reading-page) nav a[href^="#"] { --reading-arrow-angle: 90deg; }
+body[data-case-entry] main > a:first-child { --reading-arrow-angle: 180deg; }
+:is(body[data-case-entry], body.reading-page) a:focus-visible { outline: 2px solid var(--entry-link); outline-offset: 3px; }
+body[data-case-entry] main > a { display: inline-flex; align-items: center; min-height: 44px; }

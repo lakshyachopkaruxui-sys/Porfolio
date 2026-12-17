@@ -28,39 +28,37 @@ const chapter = (id, title, blocks) => ({ id, title, body: [], blocks });
 
 const home = () => screen('review-home.webp',
   'ConnectAid Home with online consultation, clinic consultation, medicine and lab-test entries, language control and bottom navigation.',
-  'Home · Updated product screen');
+  'Records is available in the bottom navigation from Home.');
 const records = () => screen('review-records.svg',
   'Health Records with categories for prescriptions, medications, test reports and consultation notes, plus Upload Health Records.',
-  'Health Records · Updated product screen');
+  'Prescriptions has its own place beside the other types of health record.');
 const prescriptions = () => screen('review-prescriptions.webp',
   'Prescriptions listing with the patient, prescribing doctor, date and View Prescription action for each entry.',
-  'Prescriptions · Updated product screen');
+  'The patient, doctor and date help identify the prescription to open.');
 const clinic = () => screen('review-clinic-summary.webp',
   'In-clinic consultation review with doctor information, appointment details, patient cards and total cost.',
-  'Clinic review · Updated product screen');
+  'For a clinic visit, the patient can review the address and distance or choose a different clinic.');
 const video = () => screen('review-video-summary.webp',
   'Video-consultation review showing the doctor, appointment time, patient choices and a separate fee breakdown.',
-  'Video consultation · Updated product screen');
+  'For a video visit, the summary shows the appointment time and fee breakdown.');
 const labServices = () => screen('review-lab-services.webp',
   'Lab services with booking, packages, reports and nearby-lab entries, plus Popular Tests and its View all link.',
-  'Lab services · Updated product screen');
+  'View all leads from Popular Tests to the full list.');
 const labList = () => screen('review-lab-test-list.webp',
   'Lab-test listing with search, All/Lab Tests/Scans filters, prices, preparation, collection options and Add actions.',
-  'Tests and scans · Updated product screen');
+  'The list puts price and preparation beside the action to add a test.');
 
-const dateSheet = 'assets/cases/connectaid/evidence/testing-input-search-original.webp';
+const dateImages = 'assets/cases/connectaid/evidence/';
 const dateEntry = {
   type: 'decision-spread',
   exhibits: [
     {
-      label: 'Original calendar', src: dateSheet, width: 2880, height: 1620,
-      crop: [1838, 340, 275, 395],
+      label: 'Original calendar', src: dateImages + 'birth-date-calendar.webp', width: 275, height: 395,
       alt: 'The previous date-of-birth input displayed a calendar month with navigation arrows.',
       caption: 'In the moderated sessions, entering a birth date meant paging back through months to reach a year the person already knew.',
     },
     {
-      label: 'Revised input', src: dateSheet, width: 2880, height: 1620,
-      crop: [1219, 327, 381, 337],
+      label: 'Revised input', src: dateImages + 'birth-date-wheels.webp', width: 381, height: 337,
       alt: 'The revised date input offers separate wheels for the day, month and year.',
       caption: 'We replaced the calendar with separate day, month and year controls so a patient could go straight to their birth year.',
     },
@@ -87,7 +85,8 @@ export function enrichConnectAidStory(story) {
         paragraph('Of the 189 respondents, 103 selected “I have never used telemedicine.” When asked about concerns, 121 selected problems that could not be resolved online, 89 selected missing equipment for taking readings, 59 selected unfamiliar doctors and 51 selected data privacy. People could choose more than one answer.'),
         figure('survey-aggregate.webp', 4239, 3483,
           'Aggregate survey charts showing healthcare frustrations, telemedicine use and concerns about receiving care online.',
-          'Survey responses from 189 people. Of those, 114 were aged 21–30 and none were over 60. Accounts of older relatives’ experiences were indirect.'),
+          'The charts show how respondents used telemedicine, what concerned them and what might encourage them to try it.'),
+        paragraph('Of the 189 respondents, 114 were aged 21–30 and none were over 60. Accounts of older relatives’ experiences were indirect.'),
         heading('What five interviews added'),
         paragraph('Some people already contacted their doctors by WhatsApp or phone without calling it telemedicine. They described trusting familiar doctors and their referrals. They also valued being able to share a report while worrying about who could see it. Those accounts helped explain why simply offering an online appointment would leave important questions unanswered.'),
         heading('Healthcare-app comparison'),
@@ -146,7 +145,7 @@ export function enrichConnectAidStory(story) {
         paragraph('That question came up in our sketch critique. A language choice at setup would help on a first visit, but it left no obvious way to switch later. We kept the control on Home so a returning patient could find it again.'),
         figure('sketch-critique-original.webp', 1296, 1962,
           'Team critique notes discussing language choice, reviews and medicine reminders, including switching languages after setup.',
-          'The team’s handwritten critique records the discussion that shaped the language control.'),
+          'The notes under “Choosing an app language” capture the team’s debate about changing languages after setup.'),
         heading('Turn a sketch into a lab-booking journey'),
         paragraph('Our solution sketches explored how to search for a test, compare labs by price and distance, and choose a date, location and report format. The storyboard then put those decisions in order, from finding a test to opening the saved booking.'),
         figure('sketch-solutions-original.webp', 1638, 1962,

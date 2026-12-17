@@ -127,16 +127,34 @@ function mountOpeningEvidence(figure, opening) {
       return;
     }
     if (ticket !== revision || !figure.isConnected) return;
+    const direction = index > visibleIndex ? 1 : -1;
     paint(index);
     figure.removeAttribute('aria-busy');
-    if (frame.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduce-motion')) {
-      reveal = frame.animate([{opacity: 0.78}, {opacity: 1}], {duration: 150, easing: 'ease-out'});
+    if (image.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduce-motion')) {
+      reveal = image.animate([
+        {opacity: 0.8, transform: `translateX(${direction * 5}px)`},
+        {opacity: 1, transform: 'none'},
+      ], {duration: 180, easing: 'cubic-bezier(.2,.75,.25,1)'});
     }
   }
   const buttons = views.length > 1 ? views.map((view, index) => {
     const button = node('button', view.label, tabs);
     button.type = 'button';
     button.addEventListener('click', () => show(index));
+    button.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      let next;
+      switch (event.key) {
+        case 'ArrowRight': next = (index + 1) % views.length; break;
+        case 'ArrowLeft': next = (index + views.length - 1) % views.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = views.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      buttons[next].focus({preventScroll: true});
+      show(next);
+    });
     return button;
   }) : [];
   if (!buttons.length) tabs.remove();

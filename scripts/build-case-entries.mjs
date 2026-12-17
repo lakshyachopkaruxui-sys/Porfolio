@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {loadPortfolioCards} from './prerender-portfolio.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({
@@ -9,6 +10,8 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({
 /** Each shared case has its own preview and a usable HTML introduction before enhancement. */
 export async function buildCaseEntries(publicRoot) {
   const entries = new Map();
+  const entryCSS = await fs.readFile(path.join(publicRoot, 'normal-portfolio', 'case-entry.css'));
+  const cssVersion = createHash('sha256').update(entryCSS).digest('hex').slice(0, 12);
   for (const card of await loadPortfolioCards(publicRoot)) {
     const {id, title, summary, cover} = card;
     const readerPath = path.join(publicRoot, 'normal-portfolio', 'reader-data', id + '.json');
@@ -28,7 +31,7 @@ export async function buildCaseEntries(publicRoot) {
 <meta name="theme-color" content="#f2f4f7">
 <script src="/normal-portfolio/normal-theme.js"></script>
 <link rel="stylesheet" href="/entrance/site-shell.css?v=20261217-entry">
-<link rel="stylesheet" href="/normal-portfolio/case-entry.css?v=1c899b25bf75">
+<link rel="stylesheet" href="/normal-portfolio/case-entry.css?v=${cssVersion}">
 <script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js?v=20261217-entry"></script>
 </head><body data-case-entry="${escape(id)}"><main>
 <a href="/normal-portfolio/#work">Lakshya Chopkar · Projects</a>

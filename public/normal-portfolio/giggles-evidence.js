@@ -38,7 +38,7 @@ function visual(name, alt, caption, extra = {}) {
 }
 const figure = (name, alt, caption, extra) => picture(visual(name, alt, caption, extra));
 const childScreen = (name, alt, caption) => visual(`child-${name}`, alt, caption);
-const teacherScreen = (name, alt, caption) => visual(`teacher-${name}`, alt, `${caption} · Designed concept with illustrative data.`, {phone: true});
+const teacherScreen = (name, alt, caption) => visual(`teacher-${name}`, alt, caption, {phone: true});
 
 export const GIGGLES_QUESTION_BANK = {
   communication: [
@@ -77,8 +77,10 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
   const assemblyPhotos = supplied.filter(item => item !== productPhoto && !planningPhotos.includes(item) && !interactionPhotos.includes(item) && !wiringPhotos.includes(item));
   const photoBlocks = items => items.length ? [gallery(items, 'photos')] : [];
   const meraki = story.sections?.find(item => item.id === 'reflection')?.figures?.find(item => item.personal);
-  const finalVisual = (file, caption) => ({...GIGGLES_FINAL_ASSETS[file], ...(caption ? {caption} : {})});
-  const sourceNote = text => ({...paragraph(text), sourceNote: true});
+  const finalVisual = (file, caption) => {
+    const {src, width, height, alt} = GIGGLES_FINAL_ASSETS[file];
+    return {src, width, height, alt, caption};
+  };
 
   return {
     ...story,
@@ -96,7 +98,6 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           {title: 'Our direction', body: 'Connect physical play to a simple phone interface, with a proposed record of how each answer was reached.'},
         ]),
         paragraph('We paired short English prompts with pictures and made the options tangible. The brief was to give children a way to practise these activities with an educator.'),
-        sourceNote('Final documentation, pages 5–10 and 26.'),
       ]),
       chapter('alternatives', 'Three ways to play', [
         paragraph('We explored three ways to answer physically: place an emotion token, arrange routine cards, or connect a situation with an emotion and response. We used SCAMPER, a set of prompts for changing an existing idea, to question the board, answer objects, feedback and progression while refining Giggles.'),
@@ -104,15 +105,15 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         heading('1 · An emotion-token station'),
         paragraph('Present a short situation, then place the corresponding emotion token on a base. This direction explored a star light, a celebration after five stars and progression towards more complex emotions and responses.'),
         gallery([
-          finalVisual('ideation-emotion-reference-01.webp', 'Reference shown in the emotion-token exploration; not evidence of the implemented Giggles prototype.'),
-          finalVisual('ideation-emotion-reference-02.webp', 'A second reference for tangible emotion selection and light feedback, reproduced from the final documentation.'),
+          finalVisual('ideation-emotion-reference-01.webp', 'Design reference. The face on the device responds to the card placed on top.'),
+          finalVisual('ideation-emotion-reference-02.webp', 'Design reference. Each face has its own button and light, keeping the choice and its feedback together.'),
         ], 'photos'),
         heading('2 · Arrange an everyday routine'),
         paragraph('Place task cards in a sequence, receive feedback and rearrange them. The concept could grow from short routines to longer sequences and decisions about what should happen next.'),
-        picture(finalVisual('ideation-sequencing.webp', 'Routine-sequencing concept presentation. It explores an alternative interaction; it is not evidence of a built or tested product.')),
+        picture(finalVisual('ideation-sequencing.webp', 'In this early concept, players arrange picture cards in the order they would do a familiar task.')),
         heading('3 · Connect a situation, emotion and response'),
         paragraph('Read the Room explored scenario cards, emotion tokens and possible responses. Its proposed stars and levels belong to that alternative, rather than to the implemented Giggles firmware.'),
-        picture(finalVisual('ideation-read-the-room.webp', 'Read the Room concept presentation: situation → emotion → response, with proposed progression.')),
+        picture(finalVisual('ideation-read-the-room.webp', 'Our Read the Room concept pairs a situation card with an emotion and a possible response.')),
         table('SCAMPER explorations', ['Prompt', 'What we explored'], [
           ['Substitute', 'Emotion tokens or physical shapes alongside RFID cards.'],
           ['Combine', 'Board movement and category-based learning activities.'],
@@ -132,7 +133,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           {title: 'Emotion', body: 'Match the activity’s expected emotion to an illustrated question.'},
           {title: 'Shapes and physical response', body: 'Find and press a matching shape, combining visual comparison with a tangible action.'},
         ]),
-        picture(finalVisual('category-cards.webp')),
+        picture(finalVisual('category-cards.webp', 'The board uses these three illustrations to tell players whether to choose a phrase, name a feeling or press a shape.')),
         gallery([
           childScreen('start', 'Giggles Start the Game screen instructing the player to tap a card to begin.', 'Start the game · Tap the START card.'),
           childScreen('turn', 'Player turn screen with a die and pawn, instructing the player to roll and move.', 'Take a turn · Roll the die and move the pawn.'),
@@ -151,17 +152,17 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           {title: 'Read or hear the prompt', body: 'The landscape phone displays the question, active turn and feedback; answers belong on the reader or shape controls.'},
         ]),
         gallery([
-          childScreen('logo', 'Giggles multicoloured wordmark with explore, play, connect tagline.', 'Game identity · Colour and illustrations connect board and screen.'),
-          childScreen('correct', 'Communication question about someone taking a pencil, with positive correct-answer feedback.', 'Physical answer, digital feedback · A Communication question state.'),
+          {src: 'assets/cases/giggles/field-visit/session-board-reader.jpg', width: 614, height: 460, alt: 'A player’s hand at the card reader beside the phone on the Giggles board.', caption: 'The player taps an answer beside the phone. The reader is within reach without covering the question.'},
+          childScreen('correct', 'Communication question about someone taking a pencil, with positive correct-answer feedback.', 'For the pencil question, the green message confirms a correct answer.'),
         ]),
       ]),
       chapter('questions', 'Activities and questions', [
-        paragraph('The documented bank contains six prompts per category. Four Communication cards and four Emotion cards can answer several situations; each question also has a stored hint. These are the defined activity responses, not recorded participant results.'),
+        paragraph('We wrote six prompts for each category and gave each a hint. The same four phrase cards and four emotion cards can answer different situations.'),
         table('Communication · Six prompts', ['Prompt', 'Expected card', 'Hint after the second wrong answer'], GIGGLES_QUESTION_BANK.communication),
         table('Emotion · Six prompts', ['Prompt', 'Expected card', 'Hint after the second wrong answer'], GIGGLES_QUESTION_BANK.emotion),
         paragraph('Emotion matches are simplified expectations inside the game. They are not universal rules about how someone must feel, and matching a card does not demonstrate real-world emotional understanding.'),
-        table('Shapes · Six documented prompts', ['Displayed object', 'Expected shape', 'Stored hint'], GIGGLES_QUESTION_BANK.shape),
-        paragraph('The full question bank contains Triangle and Star prompts, while the final firmware implements Circle and Square answer controls. The documentation does not identify whether those unsupported prompts were excluded from the active build. The tables show the intended content, not proof that all six Shape prompts were playable. Before another session, the active question list must be matched to its physical answers; completing the physical shape set remains future development.'),
+        table('Shapes · Six prompts', ['Displayed object', 'Expected shape', 'Stored hint'], GIGGLES_QUESTION_BANK.shape),
+        paragraph('The board could recognise Circle and Square. Our question set also included Triangle and Star, and we could not confirm which prompts were active during play. Before the next session, I would check that every question has a working button.'),
       ]),
       chapter('feedback', 'Programming retries and hints', [
         paragraph('I programmed three levels of support: Try Again, a question-specific hint, then the answer. The same question stays active until the player gives the correct physical response, even after the answer is shown. This lets the player finish the action instead of being moved on immediately after a mistake.'),
@@ -194,7 +195,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         heading('Build and integrate'),
         paragraph('We tested controller inputs separately, verified RFID identifiers and LED responses, then connected the interaction logic to the phone. This helped separate electrical, firmware and browser faults. The main loop keeps input handling, delayed advance, finish handling and web requests in separate functions.'),
         ...photoBlocks(assemblyPhotos),
-        ...(components.length ? [heading('The components and their roles'), paragraph('Reference photographs identify component families; the original build photographs document our assembly.'), gallery(components, 'components')] : []),
+        ...(components.length ? [heading('The components and their roles'), paragraph('The photos above show our build. The manufacturer photos below identify the kinds of parts we used.'), gallery(components, 'components')] : []),
         table('Prototype components', ['Component', 'Role'], [
           ['ESP32 development board', 'Runs the game rules, reads inputs and serves the phone interface over local Wi-Fi.'],
           ['MFRC522 / RC522', 'Reads START, answer and replay cards over SPI.'],
@@ -213,7 +214,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           ['PLAYER_FINISH_SCREEN', 'Show individual completion for five seconds.'],
           ['GAME_FINISHED', 'Show final completion and accept the replay card.'],
         ]),
-        paragraph('The report describes six questions per category with separate used-question tracking: select from the available pool and reset after all six are used. It does not provide a versioned active question list to reconcile the six Shape prompts with the two implemented controls. The firmware cycles through three players. It does not establish automated dice reading or separate pawn detection on all 18 learning blocks.'),
+        paragraph('Each category was designed to cycle through its six questions before repeating. The controller handled turns for three players. Reading the die and tracking a pawn on each of the 18 squares were outside the verified build.'),
         ...photoBlocks(wiringPhotos),
         table('Recorded final GPIO map', ['Subsystem', 'Signal', 'GPIO'], [
           ['Board input','Communication','2'], ['Board input','Emotion','27'], ['Board input','Shape','33'], ['Board input','Finish','12'],
@@ -223,7 +224,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         ]),
         paragraph('Shape buttons use internal pull-ups and read LOW when pressed. Category and finish inputs are active HIGH. The circuit shares a common ground. I used debounce timers to keep one physical press from registering several times.'),
         paragraph('Replay is accepted only at final completion. The card clears in-session data and returns to Start; it is ignored during normal play so a stray tap cannot restart the session.'),
-        sourceNote('Final documentation, pages 26–32. Its functional checklist has blank result cells; the checklist is not a completed pass report.'),
+        paragraph('We did not record a pass or fail for every electronics check. A full hardware check is still needed before another classroom session.'),
       ]),
       chapter('teacher-experience', 'Teacher app concept', [
         paragraph('The proposed Teacher App would let an educator set up a session and review a child’s attempts, support needs and history. Teammates designed these interfaces; I helped review and direct them. These screens use illustrative names and session data. Connecting them to saved play sessions was outside the prototype build.'),
@@ -235,7 +236,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         ]),
         heading('Review a child and their sessions'),
         gallery([
-          teacherScreen('children', 'Designed child-profile list with search, profile cards and Add Child.', 'Children profiles'),
+          teacherScreen('children', 'Child-profile list with search, profile cards and Add Child.', 'Choose a child’s profile'),
           teacherScreen('profile', 'Designed individual profile with sample session, accuracy, response-time and category metrics.', 'Individual profile'),
           teacherScreen('session', 'Designed session detail with sample task results, response times, hints and support breakdown.', 'Review a session'),
           teacherScreen('history', 'Designed session history showing sample dates, accuracy, first-attempt results, time and hints.', 'Return to earlier sessions'),
@@ -254,7 +255,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         heading('Summarise and share'),
         gallery([
           teacherScreen('settings', 'Designed settings screen with app preferences, notifications, game settings and support.', 'Teacher settings'),
-          teacherScreen('ai', 'Designed AI progress-summary screen with sample trends, tips, sharing and PDF actions.', 'Proposed summary and report'),
+          teacherScreen('ai', 'Concept screen with illustrative trends, suggestions and controls for sharing a progress summary.', 'Proposed summary and report'),
         ]),
         paragraph('The proposed AI layer would turn recorded gameplay into a plain-language, non-clinical summary for educators, parents or therapists. It depends on saving real session records first. The current screens use sample data; the prototype does not generate these reports.'),
         table('Working prototype and wider design', ['Area', 'Working electronics', 'Further development'], [
@@ -292,8 +293,8 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           ['Children read questions and options aloud, chose a card and tapped the reader.', 'Teachers guided reading and the first one or two attempts. LEDs, audio and the phone responded to physical answers.', 'Preserve the physical answer and feedback loop; add a practice turn and reader cues so instructions arrive before the action.'],
           ['Children forgot their pawn or counted from Start; counting fingers also activated questions early.', 'The whiteboard kept pawn colours visible, but did not resolve turn and counting confusion. Touch sensors could respond before the pawn arrived.', 'Repeat player colour at the point of play and distinguish counting from arrival before recording question timing.'],
         ]),
-        paragraph('These are summaries from the final report, not reconstructed individual session logs. Matching and pressing the shapes was reported as particularly engaging. Teacher guidance is part of this evidence: a completed answer does not establish that it was independent.'),
-        sourceNote('Final documentation: session setup and observations, pages 33–35; evidence limits, page 41. No structured task-success rate or longitudinal learning measure is reported.'),
+        paragraph('Matching and pressing the shapes drew particular interest. Teachers helped during play, so a completed answer alone could not tell us whether a child answered independently.'),
+        paragraph('The visit gave us observations about play. We did not measure a task-success rate or changes in learning over time.'),
       ]),
       chapter('findings', 'Where turns broke down', [
         paragraph('Eight issues surfaced during the visit. Four moments in a turn show where the game could do more of the explaining. The changes below are proposals for the next build. The game also had a language barrier across every turn: the screen and voice were English-only. The team proposed testing Hindi and Marathi text and audio, with a language choice for each child.'),
@@ -303,7 +304,6 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           {title: 'Finding your pawn', body: 'Alongside the shared-screen problem, children sometimes forgot their pawn colour or counted from Start. We proposed repeating the colour on screen and lighting the current square before counting.'},
           {title: 'Starting the question at the right moment', body: 'Counting fingers could trigger a question before the pawn arrived. Try pawn-only detection with a magnet or tag, or show the hops on screen.'},
         ]),
-        sourceNote('Final report, pages 36–38. The team documented the eight original observations and its proposed next-round fixes.'),
       ]),
       chapter('strengths', 'What worked', [
         heading('What the team saw'),
@@ -311,7 +311,6 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         heading('What to carry into the next build'),
         paragraph('Keep one picture and question on a calm, consistent screen. The familiar examples, from opening a lunch box to tying shoelaces, give the question context. Cards and buttons make the answer tangible. An incorrect answer leaves room for another try, a hint and an eventual reveal.'),
         paragraph('Keep the option to hear the question. Everyone in this visit could read independently, so we still need to test spoken prompts with learners who rely on them.'),
-        sourceNote('Final report, pages 40–41. These sections separate observed behaviour from design qualities the team wanted to keep.'),
       ]),
       chapter('next', 'Next steps', [
         paragraph('I would fix the instructions, shared-screen visibility and premature sensor activation before adding more metrics. If a question starts while a child is still counting, its timing and attempts would be hard to interpret. The next build should make the intended turn reliable, then be retested over several sessions before connecting saved records and the Teacher App.'),

@@ -51,7 +51,7 @@ export const NORMAL_PROJECT_CONTEXT = {
       "New AI-assisted interface walkthroughs"
     ],
     "question": "What makes buying affordable medicines difficult beyond their price?",
-    "artifactCaption": "AI-generated high-fidelity concept mockup · November 2026. Card styling follows our original report design with demo fields. All three are concepts, not a deployed platform or built dispensing hardware.",
+    "artifactCaption": "AI-generated illustration of our proposed health card and a collection app with fictional prescription details.",
     "overviewSections": [
       {
         "id": "context",
@@ -64,7 +64,7 @@ export const NORMAL_PROJECT_CONTEXT = {
         "id": "direction",
         "title": "Three directions, one selected service concept",
         "body": [
-          "We developed a unified health card and app, a dispensing kiosk alternative, and RFID-enabled packaging. The report took the card/app further. New November 2026 interface walkthroughs explore collection and a separate kiosk-learning exercise."
+          "We developed a unified health card and app, a dispensing kiosk alternative, and RFID-enabled packaging. We developed the shared card and app further. New November 2026 interface walkthroughs explore collection and a separate kiosk-learning exercise."
         ],
         "limitation": "Service concept only; new walkthroughs use simulated data and have not been evaluated with participants. No live prescription, stock, payment or dispensing service is connected."
       }
@@ -115,7 +115,7 @@ export const NORMAL_PROJECT_CONTEXT = {
       "Scenario and journey construction",
       "Google NotebookLM"
     ],
-    "artifactCaption": "AI-generated aeroponic rice concept. The case study explains the research and alternative systems."
+    "artifactCaption": "Rice panicles in a paddy field. Photograph by Sandhiya Rangasami."
   }
 };
 export const NORMAL_PROJECT_CATEGORIES = {
@@ -249,12 +249,12 @@ export const PROJECT_COVERS = {
   }
 };
 export const READER_URLS = {
-  "pixel-mania": "./reader-data/pixel-mania.json?v=c274cc4f7e02",
-  "syringe": "./reader-data/syringe.json?v=1f9022ba46a9",
-  "connectaid": "./reader-data/connectaid.json?v=f3a68312564f",
-  "giggles": "./reader-data/giggles.json?v=459cc786511e",
-  "workplace-mode": "./reader-data/workplace-mode.json?v=647bd4baeb26",
-  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=6eb41fff18ab",
-  "tear": "./reader-data/tear.json?v=1886985d4d3c",
-  "dhan-drishti": "./reader-data/dhan-drishti.json?v=4410dd395f0f"
+  "pixel-mania": "./reader-data/pixel-mania.json?v=a492bf296cbd",
+  "syringe": "./reader-data/syringe.json?v=3f95e1e9d7ab",
+  "connectaid": "./reader-data/connectaid.json?v=0866b02f5020",
+  "giggles": "./reader-data/giggles.json?v=e3808393bd68",
+  "workplace-mode": "./reader-data/workplace-mode.json?v=7f48044e6911",
+  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=47996c181a60",
+  "tear": "./reader-data/tear.json?v=12e1fdbce838",
+  "dhan-drishti": "./reader-data/dhan-drishti.json?v=c02f589a13e2"
 };
