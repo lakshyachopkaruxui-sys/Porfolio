@@ -55,6 +55,34 @@ export function enrichJanConceptStory(story) {
       p('We developed the unified health card and app further in the report. The card would identify the account; the app would bring prescription information, medicine details and collection planning together. These were proposed service functions, not a launched platform or measured improvement.'),
       {type: 'sources', items: [{title: 'Try the new card/app collection walkthrough', href: './design/jan-kiosk-lab-20261108/card-app.html', note: 'New November 2026 AI-assisted interface exploration. Prepared fictional data and a local collection request, not live inventory, a medical record or a confirmed reservation.'}]},
       figure({src: 'assets/cases/jan-aushadhi/presentation-20261108/card-app-original-v2.webp', width: 1536, height: 1024, alt: 'High-fidelity original-layout blue demo health card beside a phone showing fictional prescription items and a check-availability action.', caption: 'AI-generated high-fidelity concept mockup · November 2026. Card styling follows our original report design with demo fields; the app is illustrative, not an original or tested screenshot.'}),
+      h('Who can promise a medicine is ready?'),
+      {
+        "type": "decision-spread",
+        "exhibits": [
+          {
+            "label": "The patient asks",
+            "src": "assets/cases/jan-aushadhi/evidence/collection-request-detail.webp",
+            "fullSrc": "assets/cases/jan-aushadhi/concepts-20261108/kendra-storyboard-source.png",
+            "alt": "Original storyboard panels show an order placed by phone and the pharmacy operator receiving the request.",
+            "width": 844,
+            "height": 490,
+            "caption": "One caregiver already contacted the pharmacy before travelling. Our team’s proposed app gives that question a route to the Kendra operator. Report storyboard, page 62."
+          },
+          {
+            "label": "The pharmacy confirms",
+            "src": "assets/cases/jan-aushadhi/evidence/stock-confirmation-detail.webp",
+            "fullSrc": "assets/cases/jan-aushadhi/concepts-20261108/kendra-storyboard-source.png",
+            "alt": "The operator checks the medicine and then issues a ready-for-pickup message in the same storyboard.",
+            "width": 844,
+            "height": 443,
+            "caption": "In the next panels, the operator checks the stock and prepares the order before sending the pickup message. The customer-facing answer depends on that work."
+          }
+        ],
+        "conclusion": {
+          "label": "What a field pilot needs to check",
+          "text": "Who updates stock, and what happens if staff cannot confirm it? A service pilot with pharmacy staff and caregivers would test whether this handoff works in practice."
+        }
+      },
       h('Three connected journeys'),
       {type: 'points', items: [
         {title: 'Join with help', body: 'A proposed registration centre checks documents and issues a physical or digital card. Consent and information requirements need review before real enrolment.'},

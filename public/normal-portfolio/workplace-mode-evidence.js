@@ -22,12 +22,13 @@ export const WORKPLACE_SOURCES = [
 ];
 
 const WORKPLACE_SOURCE_STORY = {
-  intro: 'I studied how drivers experience in-car interfaces with a four-author academic team. In November 2026, I returned to one account: a song change lagged, and the driver kept checking. I built two ways to explain that response while keeping navigation available. The comparison is ready to try; driver evaluation is still ahead.',
+  overviewTitle: 'The brief and the driver study',
+  intro: 'Our study began with a broad question: when drivers switch between dashboard functions, what draws their attention back to the screen? I returned to our fieldwork in November 2026 to choose a task small enough to prototype in detail.',
   readingTime: 13,
   prototype: {url: './design/workplace-audio-lab-20261108/', label: 'Try the audio/navigation prototype'},
   sections: [
-    chapter('challenge', 'Problem and scope', [
-      p('One driver described difficulty switching between music and navigation. In a separate account, he described checking again when a song change lagged. I brought these accounts together into one question: how can the screen explain a delayed track change while keeping route information available?'),
+    chapter('challenge', 'Setting the scope', [
+      p('The original Workplace Mode concept looked at how an in-car display might support people who drive for work. Before adding functions, we wanted to understand what driving with the existing controls was already like.'),
       p('Our paper compares 20 digitally confident drivers with 14 commercial drivers in Indian driving conditions. Their occupation, age and experience also differ, so digital familiarity alone cannot explain the differences between the groups.'),
       points([
         ['Original work', 'A four-author academic study and an earlier Workplace Mode concept. Neither established that the proposed interface improved driving performance.'],
@@ -157,6 +158,32 @@ const WORKPLACE_SOURCE_STORY = {
     ]),
     chapter('constraints', 'Failure and recovery', [
       p('A track change can be pending, fail or lose its response. Playback can also change elsewhere while the screen has old information. The following responses belong to a new design contract, not a completed automotive safety assessment.'),
+      h('Checking playback after a lost response'),
+      {
+        type: 'decision-spread',
+        exhibits: [
+          {
+            label: 'The response is lost',
+            src: 'assets/cases/workplace-mode/audio-refinement/unconfirmed-track-detail.webp',
+            fullSrc: 'assets/cases/workplace-mode/audio-refinement/unconfirmed-track.webp',
+            alt: 'Playback receipt for Open coast says the result is unknown. A Check playback state button appears.',
+            width: 736, height: 428,
+            caption: 'In my prototype, Next requests Open coast. When its reply is lost, the display keeps City morning as the last confirmed track.',
+          },
+          {
+            label: 'The player answers',
+            src: 'assets/cases/workplace-mode/audio-refinement/verified-track-detail.webp',
+            fullSrc: 'assets/cases/workplace-mode/audio-refinement/verified-track.webp',
+            alt: 'A refreshed receipt confirms that Open coast is playing and says the command was not repeated.',
+            width: 736, height: 270,
+            caption: 'Check playback state asks the simulated player what is playing. Its reply confirms Open coast without sending another command that might skip a second song.',
+          },
+        ],
+        conclusion: {
+          label: 'Next driver check',
+          text: 'Can a driver tell what happened and choose a way to recover? These screens show the modelled behaviour. Driver comprehension and distraction still need evaluation.',
+        },
+      },
       h('Test the assumptions that could invalidate the direction'),
       p('First: does the current interface still leave the person uncertain? Second: can the relevant playback system expose truthful state? Third: does the receipt improve understanding beyond ordinary clear feedback? If those assumptions fail, revise or remove the extra receipt.'),
       table('Risk → design response → remaining check', ['Failure to examine', 'Proposed response / verification'], [
@@ -169,7 +196,7 @@ const WORKPLACE_SOURCE_STORY = {
         ['The receipt increases reading or checking', 'Compare the same task with ordinary feedback. Reject the extra explanation if it creates more work without useful understanding.'],
       ]),
     ]),
-    chapter('reflection', 'Results and testing plan', [
+    chapter('reflection', 'What still needs testing with drivers', [
       p('I narrowed a broad work-layer idea to one source-backed task and built two functional feedback approaches. That is the completed design output; there are no new participant results yet. Drivers from the original study are available for follow-up, and I still need to arrange and conduct those sessions.'),
       p('A separate observation sheet now follows the same tasks, response conditions and approach labels. It records the person’s actual explanation, assistance and misunderstandings without treating a simulated response or a blank field as a result. The original Maruti decision and task choice are retained; exact participant firmware and a real baseline walkthrough remain unverified.'),
       {type: 'sources', items: [{title: 'Open the driver-session observation sheet', href: './design/workplace-audio-lab-20261108/session-sheet.html', note: 'Researcher tool · Blank, local-only records. Use the existing stationary protocol; no participant sessions have been conducted.'}]},

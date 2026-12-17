@@ -8,15 +8,19 @@ import {createHash} from 'node:crypto';
 export async function buildReaderData(publicRoot) {
   const normal = path.join(publicRoot, 'normal-portfolio');
   const load = file => import(pathToFileURL(path.join(normal, file)).href);
-  const [additions, {CASE_STORIES}, {PROJECT_PROCESS}] = await Promise.all([
+  const [additions, {CASE_STORIES}, {PROJECT_PROCESS}, {PRIMARY_CASE_OPENINGS}, {SECONDARY_CASE_OPENINGS}] = await Promise.all([
     load('normal-projects.js'), load('case-stories.js'), load('process-data.js'),
+    load('case-opening-primary.js'), load('case-opening-secondary.js'),
   ]);
+  const openings = {...PRIMARY_CASE_OPENINGS, ...SECONDARY_CASE_OPENINGS};
   const directory = path.join(normal, 'reader-data');
   await fs.mkdir(directory, {recursive: true});
   const urls = {};
   for (const [id, story] of Object.entries({...CASE_STORIES, ...additions.NORMAL_PROJECT_STORIES})) {
     const process = additions.NORMAL_PROJECT_PROCESS[id] ?? PROJECT_PROCESS[id];
-    const json = JSON.stringify({story, process});
+    const opening = openings[id];
+    if (!opening?.intro || !opening.ownership) throw new Error('Missing project introduction or role for ' + id);
+    const json = JSON.stringify({opening, story, process});
     const version = createHash('sha256').update(json).digest('hex').slice(0, 12);
     await fs.writeFile(path.join(directory, id + '.json'), json);
     urls[id] = './reader-data/' + id + '.json?v=' + version;

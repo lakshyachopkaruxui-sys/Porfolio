@@ -3,7 +3,6 @@ export const PRIMARY_CASE_OPENINGS = {
   connectaid: {
     intro: 'ConnectAid is a mobile healthcare prototype for patients and their families. A patient can book a doctor, arrange a lab test and find the report for their next visit.',
     ownership: 'I co-designed the app with four teammates, built our core Figma design system and coordinated the remote usability sessions.',
-    target: 'overview',
     action: 'Follow the design process',
     views: [
       {
@@ -22,36 +21,34 @@ export const PRIMARY_CASE_OPENINGS = {
     ],
   },
   giggles: {
-    intro: 'Players answered phone prompts with physical cards. During our teacher-supported visit, the three children playing together had to turn the board for each person to see the next prompt.',
-    ownership: 'I built the electronics and programmed the game rules. My teammates designed the screens, and I helped review them.',
-    target: 'testing',
-    action: 'Read the field observations',
+    intro: 'Giggles is a board game for autistic children to practise everyday phrases, recognise emotions and match shapes. A phone asks each question. The child answers on the board with a picture card or a shape button.',
+    ownership: 'I built and wired the prototype, then programmed how it reads cards, gives hints and passes the turn. My teammates designed the screens, and I helped review them.',
+    action: 'Follow the design process',
     views: [
       {
-        label: 'Board in use', src: 'assets/cases/giggles/field-visit/session-board-reader.jpg',
-        alt: 'A player holds a card over the reader beside the phone on the physical Giggles board.',
-        caption: 'At Vishwansh Foundation, a player offers an answer card to the reader beside the phone.',
-        width: 614, height: 460, fit: 'cover',
+        label: 'The working board', src: 'assets/cases/giggles/field-visit/session-board-reader.jpg',
+        alt: 'A hand holds an answer card beside the phone. The printed Giggles board has four raised shapes and a track for the players’ pawns.',
+        caption: 'The phone holds the question. The reader beside it picks up the answer card.',
+        width: 614, height: 460,
       },
       {
-        label: 'Answer cards', src: 'assets/cases/giggles/field-visit/session-answer-cards.jpg',
-        alt: 'A hand near the communication answer cards arranged beside the working Giggles board.',
-        caption: 'Communication prompts have physical answer cards that the player selects and scans.',
-        width: 614, height: 460, fit: 'cover',
+        label: 'Board in assembly', src: 'assets/cases/giggles/build-photos/IMG-20261007-WA0008.jpg',
+        alt: 'The unfinished board on a workshop table, with orange holders, switches and exposed wiring.',
+        caption: 'During assembly, the phone and card reader had their places before the printed artwork went on.',
+        width: 960, height: 1280,
       },
     ],
   },
   syringe: {
-    intro: 'In a three-practitioner pilot, average grip-security ratings rose from 2.3 to 7.0 out of 10. Average confidence in setting a dose fell from 6.7 to 5.0.',
-    ownership: 'I designed the selected grip. Varun modelled it in Maya, and we shared the research and 3D-print work.',
-    target: 'evaluation',
-    action: 'Compare the pilot ratings',
+    intro: 'We redesigned the grip of a 20 cc syringe for healthcare practitioners, especially those with smaller hands. The challenge was to keep the barrel steady with two fingers while the thumb reached for the plunger.',
+    ownership: 'I designed the thumb rest, finger supports and barrel markings. Varun Panda modelled the selected form in Maya. We did the research and 3D printing together.',
+    action: 'Follow the design process',
     views: [
       {
-        label: 'Printed grip', src: 'assets/cases/syringe/evidence/printed-prototype-grip.webp',
-        alt: 'A hand holds the syringe prototype with the thumb on its curved rest and fingers against its flange.',
+        label: 'Printed grip', src: 'assets/project-covers/evidence/syringe-editorial.webp',
+        alt: 'A hand holds the printed 20 cc syringe sideways, showing the black plunger, clear barrel and finger flange.',
         caption: 'The printed grip places a curved rest under the thumb and a wider flange against the fingers.',
-        width: 720, height: 1280, fit: 'cover',
+        width: 1600, height: 838, fit: 'cover',
       },
       {
         label: 'CAD detail', src: 'assets/cases/syringe/evidence/maya-contact-detail-1200.webp',

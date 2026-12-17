@@ -13,8 +13,8 @@ export const NORMAL_PROJECTS = [
     "id": "tear",
     "title": "TEAR",
     "status": "Immersive experience · Working prototype",
-    "summary": "A dream journey opened by hand: curiosity becomes wonder, fear and uncertain relief.",
-    "role": "I owned the concept, interaction, journey, art direction and design review. I directed ChatGPT-assisted brainstorming, logic development, implementation and narrative iteration, and selected external assets.",
+    "summary": "An interactive dream for desktop and VR. Visitors open a seam by hand and cross from an ordinary room into three imagined worlds.",
+    "role": "I designed the two-hand gesture, environments and story. I directed the AI-assisted prototyping and selected the assets for the experience.",
     "available": true,
     "sections": [
       {
@@ -73,15 +73,14 @@ export const NORMAL_PROJECT_CONTEXT = {
   "tear": {
     "type": "Immersive interaction and storytelling",
     "team": "Independent course project · Continued self-directed development",
-    "role": "I owned the concept, interaction, journey, art direction and design review. I directed ChatGPT-assisted brainstorming, logic development, implementation and narrative iteration, and selected external assets.",
+    "role": "I designed the two-hand gesture, environments and story, selected the assets and directed AI-assisted implementation.",
     "methods": [
-      "Original participant feedback",
-      "Self-directed study and reference review",
-      "One-to-one AI-assisted ideation",
-      "Interaction logic and prototyping",
-      "Iterative visual and narrative critique",
+      "Immersive interaction design",
+      "Environment and narrative direction",
+      "AI-assisted prototyping",
+      "Recorded participant session",
       "Informal headset feedback",
-      "Live desktop verification"
+      "Desktop walkthrough"
     ],
     "question": "What if leaving a dream began with your hands?",
     "overviewSections": [
@@ -250,12 +249,12 @@ export const PROJECT_COVERS = {
   }
 };
 export const READER_URLS = {
-  "pixel-mania": "./reader-data/pixel-mania.json?v=4feb5d15f796",
-  "syringe": "./reader-data/syringe.json?v=2ceba0d71609",
-  "connectaid": "./reader-data/connectaid.json?v=0af2e86fbe9b",
-  "giggles": "./reader-data/giggles.json?v=e25e35ee5c19",
-  "workplace-mode": "./reader-data/workplace-mode.json?v=bd2ed5099ada",
-  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=ae7d8bfcc395",
-  "tear": "./reader-data/tear.json?v=9359140abd01",
-  "dhan-drishti": "./reader-data/dhan-drishti.json?v=310a4fa17294"
+  "pixel-mania": "./reader-data/pixel-mania.json?v=c274cc4f7e02",
+  "syringe": "./reader-data/syringe.json?v=1f9022ba46a9",
+  "connectaid": "./reader-data/connectaid.json?v=f3a68312564f",
+  "giggles": "./reader-data/giggles.json?v=459cc786511e",
+  "workplace-mode": "./reader-data/workplace-mode.json?v=647bd4baeb26",
+  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=6eb41fff18ab",
+  "tear": "./reader-data/tear.json?v=1886985d4d3c",
+  "dhan-drishti": "./reader-data/dhan-drishti.json?v=4410dd395f0f"
 };

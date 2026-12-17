@@ -59,180 +59,13 @@ export const DHAN_PROCESS = {
   ]
 };
 export const DHAN_STORY = {
-  "intro": "Dhan Drishti examines how rice farming could change through secondary research, futures methods and four speculative cultivation concepts. The study considers water use, farming work and farmers' control over decisions.",
+  "overviewTitle": "The brief and my approach",
+  "intro": "I began with two practical questions: how much water different growing systems might need, and what new work would fall to the farmer. I used published research and historical accounts to build scenarios and compare those trade-offs.",
   "readingTime": 18,
   "overviewBlocks": [
     {
       "type": "dhan-content",
       "nodes": [
-        {
-          "tag": "div",
-          "attrs": {
-            "class": "dd-film-wrap"
-          },
-          "children": [
-            {
-              "video": {
-                "src": "assets/cases/dhan-drishti/media/gemini_generated_video_ad6672e3.mp4",
-                "poster": "assets/cases/dhan-drishti/media/gemini_generated_video_ad6672e3-poster.jpg",
-                "width": 1280,
-                "height": 720,
-                "alt": "Dhan Drishti concept film",
-                "caption": "AI-generated concept film · 10 seconds · A visual proposal, not footage of a working installation.",
-                "tracks": []
-              }
-            },
-            {
-              "tag": "section",
-              "attrs": {
-                "class": " story-disclosure"
-              },
-              "children": [
-                {
-                  "tag": "h4",
-                  "attrs": {},
-                  "children": [
-                    "Visual description"
-                  ]
-                },
-                {
-                  "tag": "p",
-                  "attrs": {
-                    "class": " story-body"
-                  },
-                  "children": [
-                    "A farmer stands in a cracked field. The film moves to an illuminated cultivation tower, suspended roots receiving mist, and a close view of rice. These images illustrate an imagined future; they do not demonstrate crop performance."
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "tag": "div",
-          "attrs": {
-            "class": "story-points"
-          },
-          "children": [
-            {
-              "tag": "div",
-              "attrs": {},
-              "children": [
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "story-point-number"
-                  },
-                  "children": [
-                    "01"
-                  ]
-                },
-                {
-                  "tag": "div",
-                  "attrs": {},
-                  "children": [
-                    {
-                      "tag": "h4",
-                      "attrs": {
-                        "class": "story-block-heading"
-                      },
-                      "children": [
-                        "What the study produced"
-                      ]
-                    },
-                    {
-                      "tag": "p",
-                      "attrs": {
-                        "class": " story-body"
-                      },
-                      "children": [
-                        "Four future scenarios, four speculative cultivation systems, and an imagined farmer journey."
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {},
-              "children": [
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "story-point-number"
-                  },
-                  "children": [
-                    "02"
-                  ]
-                },
-                {
-                  "tag": "div",
-                  "attrs": {},
-                  "children": [
-                    {
-                      "tag": "h4",
-                      "attrs": {
-                        "class": "story-block-heading"
-                      },
-                      "children": [
-                        "Key insight"
-                      ]
-                    },
-                    {
-                      "tag": "p",
-                      "attrs": {
-                        "class": " story-body"
-                      },
-                      "children": [
-                        "Resource efficiency is one consideration. Access, local support and farmer control also affect how a system could be used."
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "attrs": {},
-              "children": [
-                {
-                  "tag": "span",
-                  "attrs": {
-                    "class": "story-point-number"
-                  },
-                  "children": [
-                    "03"
-                  ]
-                },
-                {
-                  "tag": "div",
-                  "attrs": {},
-                  "children": [
-                    {
-                      "tag": "h4",
-                      "attrs": {
-                        "class": "story-block-heading"
-                      },
-                      "children": [
-                        "Why it matters"
-                      ]
-                    },
-                    {
-                      "tag": "p",
-                      "attrs": {
-                        "class": " story-body"
-                      },
-                      "children": [
-                        "The scenarios and concepts connect environmental pressures with changes in farming work and decision-making."
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
         {
           "tag": "p",
           "attrs": {
@@ -6222,6 +6055,54 @@ export const DHAN_STORY = {
               ]
             }
           ]
+        },
+        {
+          "type": "dhan-content",
+          "nodes": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "dd-film-wrap"
+              },
+              "children": [
+                {
+                  "video": {
+                    "src": "assets/cases/dhan-drishti/media/gemini_generated_video_ad6672e3.mp4",
+                    "poster": "assets/cases/dhan-drishti/media/gemini_generated_video_ad6672e3-poster.jpg",
+                    "width": 1280,
+                    "height": 720,
+                    "alt": "Dhan Drishti concept film",
+                    "caption": "AI-generated concept film · 10 seconds · A visual proposal, not footage of a working installation.",
+                    "tracks": []
+                  }
+                },
+                {
+                  "tag": "section",
+                  "attrs": {
+                    "class": " story-disclosure"
+                  },
+                  "children": [
+                    {
+                      "tag": "h4",
+                      "attrs": {},
+                      "children": [
+                        "Visual description"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": " story-body"
+                      },
+                      "children": [
+                        "A farmer stands in a cracked field. The film moves to an illuminated cultivation tower, suspended roots receiving mist, and a close view of rice. These images illustrate an imagined future; they do not demonstrate crop performance."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -8234,6 +8115,36 @@ export const DHAN_STORY = {
               ]
             }
           ]
+        },
+        {
+          "type": "heading",
+          "text": "What happens when the pump stops?"
+        },
+        {
+          "type": "decision-spread",
+          "exhibits": [
+            {
+              "label": "The proposed root chamber",
+              "src": "assets/cases/dhan-drishti/visuals/roots-in-mist.webp",
+              "alt": "Concept visualisation of a rice plant with exposed roots suspended inside a mist-filled chamber.",
+              "width": 1408,
+              "height": 768,
+              "caption": "I explored suspending roots in a chamber supplied by a pump and nozzles. In that scenario, an interruption cuts the roots off from their nutrient supply."
+            },
+            {
+              "label": "A fault on the farm",
+              "src": "assets/cases/dhan-drishti/visuals/night-alert-study-detail.webp",
+              "fullSrc": "assets/cases/dhan-drishti/assets/speculative-journey.png",
+              "alt": "Two panels from the speculative farmer journey show a pump warning at night and a technician making a repair.",
+              "width": 662,
+              "height": 443,
+              "caption": "In my imagined season, a night alert leads to local repair. Drawing that sequence made time to respond, access to parts and responsibility for repairs part of the design."
+            }
+          ],
+          "conclusion": {
+            "label": "What I would test first",
+            "text": "I would walk through an overnight pump failure with farmers and repair technicians. It would help establish who can respond, what equipment they can reach and how long the roots could go without mist. Crop performance and water savings remain unmeasured."
+          }
         }
       ]
     },
@@ -8244,6 +8155,131 @@ export const DHAN_STORY = {
         {
           "type": "dhan-content",
           "nodes": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "story-points"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "story-point-number"
+                      },
+                      "children": [
+                        "01"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "h4",
+                          "attrs": {
+                            "class": "story-block-heading"
+                          },
+                          "children": [
+                            "What the study produced"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": " story-body"
+                          },
+                          "children": [
+                            "Four future scenarios, four speculative cultivation systems, and an imagined farmer journey."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "story-point-number"
+                      },
+                      "children": [
+                        "02"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "h4",
+                          "attrs": {
+                            "class": "story-block-heading"
+                          },
+                          "children": [
+                            "Key insight"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": " story-body"
+                          },
+                          "children": [
+                            "Resource efficiency is one consideration. Access, local support and farmer control also affect how a system could be used."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "story-point-number"
+                      },
+                      "children": [
+                        "03"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "tag": "h4",
+                          "attrs": {
+                            "class": "story-block-heading"
+                          },
+                          "children": [
+                            "Why it matters"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": " story-body"
+                          },
+                          "children": [
+                            "The scenarios and concepts connect environmental pressures with changes in farming work and decision-making."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
             {
               "tag": "div",
               "attrs": {

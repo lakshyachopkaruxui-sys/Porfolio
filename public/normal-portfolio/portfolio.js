@@ -1,5 +1,5 @@
 import {copyText} from './clipboard-copy.js?v=20261110-contact-copy';
-import {projectCardOpening, projectContribution} from './project-card-copy.js?v=a5657fa8751c';
+import {projectCardOpening, projectContribution} from './project-card-copy.js?v=727e83ad2377';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=20261109-evidence-pass';
 import {mountToolkit} from './homepage-toolkit.js';
@@ -13,7 +13,7 @@ import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=12383157119e';
+} from './project-catalogue.js?v=dceb81b03d1a';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountProjectPreview} from './project-preview.js?v=20261110-space';
 
@@ -264,9 +264,15 @@ async function start() {
     linkField.value = '';
     shareStatus.textContent = '';
     content.replaceChildren();
-    const title = node('h2', project.title, content);
+    const intro = node('div', undefined, content, 'case-loading-intro');
+    const title = node('h2', project.title, intro);
     title.id = 'case-title';
-    const loading = node('p', 'Opening case study…', content);
+    const opening = projectCardOpening(id, project.status, project.summary);
+    node('p', opening.summary, intro, 'story-intro');
+    const role = node('div', undefined, intro, 'opening-ownership');
+    node('h3', 'My contribution', role);
+    node('p', projectContribution(id, project.role), role);
+    const loading = node('p', 'Opening the full case study…', intro, 'case-loading-status');
     loading.setAttribute('role', 'status');
     document.querySelector('#reader-project-label').textContent = project.title;
     if (!reader.open) {
@@ -282,8 +288,8 @@ async function start() {
     const isCurrent = () => reader.open && readerRevision === revision;
     let rendered = false;
     try {
-      const [{renderCaseStudy}, {story, process}] = await Promise.all([
-        import('./case-reader.js?v=cfbcca6784f3'),
+      const [{renderCaseStudy}, {opening, story, process}] = await Promise.all([
+        import('./case-reader.js?v=ba01f7c8ec0e'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -291,7 +297,7 @@ async function start() {
       ]);
       if (!isCurrent()) return;
       disposeStory = renderCaseStudy({
-        reader, content, project, context: contexts[id], process,
+        reader, content, project, context: contexts[id], opening, process,
         story, artifact, artifactUrl: artPath(artifact, id),
         related: (RELATED_PROJECTS[id] || []).map(relatedId => {
           const related = PROJECTS.find(item => item.id === relatedId);

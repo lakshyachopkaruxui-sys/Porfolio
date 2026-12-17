@@ -10,7 +10,11 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({
 export async function buildCaseEntries(publicRoot) {
   const entries = new Map();
   for (const card of await loadPortfolioCards(publicRoot)) {
-    const {id, title, summary, contribution, cover} = card;
+    const {id, title, summary, cover} = card;
+    const readerPath = path.join(publicRoot, 'normal-portfolio', 'reader-data', id + '.json');
+    const {opening, process} = JSON.parse(await fs.readFile(readerPath, 'utf8'));
+    const steps = process.steps.map(([label, description, planned]) =>
+      `<li><strong>${planned ? 'Planned · ' : ''}${escape(label)}</strong> ${escape(description)}</li>`).join('');
     const file = `normal-portfolio/work/${id}/index.html`;
     const dir = path.join(publicRoot, 'normal-portfolio', 'work', id);
     const imagePath = '/normal-portfolio/assets/social/cases/' + id + '.jpg';
@@ -28,8 +32,10 @@ export async function buildCaseEntries(publicRoot) {
 <script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js?v=20261217-entry"></script>
 </head><body data-case-entry="${escape(id)}"><main>
 <a href="/normal-portfolio/#work">Lakshya Chopkar · Projects</a>
-<h1>${escape(title)}</h1><p>${escape(summary)}</p><p>${escape(contribution)}</p>
+<h1>${escape(title)}</h1><p>${escape(opening.intro)}</p>
+<h2>My contribution</h2><p>${escape(opening.ownership)}</p>
 <img src="${imagePath}" width="1200" height="630" loading="lazy" alt="${escape(cover.alt)}">
+<h2>Process at a glance</h2><ol>${steps}</ol>
 <a href="${fallback}">Read the project overview</a>
 </main></body></html>`;
     await fs.mkdir(dir, {recursive:true});

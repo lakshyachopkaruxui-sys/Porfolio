@@ -1,7 +1,3 @@
-import {PRIMARY_CASE_DECISIONS} from './case-decisions-primary.js?v=ee030a2d560f';
-import {SECONDARY_CASE_DECISIONS} from './case-decisions-secondary.js';
-import {PRIMARY_CASE_OPENINGS} from './case-opening-primary.js?v=e163bd58dd2c';
-import {SECONDARY_CASE_OPENINGS} from './case-opening-secondary.js';
 import {mountDhanContent} from './dhan-drishti-content.js';
 import {mountCaseSectionNav} from './case-section-nav.js?v=20261108-recruiter-audit';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
@@ -149,7 +145,7 @@ function mountOpeningEvidence(figure, opening) {
   return true;
 }
 
-function mountDecisionSpread(parent, decision, jumpToSource) {
+function mountDecisionSpread(parent, decision) {
   const spread = node('div', undefined, parent, 'case-decision');
   const exhibits = node('div', undefined, spread, 'decision-exhibits');
   for (const exhibit of decision.exhibits) {
@@ -208,11 +204,6 @@ function mountDecisionSpread(parent, decision, jumpToSource) {
   const conclusion = node('div', undefined, spread, 'decision-conclusion');
   node('h4', decision.conclusion.label, conclusion);
   node('p', decision.conclusion.text, conclusion);
-  if (decision.action && jumpToSource) {
-    const action = node('button', decision.action, conclusion, 'decision-source');
-    action.type = 'button';
-    action.addEventListener('click', jumpToSource);
-  }
 }
 
 function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
@@ -299,7 +290,7 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
 }
 
 /** A full reading surface with semantic content and optional interactive views. */
-export function renderCaseStudy({reader, content, project, context, process, story, artifact, artifactUrl, related, onRelated}) {
+export function renderCaseStudy({reader, content, project, context, process, story, opening, artifact, artifactUrl, related, onRelated}) {
   const cleanups = [];
   const dispose = () => {
     for (const cleanup of cleanups.splice(0)) {
@@ -311,9 +302,8 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   reader.dataset.project = project.id;
   const hero = node('header', undefined, content, 'story-hero');
   hero.id = 'case-top';
+  const heroCopy = node('div', undefined, hero, 'story-hero-copy');
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
-  const opening = PRIMARY_CASE_OPENINGS[project.id] || SECONDARY_CASE_OPENINGS[project.id];
-  const decision = PRIMARY_CASE_DECISIONS[project.id] || SECONDARY_CASE_DECISIONS[project.id];
   const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening);
   if (opening) hero.classList.add('story-evidence-hero');
   const heroPresentation = hasEvidence ? null : mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
@@ -324,7 +314,6 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     credit.append(' / ');
     node('a', 'CC BY 4.0', credit).href = 'https://creativecommons.org/licenses/by/4.0/';
   } else if (heroCaption) node('figcaption', heroCaption, heroArt);
-  const heroCopy = node('div', undefined, hero, 'story-hero-copy');
   node('p', project.status, heroCopy, 'story-status');
   const title = node('h2', project.title, heroCopy); title.id = 'case-title'; title.tabIndex = -1;
   node('p', opening?.intro || project.summary, heroCopy, 'story-intro');
@@ -366,31 +355,8 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     entries.push({section, jump});
     return section;
   }
-  const overview = section('overview', decision?.title || story?.overviewTitle || 'Overview');
-  if (decision) {
-    mountDecisionSpread(overview, decision, () => {
-      entries.find(entry => entry.section.id === `case-${decision.target}`)?.jump.click();
-    });
-  }
+  const overview = section('overview', story?.overviewTitle || 'Overview');
   node('p', story?.intro || project.summary, overview, 'story-body story-overview-intro');
-  const summary = story?.outcome || context?.outcome;
-  if (!decision && summary?.text) {
-    const outcome = node('div', undefined, overview, 'story-outcome');
-    node('h4', summary.title || 'Current outcome', outcome);
-    node('p', summary.text, outcome, 'story-body');
-    const destination = story?.sections?.find(item => item.id === summary.target);
-    if (destination) {
-      const outcomeLink = node('a', `See ${destination.title.toLowerCase()}`, outcome, 'story-outcome-link');
-      outcomeLink.href = location.href;
-      const goToOutcome = event => {
-        if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        entries.find(entry => entry.section.id === `case-${destination.id}`)?.jump.click();
-      };
-      outcomeLink.addEventListener('click', goToOutcome);
-      cleanups.push(() => outcomeLink.removeEventListener('click', goToOutcome));
-    }
-  }
   const processSection = node('div', undefined, overview, 'story-process-summary');
   node('h4', 'Process at a glance', processSection);
   const sequence = node('ol', undefined, processSection, 'story-process');
@@ -510,26 +476,19 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   };
   topLink.addEventListener('click', goTop);
   cleanups.push(() => topLink.removeEventListener('click', goTop));
-  const defaultDesignTarget = story?.playable?.url ? 'overview'
-    : {connectaid: 'flow', giggles: 'interaction', syringe: 'solution', 'pixel-mania': 'interaction', 'workplace-mode': 'states', 'jan-aushadhi': 'selected-service'}[project.id];
-  const designTarget = decision ? 'overview' : opening?.target || defaultDesignTarget;
-  const designEntry = entries.find(entry => entry.section.id === `case-${designTarget}`);
+  const designEntry = entries.find(entry => entry.section.id === 'case-overview');
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
+  const shortcut = node('a', opening?.action || 'Follow the design process', heroActions, 'case-design-jump case-story-jump');
+  shortcut.href = location.href;
+  shortcut.addEventListener('click', event => {
+    if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault(); designEntry.jump.click();
+  });
   if (contentURL(story?.playable?.url)) {
-    const play = node('a', story.playable.label || 'Play the game', heroActions, 'case-design-jump case-play-link');
+    const play = node('a', story.playable.label || 'Play the game', heroActions, 'case-prototype-link case-play-link');
     play.href = story.playable.url;
     play.target = '_blank'; play.rel = 'noopener';
     play.setAttribute('aria-label', `${story.playable.label || 'Play the game'} (opens in a new tab)`);
-  }
-  if (designEntry) {
-    const shortcutLabel = story?.playable?.url ? 'Read case study'
-      : ['jan-aushadhi', 'workplace-mode'].includes(project.id) ? 'Jump to concept' : 'Jump to design';
-    const shortcut = node('a', decision?.enter || opening?.action || shortcutLabel, heroActions, story?.playable?.url ? 'case-prototype-link case-story-jump' : 'case-design-jump');
-    shortcut.href = location.href;
-    shortcut.addEventListener('click', event => {
-      if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault(); designEntry.jump.click();
-    });
   }
   if (contentURL(story?.prototype?.url)) {
     const prototype = node('a', story.prototype.label || 'Open prototype', heroActions, 'case-prototype-link');

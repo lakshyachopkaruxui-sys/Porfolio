@@ -30,12 +30,8 @@ const buttonGroups = [['small', 'light'], ['small', 'dark'], ['large', 'light'],
 
 export const PIXEL_MANIA_STORY = {
   playable: {label: 'Play the game', url: 'https://pixel-mania-game.vercel.app/'},
-  intro: 'Pixel Mania is a drawing board for general visitors and casual creative play. Each click changes a square’s colour. There is no score or assigned image: players make a picture, a name or an activity of their own. I designed the visual system, assets and complete Figma prototype, then used AI-assisted coding to explore a browser version. Visitors tried it on an iPad at an exhibition.',
-  outcome: {
-    title: 'Current outcome',
-    text: 'A complete visual system, five-scene Figma prototype and live browser exploration. Exhibition visitors used the board for patterns and lettering. A separate November 2026 input comparison is now prepared for testing. Exhibition feedback remains informal; the new comparison has no participant results yet.',
-    target: 'exhibition',
-  },
+  overviewTitle: 'The brief and the drawing rule',
+  intro: 'How little instruction would someone need to start drawing on a blank grid? I set myself one constraint: the same square had to be both the colour picker and the place where the mark appeared.',
   readingTime: 11,
   sections: [
     {
@@ -146,7 +142,7 @@ export const PIXEL_MANIA_STORY = {
           asset('bird-2.svg', 'Bird · wings down', 'Original pink bird with lowered wings.', {surface: 'ink'}),
           ...[1, 2, 3].map(dots => asset(`loading-${dots}-dots.svg`, `Loading · ${dots} ${dots === 1 ? 'dot' : 'dots'}`, `Original loading word component with ${dots} ${dots === 1 ? 'dot' : 'dots'}.`, {surface: 'ink'})),
         ], {caption: 'Separate sprite poses and loading-word variants. Alternation creates movement without changing the pixel construction.'}),
-        film('loading', 1440, 1024, 'Recorded blue loading scene with a yellow dinosaur, pink birds and changing loading dots.', 'Original loading recording. The browser uses a 4.5-second interval; the iteration chapter explains the timing change.'),
+        film('loading', 1440, 1024, 'Recorded blue loading scene with a yellow dinosaur, pink birds and changing loading dots.', 'The blue loading scene connects the title screen to the drawing board.'),
         paragraph('The dinosaur and birds move by alternating poses. Controls use eased transitions, and the board dissolves on exit. Each motion has a role in the flow while using the same pixel style.'),
       ],
     },
@@ -175,41 +171,6 @@ export const PIXEL_MANIA_STORY = {
       ],
     },
     {
-      id: 'exhibition', title: 'Exhibition feedback',
-      blocks: [
-        paragraph('At the foyer exhibition, visitors from different design departments tried the board on an iPad and left written feedback. The photographs show people making a symmetrical pattern and lettering, with the system posters behind the device.'),
-        {type: 'gallery', layout: 'photos', visuals: [
-          visual('evidence/exhibition-drawing.webp', 720, 1280, 'Two exhibition visitors look at the iPad while one creates a symmetrical coloured pattern.', 'Making a pattern on the iPad.', {kind: 'photo'}),
-          visual('evidence/exhibition-playing.webp', 720, 1280, 'An exhibition visitor touches the iPad board with the Pixel Mania posters behind it.', 'Exploring lettering on the same board.', {kind: 'photo'}),
-        ]},
-        figure('evidence/visitor-artwork.webp', 1280, 959, 'An exhibition creation spells Payal in blue and magenta pixels on the board.', 'A visitor’s pixel lettering: the board supplied the rule; the visitor supplied the purpose.'),
-        paragraph('Visitors used the same board for names, shapes, patterns and improvised shared activities. Their different uses supported keeping the board open-ended. The written comment about time, however, made repeated effort a priority to investigate rather than treating a simple rule as an easy interaction.'),
-        {type: 'points', items: [
-          {title: 'Pace · faithful paraphrase', body: 'On the first retained feedback sheet, a visitor liked trying the board but found it time-consuming, with an added note that it was engaging. This identifies friction without telling us whether waiting, colour selection or drawing caused it.'},
-          {title: 'Consistency · exact excerpt', body: '“Design system works as it should.” — anonymous written feedback, sheet 1. This is a visitor’s opinion of the system, rather than a measured usability result.'},
-          {title: 'Concept link · exact excerpt', body: '“Style is good but try and relate it with concept” — anonymous written feedback, sheet 2. The opening now explains how the square shapes controls, layout and motion, so the style has a visible connection to the activity.'},
-          {title: 'Refinement · faithful paraphrase', body: 'Separate comments on the second sheet asked for more refinement and a clearer explanation of neo-brutalism. Other comments praised nostalgia, colour and interaction. These are separate observations, not one combined visitor quote.'},
-        ]},
-        paragraph('These excerpts come from two retained handwritten feedback sheets. The sheets do not establish a verified participant total or task record and remain private. This was an exhibition trial, not a structured usability study; no task-success rate or learning benefit was measured.'),
-        figure('evidence/exhibition-display.webp', 720, 1280, 'Lakshya stands beside the Pixel Mania system posters while holding the iPad board.', 'The original foyer display, with the playable board and visual-system artifacts.', {kind: 'photo'}),
-      ],
-    },
-    {
-      id: 'iteration', title: 'Iterations',
-      blocks: [
-        paragraph('The documented timing change is from an eight-second loading scene in Figma to a 4.5-second browser interval. The animated scene carries the project’s character, but it also delays access to the board. Shortening it keeps that transition while reducing the fixed wait.'),
-        {type: 'comparison', beforeTitle: 'Prototype timing', afterTitle: 'Browser timing', before: 'An eight-second loading scene.', after: 'A 4.5-second loading interval.', note: 'A documented timing revision. Its effect on waiting tolerance or task performance was not measured.'},
-        paragraph('Reset already has visible and hidden states in the Figma design. The browser shows it after a cell is painted and hides it when the board is clear. This is a state-based control: it appears when there is something to reset, rather than suggesting an action on an empty board.'),
-        paragraph('Exhibition use made touch a clearer priority for the next pass. I would review the rendered board, target sizes and repeated-tap effort directly on touch devices.'),
-        paragraph('In November 2026, I prepared a separate interaction comparison for the intended audience of general visitors and casual creative play. It keeps the same board and colours while separating cell cycling, choosing a colour, and continuous strokes. This new exploration is ready for a small moderated check; no participant sessions have been run.'),
-        {type: 'points', items: [
-          {title: 'Original experience · entry and waiting', body: 'Observe the live game from name entry through tutorial, the fixed loading interval, drawing and exit. This would show where someone hesitates, waits, needs help or leaves on an actual device.'},
-          {title: 'New comparison · painting effort', body: 'The A/B/C lab removes the original entry, loading and animation. Its matched drawing tasks can examine colour selection and strokes, but cannot explain tolerance for the original wait.'},
-        ]},
-        {type: 'sources', items: [{title: 'Try the new painting comparison', href: './design/pixel-interaction-lab-20261108/', note: 'New November 2026 exploration · Untested. A simplified local lab, separate from the original live game and exhibition evidence.'}]},
-      ],
-    },
-    {
       id: 'pedia', title: 'Pixel Pedia concept',
       blocks: [
         paragraph('Pixel Pedia is a companion mobile concept for discovering pixel games. I used it to explore how the same colours, typography and controls would work in search, lists, game cards and navigation. The drawing board tests the system around one repeated action; this concept explores it around finding and reading information.'),
@@ -223,6 +184,53 @@ export const PIXEL_MANIA_STORY = {
           asset('pedia-profile.svg', 'Profile', 'Original Pixel Pedia profile screen.', {enlarge: true, caption: 'Extend the system to account-related content.'}),
         ], {label: 'Pixel Pedia companion mobile concept', caption: 'Original mobile screens, presented individually. This is a design exploration, not a launched or fully built second product.'}),
         paragraph('The extension introduces DM Mono for mobile interface copy while retaining the colour, outlined controls and pixel imagery. It was not evaluated as a separate product; its information hierarchy and reading experience remain questions for testing.'),
+      ],
+    },
+    {
+      id: 'exhibition', title: 'What visitors made at the exhibition',
+      blocks: [
+        paragraph('At the foyer exhibition, visitors from different design departments tried the board on an iPad and left written feedback. The photographs show people making a symmetrical pattern and lettering, with the system posters behind the device.'),
+        {type: 'gallery', layout: 'photos', visuals: [
+          visual('evidence/exhibition-drawing.webp', 720, 1280, 'Two exhibition visitors look at the iPad while one creates a symmetrical coloured pattern.', 'Making a pattern on the iPad.', {kind: 'photo'}),
+          visual('evidence/exhibition-playing.webp', 720, 1280, 'An exhibition visitor touches the iPad board with the Pixel Mania posters behind it.', 'Exploring lettering on the same board.', {kind: 'photo'}),
+        ]},
+        {type: 'heading', text: 'One board, different drawings'},
+        {
+          type: 'decision-spread',
+          exhibits: [
+            {label: 'My demonstration', src: 'assets/cases/pixel-mania/evidence/board-demo-poster.webp',
+              width: 1440, height: 1024, alt: 'A heart drawn on the grid in the original browser demonstration.',
+              caption: 'I drew a heart to demonstrate the click-to-colour rule. The game leaves the subject up to the player.'},
+            {label: 'A visitor’s drawing', src: 'assets/cases/pixel-mania/evidence/visitor-artwork.webp',
+              width: 1280, height: 959, alt: 'An exhibition visitor spelled Payal across the grid in blue and magenta squares.',
+              caption: 'At the exhibition, one visitor used the same squares to spell a name.'},
+          ],
+          conclusion: {label: 'A question about effort', text: 'One visitor described the experience as time-consuming. The comment gave me a question for the next prototype: how much of that time came from waiting for the board, and how much from repeated taps?'},
+        },
+        paragraph('I kept the board open-ended after seeing how many uses it had. The two retained feedback sheets also raised questions about pace and the connection between the visual style and the activity.'),
+        {type: 'points', items: [
+          {title: 'Pace · faithful paraphrase', body: 'On the first retained feedback sheet, a visitor liked trying the board but found it time-consuming, with an added note that it was engaging. This identifies friction without telling us whether waiting, colour selection or drawing caused it.'},
+          {title: 'Consistency · exact excerpt', body: '“Design system works as it should.” — anonymous written feedback, sheet 1. This is a visitor’s opinion of the system, rather than a measured usability result.'},
+          {title: 'Concept link · exact excerpt', body: '“Style is good but try and relate it with concept” — anonymous written feedback, sheet 2. The opening now explains how the square shapes controls, layout and motion, so the style has a visible connection to the activity.'},
+          {title: 'Refinement · faithful paraphrase', body: 'Separate comments on the second sheet asked for more refinement and a clearer explanation of neo-brutalism. Other comments praised nostalgia, colour and interaction. These are separate observations, not one combined visitor quote.'},
+        ]},
+        paragraph('These excerpts come from two retained handwritten feedback sheets. The sheets do not establish a verified participant total or task record and remain private. This was an exhibition trial, not a structured usability study; no task-success rate or learning benefit was measured.'),
+        figure('evidence/exhibition-display.webp', 720, 1280, 'Lakshya stands beside the Pixel Mania system posters while holding the iPad board.', 'The original foyer display, with the playable board and visual-system artifacts.', {kind: 'photo'}),
+      ],
+    },
+    {
+      id: 'iteration', title: 'Timing changes and painting alternatives',
+      blocks: [
+        paragraph('The documented timing change is from an eight-second loading scene in Figma to a 4.5-second browser interval. The animated scene carries the project’s character, but it also delays access to the board. Shortening it keeps that transition while reducing the fixed wait.'),
+        {type: 'comparison', beforeTitle: 'Prototype timing', afterTitle: 'Browser timing', before: 'An eight-second loading scene.', after: 'A 4.5-second loading interval.', note: 'A documented timing revision. Its effect on waiting tolerance or task performance was not measured.'},
+        paragraph('Reset already has visible and hidden states in the Figma design. The browser shows it after a cell is painted and hides it when the board is clear. This is a state-based control: it appears when there is something to reset, rather than suggesting an action on an empty board.'),
+        paragraph('Exhibition use made touch a clearer priority for the next pass. I would review the rendered board, target sizes and repeated-tap effort directly on touch devices.'),
+        paragraph('In November 2026, I prepared a separate interaction comparison for the intended audience of general visitors and casual creative play. It keeps the same board and colours while separating cell cycling, choosing a colour, and continuous strokes. This new exploration is ready for a small moderated check; no participant sessions have been run.'),
+        {type: 'points', items: [
+          {title: 'Original experience · entry and waiting', body: 'Observe the live game from name entry through tutorial, the fixed loading interval, drawing and exit. This would show where someone hesitates, waits, needs help or leaves on an actual device.'},
+          {title: 'New comparison · painting effort', body: 'The A/B/C lab removes the original entry, loading and animation. Its matched drawing tasks can examine colour selection and strokes, but cannot explain tolerance for the original wait.'},
+        ]},
+        {type: 'sources', items: [{title: 'Try the new painting comparison', href: './design/pixel-interaction-lab-20261108/', note: 'New November 2026 exploration · Untested. A simplified local lab, separate from the original live game and exhibition evidence.'}]},
       ],
     },
     {

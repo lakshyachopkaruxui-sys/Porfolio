@@ -3,8 +3,8 @@ export const TEAR_PROJECT = {
   "id": "tear",
   "title": "TEAR",
   "status": "Immersive experience · Working prototype",
-  "summary": "A dream journey opened by hand: curiosity becomes wonder, fear and uncertain relief.",
-  "role": "I owned the concept, interaction, journey, art direction and design review. I directed ChatGPT-assisted brainstorming, logic development, implementation and narrative iteration, and selected external assets.",
+  "summary": "An interactive dream for desktop and VR. Visitors open a seam by hand and cross from an ordinary room into three imagined worlds.",
+  "role": "I designed the two-hand gesture, environments and story. I directed the AI-assisted prototyping and selected the assets for the experience.",
   "available": true,
   "sections": [
     {
@@ -19,15 +19,14 @@ export const TEAR_PROJECT = {
 export const TEAR_CONTEXT = {
   "type": "Immersive interaction and storytelling",
   "team": "Independent course project · Continued self-directed development",
-  "role": "I owned the concept, interaction, journey, art direction and design review. I directed ChatGPT-assisted brainstorming, logic development, implementation and narrative iteration, and selected external assets.",
+  "role": "I designed the two-hand gesture, environments and story, selected the assets and directed AI-assisted implementation.",
   "methods": [
-    "Original participant feedback",
-    "Self-directed study and reference review",
-    "One-to-one AI-assisted ideation",
-    "Interaction logic and prototyping",
-    "Iterative visual and narrative critique",
+    "Immersive interaction design",
+    "Environment and narrative direction",
+    "AI-assisted prototyping",
+    "Recorded participant session",
     "Informal headset feedback",
-    "Live desktop verification"
+    "Desktop walkthrough"
   ],
   "question": "What if leaving a dream began with your hands?",
   "overviewSections": [
@@ -51,29 +50,20 @@ export const TEAR_CONTEXT = {
 export const TEAR_PROCESS = {
   "steps": [
     [
-      "Submit the first experience",
-      "Establish the hand-opened threshold and original environments for the course."
+      "Design the crossing",
+      "I worked out what happens when a visitor grips the seam, pulls it open, holds it or lets go."
     ],
     [
-      "Learn from the original user session",
-      "Preserve the understandable gesture and memorable scale; revisit entry and help."
+      "Build the course prototype",
+      "I used a familiar room and imagined environments to give visitors somewhere to leave and somewhere to go."
     ],
     [
-      "Reframe the experience",
-      "Study the gaps and define a more immersive, connected dream journey."
+      "Observe a first visit",
+      "I recorded one participant trying the experience and used their feedback to decide what to revisit."
     ],
     [
-      "Brainstorm, prototype and critique",
-      "Work with ChatGPT on focused questions, inspect each response and refine smaller details."
-    ],
-    [
-      "Connect and verify the journey",
-      "Review worlds, voice, captions, links and crossings in the live desktop experience."
-    ],
-    [
-      "Evaluate the latest headset build",
-      "Check comfort, sustained performance and the emotional response on Quest 3S.",
-      true
+      "Refine and check the journey",
+      "I reviewed the environments, narration and controls, then walked the full route on desktop."
     ]
   ],
   "tools": [
@@ -103,20 +93,14 @@ export const TEAR_STORY = {
     "url": "https://imd-tear-webxr.vercel.app/",
     "label": "Explore Tear on desktop or Quest"
   },
-  "intro": "I built a hand-opened doorway for my Immersive Media Design course and kept developing the dream after one visitor tried it. The later art direction, narration and prototype revisions were self-directed, with ChatGPT assisting implementation.",
+  "intro": "For my Immersive Media Design final, I asked what would make someone step out of a familiar room and into the unknown. I wanted them to see the next world through a small opening while they could still let go and stay.",
   "readingTime": 12,
-  "outcome": {
-    "title": "From submitted prototype to continued exploration",
-    "text": "The core gesture became a connected live journey with revised environments, a first-person dream voice and synchronized captions. This case follows what I kept, what I rejected and how each review shaped the next decision.",
-    "target": "current-result"
-  },
   "sections": [
     {
       "id": "submission",
       "title": "The original course prototype",
       "body": [
-        "For my Immersive Media Design final, I built a prototype in which a visitor could pull a seam apart with both hands and cross into another world. These early Forest and Shadow concepts come from the course documentation.",
-        "I kept working on one question after submission. Could the glimpse through a half-open doorway give someone a reason to cross?"
+        "I built the first prototype around a physical doorway. The room gave visitors a familiar starting point. The worlds beyond it gave them something to discover. I made desktop and headset entry points for the experience."
       ],
       "figures": [
         {
@@ -124,22 +108,45 @@ export const TEAR_STORY = {
           "width": 1838,
           "height": 995,
           "alt": "Early low-poly Forest concept preserved in the original course assignment.",
-          "caption": "From the original course documentation · early Forest concept. Historical exploration, not a verified screenshot of the final submitted build."
+          "caption": "Early Forest concept from my course documentation. Angular trees frame a stream and a clearing."
+        }
+      ]
+    },
+    {
+      "id": "doorway",
+      "title": "How the two-hand crossing works",
+      "body": [
+        "A visitor pinches with both hands and moves them apart to reveal the next place. Letting go before crossing closes the seam. Holding it open carries the visitor through.",
+        "I placed the seam below eye level and amplified its response so the opening would ask for less reach. Desktop controls let someone explore the same sequence using a screen. The comfort of the gesture still needs a headset check."
+      ],
+      "states": [
+        {
+          "name": "Reveal",
+          "context": "Both hands grip the seam and move apart.",
+          "response": "The opening grows and reveals the next place before the visitor commits."
         },
         {
-          "src": "assets/cases/tear/submission-shadow.png",
-          "width": 2048,
-          "height": 689,
-          "alt": "Early Shadow environment concept preserved in the original course assignment.",
-          "caption": "From the original course documentation · early Shadow concept. Historical exploration, not a verified screenshot of the final submitted build."
+          "name": "Let it heal",
+          "context": "Both grips release before crossing begins.",
+          "response": "The tear closes in the current world, leaving room to reconsider."
+        },
+        {
+          "name": "Cross",
+          "context": "The visitor keeps the tear fully open.",
+          "response": "The opening expands into the next world. Releasing during this transition does not reverse it."
+        },
+        {
+          "name": "Begin again",
+          "context": "The visitor has arrived in the next world.",
+          "response": "A fresh seam is available. Release the previous grip and make a new pinch to continue."
         }
       ]
     },
     {
       "id": "first-feedback",
-      "title": "One visitor’s first crossing",
+      "title": "Testing the course prototype with one visitor",
       "body": [
-        "One course participant needed a verbal prompt on desktop, then repeated the grip and pull across worlds. In their headset feedback, the gesture felt easy and the whale overhead stood out.",
+        "In the original course session, one visitor needed a spoken prompt to begin on desktop. After the first crossing, they repeated the grip and pull in the next worlds. In their headset feedback, they described the gesture as easy and remembered the whale above them.",
         "The room failed to appear correctly at entry, and the two-palm help gesture was unreliable. The same participant suggested revisiting the Forest sky and trying atmospheric narration."
       ],
       "points": [
@@ -252,48 +259,8 @@ export const TEAR_STORY = {
       ]
     },
     {
-      "id": "doorway",
-      "title": "How the two-hand crossing works",
-      "body": [
-        "I wanted the transition to become part of the story. Instead of selecting a destination, the visitor holds the edge of one reality and reveals another. The next place is visible before committing to it.",
-        "The interaction gives that decision a physical form. Pinch with both hands to grip. Move them apart to open the tear. Before crossing begins, releasing both grips lets it heal; holding it open takes the visitor through. A fresh grip begins the next transition.",
-        "I placed the seam below eye level and amplified its response so the opening would ask for less reach. These were comfort-oriented design decisions, rather than evidence of a proven ergonomic benefit. Desktop controls provide another way to explore the same sequence."
-      ],
-      "figures": [
-        {
-          "src": "assets/cases/tear/earlier-shadow-room-tear.png",
-          "width": 1919,
-          "height": 1079,
-          "alt": "An earlier prototype shows a tear between the shadow world and room.",
-          "caption": "Earlier prototype: the doorway reveals a destination before crossing."
-        }
-      ],
-      "states": [
-        {
-          "name": "Reveal",
-          "context": "Both hands grip the seam and move apart.",
-          "response": "The opening grows and reveals the next place before the visitor commits."
-        },
-        {
-          "name": "Let it heal",
-          "context": "Both grips release before crossing begins.",
-          "response": "The tear closes in the current world, leaving room to reconsider."
-        },
-        {
-          "name": "Cross",
-          "context": "The visitor keeps the tear fully open.",
-          "response": "The opening expands into the next world. Releasing during this transition does not reverse it."
-        },
-        {
-          "name": "Begin again",
-          "context": "The visitor has arrived in the next world.",
-          "response": "A fresh seam is available. Release the previous grip and make a new pinch to continue."
-        }
-      ]
-    },
-    {
       "id": "journey",
-      "title": "Five scenes in one dream",
+      "title": "Writing the five-scene dream",
       "body": [
         "The route stays simple: familiar room → Ocean → Shadow → Forest → familiar room. What changes is the visitor’s relationship with being there.",
         "These are intended emotional beats, not measured audience responses. Titles now read as the dreamer’s thoughts rather than a list of destinations."
@@ -363,18 +330,36 @@ export const TEAR_STORY = {
     },
     {
       "id": "shadow",
-      "title": "Redrawing the Shadow world",
-      "body": [
-        "The earlier woodland direction felt too close to Forest. I gave Shadow volcanic peaks, an oppressive red sky, unfamiliar creatures and nearby planets.",
-        "One pass made the mountains too smooth. The next made them blocky. I refined the silhouette and asked for lava paths that followed the ground. Fear is the intended response. It remains a question for visitors."
-      ],
-      "figures": [
+      "title": "Reworking Shadow after the design review",
+      "blocks": [
         {
-          "src": "assets/cases/tear/final-shadow-20261110.png",
-          "width": 1280,
-          "height": 720,
-          "alt": "Current live Shadow environment with volcanic terrain, lava, planets and unfamiliar figures.",
-          "caption": "Current prototype · live desktop capture, 10 November 2026. Shadow now has a volcanic identity distinct from Forest."
+          "type": "paragraph",
+          "text": "Shadow and Forest both began with woodland scenery. In my design review, I wanted Shadow to feel unmistakably different as soon as the visitor crossed the seam."
+        },
+        {
+          "type": "decision-spread",
+          "exhibits": [
+            {
+              "label": "Course concept",
+              "src": "assets/cases/tear/submission-shadow.png",
+              "alt": "Early violet low-poly landscape with angular forms and floating platforms.",
+              "width": 2048,
+              "height": 689,
+              "caption": "This image from my course documentation shows the early direction for Shadow."
+            },
+            {
+              "label": "Revised Shadow",
+              "src": "assets/cases/tear/final-shadow-20261110.png",
+              "alt": "Desktop prototype of Shadow with a red sky, volcanic peaks and lava on the ground.",
+              "width": 1280,
+              "height": 720,
+              "caption": "I directed a volcanic landscape with a red sky, unfamiliar creatures and nearby planets. After reviewing the slopes, I asked for less regular peaks and lava that followed the terrain."
+            }
+          ],
+          "conclusion": {
+            "label": "What remains to test",
+            "text": "I checked this revision on desktop. In a future headset session I would ask visitors how Shadow felt after Ocean and how it differed from Forest."
+          }
         }
       ]
     },
@@ -395,6 +380,14 @@ export const TEAR_STORY = {
           "alt": "Dream narration caption displayed over the Forest prototype.",
           "caption": "Desktop functional check of the new dream narration. This is not a headset listening study."
         }
+      ]
+    },
+    {
+      "id": "implementation",
+      "title": "How the prototype runs",
+      "body": [
+        "The prototype uses Three.js and WebXR for desktop and Meta Quest 3S. Selected external models, textures, panoramas and sound work alongside procedural environments. ChatGPT assisted logic development, implementation and checks under my creative direction.",
+        "Dream narration uses locally generated prerecorded Qwen3-TTS audio with timed captions. The voice model does not run during the experience. Source and licence records remain with the standalone project; its original creators retain credit."
       ]
     },
     {
@@ -441,14 +434,8 @@ export const TEAR_STORY = {
       "body": [
         "The most useful AI brief named something I could see or hear: the straight lava path, grass of one height, or a voice explaining too much. I could then inspect one change in context. More detail sometimes slowed movement, and a more dramatic sound could draw attention away from the voice. Those trade-offs stayed mine to judge."
       ]
-    },
-    {
-      "id": "implementation",
-      "title": "How the prototype runs",
-      "body": [
-        "The prototype uses Three.js and WebXR for desktop and Meta Quest 3S. Selected external models, textures, panoramas and sound work alongside procedural environments. ChatGPT assisted logic development, implementation and checks under my creative direction.",
-        "Dream narration uses locally generated prerecorded Qwen3-TTS audio with timed captions. The voice model does not run during the experience. Source and licence records remain with the standalone project; its original creators retain credit."
-      ]
     }
-  ]
+  ],
+  "overviewTitle": "The brief and the design process",
+  "methodsInChapters": true
 };

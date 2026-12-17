@@ -53,10 +53,10 @@ export const NORMAL_PROJECT_PROCESS = {
 
 export const NORMAL_PROJECT_STORIES = {
   'jan-aushadhi': {
-    intro: 'In 2025, our four-person team studied how patients and caregivers buy medicines. We developed three directions: a unified health card and app, a dispensing kiosk and RFID packaging. The report took the card/app further. The November 2026 continuation adds interface walkthroughs; the kiosk is a separate learning exercise, not a replacement for the selected concept.',
+    overviewTitle: 'The brief and our approach',
+    intro: 'We began with the money families spend on medicines. To understand what happens between receiving a prescription and taking medicines home, we followed purchases and spoke with the people on both sides of the pharmacy counter.',
     readingTime: 11,
     prototype: {url: './design/jan-kiosk-lab-20261108/card-app.html', label: 'Try the card/app walkthrough'},
-    outcome: {title: 'Current outcome', text: 'We produced field research, service maps and three concept directions. The report developed a health card and app further. New November 2026 interface walkthroughs make collection and kiosk tasks reviewable. These are simulations; no participant evaluation, operational pilot, cost reduction or shorter wait has been demonstrated.', target: 'selected-service'},
     sections: [
       {
         id: 'context', title: 'User research',
@@ -93,7 +93,7 @@ export const NORMAL_PROJECT_STORIES = {
         limitation: 'Identity, prescriptions, items, stock, payment and collection are simulated. No real financial transaction, medical recommendation, wallet service or dispensing is connected.',
       },
       {
-        id: 'next', title: 'Results and next steps',
+        id: 'next', title: 'What needs a field pilot',
         body: ['We produced field research, service maps and three concept directions, then developed the unified card/app further in our report. The later interface walkthroughs make a bounded part of the service reviewable. Next, pharmacy staff need to check the assumptions, followed by patient/caregiver sessions and revisions. No improvement in cost or waiting time has been measured.'],
         points: [
           {title: 'Review the concepts with pharmacy staff', body: 'Compare the card/app, kiosk and package-identity roles. Check stock ownership, staff handoffs, permitted collection and the reliability of each information source.'},

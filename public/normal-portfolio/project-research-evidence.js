@@ -115,7 +115,7 @@ export function enrichJanResearchStory(story) {
             ...points(section),
           ],
         };
-        return [problemSection, researchSection, serviceSection];
+        return [researchSection, serviceSection, problemSection];
       }
       if (section.id === 'direction') {
         return {

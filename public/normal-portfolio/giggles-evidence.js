@@ -82,50 +82,23 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
 
   return {
     ...story,
-    intro: 'Giggles is a learning board game for autistic children. A phone shows each question; players answer by tapping a card on the reader or pressing a physical shape. I built the electronics, game logic and working prototype during the six-week project; teammates designed the interfaces, which I helped review. Testing at Vishwansh Foundation showed where the instructions, shared screen and turns needed to be clearer.',
-    outcome: {
-      title: 'Current outcome',
-      text: 'A working physical–digital game and a teacher-supported trial with four participants. The visit identified eight interaction issues and ten strengths to carry forward. The Teacher App and post-test fixes remain proposed; learning gains have not been measured.',
-      target: 'testing',
-    },
+    overviewTitle: 'Designing a turn',
+    intro: 'Suppose a child sees a picture of a lunch box they cannot open. They choose the “Can you help me?” card and tap it on the reader. We designed the board around moments like this: the situation changes, but the way to answer stays familiar.',
+    methodsInChapters: true,
     readingTime: 20,
     award: {title: 'Best Project', event: 'Meraki · Pre-grad show'},
     sections: [
-      chapter('product', 'The game', [
-        paragraph('A player rolls the die, moves a pawn and activates a learning category. A phone shows the question. The player answers with an RFID card, which the electronic reader recognises, or by pressing a matching shape. Lights, speech and on-screen feedback respond before the next turn.'),
-        gallery([
-          ...(productPhoto ? [productPhoto] : []),
-          finalVisual('board-layout.webp', 'The final board design has 20 blocks: Start, Finish and 18 learning blocks, six per category. The four-shape artwork shows the full design; the documented firmware implements Circle and Square.'),
-        ], 'photos'),
-        points([
-          {title: 'Communication', body: 'Choose a phrase for an everyday situation, such as asking for help or setting a boundary.'},
-          {title: 'Emotion', body: 'Match the activity’s expected emotion to an illustrated question.'},
-          {title: 'Shapes and physical response', body: 'Find and press a matching shape, combining visual comparison with a tangible action.'},
-        ]),
-        picture(finalVisual('category-cards.webp')),
-        gallery([
-          childScreen('start', 'Giggles Start the Game screen instructing the player to tap a card to begin.', 'Start the game · Tap the START card.'),
-          childScreen('turn', 'Player turn screen with a die and pawn, instructing the player to roll and move.', 'Take a turn · Roll the die and move the pawn.'),
-        ]),
-        paragraph('The working prototype runs the child-facing game, manages three-player turns and holds the current game state. The wider concept adds saved individual records and a Teacher App; these were not connected to the final electronics prototype.'),
-        points([
-          {title: 'What the visit examined', body: 'Could participants follow a turn, choose a physical answer and understand the game’s feedback with teacher support? The trial exposed instructions, screen visibility and sensor problems in that loop.'},
-          {title: 'What remains a proposal', body: 'Helping educators compare independent answers, hints and support across sessions requires saved records and a connected teacher view. The classroom visit did not evaluate that wider service.'},
-        ]),
-        ...photoBlocks(interactionPhotos),
-      ]),
-      chapter('challenge', 'Problem statement', [
+      chapter('challenge', 'What a turn needs to tell us', [
         paragraph('A correct answer alone does not tell an educator how a child reached it: independently, after several attempts or with a hint. Our design challenge was to make communication, emotion and shape practice clear and hands-on for autistic learners, while giving educators a way to understand the support behind each answer. We framed this challenge through secondary research.'),
         points([
           {title: 'For the learner', body: 'Show a clear prompt, offer physical answer choices and give predictable feedback, allowing for different response speeds and support needs.'},
           {title: 'For the educator', body: 'Understand attempts, time and support without having to write down every response while helping with the activity.'},
           {title: 'Our direction', body: 'Connect physical play to a simple phone interface, with a proposed record of how each answer was reached.'},
         ]),
-        paragraph('We treated communication, emotion recognition and shape interaction as practice activities. The game is not a diagnostic or therapeutic assessment. Its intended learning value still needs evaluation beyond one visit.'),
-        paragraph('The questions and answer cards pair pictures with short English text. We therefore selected participants who could read independently for the field trial. Use by learners who cannot yet read remains untested.'),
-        sourceNote('Final documentation: background and problem framing, pages 5–10; scope, page 26; participant selection, page 33.'),
+        paragraph('We paired short English prompts with pictures and made the options tangible. The brief was to give children a way to practise these activities with an educator.'),
+        sourceNote('Final documentation, pages 5–10 and 26.'),
       ]),
-      chapter('alternatives', 'Ideation', [
+      chapter('alternatives', 'Three ways to play', [
         paragraph('We explored three ways to answer physically: place an emotion token, arrange routine cards, or connect a situation with an emotion and response. We used SCAMPER, a set of prompts for changing an existing idea, to question the board, answer objects, feedback and progression while refining Giggles.'),
         ...photoBlocks(planningPhotos),
         heading('1 · An emotion-token station'),
@@ -151,7 +124,23 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         ]),
         paragraph('The alternatives separated three kinds of practice: recognising an emotion, ordering a routine and choosing a response to a situation. Giggles brought communication, emotion and shape activities into one board. That meant the questions could change while players kept the same turn sequence and physical-answer rule.'),
       ]),
-      chapter('interaction', 'How to play', [
+      chapter('product', 'From ideas to a working board', [
+        paragraph('A player rolls the die, moves a pawn and activates a learning category. A phone shows the question. The player answers with an RFID card, which the electronic reader recognises, or by pressing a matching shape. Lights, speech and on-screen feedback respond before the next turn.'),
+        paragraph('We arranged 18 learning squares between Start and Finish. Each of the three categories has six squares. The printed board shows four shapes. Circle and Square were the two working buttons in the prototype.'),
+        points([
+          {title: 'Communication', body: 'Choose a phrase for an everyday situation, such as asking for help or setting a boundary.'},
+          {title: 'Emotion', body: 'Match the activity’s expected emotion to an illustrated question.'},
+          {title: 'Shapes and physical response', body: 'Find and press a matching shape, combining visual comparison with a tangible action.'},
+        ]),
+        picture(finalVisual('category-cards.webp')),
+        gallery([
+          childScreen('start', 'Giggles Start the Game screen instructing the player to tap a card to begin.', 'Start the game · Tap the START card.'),
+          childScreen('turn', 'Player turn screen with a die and pawn, instructing the player to roll and move.', 'Take a turn · Roll the die and move the pawn.'),
+        ]),
+        paragraph('The working prototype runs the child-facing game, manages three-player turns and holds the current game state. The wider concept adds saved individual records and a Teacher App; these were not connected to the final electronics prototype.'),
+        ...photoBlocks(interactionPhotos),
+      ]),
+      chapter('interaction', 'Connecting the cards, shapes and phone', [
         paragraph('The phone presents the question, but the answer happens on the board. For Communication and Emotion, the player chooses a card and taps it on the reader. For Shapes, the player presses a matching physical shape. This keeps the same question-and-answer sequence across the three activities.'),
         picture(finalVisual('communication-cards.webp', 'Communication answers · Four RFID-enabled phrase cards, reused across six situations.')),
         picture(finalVisual('emotion-cards.webp', 'Emotion answers · Happy, Sad, Angry and Scared are the expected responses within the activity.')),
@@ -165,7 +154,6 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           childScreen('logo', 'Giggles multicoloured wordmark with explore, play, connect tagline.', 'Game identity · Colour and illustrations connect board and screen.'),
           childScreen('correct', 'Communication question about someone taking a pencil, with positive correct-answer feedback.', 'Physical answer, digital feedback · A Communication question state.'),
         ]),
-        paragraph('Testing showed that this split was not always clear: participants tried to answer on the phone screen. We proposed reader lights, an arrow and spoken guidance to make the answer location easier to find.'),
       ]),
       chapter('questions', 'Activities and questions', [
         paragraph('The documented bank contains six prompts per category. Four Communication cards and four Emotion cards can answer several situations; each question also has a stored hint. These are the defined activity responses, not recorded participant results.'),
@@ -175,7 +163,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         table('Shapes · Six documented prompts', ['Displayed object', 'Expected shape', 'Stored hint'], GIGGLES_QUESTION_BANK.shape),
         paragraph('The full question bank contains Triangle and Star prompts, while the final firmware implements Circle and Square answer controls. The documentation does not identify whether those unsupported prompts were excluded from the active build. The tables show the intended content, not proof that all six Shape prompts were playable. Before another session, the active question list must be matched to its physical answers; completing the physical shape set remains future development.'),
       ]),
-      chapter('feedback', 'Feedback', [
+      chapter('feedback', 'Programming retries and hints', [
         paragraph('I programmed three levels of support: Try Again, a question-specific hint, then the answer. The same question stays active until the player gives the correct physical response, even after the answer is shown. This lets the player finish the action instead of being moved on immediately after a mistake.'),
         table('Feedback and turn progression', ['Event', 'What happens'], [
           ['First wrong answer', 'Red feedback and Try Again; keep the question active.'],
@@ -194,7 +182,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           childScreen('completed', 'Final game-completed screen with two illustrated children.', 'Game completed · The replay card becomes available.'),
         ]),
       ]),
-      chapter('architecture', 'Electronics and logic', [
+      chapter('architecture', 'Wiring the board and programming turns', [
         paragraph('I used an ESP32, a small programmable controller, to connect the card reader, sensors, shape buttons, feedback lights and phone interface. The RC522 reader identifies each RFID card. The phone connects over local Wi-Fi, so the working game does not need a separate computer or cloud server.'),
         heading('Physical event → game state → feedback'),
         points([
@@ -233,12 +221,12 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
           ['Main feedback','Green LED','13'], ['Main feedback','Red LED','14'], ['Shape input','Square','25'], ['Shape input','Circle','21'],
           ['Square feedback','Green LED','15'], ['Square feedback','Red LED','26'], ['Circle feedback','Green LED','4'], ['Circle feedback','Red LED','32'],
         ]),
-        paragraph('Shape buttons use internal pull-ups and read LOW when pressed; category and finish inputs are active HIGH. The circuit shares a common ground. Debounce timers reduce repeated input counts, although the field trial exposed a different problem: intentional finger-counting could trigger a category before the pawn arrived.'),
+        paragraph('Shape buttons use internal pull-ups and read LOW when pressed. Category and finish inputs are active HIGH. The circuit shares a common ground. I used debounce timers to keep one physical press from registering several times.'),
         paragraph('Replay is accepted only at final completion. The card clears in-session data and returns to Start; it is ignored during normal play so a stray tap cannot restart the session.'),
         sourceNote('Final documentation, pages 26–32. Its functional checklist has blank result cells; the checklist is not a completed pass report.'),
       ]),
       chapter('teacher-experience', 'Teacher app concept', [
-        paragraph('The proposed Teacher App would let an educator set up a session and review a child’s attempts, support needs and history. Teammates designed these interfaces; I helped review and direct them. The app was not connected during the trial, and the names, percentages, times and trends shown here are sample data.'),
+        paragraph('The proposed Teacher App would let an educator set up a session and review a child’s attempts, support needs and history. Teammates designed these interfaces; I helped review and direct them. These screens use illustrative names and session data. Connecting them to saved play sessions was outside the prototype build.'),
         heading('Set up a session'),
         gallery([
           teacherScreen('welcome', 'Teacher-app welcome screen introducing games, progress tracking and an AI-insight concept.', 'Welcome'),
@@ -285,15 +273,23 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         paragraph('Participants were selected because they could read independently. Each participant played one session during a single visit, with teachers introducing and supporting both formats.'),
         gallery([
           {src: 'assets/cases/giggles/field-visit/session-answer-cards.jpg', width: 614, height: 460, alt: 'Giggles board during the Foundation visit, with a hand near three communication answer cards.', caption: 'During the visit · Communication cards beside the board and phone.'},
-          {src: 'assets/cases/giggles/field-visit/session-board-reader.jpg', width: 614, height: 460, alt: 'Hands around the Giggles board during the Foundation visit, with a card over the reader.', caption: 'During play · A card is held over the reader beside the phone.'},
-          {src: 'assets/cases/giggles/field-visit/session-answer-decks.jpg', width: 614, height: 460, alt: 'Giggles board and two sets of answer cards arranged on a table during the Foundation visit.', caption: 'During the visit · Communication and emotion cards laid out beside the board.'},
         ], 'photos'),
         ...(fieldVisit ? [picture({...fieldVisit, alt: 'The Giggles team with a Foundation representative during the documented testing visit.', caption: 'The team at Vishwansh Foundation, Pune, during the Giggles testing visit.'})] : []),
         heading('Use the classroom’s existing routines'),
         paragraph('Before play, the teacher wrote each player’s pawn colour on the whiteboard. This reused the class’s familiar place for instructions and reminders, giving players a visible reference for their pawn. Teachers supported the first one or two attempts as participants learned where to tap, press and choose.'),
-        table('What happened during play', ['Documented situation', 'Support or system response', 'What it means for the next build'], [
+        heading('One screen, three seats'),
+        {
+          type: 'decision-spread',
+          exhibits: [
+            {label: 'The design', ...finalVisual('board-layout.webp', 'We placed the phone inside the track so one player could read a question and reach the cards.')},
+            {label: 'The classroom table', src: 'assets/cases/giggles/field-visit/session-answer-decks.jpg', width: 614, height: 460,
+              alt: 'The phone sits inside the board at the classroom table, with the answer decks laid out beside it.',
+              caption: 'Three children shared this setup. The board had to turn for the next player to see the screen.'},
+          ],
+          conclusion: {label: 'Proposed change', text: 'We proposed a rotating phone stand or mirrored displays so players could keep the board still. Both ideas still need a classroom trial.'},
+        },
+        table('Other moments during play', ['Documented situation', 'Support or system response', 'What it means for the next build'], [
           ['Children read questions and options aloud, chose a card and tapped the reader.', 'Teachers guided reading and the first one or two attempts. LEDs, audio and the phone responded to physical answers.', 'Preserve the physical answer and feedback loop; add a practice turn and reader cues so instructions arrive before the action.'],
-          ['Three players needed to see a screen facing one side.', 'The board had to be rotated each turn so the next child could see it.', 'Try a shared-screen arrangement. Check visibility from each seat without moving the board.'],
           ['Children forgot their pawn or counted from Start; counting fingers also activated questions early.', 'The whiteboard kept pawn colours visible, but did not resolve turn and counting confusion. Touch sensors could respond before the pawn arrived.', 'Repeat player colour at the point of play and distinguish counting from arrival before recording question timing.'],
         ]),
         paragraph('These are summaries from the final report, not reconstructed individual session logs. Matching and pressing the shapes was reported as particularly engaging. Teacher guidance is part of this evidence: a completed answer does not establish that it was independent.'),
@@ -304,7 +300,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         points([
           {title: 'Learning the first turn', body: 'Children needed help with the first one or two attempts and had to learn the rules while playing. Try one narrated practice turn. Light the reader or shape button as its picture appears on screen so the learner can locate it on the board.'},
           {title: 'Choosing a card and answering', body: 'Players mixed up the two decks and tried to answer on the phone. Give each category a colour and symbol across the cards, tray and screen. Test whether an arrow, a spoken “Tap your card here” and a light at the reader guide the answer back to the board.'},
-          {title: 'Finding your seat and your pawn', body: 'The group rotated the board because the phone faced one player. Children also forgot their pawn colour or counted from Start. Compare a raised rotating stand with mirrored displays. Repeat the pawn colour on screen and light its current square before counting.'},
+          {title: 'Finding your pawn', body: 'Alongside the shared-screen problem, children sometimes forgot their pawn colour or counted from Start. We proposed repeating the colour on screen and lighting the current square before counting.'},
           {title: 'Starting the question at the right moment', body: 'Counting fingers could trigger a question before the pawn arrived. Try pawn-only detection with a magnet or tag, or show the hops on screen.'},
         ]),
         sourceNote('Final report, pages 36–38. The team documented the eight original observations and its proposed next-round fixes.'),
