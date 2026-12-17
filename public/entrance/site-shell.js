@@ -118,10 +118,14 @@
   }
 
   function record(route, childState = null, method = 'replaceState') {
-    history[method]({...history.state, [stateKey]: route, [childStateKey]:childState}, '', '/');
+    // Keep the case address shareable while the child retains its filter and reading state.
+    const project = /^\/normal-portfolio\/(?:\?[^#]*)?#project-([a-z0-9-]+)$/.exec(route || '');
+    const address = project ? '/normal-portfolio/work/' + project[1] + '/' : '/';
+    history[method]({...history.state, [stateKey]: route, [childStateKey]:childState}, '', address);
   }
 
   function showEntrance() {
+    if (document.body.dataset.caseEntry) { location.replace('/'); return; }
     clearHandoff();
     void window.__portfolioNarrationContext?.suspend().catch(()=>{});
     frame?.remove();
@@ -232,4 +236,9 @@
 
   const restored = routeFrom(history.state?.[stateKey]);
   if (restored) showApp(restored,history.state?.[childStateKey]);
+  else if (document.body.dataset.caseEntry) {
+    const route = '/normal-portfolio/?filter=all#project-' + document.body.dataset.caseEntry;
+    record(route);
+    showApp(route);
+  }
 })();

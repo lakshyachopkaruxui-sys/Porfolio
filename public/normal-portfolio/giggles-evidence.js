@@ -1,5 +1,5 @@
 import {GIGGLES_FINAL_ASSETS} from './assets/cases/giggles/final-documentation/asset-data.js';
-import {GIGGLES_TESTING_SESSIONS, GIGGLES_TESTING_FINDINGS, GIGGLES_TESTING_STRENGTHS} from './giggles-final-data.js';
+import {GIGGLES_TESTING_SESSIONS} from './giggles-final-data.js';
 // Final-document Giggles narrative. See docs/giggles-final-source-audit-20261105.md.
 // Artifact exports retain original pixels; concept and measured-outcome boundaries remain explicit.
 const paragraph = text => ({type: 'paragraph', text});
@@ -299,16 +299,23 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         paragraph('These are summaries from the final report, not reconstructed individual session logs. Matching and pressing the shapes was reported as particularly engaging. Teacher guidance is part of this evidence: a completed answer does not establish that it was independent.'),
         sourceNote('Final documentation: session setup and observations, pages 33–35; evidence limits, page 41. No structured task-success rate or longitudinal learning measure is reported.'),
       ]),
-      chapter('findings', 'Pain points and proposals', [
-        paragraph('The sessions revealed eight pain points, from learning the rules to seeing the shared screen and triggering questions too early. Each observation below is paired with a proposed change for the next version. These changes have not been implemented and retested in the documented work.'),
-        ...GIGGLES_TESTING_FINDINGS.map(item => ({type: 'comparison', beforeTitle: item.title, before: item.observed, afterTitle: 'Proposed next change', after: item.proposed})),
-        sourceNote('Final documentation: eight pain-point cards on pages 37–38, introduced as proposed next-round fixes on page 36.'),
+      chapter('findings', 'Where turns broke down', [
+        paragraph('Eight issues surfaced during the visit. Four moments in a turn show where the game could do more of the explaining. The changes below are proposals for the next build. The game also had a language barrier across every turn: the screen and voice were English-only. The team proposed testing Hindi and Marathi text and audio, with a language choice for each child.'),
+        points([
+          {title: 'Learning the first turn', body: 'Children needed help with the first one or two attempts and had to learn the rules while playing. Try one narrated practice turn. Light the reader or shape button as its picture appears on screen so the learner can locate it on the board.'},
+          {title: 'Choosing a card and answering', body: 'Players mixed up the two decks and tried to answer on the phone. Give each category a colour and symbol across the cards, tray and screen. Test whether an arrow, a spoken “Tap your card here” and a light at the reader guide the answer back to the board.'},
+          {title: 'Finding your seat and your pawn', body: 'The group rotated the board because the phone faced one player. Children also forgot their pawn colour or counted from Start. Compare a raised rotating stand with mirrored displays. Repeat the pawn colour on screen and light its current square before counting.'},
+          {title: 'Starting the question at the right moment', body: 'Counting fingers could trigger a question before the pawn arrived. Try pawn-only detection with a magnet or tag, or show the hops on screen.'},
+        ]),
+        sourceNote('Final report, pages 36–38. The team documented the eight original observations and its proposed next-round fixes.'),
       ]),
       chapter('strengths', 'What worked', [
-        paragraph('The documentation identifies ten strengths to retain. These combine observed reactions with useful design qualities; they are not ten measured learning outcomes.'),
-        points(GIGGLES_TESTING_STRENGTHS),
-        paragraph('The useful pattern was engagement after teacher guidance, especially around physical responses, with requests to play again. We would preserve those parts while making the first turns clearer. These observations do not establish gains in reading, motor skills, real-world transfer or retention.'),
-        sourceNote('Final documentation: six strengths on page 40 and four continuing at the top of page 41.'),
+        heading('What the team saw'),
+        paragraph('Teachers introduced the game through familiar classroom routines. Finding and pressing a matching shape drew particular interest, and children asked to play again. The visit did not measure longer-term engagement or learning.'),
+        heading('What to carry into the next build'),
+        paragraph('Keep one picture and question on a calm, consistent screen. The familiar examples, from opening a lunch box to tying shoelaces, give the question context. Cards and buttons make the answer tangible. An incorrect answer leaves room for another try, a hint and an eventual reveal.'),
+        paragraph('Keep the option to hear the question. Everyone in this visit could read independently, so we still need to test spoken prompts with learners who rely on them.'),
+        sourceNote('Final report, pages 40–41. These sections separate observed behaviour from design qualities the team wanted to keep.'),
       ]),
       chapter('next', 'Next steps', [
         paragraph('I would fix the instructions, shared-screen visibility and premature sensor activation before adding more metrics. If a question starts while a child is still counting, its timing and attempts would be hard to interpret. The next build should make the intended turn reliable, then be retested over several sessions before connecting saved records and the Teacher App.'),

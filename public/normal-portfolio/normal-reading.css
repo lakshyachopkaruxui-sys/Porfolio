@@ -250,3 +250,130 @@ html[data-normal-theme="slate"] .portfolio-assistant-dialog .assistant-error .as
   white-space: nowrap;
 }
 #case-reader .story-index { top: var(--reader-bar-height); }
+
+/* Chapter navigation lives beside the exit, leaving the reading viewport open. */
+#case-reader .reader-portfolio-bar:has(.chapter-launcher) { gap: clamp(6px, 2vw, 20px); }
+#case-reader .reader-portfolio-bar:has(.chapter-launcher) #reader-project-label {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+#case-reader .chapter-launcher,
+#case-reader .case-chapters header button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .35rem .8rem;
+  border: 1px solid var(--control-outline);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 .9rem/1.2 var(--body);
+  cursor: pointer;
+}
+#case-reader .chapter-launcher-count {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#case-reader .chapter-launcher:hover,
+#case-reader .case-chapters :is(a, button):hover { background: var(--surface); }
+#case-reader .chapter-launcher:focus-visible,
+#case-reader .case-chapters :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#case-reader .case-chapters {
+  position: fixed;
+  inset: 0;
+  width: min(48rem, calc(100% - 32px));
+  max-width: none;
+  max-height: min(80dvh, 52rem);
+  margin: auto;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+#case-reader .case-chapters[open] { display: flex; flex-direction: column; }
+#case-reader .case-chapters::backdrop { background: rgb(15 23 33 / .45); }
+#case-reader .case-chapters header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px clamp(16px, 3vw, 32px);
+}
+#case-reader .case-chapters header h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(1.2rem, 3vw, 1.65rem)/1.25 var(--body);
+  letter-spacing: -.025em;
+}
+#case-reader .case-chapters nav {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px clamp(16px, 3vw, 32px) 24px;
+}
+#case-reader .case-chapters ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  gap: 0 16px;
+  margin: 0;
+  padding: 0;
+}
+#case-reader .case-chapters li { margin: 0; padding: 0; border-top: 1px solid var(--line); }
+#case-reader .case-chapters nav a {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: .75rem .6rem;
+  color: var(--ink);
+  border-radius: 6px;
+  text-decoration: none;
+  font: 500 1rem/1.45 var(--body);
+}
+#case-reader .case-chapters nav .story-top-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: .9rem;
+}
+#case-reader .case-chapters [hidden] { display: none; }
+#case-reader .case-chapters .chapter-number {
+  color: var(--muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+#case-reader .case-chapters [aria-current="location"] {
+  background: var(--action-tint);
+  color: var(--accent);
+  font-weight: 650;
+}
+@media (max-width: 639px) {
+  #case-reader .case-chapters {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 86dvh;
+    margin: 0;
+    border-radius: 20px 20px 0 0;
+  }
+  #case-reader .case-chapters nav { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  #case-reader .case-chapters ol { grid-template-columns: minmax(0,1fr); }
+  #case-reader .case-chapters header { padding-block: 12px; }
+  #case-reader .reader-portfolio-bar:has(.chapter-launcher) { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #case-reader .case-chapters[open] { animation: chapter-index-in 150ms ease-out; }
+  @keyframes chapter-index-in { from { transform: translateY(5px); } }
+}

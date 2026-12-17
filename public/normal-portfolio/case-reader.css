@@ -235,3 +235,141 @@
   #case-reader .story-evidence-hero .story-award { order: 5; }
   #case-reader .story-evidence-hero .story-hero-actions { order: 6; }
 }
+
+/* A pair of working artifacts reads like facing pages of a design notebook. */
+#case-reader .case-decision {
+  margin-block: 0 clamp(2.4rem, 5vw, 4.5rem);
+  max-width: 1020px;
+  color: var(--ink);
+}
+#case-reader .decision-exhibits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.2rem, 3.8vw, 3.25rem);
+}
+#case-reader .decision-exhibit { min-width: 0; margin: 0; }
+#case-reader .decision-art {
+  --exhibit-height: clamp(195px, 25vw, 308px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--exhibit-height);
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--surface) 85%, var(--line));
+  border-radius: 16px;
+  cursor: zoom-in;
+}
+#case-reader .decision-art-viewport {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#case-reader .decision-art .decision-art-viewport > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+#case-reader .decision-art .decision-art-detail {
+  width: min(91%, calc((var(--exhibit-height) - 1.6rem) * var(--detail-ratio)));
+  height: auto;
+}
+#case-reader .decision-art .decision-art-detail > img {
+  position: absolute;
+  height: auto;
+}
+#case-reader .decision-enlarge {
+  position: absolute;
+  inset-inline-end: .55rem;
+  inset-block-end: .55rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 1.25rem/1 var(--body);
+}
+#case-reader .decision-art:focus-visible,
+#case-reader .decision-source:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #case-reader .decision-enlarge { transition: transform 140ms ease-out; }
+  #case-reader .decision-art:hover .decision-enlarge { transform: scale(1.12); }
+}
+#case-reader .decision-exhibit figcaption {
+  margin-top: .9rem;
+  max-width: 48ch;
+  font: 400 1rem/1.55 var(--body);
+  color: var(--muted);
+}
+#case-reader .decision-exhibit figcaption strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: .25rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#case-reader .decision-conclusion {
+  display: grid;
+  grid-template-columns: minmax(8rem, .63fr) minmax(0, 1.8fr);
+  column-gap: 1.5rem;
+  align-items: baseline;
+  margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block-start: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+#case-reader .case-decision .decision-conclusion h4 {
+  margin: 0;
+  color: var(--accent);
+  font: 600 1rem/1.4 var(--body);
+}
+#case-reader .case-decision .decision-conclusion p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ink);
+  font: 400 1.06rem/1.6 var(--body);
+}
+#case-reader .decision-source {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 44px;
+  padding: .32rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 600 1rem/1.5 var(--body);
+  cursor: pointer;
+  text-align: start;
+}
+#case-reader .decision-source::after { content: '↓'; }
+#case-reader .decision-source:hover { text-decoration: underline; text-underline-offset: .22rem; }
+#case-reader .decision-ratings { border-collapse: collapse; width: 100%; max-width: 42rem; margin-top: 2rem; color: var(--ink); }
+#case-reader .decision-ratings caption { text-align: start; font-size: 1rem; font-weight: 600; margin-bottom: .7rem; }
+#case-reader .decision-ratings :is(th,td) {
+  border-bottom: 1px solid var(--line);
+  padding: .46rem .25rem;
+  text-align: end;
+  font: 400 1rem/1.5 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+#case-reader .decision-ratings tr > :first-child { text-align: start; }
+#case-reader .decision-ratings thead th { font-size: .88rem; color: var(--muted); }
+#case-reader .decision-ratings td:last-child { font-weight: 650; }
+@media (max-width: 620px) {
+  #case-reader .decision-exhibits { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  #case-reader .decision-art { --exhibit-height: clamp(168px, 55vw, 265px); }
+  #case-reader .decision-conclusion { grid-template-columns: minmax(0, 1fr); row-gap: .4rem; }
+  #case-reader .decision-source { grid-column: 1; }
+}

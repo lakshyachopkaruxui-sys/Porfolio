@@ -63,7 +63,7 @@ welcome.onFinish(({shown, reason}) => {
 });
 const caseMotion = optionalFeature(() => mountCaseMotion(reader), {cancel() {}, capture() {}, enter() {}});
 const PROJECT_ORDER = ['connectaid', 'giggles', 'pixel-mania', 'syringe', 'workplace-mode', 'jan-aushadhi', 'tear', 'dhan-drishti'];
-const FEATURED_PROJECTS = new Set(['connectaid', 'giggles', 'pixel-mania', 'tear']);
+const FEATURED_PROJECTS = new Set(['connectaid', 'giggles', 'syringe']);
 const RELATED_PROJECTS = {
   'dhan-drishti': ['workplace-mode', 'jan-aushadhi'],
   tear: ['pixel-mania', 'giggles'],
@@ -120,6 +120,8 @@ async function start() {
     return [...shared, ...additions];
   }
 
+  const sharePath = id => new URL('./work/' + id + '/', import.meta.url).href;
+
   function projectUrl(id) {
     const url = new URL(location.href);
     if (active === 'featured') url.searchParams.delete('filter');
@@ -138,7 +140,7 @@ async function start() {
     const project = normalProject(sourceProject);
     const article = cards.get(project.id) || node('article', undefined, null, 'project-card');
     if (enhanced.has(article)) {
-      article.querySelector('.project-link').href = projectUrl(project.id);
+      article.querySelector('.project-link').href = sharePath(project.id);
       return article;
     }
     let layout = article.querySelector('.project-layout');
@@ -181,7 +183,12 @@ async function start() {
     copy.replaceChildren();
     const context = contexts[project.id];
     const opening = projectCardOpening(project.id, context?.type || project.subtitle || project.status, project.summary);
-    node('p', opening.category, copy, 'project-meta');
+    const meta = node('p', undefined, copy, 'project-meta');
+    node('span', opening.category, meta);
+    if (opening.evidence) {
+      node('span', ' · ', meta, 'visually-hidden');
+      node('span', opening.evidence, meta, 'project-evidence-type');
+    }
     const heading = node('div', undefined, copy, 'project-heading');
     node('h3', project.title, heading).id = `title-${project.id}`;
     node('p', opening.summary, copy, 'project-summary');
@@ -189,7 +196,7 @@ async function start() {
     if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
     const link = node('a', 'Read case study', copy, 'project-link project-case-label');
     node('span', ` for ${project.title}`, link, 'visually-hidden');
-    link.href = projectUrl(project.id);
+    link.href = sharePath(project.id);
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
@@ -288,7 +295,7 @@ async function start() {
         story, artifact, artifactUrl: artPath(artifact, id),
         related: (RELATED_PROJECTS[id] || []).map(relatedId => {
           const related = PROJECTS.find(item => item.id === relatedId);
-          return related ? {...related, cover: PROJECT_COVERS[relatedId], href: projectUrl(relatedId)} : null;
+          return related ? {...related, cover: PROJECT_COVERS[relatedId], href: sharePath(relatedId)} : null;
         }).filter(Boolean),
         onRelated(nextId) { readingProgress.delete(nextId); history.replaceState(history.state, '', projectUrl(nextId)); openProject(nextId); },
       });
@@ -393,7 +400,7 @@ async function start() {
   }));
   document.querySelector('#copy-case-link').addEventListener('click', async () => {
     const revision = readerRevision;
-    const url = location.href;
+    const url = sharePath(currentProject);
     const isCurrent = () => reader.open && revision === readerRevision;
     const result = await copyText(url, {isCurrent});
     if (!isCurrent()) return;

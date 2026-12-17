@@ -1,3 +1,5 @@
+import {PRIMARY_CASE_DECISIONS} from './case-decisions-primary.js';
+import {SECONDARY_CASE_DECISIONS} from './case-decisions-secondary.js';
 import {PRIMARY_CASE_OPENINGS} from './case-opening-primary.js';
 import {SECONDARY_CASE_OPENINGS} from './case-opening-secondary.js';
 import {mountDhanContent} from './dhan-drishti-content.js';
@@ -91,7 +93,10 @@ function mountOpeningEvidence(figure, opening) {
   tabs.setAttribute('aria-label', 'Choose a project artifact');
   const caption = node('figcaption', undefined, figure);
   caption.setAttribute('aria-live', 'polite');
-  function show(index) {
+  let visibleIndex = 0;
+  let revision = 0;
+  let reveal;
+  function paint(index) {
     const view = views[index];
     const src = contentURL(view.src, {asset: true}).href;
     frame.href = contentURL(view.fullSrc, {asset: true})?.href || src;
@@ -105,7 +110,38 @@ function mountOpeningEvidence(figure, opening) {
     if (view.detail) crop.src = src;
     else crop.removeAttribute('src');
     caption.textContent = view.caption;
+    visibleIndex = index;
+  }
+  function select(index) {
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  }
+  async function show(index) {
+    const ticket = ++revision;
+    select(index);
+    reveal?.cancel();
+    if (index === visibleIndex) {
+      figure.removeAttribute('aria-busy');
+      caption.textContent = views[index].caption;
+      return;
+    }
+    figure.setAttribute('aria-busy', 'true');
+    const preview = new Image();
+    preview.src = contentURL(views[index].previewSrc || views[index].src, {asset: true}).href;
+    try {
+      await preview.decode();
+    } catch {
+      if (ticket !== revision || !figure.isConnected) return;
+      figure.removeAttribute('aria-busy');
+      select(visibleIndex);
+      caption.textContent = views[visibleIndex].caption + ' Couldn’t load ' + views[index].label + '. Select it again to retry.';
+      return;
+    }
+    if (ticket !== revision || !figure.isConnected) return;
+    paint(index);
+    figure.removeAttribute('aria-busy');
+    if (frame.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduce-motion')) {
+      reveal = frame.animate([{opacity: 0.78}, {opacity: 1}], {duration: 150, easing: 'ease-out'});
+    }
   }
   const buttons = views.length > 1 ? views.map((view, index) => {
     const button = node('button', view.label, tabs);
@@ -114,8 +150,72 @@ function mountOpeningEvidence(figure, opening) {
     return button;
   }) : [];
   if (!buttons.length) tabs.remove();
-  show(0);
+  paint(0);
+  select(0);
   return true;
+}
+
+function mountDecisionSpread(parent, decision, jumpToSource) {
+  const spread = node('div', undefined, parent, 'case-decision');
+  const exhibits = node('div', undefined, spread, 'decision-exhibits');
+  for (const exhibit of decision.exhibits) {
+    const source = contentURL(exhibit.src, {asset: true});
+    if (!source) continue;
+    const card = node('figure', undefined, exhibits, 'decision-exhibit');
+    const link = node('a', undefined, card, 'decision-art');
+    link.href = contentURL(exhibit.fullSrc, {asset: true})?.href || source.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.dataset.caseImage = '';
+    link.setAttribute('aria-label', `Enlarge: ${exhibit.label}`);
+    const viewport = node('span', undefined, link, 'decision-art-viewport');
+    const image = node('img', undefined, viewport);
+    image.src = source.href;
+    image.width = exhibit.width;
+    image.height = exhibit.height;
+    image.alt = exhibit.alt;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    if (exhibit.crop) {
+      // Show the exact control without rerasterising the author's full evidence sheet.
+      const [x, y, width, height] = exhibit.crop;
+      viewport.classList.add('decision-art-detail');
+      viewport.style.aspectRatio = `${width} / ${height}`;
+      viewport.style.setProperty('--detail-ratio', String(width / height));
+      viewport.style.maxWidth = `${width}px`;
+      image.style.width = `${exhibit.width / width * 100}%`;
+      image.style.left = `${-x / width * 100}%`;
+      image.style.top = `${-y / height * 100}%`;
+    } else if (exhibit.fit === 'cover') {
+      image.style.objectFit = 'cover';
+    }
+    const enlarge = node('span', '+', link, 'decision-enlarge');
+    enlarge.setAttribute('aria-hidden', 'true');
+    const caption = node('figcaption', undefined, card);
+    node('strong', exhibit.label, caption);
+    caption.append(' ', exhibit.caption);
+  }
+  if (decision.ratings) {
+    const table = node('table', undefined, spread, 'decision-ratings');
+    node('caption', 'Average pilot ratings out of 10 · Three practitioners', table);
+    const head = node('tr', undefined, node('thead', undefined, table));
+    for (const label of ['Handling measure', 'Standard', 'Prototype']) {
+      node('th', label, head).scope = 'col';
+    }
+    const body = node('tbody', undefined, table);
+    for (const [label, standard, prototype] of decision.ratings) {
+      const row = node('tr', undefined, body);
+      node('th', label, row).scope = 'row';
+      node('td', standard, row);
+      node('td', prototype, row);
+    }
+  }
+  const conclusion = node('div', undefined, spread, 'decision-conclusion');
+  node('h4', decision.conclusion.label, conclusion);
+  node('p', decision.conclusion.text, conclusion);
+  const action = node('button', decision.action, conclusion, 'decision-source');
+  action.type = 'button';
+  action.addEventListener('click', jumpToSource);
 }
 
 function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
@@ -215,6 +315,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   hero.id = 'case-top';
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
   const opening = PRIMARY_CASE_OPENINGS[project.id] || SECONDARY_CASE_OPENINGS[project.id];
+  const decision = PRIMARY_CASE_DECISIONS[project.id] || SECONDARY_CASE_DECISIONS[project.id];
   const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening);
   if (opening) hero.classList.add('story-evidence-hero');
   const heroPresentation = hasEvidence ? null : mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
@@ -267,10 +368,15 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     entries.push({section, jump});
     return section;
   }
-  const overview = section('overview', 'Overview');
+  const overview = section('overview', decision?.title || 'Overview');
+  if (decision) {
+    mountDecisionSpread(overview, decision, () => {
+      entries.find(entry => entry.section.id === `case-${decision.target}`)?.jump.click();
+    });
+  }
   node('p', story?.intro || project.summary, overview, 'story-body story-overview-intro');
   const summary = story?.outcome || context?.outcome;
-  if (summary?.text) {
+  if (!decision && summary?.text) {
     const outcome = node('div', undefined, overview, 'story-outcome');
     node('h4', summary.title || 'Current outcome', outcome);
     node('p', summary.text, outcome, 'story-body');
@@ -408,7 +514,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   cleanups.push(() => topLink.removeEventListener('click', goTop));
   const defaultDesignTarget = story?.playable?.url ? 'overview'
     : {connectaid: 'flow', giggles: 'interaction', syringe: 'solution', 'pixel-mania': 'interaction', 'workplace-mode': 'states', 'jan-aushadhi': 'selected-service'}[project.id];
-  const designTarget = opening?.target || defaultDesignTarget;
+  const designTarget = decision ? 'overview' : opening?.target || defaultDesignTarget;
   const designEntry = entries.find(entry => entry.section.id === `case-${designTarget}`);
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
   if (contentURL(story?.playable?.url)) {
@@ -420,7 +526,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   if (designEntry) {
     const shortcutLabel = story?.playable?.url ? 'Read case study'
       : ['jan-aushadhi', 'workplace-mode'].includes(project.id) ? 'Jump to concept' : 'Jump to design';
-    const shortcut = node('a', opening?.action || shortcutLabel, heroActions, story?.playable?.url ? 'case-prototype-link case-story-jump' : 'case-design-jump');
+    const shortcut = node('a', decision?.enter || opening?.action || shortcutLabel, heroActions, story?.playable?.url ? 'case-prototype-link case-story-jump' : 'case-design-jump');
     shortcut.href = location.href;
     shortcut.addEventListener('click', event => {
       if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -1,5 +1,6 @@
 import {bundlePlayEntry} from './bundle-play-entry.mjs';
 import {buildModelTransfers} from './build-model-transfers.mjs';
+import {buildCaseEntries} from './build-case-entries.mjs';
 import {buildReaderData} from './build-reader-data.mjs';
 import {prerenderPortfolio} from './prerender-portfolio.mjs';
 import {bundlePortfolioCSS, bundlePlayCSS} from './bundle-portfolio-css.mjs';
@@ -65,6 +66,12 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   await buildModelTransfers(publicRoot);
   const playEntry = await bundlePlayEntry(publicRoot);
   await buildReaderData(publicRoot);
+  const caseEntries = await buildCaseEntries(publicRoot);
+  let caseOrigin = config.publicOrigin;
+  if (config.preview && env.CF_PAGES_URL) {
+    const deployment = new URL(env.CF_PAGES_URL);
+    if (deployment.protocol === 'https:' && deployment.hostname.endsWith('.' + config.projectName + '.pages.dev')) caseOrigin = deployment.origin;
+  }
   const files = await listFiles(publicRoot);
   const sitemap = [];
   const hashes = new Set();
@@ -83,7 +90,8 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     // Some existing generated attribution pages use a valid implicit HTML head.
     if (!/<\/head>/i.test(html) && !/<title\b/i.test(html)) throw Error(`Missing metadata insertion point in ${file}`);
     const noindex = isNoindex(html);
-    const canonical = config.publicOrigin + canonicalPath(file);
+    const caseEntry = caseEntries.get(file);
+    const canonical = (caseEntry ? caseOrigin : config.publicOrigin) + canonicalPath(file);
     const homepage = file === 'normal-portfolio/index.html';
     const normal = file === 'index.html' || file.startsWith('normal-portfolio/');
     html = html.replace(/<link\b[^>]*>/gi,tag => /\brel\s*=\s*["']canonical["']/i.test(tag) ? '' : tag)
@@ -103,8 +111,8 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     const descriptionTag = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]).find(tag=>/\bname\s*=\s*["']description["']/i.test(tag));
     const rawDescription = attribute(descriptionTag || '', 'content');
     const description = rawDescription === undefined ? undefined : decodeHTML(rawDescription);
-    const image = config.publicOrigin + (normal ? previewImage : '/normal-portfolio/assets/identity/shared-curve/icon-512.png');
-    const imageAlt = normal ? previewAlt : 'Lakshya Chopkar portfolio logo';
+    const image = caseEntry ? caseOrigin + caseEntry.imagePath : config.publicOrigin + (normal ? previewImage : '/normal-portfolio/assets/identity/shared-curve/icon-512.png');
+    const imageAlt = caseEntry?.imageAlt || (normal ? previewAlt : 'Lakshya Chopkar portfolio logo');
     const profile = homepage ? {
       '@context':'https://schema.org', '@type':'ProfilePage', url:canonical,
       mainEntity:{'@type':'Person', name:'Lakshya Chopkar', jobTitle:'AI-Native Experience Designer', url:canonical,
@@ -114,10 +122,10 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
       '<!-- portfolio-publishing:start -->',
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/visit-session.js"></script>'] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/simple-analytics.js?v=20261114"></script>'] : []),
-      ...(file !== '404.html' && file !== 'index.html' && file !== 'bicycle-world/dist/notebook/index.html' ? ['<script src="/entrance/app-route.js"></script>'] : []),
+      ...(!caseEntry && file !== '404.html' && file !== 'index.html' && file !== 'bicycle-world/dist/notebook/index.html' ? ['<script src="/entrance/app-route.js"></script>'] : []),
       `<link rel="canonical" href="${escapeHTML(canonical)}">`,
       `<meta property="og:url" content="${escapeHTML(canonical)}">`,
-      '<meta property="og:type" content="website">',
+      `<meta property="og:type" content="${caseEntry ? 'article' : 'website'}">`,
       `<meta property="og:title" content="${escapeHTML(title)}">`,
       ...(description ? [`<meta property="og:description" content="${escapeHTML(description)}">`] : []),
       `<meta property="og:image" content="${escapeHTML(image)}">`,
@@ -137,7 +145,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     ].join('\n')+'\n';
     html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i,metadata+'</head>') : html.replace(/<title\b/i,metadata+'<title');
     await fs.writeFile(target,html);
-    if (indexCandidates.has(file) && !noindex && !config.preview) sitemap.push(canonical);
+    if ((indexCandidates.has(file) || caseEntry) && !noindex && !config.preview) sitemap.push(canonical);
     for (const [,attributes,code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       if (!/(?:^|\s)src\s*=/.test(attributes) && code.trim()) hashes.add(`'sha256-${createHash('sha256').update(code).digest('base64')}'`);
     }

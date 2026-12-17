@@ -1,0 +1,38 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {loadPortfolioCards} from './prerender-portfolio.mjs';
+
+const escape = value => String(value).replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[c]);
+
+/** Each shared case has its own preview and a usable HTML introduction before enhancement. */
+export async function buildCaseEntries(publicRoot) {
+  const entries = new Map();
+  for (const card of await loadPortfolioCards(publicRoot)) {
+    const {id, title, summary, contribution, cover} = card;
+    const file = `normal-portfolio/work/${id}/index.html`;
+    const dir = path.join(publicRoot, 'normal-portfolio', 'work', id);
+    const imagePath = '/normal-portfolio/assets/social/cases/' + id + '.jpg';
+    await fs.access(path.join(publicRoot, imagePath.slice(1)));
+    const fallback = id === 'dhan-drishti' ? '/normal-portfolio/dhan-drishti-reading.html'
+      : '/bicycle-world/dist/projects.html#project-' + id;
+    const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(title)} | Lakshya Chopkar</title><meta name="description" content="${escape(summary)}">
+<link rel="icon" href="/normal-portfolio/assets/identity/shared-curve/icon-32.png">
+<link rel="stylesheet" href="/entrance/site-shell.css">
+<link rel="stylesheet" href="/normal-portfolio/case-entry.css">
+<script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js"></script>
+</head><body data-case-entry="${escape(id)}"><main>
+<a href="/normal-portfolio/#work">Lakshya Chopkar · Projects</a>
+<h1>${escape(title)}</h1><p>${escape(summary)}</p><p>${escape(contribution)}</p>
+<img src="${imagePath}" width="1200" height="630" loading="lazy" alt="${escape(cover.alt)}">
+<a href="${fallback}">Read the project overview</a>
+</main></body></html>`;
+    await fs.mkdir(dir, {recursive:true});
+    await fs.writeFile(path.join(dir, 'index.html'), html);
+    entries.set(file, {imagePath, imageAlt:cover.alt});
+  }
+  return entries;
+}

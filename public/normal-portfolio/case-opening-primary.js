@@ -1,7 +1,7 @@
 // Each opening points at an original artifact and a chapter from the authored case.
 export const PRIMARY_CASE_OPENINGS = {
   connectaid: {
-    intro: 'Patients looked for more tests beside Popular Tests. We added a direct route from that heading to the full catalogue, alongside the existing booking flow.',
+    intro: 'During testing, people looked for more lab tests beside Popular Tests and paged backwards to enter a birth date. The lab screens show where we added a direct link. The calendar comparison shows how we reworked date entry.',
     ownership: 'I co-designed ConnectAid, built its core Figma design system and coordinated remote usability testing.',
     target: 'testing',
     action: 'See what testing changed',
@@ -21,7 +21,7 @@ export const PRIMARY_CASE_OPENINGS = {
     ],
   },
   giggles: {
-    intro: 'A phone asks the question. A child answers on a physical board. In a teacher-supported trial with four participants, we learned how easily a player could mistake the screen for the place to answer.',
+    intro: 'Players answered phone prompts with physical cards. During our teacher-supported visit, the three children playing together had to turn the board for each person to see the next prompt.',
     ownership: 'I built the electronics and programmed the game rules. My teammates designed the screens, and I helped review them.',
     target: 'testing',
     action: 'Read the field observations',

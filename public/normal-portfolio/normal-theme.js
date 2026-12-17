@@ -26,7 +26,7 @@
     const buttons = [button, ...document.querySelectorAll('[data-normal-theme-toggle]')];
     const sync = () => buttons.forEach(control => {
       control.textContent = theme === 'slate' ? 'Light mode' : 'Slate mode';
-      control.setAttribute('aria-label', theme === 'slate' ? 'Switch to light theme' : 'Switch to slate dark theme');
+      control.title = theme === 'slate' ? 'Switch to light theme' : 'Switch to slate dark theme';
     });
     sync();
     buttons.forEach(control => control.addEventListener('click', () => {

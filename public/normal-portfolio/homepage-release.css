@@ -1,3 +1,4 @@
+@import url("./winter-light.css");
 .editorial-portfolio .portfolio-opening.wrap {
   display: block;
   width: min(1328px, calc(100% - 112px));
@@ -348,12 +349,23 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
 #work .project-grid { row-gap: clamp(2.75rem, 5vw, 5rem); }
 #work .project-grid .project-copy { align-items: flex-start; }
 #work .project-grid .project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .65rem;
+  row-gap: .25rem;
   order: -1;
   margin: 1.35rem 0 .4rem;
   font-size: .85rem;
   font-weight: 600;
   color: var(--accent);
   line-height: 1.4;
+}
+#work .project-grid .project-evidence-type {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: .65rem;
+  color: var(--muted);
+  font-weight: 500;
 }
 #work .project-grid .project-heading { margin: 0 0 .65rem; }
 #work .project-grid .project-heading h3 {
@@ -367,7 +379,7 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
   font-size: .95rem;
   font-weight: 500;
 }
-#work .project-grid .card-timeline { margin-block: .4rem 0; }
+#work .project-grid .card-timeline { margin-block: .35rem 0; }
 #work .project-grid .project-link.project-case-label {
   position: static;
   flex-direction: row;
@@ -415,9 +427,9 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
 @media (hover: hover) and (pointer: fine) {
   #work .project-link.project-case-label:hover::after { transform: translateX(3px) rotate(45deg); }
 }
-@media (min-width: 970px) {
+@media (min-width: 700px) {
   #work #project-grid[data-filter="featured"] {
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: clamp(2.5rem, 4vw, 4rem) clamp(1.4rem, 2.6vw, 2.5rem);
   }
   #work #project-grid[data-filter="featured"] [data-project="connectaid"] {

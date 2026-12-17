@@ -103,7 +103,7 @@ export const TEAR_STORY = {
     "url": "https://imd-tear-webxr.vercel.app/",
     "label": "Explore Tear on desktop or Quest"
   },
-  "intro": "TEAR began as my final Immersive Media Design course submission. Feedback from one user gave me a reason to return to it. I continued the project through self-directed study and detailed one-to-one work with ChatGPT, developing a hand-opened dream journey where curiosity becomes wonder, fear and uncertain relief.",
+  "intro": "I built a hand-opened doorway for my Immersive Media Design course and kept developing the dream after one visitor tried it. The later art direction, narration and prototype revisions were self-directed, with ChatGPT assisting implementation.",
   "readingTime": 12,
   "outcome": {
     "title": "From submitted prototype to continued exploration",
@@ -113,11 +113,10 @@ export const TEAR_STORY = {
   "sections": [
     {
       "id": "submission",
-      "title": "The course submission was the starting point",
+      "title": "The original course prototype",
       "body": [
-        "TEAR began as my final submission for the Immersive Media Design course. The original idea was to make a change of world something the visitor could do with their hands: hold a seam, pull it apart and reveal another place. The first prototype established that interaction and a route through contrasting environments.",
-        "For the submission, I had to make the core idea understandable and demonstrable. I explored the opening, the places beyond it and how a visitor would continue. The early concepts below were preserved in my course documentation.",
-        "Completing the assignment did not answer the question that kept my interest: could opening a doorway become a moment of anticipation, rather than just a way to load the next scene? After submission, I chose to keep developing TEAR as a self-directed design exploration."
+        "For my Immersive Media Design final, I built a prototype in which a visitor could pull a seam apart with both hands and cross into another world. These early Forest and Shadow concepts come from the course documentation.",
+        "I kept working on one question after submission. Could the glimpse through a half-open doorway give someone a reason to cross?"
       ],
       "figures": [
         {
@@ -138,11 +137,10 @@ export const TEAR_STORY = {
     },
     {
       "id": "first-feedback",
-      "title": "An original user session made the next questions clearer",
+      "title": "One visitor’s first crossing",
       "body": [
-        "The original assignment records one user’s first-time desktop experience and headset feedback. A brief verbal explanation helped them begin on desktop. After the first tear, they could repeat the grip-and-pull idea across worlds. In the headset feedback, that gesture felt easy and the whale overhead stood out.",
-        "The same record exposed breaks in the experience: the room did not appear correctly at entry, and the two-palm help gesture was unreliable. The feedback also suggested improving the Forest sky and exploring atmospheric narration. These are paraphrased observations from that original individual session.",
-        "I took away two different tasks. Preserve the part that gave TEAR its identity—the physical opening and Ocean’s scale—and make the support around it easier to discover. Then investigate whether the environments and story could make the visitor care about what came next."
+        "One course participant needed a verbal prompt on desktop, then repeated the grip and pull across worlds. In their headset feedback, the gesture felt easy and the whale overhead stood out.",
+        "The room failed to appear correctly at entry, and the two-palm help gesture was unreliable. The same participant suggested revisiting the Forest sky and trying atmospheric narration."
       ],
       "points": [
         {
@@ -170,11 +168,9 @@ export const TEAR_STORY = {
     },
     {
       "id": "reframing",
-      "title": "From completing the brief to designing for presence",
+      "title": "Rethinking the invitation",
       "body": [
-        "After submission, I spent more time studying the project, revisiting references and thinking through what I wanted people to feel. I wanted the environments to hold attention at the visitor’s scale, the transitions to build curiosity, and the return to mean more than arriving back at the first scene.",
-        "The continuing work became a series of focused questions. What makes this patch of ground feel like a forest? Why does a mountain look placed into a scene rather than part of it? Is the voice describing the dream, or experiencing it? I used those questions to guide one-to-one brainstorming with ChatGPT.",
-        "I revisited the homepage as part of the same experience. Earlier layouts did not create the curiosity I wanted. I asked for motion and world previews, then removed a pull-to-reveal control that made the invitation feel unnecessarily complicated. The entry became more focused: glimpse the worlds, choose desktop preview or headset, then begin."
+        "I wanted visitors to glimpse the next place while they could still choose to stay. On the home screen, motion and previews introduced the worlds. I removed an extra pull-to-reveal action so visitors could choose desktop or headset and begin."
       ],
       "points": [
         {
@@ -193,7 +189,7 @@ export const TEAR_STORY = {
     },
     {
       "id": "ai-collaboration",
-      "title": "Directing ChatGPT through a concrete review loop",
+      "title": "Directing the AI-assisted revisions",
       "flow": {
         "label": "The working pattern, repeated across the project",
         "steps": [
@@ -215,20 +211,6 @@ export const TEAR_STORY = {
           }
         ]
       },
-      "points": [
-        {
-          "title": "Grass: dense was not the same as natural",
-          "body": "I first asked for more coverage, then rejected a result that still looked artificial. The brief became varied height, more continuous ground cover, natural detail and brighter woodland light."
-        },
-        {
-          "title": "Mountains: rough was not the same as believable",
-          "body": "A smoother mountain looked artificial; a sharper pass became too blocky. I kept asking for a more natural silhouette and lava that followed the land instead of reading as a straight line."
-        },
-        {
-          "title": "Voice: horror was not the same as echo",
-          "body": "I rejected explanatory narration and robotic delivery. We moved to a first-person dream and compared fear directions before I selected the quieter performance: someone trying not to be heard."
-        }
-      ],
       "blocks": [
         {
           "type": "paragraph",
@@ -271,7 +253,7 @@ export const TEAR_STORY = {
     },
     {
       "id": "doorway",
-      "title": "A doorway you could choose to open",
+      "title": "How the two-hand crossing works",
       "body": [
         "I wanted the transition to become part of the story. Instead of selecting a destination, the visitor holds the edge of one reality and reveals another. The next place is visible before committing to it.",
         "The interaction gives that decision a physical form. Pinch with both hands to grip. Move them apart to open the tear. Before crossing begins, releasing both grips lets it heal; holding it open takes the visitor through. A fresh grip begins the next transition.",
@@ -311,7 +293,7 @@ export const TEAR_STORY = {
     },
     {
       "id": "journey",
-      "title": "Building an emotional route",
+      "title": "Five scenes in one dream",
       "body": [
         "The route stays simple: familiar room → Ocean → Shadow → Forest → familiar room. What changes is the visitor’s relationship with being there.",
         "These are intended emotional beats, not measured audience responses. Titles now read as the dreamer’s thoughts rather than a list of destinations."
@@ -344,12 +326,11 @@ export const TEAR_STORY = {
     },
     {
       "id": "forest",
-      "title": "Forest: move the attention from the backdrop to the ground",
+      "title": "Rebuilding the forest floor",
       "body": [
-        "When I shared the prototype with friends through a headset, their informal feedback contrasted Ocean’s detail with Forest’s less convincing sense of place. The background suggested woodland, but where they stood did not feel equally developed. Awkward deer movement also interrupted the impression of a living environment.",
-        "I began with a five-by-five-metre ground sample so I could review one area before extending the treatment. The first change was so subtle that I could not reliably tell where it was. A temporary downward arrow made the sample visible during review; it was removed after the treatment was extended.",
-        "I then refined the brief in smaller steps: denser grass, a mix of heights, fewer road-like gaps and natural ground details. Once the density improved, I challenged its artificial appearance. Later passes addressed a fresher light, animal tone and a pond that blended with its surroundings. The goal was a coherent place around the visitor, not a detailed image in the distance.",
-        "Movement exposed another constraint. As detail increased, walking, turning and entering Forest became laggy. I asked for repeated optimization while preserving the visual direction. That made performance part of the experience review, although frame-time spikes and latest headset validation remain open issues."
+        "Friends who tried the prototype in a headset noticed the detailed woodland in the distance and the sparse ground at their feet. The deer’s movement also broke the impression of a living forest.",
+        "I marked a five-by-five-metre patch and reviewed it before extending the change. Varying the grass height, closing road-like gaps and blending the pond into the ground did more for this view than adding distant scenery. I removed the marker after extending the treatment.",
+        "Extra detail made turning and walking slower. I asked for performance passes and kept the revised visual direction. Frame-time spikes and sustained Quest performance still need a device check."
       ],
       "comparison": {
         "before": "The distant woodland carried the forest identity while the near ground felt sparse or disconnected.",
@@ -382,11 +363,10 @@ export const TEAR_STORY = {
     },
     {
       "id": "shadow",
-      "title": "Shadow: give the fear its own place",
+      "title": "Redrawing the Shadow world",
       "body": [
-        "The earlier woodland direction did not separate Shadow strongly enough from Forest. I asked for a different environmental identity: lava, volcanic terrain, an oppressive red sky, nearby planets and unfamiliar creatures. This gave the unsettling part of the journey a distinct setting.",
-        "The first volcanic passes still felt assembled rather than convincing. I reviewed mountain shapes and lava paths, asking for less smooth terrain, then correcting a result that became too blocky. I also challenged lava that read as a straight line. These were small visual decisions with a larger purpose: make the elements appear to belong to the same place.",
-        "Further one-to-one reviews brought flying creatures, creature calls and a more coherent sky into the scene. I judged additions against atmosphere and usability, rather than treating a longer asset list as an improvement. Fear remained an intended experience to evaluate with people, not a result proven by adding horror objects."
+        "The earlier woodland direction felt too close to Forest. I gave Shadow volcanic peaks, an oppressive red sky, unfamiliar creatures and nearby planets.",
+        "One pass made the mountains too smooth. The next made them blocky. I refined the silhouette and asked for lava paths that followed the ground. Fear is the intended response. It remains a question for visitors."
       ],
       "figures": [
         {
@@ -400,7 +380,7 @@ export const TEAR_STORY = {
     },
     {
       "id": "voice",
-      "title": "The story changed when the narrator entered the dream",
+      "title": "Finding the dreamer’s voice",
       "body": [
         "I explored several researched story directions with ChatGPT. An archive concept was initially selected and developed, but hearing it in the experience made its distance from the visitor clear. I rejected that direction and the robotic delivery. Repetition and echo also pulled attention toward the narration itself.",
         "The new premise became more immediate: I thought I had woken up, but a cut in the air led somewhere impossible. The voice was now the dreamer’s own reaction. Ocean made breathing underwater a discovery; Shadow turned the wish to stay into a need to wake; Forest allowed relief without settling whether the dream had ended.",
@@ -419,10 +399,9 @@ export const TEAR_STORY = {
     },
     {
       "id": "current-result",
-      "title": "The current outcome: one dream, five moments",
+      "title": "The revised desktop journey",
       "body": [
-        "The live prototype now connects the opening, Ocean, Shadow, Forest and return through the same hand-opened threshold and a first-person dream. The room and worlds retain their own identities, while the voice and titles connect the emotional route.",
-        "These are live desktop captures of the current prototype. Earlier material is labeled separately."
+        "These captures show the revised desktop build. A visitor crosses Ocean, Shadow and Forest through the same hand-opened seam, then returns to a familiar room with the seam still visible."
       ],
       "figures": [
         {
@@ -450,64 +429,25 @@ export const TEAR_STORY = {
     },
     {
       "id": "evaluation",
-      "title": "What the review establishes—and what comes next",
+      "title": "Desktop checks and the next headset session",
       "body": [
-        "The original user session and later informal friends’ feedback helped identify what to preserve and what to reconsider. My continued design reviews then shaped the ground, atmosphere, narrative and smaller interaction details. These sources have different roles; they are not one formal usability study of the latest version.",
-        "Live desktop checks completed the route through all worlds, with movement between crossings, visible dream captions and working portfolio links. They establish functional behavior in that browser run. They do not establish how frightened or delighted a new visitor feels.",
-        "First entry still has a noticeable preparation wait, and earlier desktop checks recorded frame-time spikes. The latest Quest 3S version needs a physical-device session for text legibility while moving, voice clarity, tracking interruptions, comfort and sustained performance. The next test should also ask whether people understand how to begin and recover, and whether the return creates curiosity rather than confusion."
+        "My desktop check covered the full route, movement, crossings, timed captions and portfolio links. The original individual session and later informal headset feedback preceded the latest revisions.",
+        "Entry still takes time and earlier desktop checks recorded frame-time spikes. On a physical Quest 3S I would check sustained performance, tracking recovery, text while moving and voice clarity. I would also ask a new visitor how they knew to begin and what the final room meant to them."
       ]
     },
     {
       "id": "reflection",
-      "title": "What this project taught me about directing AI",
+      "title": "What I learned about art direction",
       "body": [
-        "The most useful part of working with ChatGPT was the conversation around a result. A broad request for immersion became more actionable when I could name the disconnected ground, the straight lava, the artificial grass or the voice explaining too much. Better distinctions produced a clearer next iteration.",
-        "I learned to keep reviewing the relationship between elements. More detail could introduce lag; a rougher mountain could look blocky; more dramatic sound could distract from the person speaking. My role was to decide what the experience needed, challenge an output and keep the revisions consistent with that intention."
+        "The most useful AI brief named something I could see or hear: the straight lava path, grass of one height, or a voice explaining too much. I could then inspect one change in context. More detail sometimes slowed movement, and a more dramatic sound could draw attention away from the voice. Those trade-offs stayed mine to judge."
       ]
     },
     {
       "id": "implementation",
-      "title": "Making the experience work",
+      "title": "How the prototype runs",
       "body": [
         "The prototype uses Three.js and WebXR for desktop and Meta Quest 3S. Selected external models, textures, panoramas and sound work alongside procedural environments. ChatGPT assisted logic development, implementation and checks under my creative direction.",
         "Dream narration uses locally generated prerecorded Qwen3-TTS audio with timed captions. The voice model does not run during the experience. Source and licence records remain with the standalone project; its original creators retain credit."
-      ]
-    }
-  ],
-  "overviewBlocks": [
-    {
-      "type": "heading",
-      "text": "The experience now"
-    },
-    {
-      "type": "paragraph",
-      "text": "Current live desktop captures. The original course images and the feedback that prompted the redesign follow below."
-    },
-    {
-      "type": "gallery",
-      "layout": "photos",
-      "visuals": [
-        {
-          "src": "assets/cases/tear/final-ocean-20261110.png",
-          "width": 1280,
-          "height": 720,
-          "alt": "Current live Ocean environment with marine life, coral and the seam to the next world.",
-          "caption": "Current prototype · live desktop capture, 10 November 2026. Marine scale and the breathing-underwater narration support Ocean’s intended sense of wonder."
-        },
-        {
-          "src": "assets/cases/tear/final-shadow-20261110.png",
-          "width": 1280,
-          "height": 720,
-          "alt": "Current live Shadow environment with volcanic terrain, lava, planets and unfamiliar figures.",
-          "caption": "Current prototype · live desktop capture, 10 November 2026. Shadow now has a volcanic identity distinct from Forest."
-        },
-        {
-          "src": "assets/cases/tear/final-forest-20261110.png",
-          "width": 1280,
-          "height": 720,
-          "alt": "Current live Forest environment with layered grass, deer, a pond and the next seam.",
-          "caption": "Current prototype · live desktop capture, 10 November 2026. The ground, light, animals and water were reviewed as one environment."
-        }
       ]
     }
   ]

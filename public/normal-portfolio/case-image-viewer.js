@@ -115,7 +115,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
 
   function activate(event) {
     if (disposed || event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target?.closest?.('.story-figure a, .case-hero-visual a[data-case-image]');
+    const link = event.target?.closest?.('.story-figure a, a[data-case-image]');
     if (!link || !root.contains(link)) return;
     const original = link.querySelector('img');
     if (!original) return;

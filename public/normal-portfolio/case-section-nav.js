@@ -16,11 +16,12 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
 
   let disposed = false;
   let frame = null;
-  let current = null;
+  let current;
   let anchor = null;
   const cleanups = [];
   const toolbar = scroller.querySelector('.reader-portfolio-bar');
-  const offset = () => (toolbar?.offsetHeight || 0) + sticky.getBoundingClientRect().height + 16;
+  const index = toolbar && createChapterIndex(scroller, toolbar, nav, sticky, entries);
+  const offset = () => (toolbar?.offsetHeight || 0) + (index ? 0 : sticky.getBoundingClientRect().height) + 16;
 
   function revealLink(link) {
     if (nav.scrollWidth <= nav.clientWidth || !nav.scrollTo) return;
@@ -34,7 +35,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
   }
 
   function select(entry) {
-    if (!entry || disposed || current === entry) return;
+    if (disposed || current === entry || (!index && !entry)) return;
     for (const item of entries) {
       const active = item === entry;
       item.link.classList.toggle('is-current', active);
@@ -42,12 +43,13 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
       else item.link.removeAttribute('aria-current');
     }
     current = entry;
-    if (position) {
+    if (position && !index) {
       const chapter = entries.indexOf(entry) + 1;
       position.textContent = `${chapter} / ${entries.length}`;
       position.title = `Section ${chapter} of ${entries.length}`;
     }
-    revealLink(entry.link);
+    if (index) index.setPosition(entry, entries.indexOf(entry) + 1);
+    else revealLink(entry.link);
   }
 
   function update() {
@@ -64,7 +66,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
       return;
     }
     const threshold = scroller.getBoundingClientRect().top + offset() + 2;
-    let active = entries[0];
+    let active = index ? null : entries[0];
     for (const entry of entries) {
       if (entry.section.getBoundingClientRect().top <= threshold) active = entry;
     }
@@ -83,6 +85,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
     const activate = event => {
       if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
+      index?.dismiss();
       const top = Math.max(0, scroller.scrollTop + entry.section.getBoundingClientRect().top
         - scroller.getBoundingClientRect().top - offset());
       const heading = entry.section.querySelector('h2, h3, h4') || entry.section;
@@ -122,7 +125,8 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
   const Resize = view?.ResizeObserver || globalThis.ResizeObserver;
   const observer = Resize ? new Resize(schedule) : null;
   observer?.observe(nav);
-  if (sticky !== nav) observer?.observe(sticky);
+  if (toolbar) observer?.observe(toolbar);
+  if (!index && sticky !== nav) observer?.observe(sticky);
   observer?.observe(scroller);
   for (const entry of entries) observer?.observe(entry.section);
   scroller.ownerDocument?.fonts?.ready?.then(schedule, () => {});
@@ -134,8 +138,114 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
     disposed = true;
     anchor = null;
     cleanups.forEach(cleanup => cleanup());
+    index?.dispose();
     observer?.disconnect();
     if (frame !== null) cancelFrame?.(frame);
     frame = null;
+  };
+}
+
+
+/** Reuse the authored chapter links, including jumps triggered from a case's opening. */
+function createChapterIndex(reader, toolbar, nav, originalIndex, entries) {
+  const doc = reader.ownerDocument;
+  const dialog = doc.createElement('dialog');
+  if (typeof dialog.showModal !== 'function') return null;
+  const button = doc.createElement('button');
+  button.type = 'button';
+  button.className = 'chapter-launcher';
+  button.append('Chapters ');
+  const count = doc.createElement('span');
+  count.className = 'chapter-launcher-count';
+  button.append(count);
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', 'case-chapters');
+  toolbar.append(button);
+
+  const caseName = toolbar.querySelector('#reader-project-label')?.textContent?.trim();
+  dialog.id = 'case-chapters';
+  dialog.className = 'case-chapters';
+  dialog.setAttribute('aria-labelledby', 'case-chapters-title');
+  const header = doc.createElement('header');
+  const heading = doc.createElement('h2');
+  heading.id = 'case-chapters-title';
+  heading.textContent = caseName ? caseName + ' chapters' : 'Case study chapters';
+  const close = doc.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Close';
+  header.append(heading, close);
+
+  const list = doc.createElement('ol');
+  for (const [i, entry] of entries.entries()) {
+    entry.name = entry.link.textContent.trim();
+    const item = doc.createElement('li');
+    const number = doc.createElement('span');
+    number.setAttribute('aria-hidden', 'true');
+    number.className = 'chapter-number';
+    number.textContent = String(i + 1).padStart(2, '0');
+    entry.link.prepend(number);
+    item.append(entry.link);
+    list.append(item);
+  }
+  nav.append(list);
+  const opening = originalIndex.querySelector('.story-top-link');
+  if (opening) {
+    opening.textContent = 'Back to opening';
+    nav.prepend(opening);
+  }
+  dialog.append(header, nav);
+  reader.append(dialog);
+  originalIndex.remove();
+
+  let currentEntry;
+  function dismiss() {
+    if (dialog.open) dialog.close();
+    button.setAttribute('aria-expanded', 'false');
+  }
+  function launch() {
+    if (dialog.open) return;
+    if (opening) opening.hidden = reader.scrollTop < 1;
+    dialog.showModal();
+    button.setAttribute('aria-expanded', 'true');
+    const active = currentEntry?.link || entries[0].link;
+    active.focus({preventScroll: true});
+    const top = active.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+    if (currentEntry) nav.scrollTop += top - 12;
+    else nav.scrollTop = 0;
+  }
+  button.addEventListener('click', launch);
+  close.addEventListener('click', dismiss);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dismiss();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
+  });
+  // The existing top link focuses the title, which must be outside the modal first.
+  opening?.addEventListener('click', dismiss, true);
+  return {
+    setPosition(entry, number) {
+      currentEntry = entry;
+      count.textContent = entry ? number + ' / ' + entries.length : String(entries.length);
+      button.setAttribute('aria-description', entry
+        ? 'Current section: ' + entry.name
+        : 'Choose a section in this case study.');
+      const name = entry?.name || caseName || '';
+      const label = toolbar.querySelector('#reader-project-label');
+      if (label && label.textContent !== name) label.textContent = name;
+    },
+    dismiss,
+    dispose() {
+      dismiss();
+      opening?.removeEventListener('click', dismiss, true);
+      button.remove();
+      dialog.remove();
+    },
   };
 }

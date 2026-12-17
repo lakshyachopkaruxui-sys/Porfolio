@@ -1,32 +1,54 @@
-// Source: the existing case contexts and authored card details in portfolio.js.
-// These describe contribution, not proficiency ratings or measured outcomes.
+// Project roles, observations and evidence are drawn from the eight authored case studies.
 export const PROJECT_CARD_CONTRIBUTIONS = Object.freeze({
-  'dhan-drishti': 'My part: I completed the whole case study independently.',
-  connectaid: 'My part: core design system and remote testing coordination.',
-  giggles: 'My part: electronics, game logic and the working prototype.',
-  'pixel-mania': 'My part: visual system, interface and interaction prototyping.',
-  syringe: 'I designed the selected grip. Varun Panda modelled it in Maya. We researched and printed it together.',
-  'workplace-mode': 'My part: research, synthesis and the interaction concept.',
-  'jan-aushadhi': 'My part: shared field research; later interface walkthroughs as a separate learning exercise.',
-  tear: 'My part: concept, gesture, emotional journey and art direction.',
+  connectaid: 'I built the core design system and coordinated remote usability testing.',
+  giggles: 'I built the electronics and programmed the game rules.',
+  syringe: 'I designed the grip. Varun Panda modelled it in Maya, and we researched and printed it together.',
+  'pixel-mania': 'I designed the visual system, assets and Figma prototype.',
+  'workplace-mode': 'I ran the interviews, analysed the findings and built the playback prototype.',
+  'jan-aushadhi': 'I shared the fieldwork and later made my own interface walkthrough.',
+  tear: 'I designed the gesture, worlds and emotional arc.',
+  'dhan-drishti': 'I conducted the research and developed the scenarios and concepts independently.',
 });
 
 export function projectContribution(id, fallback = '') {
   return PROJECT_CARD_CONTRIBUTIONS[id] || fallback;
 }
 
-const PROJECT_CARD_OPENINGS = Object.freeze({
-  connectaid: ['Healthcare UX', 'People searched for a specialty before choosing a category. That observation changed how the prototype helps someone find a doctor.'],
-  giggles: ['Physical computing', 'A teacher can read the prompt aloud. A child chooses an answer card and taps it on the board. The game responds with light and speech.'],
-  'pixel-mania': ['Interaction design', 'One click changes a square’s colour. Five colours and a single gesture make room for drawings, names and improvised games.'],
-  syringe: ['Industrial design', 'In a three-practitioner pilot, the prototype scored higher for grip security and lower for dose-setting confidence. That trade-off shaped the next design priorities.'],
-  'workplace-mode': ['Automotive HMI', 'How can a driver change the music and still see the route? I explored playback feedback inside an in-car navigation interface.'],
-  'jan-aushadhi': ['Service design', 'Fieldwork on access to medicines led our team to explore a health card, a dispensing kiosk and RFID packaging.'],
-  tear: ['Immersive interaction', 'Pull a room apart with both hands. The gesture opens a sequence of dream worlds that shift from curiosity to fear.'],
-  'dhan-drishti': ['Design futures', 'What might rice cultivation look like in different futures? I used secondary research to develop four scenarios and four cultivation concepts.'],
-});
+const PROJECT_CARD_OPENINGS = {
+  connectaid: {
+    category: 'Healthcare UX', evidence: '6 moderated sessions',
+    summary: 'Entering a birth date slowed down the booking flow. We replaced a month-by-month calendar with direct day, month and year selectors.',
+  },
+  giggles: {
+    category: 'Physical computing', evidence: 'Teacher-supported field trial',
+    summary: 'One phone asked the questions. Three players shared the board. A classroom visit showed what happened when the screen faced only one seat.',
+  },
+  syringe: {
+    category: 'Ergonomics', evidence: '3-practitioner handling pilot',
+    summary: 'Our printed syringe felt steadier to hold. Setting a dose felt less precise. Those two findings pointed to different changes.',
+  },
+  'pixel-mania': {
+    category: 'Interaction design', evidence: 'Exhibition drawings',
+    summary: 'What can you draw with five colours and a single gesture? Visitors turned the same grid into names, hearts and improvised games.',
+  },
+  'workplace-mode': {
+    category: 'Automotive HMI', evidence: 'Two prototype states',
+    summary: 'A driver checked the display when a song change lagged. I prototyped two ways to acknowledge the button press while the map stays visible.',
+  },
+  'jan-aushadhi': {
+    category: 'Service design', evidence: 'Field interviews and purchase map',
+    summary: 'A caregiver called ahead to check the pharmacy’s stock. We explored how people could get that information before travelling.',
+  },
+  tear: {
+    category: 'Immersive interaction', evidence: 'Observed headset session',
+    summary: 'Pull a room apart with both hands. One visitor needed a cue to start, then repeated the gesture in the worlds that followed.',
+  },
+  'dhan-drishti': {
+    category: 'Design futures', evidence: 'Four speculative scenarios',
+    summary: 'If rice grew with its roots in mist, who would keep the pump running? I explored how a change in cultivation could change a farmer’s job.',
+  },
+};
 
-export function projectCardOpening(id, fallbackCategory, fallbackSummary) {
-  const [category, summary] = PROJECT_CARD_OPENINGS[id] ?? [fallbackCategory, fallbackSummary];
-  return {category, summary};
+export function projectCardOpening(id, category, summary) {
+  return PROJECT_CARD_OPENINGS[id] || {category, summary, evidence: ''};
 }

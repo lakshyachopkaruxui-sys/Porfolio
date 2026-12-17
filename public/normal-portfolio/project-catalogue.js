@@ -253,9 +253,9 @@ export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=4feb5d15f796",
   "syringe": "./reader-data/syringe.json?v=2ceba0d71609",
   "connectaid": "./reader-data/connectaid.json?v=80d4a11bda0e",
-  "giggles": "./reader-data/giggles.json?v=8a0122d2e178",
+  "giggles": "./reader-data/giggles.json?v=e25e35ee5c19",
   "workplace-mode": "./reader-data/workplace-mode.json?v=bd2ed5099ada",
   "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=ae7d8bfcc395",
-  "tear": "./reader-data/tear.json?v=d74dc0c15020",
+  "tear": "./reader-data/tear.json?v=9359140abd01",
   "dhan-drishti": "./reader-data/dhan-drishti.json?v=310a4fa17294"
 };

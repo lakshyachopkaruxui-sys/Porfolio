@@ -49,7 +49,7 @@ export async function loadPortfolioCards(publicRoot) {
     }
     const opening = projectCardOpening(id, contexts[id]?.type || project.subtitle || project.status, project.summary);
     return {
-      id, title: project.title, summary: opening.summary, type: opening.category,
+      id, title: project.title, summary: opening.summary, type: opening.category, evidence: opening.evidence,
       contribution: projectContribution(id, contexts[id]?.role || project.role),
       cover: {...cover}, href: id === 'dhan-drishti' ? './dhan-drishti-reading.html' : `../bicycle-world/dist/projects.html#project-${id}`,
     };
@@ -61,7 +61,7 @@ function renderCards(cards, html) {
     throw new Error('Exactly eight unique portfolio cards are required.');
   }
   return cards.map(card => {
-    const {id, title, summary, type, contribution, cover, href} = card;
+    const {id, title, summary, type, evidence, contribution, cover, href} = card;
     if (!/^[a-z0-9-]+$/.test(id) || [title, summary, type, contribution, cover?.alt].some(value => typeof value !== 'string' || !value.trim())
         || !/^\.\/assets\/[a-zA-Z0-9/_.-]+$/.test(cover?.src)
         || !Number.isInteger(cover?.width) || cover.width <= 0 || !Number.isInteger(cover?.height) || cover.height <= 0
@@ -74,11 +74,11 @@ function renderCards(cards, html) {
             <img src="${escapeHTML(cover.src)}" alt="${escapeHTML(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="${['connectaid', 'giggles'].includes(id) ? 'eager' : 'lazy'}" decoding="async">
           </figure>
           <div class="project-copy">
-            <p class="project-meta">${escapeHTML(type)}</p>
+            <p class="project-meta"><span>${escapeHTML(type)}</span>${evidence ? `<span class="visually-hidden"> · </span><span class="project-evidence-type">${escapeHTML(evidence)}</span>` : ''}</p>
             <div class="project-heading"><h3 id="title-${escapeHTML(id)}">${escapeHTML(title)}</h3></div>
             <p class="project-summary">${escapeHTML(summary)}</p>
             ${contribution ? `<p class="project-contribution">${escapeHTML(contribution)}</p>` : ''}
-            <a class="project-link project-case-label" href="${escapeHTML(href)}">Read project summary<span class="visually-hidden"> for ${escapeHTML(title)}</span></a>
+            <a class="project-link project-case-label" href="./work/${escapeHTML(id)}/">Read case study<span class="visually-hidden"> for ${escapeHTML(title)}</span></a>
           </div>
         </div>
         ${['connectaid','giggles'].includes(id) && html.includes(`id="evidence-${id}"`) ? `<a class="project-evidence-link" href="#evidence-${id}">${id === 'giggles' ? 'Follow one complete turn' : 'See what testing changed'}</a>` : ''}
