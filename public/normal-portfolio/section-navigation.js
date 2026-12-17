@@ -10,7 +10,7 @@ export function currentSection(sections, readingLine, atBottom = false) {
 /** Own a short fragment landing while asynchronous layout settles; yield on user intent. */
 export function mountDocumentAnchors(doc = document, view = window) {
   let anchor = null, frame = null, timer = null, dead = false;
-  let travelFrame = null, arrival = null;
+  let travelFrame = null;
   const off = [];
   const listen = (target, type, fn, options) => {
     target.addEventListener(type, fn, options);
@@ -22,8 +22,6 @@ export function mountDocumentAnchors(doc = document, view = window) {
     timer = null;
     if (travelFrame !== null) view.cancelAnimationFrame(travelFrame);
     travelFrame = null;
-    arrival?.cancel();
-    arrival = null;
     if (frame !== null) view.cancelAnimationFrame(frame);
     frame = null;
   }
@@ -64,9 +62,9 @@ export function mountDocumentAnchors(doc = document, view = window) {
       && !doc.documentElement.classList.contains('reduce-motion');
     const from = view.scrollY;
     const distance = destination() - from;
-    if (animate && Math.abs(distance) > 12 && Math.abs(distance) < view.innerHeight) {
+    if (animate && Math.abs(distance) > 12) {
       const started = view.performance.now();
-      const duration = 155 + Math.min(95, Math.abs(distance) / 7);
+      const duration = 180 + Math.min(255, Math.abs(distance) / 9);
       const move = now => {
         if (!anchor || dead) return;
         const t = Math.min(1, (now - started) / duration);
@@ -77,10 +75,6 @@ export function mountDocumentAnchors(doc = document, view = window) {
       travelFrame = view.requestAnimationFrame(move);
     } else {
       align();
-      if (animate && heading?.animate && Math.abs(distance) >= view.innerHeight) {
-        arrival = heading.animate([{opacity: .78, transform: 'translateY(3px)'}, {opacity: 1, transform: 'none'}],
-          {duration: 170, easing: 'ease-out'});
-      }
       schedule();
     }
   }

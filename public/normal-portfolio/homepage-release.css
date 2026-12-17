@@ -720,3 +720,10 @@ a[download] { --reading-arrow-angle: 90deg; }
   #work .project-grid .project-link.project-case-label { border-color: LinkText; }
   [href]::after { forced-color-adjust: none; }
 }
+
+/* Select the server-rendered cards before the client catalogue hydrates. */
+#work #project-grid[data-filter="featured"] > article[data-groups]:not([data-groups~="featured"]),
+#work #project-grid[data-filter="interaction"] > article[data-groups]:not([data-groups~="interaction"]),
+#work #project-grid[data-filter="research"] > article[data-groups]:not([data-groups~="research"]),
+#work #project-grid[data-filter="physical"] > article[data-groups]:not([data-groups~="physical"]),
+#work #project-grid[data-filter="ar-vr"] > article[data-groups]:not([data-groups~="ar-vr"]) { display: none; }

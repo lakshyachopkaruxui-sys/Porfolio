@@ -1,11 +1,11 @@
-import {projectCardOpening, projectContribution} from './project-card-copy.js?v=727e83ad2377';
+import {projectCardOpening, projectContribution, FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './project-card-copy.js?v=435809c3fb72';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
 import {mountToolkit} from './homepage-toolkit.js';
 import {mountPortfolioAssistant} from './portfolio-extras.js?v=ce293b5f0178';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
-import {mountPortfolioMotion} from './portfolio-motion.js?v=20261104-personal-space';
-import {mountCaseMotion} from './case-motion.js?v=da7fd2aed558';
+import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
+import {mountCaseMotion} from './case-motion.js?v=589f3469d589';
 import {getWelcomeIntro} from './welcome-intro.js?v=91791bdec3e1';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
@@ -60,9 +60,8 @@ welcome.onFinish(({shown, reason}) => {
   // Recheck the hero frame after that modal has released the opening.
   for (const carousel of photoCarousels) carousel.refresh();
 });
-const caseMotion = optionalFeature(() => mountCaseMotion(reader), {cancel() {}, capture() {}, enter() {}});
+const caseMotion = optionalFeature(() => mountCaseMotion(reader), {cancel() {}, enter() {}});
 const PROJECT_ORDER = ['connectaid', 'giggles', 'pixel-mania', 'syringe', 'workplace-mode', 'jan-aushadhi', 'tear', 'dhan-drishti'];
-const FEATURED_PROJECTS = new Set(['connectaid', 'giggles', 'syringe']);
 const RELATED_PROJECTS = {
   'dhan-drishti': ['workplace-mode', 'jan-aushadhi'],
   tear: ['pixel-mania', 'giggles'],
@@ -89,7 +88,7 @@ async function start() {
   ]);
   // Immersive headset work belongs to Normal's extended catalogue. Keep the
   // garden's shared filters independent so this addition cannot create empty tabs there.
-  const PROJECT_FILTERS = [...catalog.PROJECT_FILTERS, {id: 'ar-vr', label: 'AR / VR'}];
+  const PROJECT_FILTERS = [...catalog.PROJECT_FILTERS, VR_FILTER];
   const normalizeProjectFilter = id => PROJECT_FILTERS.some(filter => filter.id === id) ? id : 'all';
   const {projectsForFilter} = catalog;
   // Normal-mode additions remain independent of the garden's audited catalogue.
@@ -103,13 +102,24 @@ async function start() {
   let currentProject = null;
   let disposeStory = null;
   let readerRevision = 0;
+  let pendingProject = null;
+  const openingStatus = node('p', '', document.body, 'case-open-status');
+  openingStatus.setAttribute('role', 'status');
+  openingStatus.hidden = true;
+  let statusTimer;
+  function clearPending() {
+    clearTimeout(statusTimer);
+    pendingProject = null;
+    openingStatus.hidden = true;
+    openingStatus.textContent = '';
+  }
   const readingProgress = new Map();
   const stories = new Map();
   let closingToWork = false;
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=b09ef77e02fb'),
+        import('./case-reader.js?v=d7be833333a6'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -195,22 +205,24 @@ async function start() {
     }
     if (figure && project.id === 'giggles' && cover) mountGigglesCover(figure);
     const copy = layout.querySelector('.project-copy') || node('div', undefined, layout, 'project-copy');
-    copy.replaceChildren();
-    const context = contexts[project.id];
-    const opening = projectCardOpening(project.id, context?.type || project.subtitle || project.status, project.summary);
-    const meta = node('p', undefined, copy, 'project-meta');
-    node('span', opening.category, meta);
-    if (opening.evidence) {
-      node('span', ' · ', meta, 'visually-hidden');
-      node('span', opening.evidence, meta, 'project-evidence-type');
+    let link = copy.querySelector('a.project-case-label');
+    if (!link) {
+      const context = contexts[project.id];
+      const opening = projectCardOpening(project.id, context?.type || project.subtitle || project.status, project.summary);
+      const meta = node('p', undefined, copy, 'project-meta');
+      node('span', opening.category, meta);
+      if (opening.evidence) {
+        node('span', ' · ', meta, 'visually-hidden');
+        node('span', opening.evidence, meta, 'project-evidence-type');
+      }
+      const heading = node('div', undefined, copy, 'project-heading');
+      node('h3', project.title, heading).id = `title-${project.id}`;
+      node('p', opening.summary, copy, 'project-summary');
+      node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
+      if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
+      link = node('a', 'Read case study', copy, 'project-link project-case-label');
+      node('span', ` for ${project.title}`, link, 'visually-hidden');
     }
-    const heading = node('div', undefined, copy, 'project-heading');
-    node('h3', project.title, heading).id = `title-${project.id}`;
-    node('p', opening.summary, copy, 'project-summary');
-    node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
-    if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
-    const link = node('a', 'Read case study', copy, 'project-link project-case-label');
-    node('span', ` for ${project.title}`, link, 'visually-hidden');
     link.href = sharePath(project.id);
     const prepare = () => { if (!navigator.connection?.saveData) void loadStory(project.id).catch(() => {}); };
     link.addEventListener('pointerenter', prepare, {once: true});
@@ -218,12 +230,11 @@ async function start() {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
+      if (pendingProject === project.id) return;
       returnFocus = link;
       returnScroll = window.scrollY;
-      history.pushState({normalPortfolioCase: true}, '', projectUrl(project.id));
-      // A listing cover and an evidence photograph are different images.
-      const imageOrigin = cover ? (event.detail > 0 ? {pointer: true} : null) : caseMotion.capture(layout, event);
-      openProject(project.id, imageOrigin);
+      history[pendingProject ? 'replaceState' : 'pushState']({normalPortfolioCase: true}, '', projectUrl(project.id));
+      openProject(project.id);
     });
     enhanced.add(article);
     return article;
@@ -264,50 +275,56 @@ async function start() {
     }
   }
 
-  function openProject(id, imageOrigin = null) {
+  function openProject(id) {
     const sourceProject = PROJECTS.find(item => item.id === id);
     if (!sourceProject) return false;
     const summaryURL = id === 'dhan-drishti' ? new URL('./dhan-drishti-reading.html', import.meta.url).href : new URL(`../bicycle-world/dist/projects.html#project-${id}`, import.meta.url).href;
     if (typeof reader.showModal !== 'function') { location.assign(summaryURL); return true; }
-    if (reader.open && currentProject === id) return true;
+    if (pendingProject === id) return true;
+    if (reader.open && currentProject === id) {
+      if (pendingProject) {
+        readerRevision++;
+        clearPending();
+      }
+      return true;
+    }
     for (const preview of previews) preview.pause();
     caseMotion.cancel();
     const project = normalProject(sourceProject);
     if (reader.open && currentProject) readingProgress.set(currentProject, reader.scrollTop);
-    disposeStory?.(); disposeStory = null;
-    currentProject = project.id;
-    const artifact = PROJECT_ARTIFACTS[id];
+    clearPending();
+    pendingProject = project.id;
     const revision = ++readerRevision;
-    content.replaceChildren();
-    const intro = node('div', undefined, content, 'case-loading-intro');
-    const title = node('h2', project.title, intro);
-    title.id = 'case-title';
-    const opening = projectCardOpening(id, project.status, project.summary);
-    node('p', opening.summary, intro, 'story-intro');
-    const role = node('div', undefined, intro, 'opening-ownership');
-    node('h3', 'My contribution', role);
-    node('p', projectContribution(id, project.role), role);
-    const loading = node('p', 'Opening the full case study…', intro, 'case-loading-status');
-    loading.setAttribute('role', 'status');
-    document.querySelector('#reader-project-label').textContent = project.title;
-    if (!reader.open) {
-      try { reader.showModal(); }
-      catch { location.assign(summaryURL); return true; }
-    }
-    caseTitles.show(project.title);
-    void fillReader({id, project, artifact, imageOrigin, summaryURL, revision});
+    const artifact = PROJECT_ARTIFACTS[id];
+    statusTimer = setTimeout(() => {
+      if (revision !== readerRevision) return;
+      (reader.open ? reader : document.body).append(openingStatus);
+      openingStatus.textContent = 'Opening ' + project.title + '…';
+      openingStatus.hidden = false;
+    }, 240);
+    void fillReader({id, project, artifact, summaryURL, revision});
     return true;
   }
 
-  async function fillReader({id, project, artifact, imageOrigin, summaryURL, revision}) {
-    const isCurrent = () => reader.open && readerRevision === revision;
+  async function fillReader({id, project, artifact, summaryURL, revision}) {
+    const isCurrent = () => readerRevision === revision && pendingProject === id;
+    function commit() {
+      clearPending();
+      disposeStory?.(); disposeStory = null;
+      currentProject = project.id;
+      document.querySelector('#reader-project-label').textContent = project.title;
+      caseTitles.show(project.title);
+    }
     let rendered = false;
     try {
-      const [{renderCaseStudy}, {opening, story, process}, mountCardTurn] = await loadStory(id);
+      const [{renderCaseStudy, prepareCaseOpening}, {opening, story, process}, mountCardTurn] = await loadStory(id);
       if (!isCurrent()) return;
+      const preparedImage = await prepareCaseOpening(opening, artPath(artifact, id));
+      if (!isCurrent()) return;
+      commit();
       disposeStory = renderCaseStudy({
         reader, content, project, context: contexts[id], opening, process,
-        story, mountCardTurn, artifact, artifactUrl: artPath(artifact, id),
+        story, preparedImage, mountCardTurn, artifact, artifactUrl: artPath(artifact, id),
         related: (RELATED_PROJECTS[id] || []).map(relatedId => {
           const related = PROJECTS.find(item => item.id === relatedId);
           return related ? {...related, cover: PROJECT_COVERS[relatedId], href: sharePath(relatedId)} : null;
@@ -326,13 +343,18 @@ async function start() {
       });
       rendered = true;
     } catch (error) {
-      if (!isCurrent()) return;
+      if (readerRevision !== revision) return;
+      if (pendingProject) commit();
       console.error('This case study could not render.', error);
       disposeStory = null;
       content.replaceChildren();
       const heading = node('h2', project.title, content); heading.id = 'case-title'; heading.tabIndex = -1;
       node('p', 'This case study could not open. You can read its project summary instead.', content);
       node('a', 'Read project summary', content).href = summaryURL;
+    }
+    if (!reader.open) {
+      try { reader.showModal(); }
+      catch { location.assign(summaryURL); return; }
     }
     reader.scrollTop = readingProgress.get(id) || 0;
     const saved = history.state?.relatedReturn;
@@ -341,7 +363,7 @@ async function start() {
       reader.scrollTop += related.getBoundingClientRect().top - reader.getBoundingClientRect().top - saved.y;
     }
     (related || content.querySelector('#case-title'))?.focus({preventScroll: true});
-    caseMotion.enter(imageOrigin);
+    caseMotion.enter();
     if (window.parent !== window) {
       window.parent.postMessage({type: 'lakshya:case-ready', id}, location.origin);
     }
@@ -350,6 +372,7 @@ async function start() {
 
   function restorePage() {
     readerRevision++;
+    clearPending();
     caseTitles.restore();
     if (!reader.open) return;
     caseMotion.cancel();
@@ -401,13 +424,16 @@ async function start() {
   }
 
   for (const filter of PROJECT_FILTERS) {
-    const button = node('button', undefined, filters);
-    const shortLabel = {research: 'Research', interaction: 'Interaction', physical: 'Physical'}[filter.id];
-    if (shortLabel) {
-      button.setAttribute('aria-label', filter.label);
-      node('span', filter.label, button, 'filter-label-full').setAttribute('aria-hidden', 'true');
-      node('span', shortLabel, button, 'filter-label-short').setAttribute('aria-hidden', 'true');
-    } else button.textContent = filter.label;
+    let button = filters.querySelector(`button[data-filter="${filter.id}"]`);
+    if (!button) {
+      button = node('button', undefined, filters);
+      const shortLabel = COMPACT_FILTER_LABELS[filter.id];
+      if (shortLabel) {
+        button.setAttribute('aria-label', filter.label);
+        node('span', filter.label, button, 'filter-label-full').setAttribute('aria-hidden', 'true');
+        node('span', shortLabel, button, 'filter-label-short').setAttribute('aria-hidden', 'true');
+      } else button.textContent = filter.label;
+    }
     button.type = 'button';
     button.dataset.filter = filter.id;
     button.setAttribute('aria-controls', 'project-grid');
@@ -416,8 +442,6 @@ async function start() {
     });
   }
   const boundSectionLinks = new WeakSet();
-  const initialHash = location.hash;
-  let initialSectionAligned = false;
   // Optional resume enrichment must not delay the work grid or direct case links.
   void fetch('./resume-content.json').then(response => {
     if (!response.ok) throw new Error('Resume content unavailable');
@@ -426,7 +450,6 @@ async function start() {
     if (resume) {
       mountResumeProfile(resume);
       bindSectionLinks();
-      void welcome.finished.then(alignInitialSection);
     }
   }).catch(() => null);
   optionalFeature(() => mountPortfolioAssistant(document.querySelector('#portfolio-assistant'), {
@@ -438,6 +461,12 @@ async function start() {
   document.querySelector('#reader-back').addEventListener('click', closeProject);
   closeButton.addEventListener('click', closeProject);
   reader.addEventListener('cancel', event => { event.preventDefault(); closeProject(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pendingProject && !reader.open) {
+      event.preventDefault();
+      closeProject();
+    }
+  });
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
   render(active);
@@ -448,21 +477,6 @@ async function start() {
   bindSectionLinks();
   await welcome.finished;
   route();
-  // Native fragment scrolling can occur before the asynchronous work grid exists.
-  // Align an initial section link once the complete page has its final structure.
-  function alignInitialSection() {
-    if (initialSectionAligned || location.hash !== initialHash || reader.open) return;
-    const initialSection = initialHash && !initialHash.startsWith('#project-')
-      ? document.getElementById(initialHash.slice(1)) : null;
-    if (!initialSection || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
-    initialSectionAligned = true;
-    requestAnimationFrame(() => {
-      if (location.hash !== initialHash || reader.open) return;
-      if (initialSection.id === 'top') window.scrollTo({top: 0, behavior: 'instant'});
-      else initialSection.scrollIntoView({block: 'start', behavior: 'instant'});
-    });
-  }
-  alignInitialSection();
   welcome.finished.then(({shown}) => { if (!shown && !location.hash) motion.intro(); });
   if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URL(location.href).searchParams.get('motion-review') === '1') {
     import('./motion-review.js?v=20261104-personal-space').then(({mountMotionReview}) => mountMotionReview(motion, welcome)).catch(error => console.warn('Motion review is unavailable.', error));

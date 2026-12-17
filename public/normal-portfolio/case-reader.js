@@ -2,7 +2,7 @@ import {mountDhanContent} from './dhan-drishti-content.js';
 import {mountCaseSectionNav} from './case-section-nav.js?v=10a83040cdb6';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountCaseImageViewer} from './case-image-viewer.js?v=20261105-native-captions';
+import {mountCaseImageViewer} from './case-image-viewer.js?v=3507f14fb7f4';
 import {mountCaseVideo} from './case-video.js?v=20261104-project-evidence';
 import {mountPixelManiaSpecimen} from './pixel-mania-presentation.js?v=20261109-state-trace';
 
@@ -70,7 +70,26 @@ function figure(parent, visual) {
   }
 }
 
-function mountOpeningEvidence(figure, opening) {
+// Decode the opening evidence while the visitor's current surface is still visible.
+export async function prepareCaseOpening(opening, fallbackUrl) {
+  const first = opening?.views?.[0];
+  const url = first ? contentURL(first.previewSrc || first.src, {asset: true})?.href : fallbackUrl;
+  if (!url) return null;
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = url;
+  let timer;
+  try {
+    // A slow image must never withhold the whole written case.
+    return await Promise.race([
+      image.decode().then(() => image),
+      new Promise(resolve => { timer = setTimeout(() => resolve(null), 950); }),
+    ]);
+  } catch { return null; }
+  finally { clearTimeout(timer); }
+}
+
+function mountOpeningEvidence(figure, opening, preparedImage) {
   const views = opening.views.filter(view => contentURL(view.src, {asset: true}));
   if (!views.length) return false;
   figure.classList.add('opening-evidence');
@@ -79,7 +98,9 @@ function mountOpeningEvidence(figure, opening) {
   frame.style.setProperty('--opening-ratio', String(views[0].width / views[0].height));
   frame.target = '_blank';
   frame.rel = 'noopener';
-  const image = node('img', undefined, frame, 'opening-source');
+  let image = preparedImage || new Image();
+  image.className = 'opening-source';
+  frame.append(image);
   image.decoding = 'async';
   const tabs = node('div', undefined, figure, 'opening-options');
   tabs.setAttribute('role', 'group');
@@ -88,17 +109,22 @@ function mountOpeningEvidence(figure, opening) {
   caption.setAttribute('aria-live', 'polite');
   let visibleIndex = 0;
   let revision = 0;
-  let reveal;
-  function paint(index) {
+  function paint(index, decodedImage) {
     const view = views[index];
     const src = contentURL(view.src, {asset: true}).href;
     frame.href = contentURL(view.fullSrc, {asset: true})?.href || src;
     frame.setAttribute('aria-label', 'Enlarge image: ' + view.alt);
     frame.dataset.fit = view.fit || 'contain';
+    if (decodedImage && decodedImage !== image) {
+      decodedImage.className = image.className;
+      image.replaceWith(decodedImage);
+      image = decodedImage;
+    }
     image.alt = view.alt;
     image.width = view.width;
     image.height = view.height;
-    image.src = contentURL(view.previewSrc, {asset: true})?.href || src;
+    const preview = contentURL(view.previewSrc, {asset: true})?.href || src;
+    if (image.src !== preview) image.src = preview;
     caption.textContent = view.caption;
     visibleIndex = index;
   }
@@ -108,7 +134,6 @@ function mountOpeningEvidence(figure, opening) {
   async function show(index) {
     const ticket = ++revision;
     select(index);
-    reveal?.cancel();
     if (index === visibleIndex) {
       figure.removeAttribute('aria-busy');
       caption.textContent = views[index].caption;
@@ -127,15 +152,8 @@ function mountOpeningEvidence(figure, opening) {
       return;
     }
     if (ticket !== revision || !figure.isConnected) return;
-    const direction = index > visibleIndex ? 1 : -1;
-    paint(index);
+    paint(index, preview);
     figure.removeAttribute('aria-busy');
-    if (image.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduce-motion')) {
-      reveal = image.animate([
-        {opacity: 0.8, transform: `translateX(${direction * 5}px)`},
-        {opacity: 1, transform: 'none'},
-      ], {duration: 180, easing: 'cubic-bezier(.2,.75,.25,1)'});
-    }
   }
   const buttons = views.length > 1 ? views.map((view, index) => {
     const button = node('button', view.label, tabs);
@@ -334,7 +352,7 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
 }
 
 /** A full reading surface with semantic content and optional interactive views. */
-export function renderCaseStudy({reader, content, project, context, process, story, opening, artifact, artifactUrl, related, onRelated, mountCardTurn}) {
+export function renderCaseStudy({reader, content, project, context, process, story, opening, preparedImage, artifact, artifactUrl, related, onRelated, mountCardTurn}) {
   const cleanups = [];
   const dispose = () => {
     for (const cleanup of cleanups.splice(0)) {
@@ -348,7 +366,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   hero.id = 'case-top';
   const heroCopy = node('div', undefined, hero, 'story-hero-copy');
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
-  const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening);
+  const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening, preparedImage);
   if (opening) hero.classList.add('story-evidence-hero');
   const heroPresentation = hasEvidence ? null : mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
   const heroCaption = hasEvidence ? null : heroPresentation?.caption || context.artifactCaption || artifact.caption;
