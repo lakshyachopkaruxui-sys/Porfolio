@@ -74,3 +74,58 @@ if (bench) {
   });
   motion.addEventListener('change', () => { if (motion.matches) { lift?.cancel(); entrance?.cancel(); } });
 }
+
+if (bench && window.PointerEvent) {
+  const stage = bench.querySelector('.bench-stage');
+  const tabs = [...bench.querySelectorAll('[data-bench-tab]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hint = document.createElement('span');
+  hint.className = 'bench-gesture-hint';
+  hint.textContent = 'Slide the prints to explore';
+  stage.after(hint);
+  let drag, suppressClick = false;
+  stage.addEventListener('dragstart', event => event.preventDefault());
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressClick = false;
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,active:false};
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX-drag.x, dy=event.clientY-drag.y;
+    if (!drag.active) {
+      if (Math.abs(dy)>9 && Math.abs(dy)>Math.abs(dx)) { drag=null; return; }
+      if (Math.abs(dx)<8) return;
+      stage.setPointerCapture(event.pointerId);
+      drag.active=true;
+      stage.classList.add('is-dragging');
+    }
+    if (!reduced.matches) {
+      const offset = Math.max(-70,Math.min(70,dx*.45));
+      stage.style.setProperty('--pull',offset+'px');
+      stage.style.setProperty('--cant',offset*.055+'deg');
+    }
+  });
+  function finish(event) {
+    if (!drag || event.pointerId!==drag.id) return;
+    const dx=event.clientX-drag.x;
+    const choose=event.type==='pointerup' && drag.active && Math.abs(dx)>34;
+    suppressClick=drag.active;
+    drag=null;
+    stage.classList.remove('is-dragging');
+    stage.style.removeProperty('--pull');
+    stage.style.removeProperty('--cant');
+    if(stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+    if (choose) {
+      const index=tabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true');
+      tabs[(index+(dx<0?1:-1)+tabs.length)%tabs.length].click();
+    }
+  }
+  stage.addEventListener('pointerup',finish);
+  stage.addEventListener('pointercancel',finish);
+  stage.addEventListener('lostpointercapture',finish);
+  stage.addEventListener('click',event=>{
+    if (!suppressClick || event.detail===0) return;
+    event.preventDefault();event.stopImmediatePropagation();suppressClick=false;
+  },true);
+}
