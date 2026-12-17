@@ -1,14 +1,20 @@
-/* Version two: paper, aubergine ink and project-specific exhibition spreads. */
-html[data-normal-theme] {--paper:#f8f4ea;--surface:#fffdf6;--ink:#30263e;--muted:#605765;--line:#d7cdd2;--accent:#643c66;--reading-heading:#513254;--button-face:#472b4b;--button-label:#fff8ef;--editorial-rule:var(--line);--action-tint:#f0e4ed;--blue:var(--accent)}
-html[data-normal-theme=slate] {--paper:#241f2c;--surface:#312a3a;--ink:#f7f1e9;--muted:#c6bdc9;--line:#52485b;--accent:#eac1e6;--reading-heading:#edcce8;--button-face:#eac1e6;--button-label:#302039;--action-tint:#44384d}
-@font-face {font-family:Newsreader;src:url('./assets/fonts/newsreader-display.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
-html[data-normal-theme] {--paper:#f8f6f0;--surface:#fffdf8;--ink:#282924;--muted:#5d6058;--line:#d4d2c7;--accent:#724329;--reading-heading:var(--ink);--action-tint:#f0e8dd}
-html[data-normal-theme=slate] {--paper:#202421;--surface:#292d29;--ink:#f4f1e8;--muted:#c8cac0;--line:#51574c;--accent:#e7b993;--action-tint:#3e4037}
+/* One interface system for the Normal portfolio. Project artwork keeps its own identity. */
+html[data-normal-theme] {
+  --paper:#f8f7f1; --surface:#fffef9; --ink:#202d2b; --muted:#53615c; --line:#cdd6cf;
+  --accent:#195d54; --accent-dark:#104940; --reading-heading:var(--ink); --blue:var(--accent);
+  --action-tint:#e4eeea; --button-face:var(--accent); --button-label:white;
+  --media-radius:12px; --action-radius:10px; --normal-cta-radius:var(--action-radius);
+  --display:'DM Sans',Arial,sans-serif; --body:var(--display);
+}
+html[data-normal-theme=slate] {
+  --paper:#1b2424; --surface:#263131; --ink:#f3f6ee; --muted:#bcc9c3; --line:#485855;
+  --accent:#a3dbcb; --accent-dark:#c0e8db; --action-tint:#30423e; --button-label:#172e28;
+}
 body.editorial-portfolio {background:var(--paper);color:var(--ink)}
 .editorial-portfolio #top.hero {position:static;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(26px,5vw,80px);margin:0 0 clamp(50px,8vw,120px);padding:clamp(12px,2vw,32px) 0 clamp(28px,3vw,50px);border-bottom:1px solid var(--line)}
 #top .hero-copy {max-width:none}
 #top .hero-role {color:var(--accent);font-weight:600;font-size:1rem}
-#top #hero-title {font-size:clamp(52px,6.2vw,99px);line-height:1.02;letter-spacing:-.045em;max-width:14ch;color:var(--ink)}
+#top #hero-title {font-size:clamp(44px,5.4vw,80px);line-height:1.06;letter-spacing:-.045em;max-width:14ch;color:var(--ink)}
 #top #hero-title span {color:inherit;font-weight:inherit}
 #top .hero-description {color:var(--muted);max-width:42ch;font-size:clamp(17px,1.35vw,21px);line-height:1.55}
 html[data-normal-theme] #top .hero-actions .hero-primary,#work .grip-feature .normal-cta {background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -54,9 +60,34 @@ html[data-normal-theme] #top .hero-actions .hero-resume {background:transparent;
 #case-reader[data-project="jan-aushadhi"] {--plate:#f3d9cd;--plate-ink:#602e21}
 #case-reader[data-project="tear"] {--plate:#ded9ed;--plate-ink:#3a2d54}
 #case-reader[data-project="dhan-drishti"] {--plate:#e8dfbb;--plate-ink:#493e19}
-body.editorial-portfolio main :is(h1,h2),#work #project-grid .project-heading h3,#work #featured-grip-title,#work #conference-feature-title,#case-reader #case-title,#case-reader .field-spread h3,#case-reader .story-section > h3 {font-family:Newsreader,Georgia,serif !important;font-weight:400;letter-spacing:-.035em}
+body.editorial-portfolio main :is(h1,h2),#work #project-grid .project-heading h3,#work #featured-grip-title,#work #conference-feature-title,#case-reader #case-title,#case-reader .field-spread h3,#case-reader .story-section > h3 {font-family:var(--display) !important;font-weight:600;letter-spacing:-.035em}
 #case-reader .field-plates figcaption {padding:12px 0 0}
 #case-reader .field-plates figcaption strong {margin-bottom:.18em}
 #case-reader:is([data-project="tear"],[data-project="dhan-drishti"]) .field-plates a {aspect-ratio:16/10;padding:0;background:transparent}
 #case-reader:is([data-project="tear"],[data-project="dhan-drishti"]) .field-plates img {object-fit:contain}
 @media(max-width:740px){.editorial-portfolio #top.hero{grid-template-columns:1fr;gap:24px}#top.hero .hero-waterside{width:100%}#top.hero .hero-waterside img{aspect-ratio:1.7}#work #project-grid,#work #project-grid[data-filter]{grid-template-columns:1fr}#work .conference-feature{grid-template-columns:1fr}#work .conference-feature figure{order:1}#case-reader #case-content .story-hero{padding:18px}.field-plates{grid-template-columns:1fr}#case-reader .field-plates{gap:30px}#case-reader .field-plates figcaption{max-width:none}}
+
+/* Headings, editorial copy and controls use the same installed family. */
+html[data-normal-theme] body.editorial-portfolio {--button-face:var(--accent);--button-label:var(--paper);--editorial-rule:var(--line)}
+html[data-normal-theme] .editorial-portfolio :is(h1,h2,h3,h4,h5,h6,p,dt,dd,figcaption,label,button,input,textarea,select,summary,nav a) {font-family:var(--body) !important}
+#top #hero-title span {color:var(--accent)}
+#work .project-summary,#work .grip-copy p:not(.grip-kicker) {line-height:1.58}
+#case-reader .field-plates {gap:clamp(20px,2.5vw,40px)}
+#case-reader .field-plates figcaption {padding-top:12px;line-height:1.55}
+#case-reader .field-plates figcaption strong {margin-bottom:4px}
+#case-reader .field-plates a {background:var(--surface);outline:1px solid var(--line);outline-offset:-1px}
+#case-reader #case-content .story-hero {border-radius:var(--media-radius)}
+html[data-normal-theme=slate] #case-reader .story-hero {--plate:color-mix(in srgb,var(--plate-ink) 36%,#23302d)}
+html[data-normal-theme=slate] #case-reader .story-hero :is(h2,h3,p,figcaption){color:var(--ink)}
+/* Clip at the frame so photographs and their hover films share a silhouette. */
+html[data-normal-theme] .editorial-portfolio :is(.hero-waterside img,.grip-photo a,.grip-photo img,.conference-feature img,.personal-photo-frame,.personal-photo-frame img,.project-art,.project-art > img,.project-preview,.opening-evidence-frame,.field-plates a,.story-figure img,.story-video-player,.decision-art,.case-image-viewer-image,.project-print-flight) {border-radius:var(--media-radius) !important}
+html[data-normal-theme] .editorial-portfolio :is(.project-art,.personal-photo-frame,.opening-evidence-frame,.field-plates a){overflow:hidden}
+html[data-normal-theme] .editorial-portfolio :is(#top .hero-actions a,.normal-cta,.portfolio-primary-action,#work .project-link.project-case-label,#resources .resources-actions a,#contact .project-email-actions a,#contact .contact-ai button,#case-reader .story-hero-actions :is(a,button),#case-reader .opening-options button,#case-reader .reader-end-actions button,#case-reader .case-image-viewer-actions button,.normal-theme-toggle,#portfolio-assistant .assistant-send,#portfolio-assistant .assistant-suggestion) {
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:.5rem;
+  min-height:46px;padding:9px 18px;border:1px solid var(--accent);border-radius:var(--action-radius) !important;
+  font:500 1rem/1.35 var(--body);letter-spacing:0;color:var(--accent);background:var(--paper);text-decoration:none;box-shadow:none
+}
+html[data-normal-theme] .editorial-portfolio :is(#top .hero-actions .hero-primary,#work .grip-feature .normal-cta,#case-reader .story-hero-actions .case-design-jump,#case-reader .opening-options button[aria-pressed=true],#portfolio-assistant .assistant-send) {color:var(--paper);background:var(--accent);border-color:var(--accent)}
+html[data-normal-theme] .editorial-portfolio :is(a,button):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:hover) {html[data-normal-theme] .editorial-portfolio :is(.hero-actions a,.normal-cta,.project-case-label,.story-hero-actions a,.opening-options button):hover {box-shadow:inset 0 0 0 1px currentColor}}
+@media(max-width:740px){#top #hero-title {max-width:15ch}#case-reader .field-plates {gap:28px}}
