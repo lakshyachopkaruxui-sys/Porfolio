@@ -69,7 +69,7 @@ function renderCards(cards, html) {
       throw new Error(`Incomplete or unsafe portfolio card: ${id}.`);
     }
     return `      <article class="project-card" data-project="${escapeHTML(id)}">
-        <a class="project-link" href="${escapeHTML(href)}" aria-labelledby="title-${escapeHTML(id)}">
+        <div class="project-layout">
           <figure class="project-art art-${escapeHTML(id)} is-project-cover" style="aspect-ratio: ${cover.width} / ${cover.height}">
             <img src="${escapeHTML(cover.src)}" alt="${escapeHTML(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="${['connectaid', 'giggles'].includes(id) ? 'eager' : 'lazy'}" decoding="async">
           </figure>
@@ -78,9 +78,9 @@ function renderCards(cards, html) {
             <div class="project-heading"><h3 id="title-${escapeHTML(id)}">${escapeHTML(title)}</h3></div>
             <p class="project-summary">${escapeHTML(summary)}</p>
             ${contribution ? `<p class="project-contribution">${escapeHTML(contribution)}</p>` : ''}
-            <span class="project-case-label">Read project summary</span>
+            <a class="project-link project-case-label" href="${escapeHTML(href)}">Read project summary<span class="visually-hidden"> for ${escapeHTML(title)}</span></a>
           </div>
-        </a>
+        </div>
         ${['connectaid','giggles'].includes(id) && html.includes(`id="evidence-${id}"`) ? `<a class="project-evidence-link" href="#evidence-${id}">${id === 'giggles' ? 'Follow one complete turn' : 'See what testing changed'}</a>` : ''}
       </article>`.replace(/^[ \t]+$/gm, '');
   }).join('\n');

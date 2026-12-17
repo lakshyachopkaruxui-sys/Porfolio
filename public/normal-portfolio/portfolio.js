@@ -137,18 +137,26 @@ async function start() {
   function prepareCard(sourceProject) {
     const project = normalProject(sourceProject);
     const article = cards.get(project.id) || node('article', undefined, null, 'project-card');
-    let link = article.querySelector('.project-link');
-    if (!link) link = node('a', undefined, article, 'project-link');
-    link.href = projectUrl(project.id);
-    if (enhanced.has(article)) return article;
+    if (enhanced.has(article)) {
+      article.querySelector('.project-link').href = projectUrl(project.id);
+      return article;
+    }
+    let layout = article.querySelector('.project-layout');
+    if (!layout) {
+      layout = node('div', undefined, article, 'project-layout');
+      const oldLink = article.querySelector(':scope > a.project-link');
+      if (oldLink) {
+        layout.append(...oldLink.childNodes);
+        oldLink.replaceWith(layout);
+      }
+    }
     article.dataset.project = project.id;
     cards.set(project.id, article);
-    link.setAttribute('aria-labelledby', `title-${project.id}`);
     const cover = PROJECT_COVERS[project.id];
     const artifact = cover || PROJECT_ARTIFACTS[project.id];
-    let figure = link.querySelector('.project-art');
+    let figure = layout.querySelector('.project-art');
     if (artifact && !figure) {
-      figure = node('figure', undefined, link, `project-art art-${project.id}${cover ? ' is-project-cover' : ''}`);
+      figure = node('figure', undefined, layout, `project-art art-${project.id}${cover ? ' is-project-cover' : ''}`);
       if (cover) figure.style.aspectRatio = `${cover.width} / ${cover.height}`;
       const image = node('img', undefined, figure);
       image.alt = artifact.alt;
@@ -169,7 +177,7 @@ async function start() {
       }
     }
     if (figure && project.id === 'giggles' && cover) mountGigglesCover(figure);
-    const copy = link.querySelector('.project-copy') || node('div', undefined, link, 'project-copy');
+    const copy = layout.querySelector('.project-copy') || node('div', undefined, layout, 'project-copy');
     copy.replaceChildren();
     const context = contexts[project.id];
     const opening = projectCardOpening(project.id, context?.type || project.subtitle || project.status, project.summary);
@@ -179,7 +187,9 @@ async function start() {
     node('p', opening.summary, copy, 'project-summary');
     node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
     if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
-    node('span', 'Read case study', copy, 'project-case-label');
+    const link = node('a', 'Read case study', copy, 'project-link project-case-label');
+    node('span', ` for ${project.title}`, link, 'visually-hidden');
+    link.href = projectUrl(project.id);
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
@@ -187,7 +197,7 @@ async function start() {
       returnScroll = window.scrollY;
       history.pushState({normalPortfolioCase: true}, '', projectUrl(project.id));
       // A listing cover and an evidence photograph are different images.
-      const imageOrigin = cover ? (event.detail > 0 ? {pointer: true} : null) : caseMotion.capture(link, event);
+      const imageOrigin = cover ? (event.detail > 0 ? {pointer: true} : null) : caseMotion.capture(layout, event);
       openProject(project.id, imageOrigin);
     });
     enhanced.add(article);
