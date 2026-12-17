@@ -155,11 +155,11 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "A heart drawn on the Pixel Mania board, where each tap changes a square’s colour."
   },
   "syringe": {
-    "src": "./assets/project-covers/evidence/syringe-editorial.webp",
+    "src": "./assets/project-covers/evidence/syringe-studio-v2-editorial.webp",
     "width": 1600,
     "height": 838,
-    "alt": "A hand holds the printed syringe prototype sideways, showing the flared finger grip and black plunger.",
-    "caption": "The printed prototype shows how the finger grip and plunger sit in the hand."
+    "alt": "A 3D view of the 20 cc syringe with four curved finger rests around the black plunger.",
+    "caption": "Four curved finger rests form a collar where the plunger enters the barrel."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/evidence/workplace-drive-editorial.webp",
@@ -213,11 +213,11 @@ export const PROJECT_COVERS = {
     "caption": "A heart drawn on the Pixel Mania board, where each tap changes a square’s colour."
   },
   "syringe": {
-    "src": "./assets/project-covers/evidence/syringe-editorial.webp",
+    "src": "./assets/project-covers/evidence/syringe-studio-v2-editorial.webp",
     "width": 1600,
     "height": 838,
-    "alt": "A hand holds the printed syringe prototype sideways, showing the flared finger grip and black plunger.",
-    "caption": "The printed prototype shows how the finger grip and plunger sit in the hand."
+    "alt": "A 3D view of the 20 cc syringe with four curved finger rests around the black plunger.",
+    "caption": "Four curved finger rests form a collar where the plunger enters the barrel."
   },
   "workplace-mode": {
     "src": "./assets/project-covers/evidence/workplace-drive-editorial.webp",
@@ -250,7 +250,7 @@ export const PROJECT_COVERS = {
 };
 export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=a492bf296cbd",
-  "syringe": "./reader-data/syringe.json?v=1ea08633355c",
+  "syringe": "./reader-data/syringe.json?v=44c5b388c9a5",
   "connectaid": "./reader-data/connectaid.json?v=0866b02f5020",
   "giggles": "./reader-data/giggles.json?v=ba33112954b8",
   "workplace-mode": "./reader-data/workplace-mode.json?v=13225af87866",

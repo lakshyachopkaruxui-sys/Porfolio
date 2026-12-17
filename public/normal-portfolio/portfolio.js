@@ -13,9 +13,9 @@ import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=ae5e32f4edfb';
+} from './project-catalogue.js?v=eba74393850d';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountProjectPreview} from './project-preview.js?v=78ae06f24136';
+import {mountProjectPreview} from './project-preview.js?v=08793c5187d1';
 
 /** Keep browser tabs and the optional shell title aligned with the visible reader. */
 export function createCaseTitleController(pageDocument) {

@@ -92,9 +92,9 @@ export function enrichSyringeStory(story) {
             'On the printed prototype, the lobes give the fingers a surface to brace against.'),
         ]),
         {
-          type: 'video', src: base + 'syringe-showcase.mp4', poster: base + 'syringe-video-poster.jpg', width: 1280, height: 720,
-          alt: 'Concept film showing the syringe from several angles and in a hand.',
-          caption: 'The concept film moves from the barrel markings to the grip in a hand.',
+          type: 'video', src: base + 'syringe-studio-v2.mp4', poster: base + 'syringe-studio-v2.webp', width: 1920, height: 1080,
+          alt: 'The 20 cc syringe turns in 3D, then the camera moves in to show the curved finger rests where they meet the barrel.',
+          caption: 'A closer look at the rounded edges and translucent finish of the four finger rests.',
         },
       ]),
       chapter('evaluation', 'Testing the grip with three practitioners', [

@@ -186,6 +186,7 @@ html:has(#case-reader[open]) { overflow: hidden; scrollbar-gutter: auto; }
 #case-reader .story-video { margin: 56px 0; }
 #case-reader .story-video video { display: block; width: 100%; height: auto; max-height: var(--case-media-height); object-fit: contain; border-radius: 20px; background: #171a18; }
 #case-reader .story-video:has(video[width="576"][height="576"]) { max-width: 576px; }
+#case-reader[data-project="syringe"] .story-video { max-width: calc(var(--case-media-height) * 16 / 9); margin-inline: auto; }
 #case-reader .story-video figcaption { margin-top: 18px; font-size: 14px; line-height: 1.7; max-width: 82ch; color: var(--muted); }
 #case-reader .story-video-fallback { display: inline-block; padding-block: 10px; font-size: 15px; }
 #case-reader .story-video-error { font-size: 16px; line-height: 1.6; }

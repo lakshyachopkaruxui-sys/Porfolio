@@ -44,10 +44,10 @@ export const PRIMARY_CASE_OPENINGS = {
     action: 'Follow the design process',
     views: [
       {
-        label: 'Printed grip', src: 'assets/project-covers/evidence/syringe-editorial.webp',
-        alt: 'A hand holds the printed 20 cc syringe sideways, showing the black plunger, clear barrel and finger flange.',
-        caption: 'The printed grip places a curved rest under the thumb and a wider flange against the fingers.',
-        width: 1600, height: 838, fit: 'cover',
+        label: '3D view', src: 'assets/cases/syringe/evidence/syringe-studio-v2.webp',
+        alt: 'A 3D view of the 20 cc syringe with four curved finger rests around the black plunger.',
+        caption: 'Four curved finger rests form a collar where the plunger enters the barrel.',
+        width: 1920, height: 1080, fit: 'contain',
       },
       {
         label: 'CAD detail', src: 'assets/cases/syringe/evidence/maya-contact-detail-1200.webp',

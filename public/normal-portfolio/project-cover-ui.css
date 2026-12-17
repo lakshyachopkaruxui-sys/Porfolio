@@ -68,6 +68,7 @@
   transition: opacity 160ms ease;
 }
 .is-preview-playing > .project-preview { opacity: 1; }
+.art-syringe .project-preview { object-fit: cover; }
 @media (prefers-reduced-motion: reduce) {
   .project-preview { transition: none; }
 }

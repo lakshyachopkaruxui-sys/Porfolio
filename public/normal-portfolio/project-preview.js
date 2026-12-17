@@ -10,8 +10,8 @@ const PREVIEWS = {
     width: 576, height: 576,
   },
   syringe: {
-    src: './assets/cases/syringe/evidence/syringe-showcase.mp4',
-    width: 1280, height: 720,
+    src: './assets/cases/syringe/evidence/syringe-studio-v2.mp4',
+    width: 1920, height: 1080,
   },
 };
 
