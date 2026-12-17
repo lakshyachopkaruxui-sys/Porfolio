@@ -16,8 +16,8 @@ export function projectContribution(id, fallback = '') {
 
 const PROJECT_CARD_OPENINGS = {
   connectaid: {
-    category: 'Healthcare UX', evidence: '6 moderated sessions',
-    summary: 'Entering a birth date slowed down the booking flow. We replaced a month-by-month calendar with direct day, month and year selectors.',
+    category: 'Healthcare UX', evidence: 'Five-person team',
+    summary: 'A mobile healthcare prototype for patients and their families to book a doctor, arrange tests and find their records for the next visit.',
   },
   giggles: {
     category: 'Physical computing', evidence: 'Teacher-supported field trial',

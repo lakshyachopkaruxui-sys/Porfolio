@@ -22,9 +22,9 @@ export const PROJECT_PROCESS = {
   },
   connectaid: {
     steps: [
-      ['Research and findings', 'Interview people about arranging care, survey their concerns and compare four healthcare apps.'],
-      ['Adapted five-day sprint', 'Choose a problem, sketch alternatives, storyboard a care journey and build a prototype.'],
-      ['Design, test and refine', 'Build the shared Figma components, try the booking tasks with participants and revise the screens.'],
+      ['Understand how people arrange care', 'We collected 189 survey responses, documented five interviews and compared four healthcare apps.'],
+      ['Choose a direction', 'In a five-day sprint, we mapped the journey, voted on sketches and storyboarded the route from choosing care to following up.'],
+      ['Build and test the prototype', 'We used our shared Figma components to build the flows. Six people tried the prototype in remote moderated sessions.'],
     ],
     tools: [['Figma', 'Shared colour and type styles, component variants and the interactive prototype.'], ['FigJam, Miro and Google Forms', 'Survey collection, research synthesis and collaborative sprint boards.']],
     visuals: [

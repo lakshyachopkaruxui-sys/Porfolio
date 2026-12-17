@@ -11,10 +11,10 @@
   if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/')) return;
   const route = () => location.pathname + location.search + location.hash;
   if (self === top) {
-    // Preserve direct case links in a new tab, including noopener tabs and reloads.
-    // The root restores this history state without a query string or hash.
-    history.replaceState({portfolioShellRoute:route(),portfolioShellChildState:history.state}, '', '/');
-    location.reload();
+    // Pass the requested location to the shell without changing this document's
+    // base URL while the browser is still resolving images and module scripts.
+    const entry = new URLSearchParams({open: route()});
+    location.replace('/#' + entry);
     return;
   }
 

@@ -48,32 +48,39 @@ const labList = () => screen('review-lab-test-list.webp',
   'Lab-test listing with search, All/Lab Tests/Scans filters, prices, preparation, collection options and Add actions.',
   'Tests and scans · Updated product screen');
 
+const dateSheet = 'assets/cases/connectaid/evidence/testing-input-search-original.webp';
+const dateEntry = {
+  type: 'decision-spread',
+  exhibits: [
+    {
+      label: 'Original calendar', src: dateSheet, width: 2880, height: 1620,
+      crop: [1838, 340, 275, 395],
+      alt: 'The previous date-of-birth input displayed a calendar month with navigation arrows.',
+      caption: 'In the moderated sessions, entering a birth date meant paging back through months to reach a year the person already knew.',
+    },
+    {
+      label: 'Revised input', src: dateSheet, width: 2880, height: 1620,
+      crop: [1219, 327, 381, 337],
+      alt: 'The revised date input offers separate wheels for the day, month and year.',
+      caption: 'We replaced the calendar with separate day, month and year controls so a patient could go straight to their birth year.',
+    },
+  ],
+  conclusion: {label: 'Still to test', text: 'Can someone enter a birth date accurately on their first attempt? A second round of testing would tell us whether the revised control helps.'},
+};
+
 /** Preserve the approved case's complete arc while keeping its artifacts next to the decisions. */
 export function enrichConnectAidStory(story) {
   return {
     ...story,
-    intro: 'ConnectAid is a mobile healthcare app prototype that brings everyday care into one place. Patients can find a doctor by specialty, book an in-person or online consultation, order medicines, book lab tests and return to their health records for follow-up care.',
+    overviewTitle: 'The brief and our approach',
+    intro: 'A doctor might order a test and ask to see the report at a follow-up. How could we help someone book the visit, arrange the test and bring the right record back, all in the same app?',
     methodsInChapters: true,
     prototype: {
       url: 'https://www.figma.com/proto/BgAbbRNA9ygj3pcpBTMFgC/Connect-Aid-full-file?node-id=3331-38500&starting-point-node-id=3331%3A38487&scaling=scale-down&page-id=604%3A15',
       label: 'Open Figma prototype',
     },
     readingTime: 10,
-    overviewBlocks: [{type: 'details', title: 'How the sprint fit the eight weeks', blocks: [
-      paragraph('We began the eight-week project with interviews, a survey and a comparison of healthcare apps. Once we understood the care decisions people were making, we used an adapted five-day sprint to choose and prototype a direction.'),
-      points([
-        {title: 'Day 1 · Frame the problem', body: 'Map the care journey, write “How might we” questions and vote on the problems to tackle.'},
-        {title: 'Day 2 · Explore alternatives', body: 'Sketch alternatives with Crazy 8s, discuss the ideas and select concepts to develop.'},
-        {title: 'Day 3 · Storyboard the tasks', body: 'Connect the selected sketches into a sequence and begin the prototype.'},
-        {title: 'Day 4 · Build the prototype', body: 'Make the selected screens interactive and prepare the tasks for review.'},
-        {title: 'Day 5 · Rehearse the sessions', body: 'Check the prototype and prepare the agenda for the later participant sessions.'},
-      ]),
-      paragraph('After the sprint, we continued designing the screens, ran the participant sessions and refined the prototype.'),
-    ]}],
     sections: [
-      chapter('challenge', 'The problem with stopping at booking', [
-        paragraph('An appointment can be just the first step. A doctor might request a lab test and need the report at a follow-up. We asked how someone arranging care for themselves or a family member could move between those steps and still find the information from their last visit.'),
-      ]),
       chapter('research', 'User research', [
         paragraph('We wanted to understand how people chose a doctor, when they would seek care online and what they needed afterwards. We collected 189 survey responses through Google Forms, documented five interviews and compared four healthcare apps. We organised the research together in FigJam and Miro.'),
         heading('What the survey told us'),
@@ -105,6 +112,17 @@ export function enrichConnectAidStory(story) {
         figure('journey-map-original.webp', 1440, 1138,
           'Team journey map from creating a profile through consultation, lab testing and a follow-up visit.',
           'The planned journey follows the patient beyond the appointment to the follow-up.'),
+      ]),
+      chapter('sprint', 'How the sprint fit the eight weeks', [
+        paragraph('Our research narrowed the brief to one connected care journey. We set aside five days to choose a direction and turn it into something patients could try.'),
+        points([
+          {title: 'Day 1 · Frame the problem', body: 'Map the care journey, write “How might we” questions and vote on the problems to tackle.'},
+          {title: 'Day 2 · Explore alternatives', body: 'Sketch alternatives with Crazy 8s, discuss the ideas and select concepts to develop.'},
+          {title: 'Day 3 · Storyboard the tasks', body: 'Connect the selected sketches into a sequence and begin the prototype.'},
+          {title: 'Day 4 · Build the prototype', body: 'Make the selected screens interactive and prepare the tasks for review.'},
+          {title: 'Day 5 · Rehearse the sessions', body: 'Check the prototype and prepare the agenda for the later participant sessions.'},
+      ]),
+        paragraph('After the sprint, we continued designing the screens, ran the participant sessions and refined the prototype.'),
       ]),
       chapter('direction', 'Priorities and scope', [
         paragraph('At the start of the sprint, we turned research findings into “How might we” questions about medicine information, records, language and independent use. Each team member voted on the questions they felt were most important to explore.'),
@@ -179,14 +197,11 @@ export function enrichConnectAidStory(story) {
         figure('testing-findings-original.webp', 1440, 1480,
           'The team’s nine observations on birth-date entry, navigation, language, the side panel, lab tests, the cart, doctor search, prescriptions and booking history.',
           'Our session synthesis. Each note records a difficulty or preference participants expressed while using the prototype.'),
-        heading('Finding a doctor and entering a birth date'),
+        heading('Finding a doctor by specialty'),
         observation('Participants typed the specialty they needed into search. Our booking flow expected them to browse doctor categories.',
           'We added specialty search alongside category browsing. Someone looking for a dermatologist could start with the word they already had in mind.'),
-        observation('Entering a known birth date meant paging backwards through a calendar.',
-          'We replaced the calendar with separate day, month and year selectors.'),
-        figure('testing-input-search-original.webp', 2880, 1620,
-          'Before-and-after screens for date-of-birth entry and doctor-specialty search.',
-          'The original and revised controls for two tasks participants struggled with.'),
+        heading('Entering a birth date'),
+        dateEntry,
         heading('Finding lab tests and keeping your place'),
         observation('People reached Popular Tests but struggled to find the full list.',
           'We linked View all beside Popular Tests to the full listing and kept the main booking entry.'),

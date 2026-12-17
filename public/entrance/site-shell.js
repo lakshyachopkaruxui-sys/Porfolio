@@ -48,6 +48,13 @@
     }, () => {});
   }
 
+  function surfaceColor(route) {
+    if (pageGroup(route) === 'play') return 'var(--shell-play)';
+    let theme = document.documentElement.dataset.normalTheme;
+    try { theme = localStorage.getItem('lakshya-normal-theme') || theme; } catch {}
+    return theme === 'slate' ? 'var(--shell-normal-slate)' : 'var(--shell-normal-light)';
+  }
+
   async function switchApp(route, quiet) {
     clearHandoff();
     const current = frame && routeFrom(frame.contentWindow.location.href);
@@ -61,20 +68,13 @@
     layer.id = 'portfolio-handoff';
     layer.setAttribute('aria-hidden', 'true');
     document.body.append(layer);
-    let color = '#dce9e5';
-    if (pageGroup(route) === 'portfolio') {
-      color = '#f2f4f7';
-      try { if (localStorage.getItem('lakshya-normal-theme') === 'slate') color = '#1b2129'; }
-      catch { /* Storage may be disabled. Use the same default as Portfolio. */ }
-    }
-    layer.style.backgroundColor = color;
+    layer.style.backgroundColor = surfaceColor(route);
     const state = handoff = {layer, route, navigated: false, revealing: false};
     await layer.animate([{opacity: 0}, {opacity: 1}], {
       duration: 300, easing: fadeEase, fill: 'forwards',
     }).finished.catch(() => {});
     if (handoff !== state) return;
     state.navigated = true;
-    frame.style.backgroundColor = color;
     state.timeout = setTimeout(() => settleHandoff(route), 8000);
     record(route,null,'pushState');
     showApp(route);
@@ -142,6 +142,7 @@
     if(!route.startsWith('/bicycle-world/'))void window.__portfolioNarrationContext?.suspend().catch(()=>{});
     lastRoute = route;
     if (frame) {
+      frame.style.backgroundColor = surfaceColor(route);
       const current = frame.contentWindow.location;
       const next = new URL(route,location.origin);
       if (current.pathname === next.pathname) {
@@ -154,6 +155,7 @@
     document.querySelectorAll('video').forEach(video => video.pause());
     frame = document.createElement('iframe');
     frame.id = 'portfolio-app';
+    frame.style.backgroundColor = surfaceColor(route);
     frame.title = route.startsWith('/bicycle-world/') ? 'Lakshya’s bicycle garden' : 'Lakshya’s portfolio';
     frame.allow = 'autoplay; clipboard-write; fullscreen';
     frame.allowFullscreen = true;
@@ -200,7 +202,7 @@
   addEventListener('message', event => {
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
     if (event.data?.type === 'lakshya:theme-color') {
-      applyThemeColor(event.data.color);
+      if (applyThemeColor(event.data.color)) frame.style.backgroundColor = event.data.color;
       return;
     }
     if (event.data?.type === 'lakshya:entrance') {
@@ -234,8 +236,12 @@
     else showApp(route,history.state?.[childStateKey]);
   });
 
+  const requested = location.pathname === '/' && routeFrom(new URLSearchParams(location.hash.slice(1)).get('open'));
   const restored = routeFrom(history.state?.[stateKey]);
-  if (restored) showApp(restored,history.state?.[childStateKey]);
+  if (requested) {
+    record(requested);
+    showApp(requested);
+  } else if (restored) showApp(restored,history.state?.[childStateKey]);
   else if (document.body.dataset.caseEntry) {
     const route = '/normal-portfolio/?filter=all#project-' + document.body.dataset.caseEntry;
     record(route);

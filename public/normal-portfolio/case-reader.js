@@ -80,14 +80,11 @@ function mountOpeningEvidence(figure, opening) {
   figure.classList.add('opening-evidence');
   const frame = node('a', undefined, figure, 'opening-evidence-frame');
   frame.dataset.caseImage = '';
+  frame.style.setProperty('--opening-ratio', String(views[0].width / views[0].height));
   frame.target = '_blank';
   frame.rel = 'noopener';
   const image = node('img', undefined, frame, 'opening-source');
   image.decoding = 'async';
-  const detail = node('span', undefined, frame, 'opening-detail');
-  detail.setAttribute('aria-hidden', 'true');
-  const crop = node('img', '', detail);
-  crop.alt = '';
   const tabs = node('div', undefined, figure, 'opening-options');
   tabs.setAttribute('role', 'group');
   tabs.setAttribute('aria-label', 'Choose a project artifact');
@@ -102,13 +99,10 @@ function mountOpeningEvidence(figure, opening) {
     frame.href = contentURL(view.fullSrc, {asset: true})?.href || src;
     frame.setAttribute('aria-label', 'Enlarge image: ' + view.alt);
     frame.dataset.fit = view.fit || 'contain';
-    frame.dataset.detail = view.detail || '';
     image.alt = view.alt;
     image.width = view.width;
     image.height = view.height;
     image.src = contentURL(view.previewSrc, {asset: true})?.href || src;
-    if (view.detail) crop.src = src;
-    else crop.removeAttribute('src');
     caption.textContent = view.caption;
     visibleIndex = index;
   }
@@ -167,6 +161,8 @@ function mountDecisionSpread(parent, decision, jumpToSource) {
     link.target = '_blank';
     link.rel = 'noopener';
     link.dataset.caseImage = '';
+    const aspect = exhibit.crop ? exhibit.crop[2] / exhibit.crop[3] : exhibit.width / exhibit.height;
+    link.style.setProperty('--exhibit-ratio', String(aspect));
     link.setAttribute('aria-label', `Enlarge: ${exhibit.label}`);
     const viewport = node('span', undefined, link, 'decision-art-viewport');
     const image = node('img', undefined, viewport);
@@ -181,8 +177,7 @@ function mountDecisionSpread(parent, decision, jumpToSource) {
       const [x, y, width, height] = exhibit.crop;
       viewport.classList.add('decision-art-detail');
       viewport.style.aspectRatio = `${width} / ${height}`;
-      viewport.style.setProperty('--detail-ratio', String(width / height));
-      viewport.style.maxWidth = `${width}px`;
+      link.style.maxWidth = `${width}px`;
       image.style.width = `${exhibit.width / width * 100}%`;
       image.style.left = `${-x / width * 100}%`;
       image.style.top = `${-y / height * 100}%`;
@@ -213,9 +208,11 @@ function mountDecisionSpread(parent, decision, jumpToSource) {
   const conclusion = node('div', undefined, spread, 'decision-conclusion');
   node('h4', decision.conclusion.label, conclusion);
   node('p', decision.conclusion.text, conclusion);
-  const action = node('button', decision.action, conclusion, 'decision-source');
-  action.type = 'button';
-  action.addEventListener('click', jumpToSource);
+  if (decision.action && jumpToSource) {
+    const action = node('button', decision.action, conclusion, 'decision-source');
+    action.type = 'button';
+    action.addEventListener('click', jumpToSource);
+  }
 }
 
 function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
@@ -223,6 +220,7 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
     const block = blocks[index];
     if (block.type === 'dhan-content') { mountDhanContent(parent, block.nodes, {reader, cleanups}); }
     else if (block.type === 'paragraph') node('p', block.text, parent, block.sourceNote ? 'story-body story-source-note' : 'story-body');
+    else if (block.type === 'decision-spread') mountDecisionSpread(parent, block);
     else if (block.type === 'heading') node('h4', block.text, parent, 'story-block-heading');
     else if (block.type === 'supporting-artifacts') {
       const details = node('details', undefined, parent, 'story-disclosure');
@@ -368,7 +366,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     entries.push({section, jump});
     return section;
   }
-  const overview = section('overview', decision?.title || 'Overview');
+  const overview = section('overview', decision?.title || story?.overviewTitle || 'Overview');
   if (decision) {
     mountDecisionSpread(overview, decision, () => {
       entries.find(entry => entry.section.id === `case-${decision.target}`)?.jump.click();

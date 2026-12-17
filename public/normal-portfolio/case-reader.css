@@ -128,10 +128,10 @@
   place-items: center;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--case-tint) 76%, #fff);
+  aspect-ratio: clamp(1.18, var(--opening-ratio, 1.33), 2);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   cursor: zoom-in;
 }
 #case-reader .opening-evidence .opening-source {
@@ -143,57 +143,21 @@
   object-fit: contain;
 }
 #case-reader .opening-evidence [data-fit="cover"] .opening-source { object-fit: cover; }
-#case-reader .opening-evidence-frame[data-detail]:not([data-detail=""]) {
-  background: linear-gradient(130deg, #cbe0dd, #ebf2ec 68%, #e1ebe7);
-}
-#case-reader .opening-evidence-frame[data-detail]:not([data-detail=""]) .opening-source {
-  position: absolute;
-  inset: 6% auto auto 7%;
-  width: auto;
-  height: 87%;
-  object-fit: contain;
-  border: 1px solid #93aaa5;
-  border-radius: 9px;
-  box-shadow: 0 5px 14px #243d3b18;
-}
-#case-reader .opening-evidence .opening-detail {
-  position: absolute;
-  top: 31%;
-  right: 5%;
-  width: 52%;
-  aspect-ratio: 1.65;
-  display: block;
-  overflow: hidden;
-  border: 1px solid #9baea8;
-  border-radius: 10px;
-  background: white;
-  box-shadow: 0 9px 20px #243d3b19;
-}
-#case-reader .opening-evidence .opening-detail img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  border-radius: 0;
-  display: block;
-  transform: translateY(-50%);
-}
-#case-reader .opening-evidence-frame[data-detail="catalogue"] .opening-detail img { transform: translateY(-23%); }
-#case-reader .opening-evidence-frame[data-detail=""] .opening-detail { display: none; }
 #case-reader .opening-options {
   --action-inset: 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 12px;
+  gap: 4px 22px;
+  margin-top: 9px;
 }
 #case-reader .opening-options button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid transparent;
-  border-radius: 24px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -202,9 +166,12 @@
   cursor: pointer;
 }
 #case-reader .opening-options button[aria-pressed="true"] {
-  border-color: var(--line);
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .45em;
 }
 #case-reader .opening-options button:focus-visible,
 #case-reader .opening-evidence-frame:focus-visible {
@@ -250,15 +217,16 @@
 }
 #case-reader .decision-exhibit { min-width: 0; margin: 0; }
 #case-reader .decision-art {
-  --exhibit-height: clamp(195px, 25vw, 308px);
+  --exhibit-height: clamp(240px, 34vw, 400px);
   position: relative;
   display: grid;
   place-items: center;
-  height: var(--exhibit-height);
+  inline-size: min(100%, calc(var(--exhibit-height) * var(--exhibit-ratio, 1.5)));
+  aspect-ratio: var(--exhibit-ratio, 1.5);
   overflow: hidden;
   isolation: isolate;
-  background: color-mix(in srgb, var(--surface) 85%, var(--line));
-  border-radius: 16px;
+  background: transparent;
+  border-radius: 8px;
   cursor: zoom-in;
 }
 #case-reader .decision-art-viewport {
@@ -277,7 +245,7 @@
   object-fit: contain;
 }
 #case-reader .decision-art .decision-art-detail {
-  width: min(91%, calc((var(--exhibit-height) - 1.6rem) * var(--detail-ratio)));
+  width: 100%;
   height: auto;
 }
 #case-reader .decision-art .decision-art-detail > img {
@@ -369,7 +337,7 @@
 #case-reader .decision-ratings td:last-child { font-weight: 650; }
 @media (max-width: 620px) {
   #case-reader .decision-exhibits { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
-  #case-reader .decision-art { --exhibit-height: clamp(168px, 55vw, 265px); }
+  #case-reader .decision-art { --exhibit-height: min(82vw, 355px); }
   #case-reader .decision-conclusion { grid-template-columns: minmax(0, 1fr); row-gap: .4rem; }
   #case-reader .decision-source { grid-column: 1; }
 }

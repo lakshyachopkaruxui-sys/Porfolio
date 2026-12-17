@@ -1,22 +1,23 @@
 // Each opening points at an original artifact and a chapter from the authored case.
 export const PRIMARY_CASE_OPENINGS = {
   connectaid: {
-    intro: 'During testing, people looked for more lab tests beside Popular Tests and paged backwards to enter a birth date. The lab screens show where we added a direct link. The calendar comparison shows how we reworked date entry.',
-    ownership: 'I co-designed ConnectAid, built its core Figma design system and coordinated remote usability testing.',
-    target: 'testing',
-    action: 'See what testing changed',
+    intro: 'ConnectAid is a mobile healthcare prototype for patients and their families. A patient can book a doctor, arrange a lab test and find the report for their next visit.',
+    ownership: 'I co-designed the app with four teammates, built our core Figma design system and coordinated the remote usability sessions.',
+    target: 'overview',
+    action: 'Follow the design process',
     views: [
       {
-        label: 'Lab services', src: 'assets/cases/connectaid/evidence/review-lab-services.webp',
-        alt: 'ConnectAid Lab Services screen showing Popular Tests and the View all control.',
-        caption: 'The link beside Popular Tests gives patients a second way into the catalogue.',
-        width: 1080, height: 2400, detail: 'services',
+        label: 'The app', src: 'assets/project-covers/evidence/connectaid-phone-editorial.webp',
+        fullSrc: 'assets/cases/connectaid/evidence/review-home.webp',
+        alt: 'ConnectAid on a phone, with options on Home for booking an online or in-clinic consultation.',
+        caption: 'From Home, a patient can choose a consultation, order medicine or book a lab test.',
+        width: 1600, height: 838, fit: 'cover',
       },
       {
-        label: 'Test catalogue', src: 'assets/cases/connectaid/evidence/review-lab-test-list.webp',
-        alt: 'ConnectAid Tests and Scans screen with filters, test details and an Add button.',
-        caption: 'On the next screen, patients can compare tests by price, preparation and collection options.',
-        width: 1080, height: 2400, detail: 'catalogue',
+        label: 'Early sketches', src: 'assets/cases/connectaid/evidence/sketch-crazy8s-cropped.webp',
+        alt: 'The team’s hand-drawn alternatives for Home, consultations, language choice, lab services and profiles, marked with voting dots.',
+        caption: 'During the sprint, we sketched ways into each service and voted on which ideas to develop.',
+        width: 1246, height: 560,
       },
     ],
   },

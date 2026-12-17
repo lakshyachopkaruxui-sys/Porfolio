@@ -21,6 +21,8 @@ export async function buildCaseEntries(publicRoot) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | Lakshya Chopkar</title><meta name="description" content="${escape(summary)}">
 <link rel="icon" href="/normal-portfolio/assets/identity/shared-curve/icon-32.png">
+<meta name="theme-color" content="#f2f4f7">
+<script src="/normal-portfolio/normal-theme.js"></script>
 <link rel="stylesheet" href="/entrance/site-shell.css">
 <link rel="stylesheet" href="/normal-portfolio/case-entry.css">
 <script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js"></script>

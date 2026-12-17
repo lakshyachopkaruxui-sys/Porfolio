@@ -1,4 +1,4 @@
-@import url("./winter-light.css");
+@import url("./winter-edit.css");
 .editorial-portfolio .portfolio-opening.wrap {
   display: block;
   width: min(1328px, calc(100% - 112px));
@@ -460,4 +460,143 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
 @media (prefers-reduced-motion: reduce) {
   #work .project-case-label::after { transition: none; }
   #work .project-link.project-case-label:is(:hover,:focus-visible)::after { transform: rotate(45deg); }
+}
+
+/* One reading surface. Use the page, a raised dialog, and the actual artifact. */
+.editorial-portfolio {
+  --editorial-rule: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  --button-face: var(--accent);
+  --button-label: white;
+}
+[data-normal-theme="slate"] .editorial-portfolio { --button-label: #152439; }
+
+#work #project-filters {
+  align-items: center;
+  gap: 0 clamp(.85rem, 2vw, 1.8rem);
+}
+#work #project-filters button {
+  min-height: 44px;
+  padding: .35rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+#work #project-filters button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 650;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .4em;
+}
+#work #project-filters button:is(:hover, :focus-visible) { color: var(--ink); }
+#work .project-grid .project-art { border-radius: 12px; }
+#work .project-link.project-case-label:focus-visible::before { outline: none; }
+#work .project-link.project-case-label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#work #project-grid[data-filter="featured"] [data-project="connectaid"] {
+  border-block-end-color: var(--editorial-rule);
+}
+
+#toolkit .toolkit-controls { gap: 0 clamp(.9rem, 2vw, 2.2rem); }
+#toolkit .toolkit-tool,
+#toolkit .toolkit-tool[aria-pressed="true"] {
+  min-height: 56px;
+  padding: .55rem .1rem;
+  gap: .7rem;
+  grid-template-columns: 1.55rem minmax(0,1fr);
+  border: 0;
+  border-bottom: 1px solid var(--editorial-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+#toolkit .toolkit-tool[aria-pressed="true"] { border-color: var(--accent); }
+#toolkit .toolkit-tool :is(.toolkit-tool-index,.toolkit-tool-name) { color: inherit; }
+#toolkit .toolkit-tool[aria-pressed="true"] .toolkit-tool-name { color: var(--ink); font-weight: 650; }
+html[data-normal-theme] #toolkit .toolkit-tool .toolkit-tool-index {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+html[data-normal-theme] #toolkit .toolkit-tool[aria-pressed="true"] .toolkit-tool-index {
+  background: transparent;
+  color: var(--accent);
+}
+@media (hover: hover) {
+  #toolkit .toolkit-tool:not([aria-pressed="true"]):hover {
+    background: transparent;
+    border-color: var(--muted);
+    color: var(--ink);
+  }
+}
+
+.editorial-portfolio #contact.contact-section {
+  padding-inline: 0;
+  padding-block: clamp(2.3rem, 5vw, 4.5rem);
+  border-radius: 0;
+  border-block-start: 1px solid var(--editorial-rule);
+  background: transparent;
+}
+#contact .contact-freelance,
+#contact .contact-opportunities .contact-ai {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#contact .contact-opportunities { gap: 2rem; }
+#contact .contact-opportunities .contact-ai {
+  border-top: 1px solid var(--editorial-rule);
+  padding-top: 1.5rem;
+}
+#contact .contact-intro { margin-bottom: 0; }
+#contact .contact-freelance p { color: var(--muted); max-width: 40ch; }
+#contact .contact-freelance a[data-project-email],
+html[data-normal-theme] #contact .contact-opportunities .contact-ai button,
+html[data-normal-theme] #case-reader .story-hero-actions .case-design-jump {
+  color: var(--button-label);
+  background: var(--button-face);
+  border-color: transparent;
+}
+html[data-normal-theme] #contact .contact-opportunities .contact-ai button {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#case-reader .reader-portfolio-bar { border-color: var(--editorial-rule); }
+#case-reader .case-chapters { background: var(--surface); border-color: var(--editorial-rule); }
+#case-reader .case-chapters header,
+#case-reader .case-chapters ol a { border-color: var(--editorial-rule); }
+#case-reader .case-chapters ol a { border-radius: 0; }
+#case-reader .case-chapters [aria-current="location"] {
+  background: transparent;
+  box-shadow: inset 2px 0 var(--accent);
+}
+#case-reader .case-chapters :is(a,button):hover { background: var(--paper); }
+#case-reader .opening-ownership,
+#case-reader .case-decision .decision-conclusion { border-color: var(--editorial-rule); }
+#case-reader .decision-art { justify-self: start; }
+#case-reader .story-data-table { border-color: var(--editorial-rule); }
+html[data-normal-theme] #case-reader .story-data-table thead,
+html[data-normal-theme] #case-reader .story-data-table tbody tr:nth-child(even) {
+  background: transparent;
+}
+#case-reader .story-data-table :is(th,td) { border-color: var(--editorial-rule); }
+@media (max-width: 600px) {
+  #work #project-filters { column-gap: 1rem; }
+  #contact .contact-opportunities { gap: 1.4rem; }
 }

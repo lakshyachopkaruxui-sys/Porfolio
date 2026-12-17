@@ -1161,10 +1161,10 @@ dialog::backdrop { background: #222624b3; }
   place-items: center;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--case-tint) 76%, #fff);
+  aspect-ratio: clamp(1.18, var(--opening-ratio, 1.33), 2);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   cursor: zoom-in;
 }
 #case-reader .opening-evidence .opening-source {
@@ -1176,57 +1176,21 @@ dialog::backdrop { background: #222624b3; }
   object-fit: contain;
 }
 #case-reader .opening-evidence [data-fit="cover"] .opening-source { object-fit: cover; }
-#case-reader .opening-evidence-frame[data-detail]:not([data-detail=""]) {
-  background: linear-gradient(130deg, #cbe0dd, #ebf2ec 68%, #e1ebe7);
-}
-#case-reader .opening-evidence-frame[data-detail]:not([data-detail=""]) .opening-source {
-  position: absolute;
-  inset: 6% auto auto 7%;
-  width: auto;
-  height: 87%;
-  object-fit: contain;
-  border: 1px solid #93aaa5;
-  border-radius: 9px;
-  box-shadow: 0 5px 14px #243d3b18;
-}
-#case-reader .opening-evidence .opening-detail {
-  position: absolute;
-  top: 31%;
-  right: 5%;
-  width: 52%;
-  aspect-ratio: 1.65;
-  display: block;
-  overflow: hidden;
-  border: 1px solid #9baea8;
-  border-radius: 10px;
-  background: white;
-  box-shadow: 0 9px 20px #243d3b19;
-}
-#case-reader .opening-evidence .opening-detail img {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  border-radius: 0;
-  display: block;
-  transform: translateY(-50%);
-}
-#case-reader .opening-evidence-frame[data-detail="catalogue"] .opening-detail img { transform: translateY(-23%); }
-#case-reader .opening-evidence-frame[data-detail=""] .opening-detail { display: none; }
 #case-reader .opening-options {
   --action-inset: 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 12px;
+  gap: 4px 22px;
+  margin-top: 9px;
 }
 #case-reader .opening-options button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid transparent;
-  border-radius: 24px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -1235,9 +1199,12 @@ dialog::backdrop { background: #222624b3; }
   cursor: pointer;
 }
 #case-reader .opening-options button[aria-pressed="true"] {
-  border-color: var(--line);
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .45em;
 }
 #case-reader .opening-options button:focus-visible,
 #case-reader .opening-evidence-frame:focus-visible {
@@ -1283,15 +1250,16 @@ dialog::backdrop { background: #222624b3; }
 }
 #case-reader .decision-exhibit { min-width: 0; margin: 0; }
 #case-reader .decision-art {
-  --exhibit-height: clamp(195px, 25vw, 308px);
+  --exhibit-height: clamp(240px, 34vw, 400px);
   position: relative;
   display: grid;
   place-items: center;
-  height: var(--exhibit-height);
+  inline-size: min(100%, calc(var(--exhibit-height) * var(--exhibit-ratio, 1.5)));
+  aspect-ratio: var(--exhibit-ratio, 1.5);
   overflow: hidden;
   isolation: isolate;
-  background: color-mix(in srgb, var(--surface) 85%, var(--line));
-  border-radius: 16px;
+  background: transparent;
+  border-radius: 8px;
   cursor: zoom-in;
 }
 #case-reader .decision-art-viewport {
@@ -1310,7 +1278,7 @@ dialog::backdrop { background: #222624b3; }
   object-fit: contain;
 }
 #case-reader .decision-art .decision-art-detail {
-  width: min(91%, calc((var(--exhibit-height) - 1.6rem) * var(--detail-ratio)));
+  width: 100%;
   height: auto;
 }
 #case-reader .decision-art .decision-art-detail > img {
@@ -1402,7 +1370,7 @@ dialog::backdrop { background: #222624b3; }
 #case-reader .decision-ratings td:last-child { font-weight: 650; }
 @media (max-width: 620px) {
   #case-reader .decision-exhibits { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
-  #case-reader .decision-art { --exhibit-height: clamp(168px, 55vw, 265px); }
+  #case-reader .decision-art { --exhibit-height: min(82vw, 355px); }
   #case-reader .decision-conclusion { grid-template-columns: minmax(0, 1fr); row-gap: .4rem; }
   #case-reader .decision-source { grid-column: 1; }
 }
@@ -4696,115 +4664,81 @@ html[data-normal-theme="slate"] #resources .resources-primary { color: #152439; 
 .dhan-content .dd-method-output { margin-top:44px; }
 
 /* Source: normal-portfolio/homepage-release.css */
-/* Source: normal-portfolio/winter-light.css */
-/* The frame is the existing, unaltered waterside portrait. Atmospheric light lives at its edges. */
-#top.hero { position: relative; isolation: isolate; }
-#top .hero-waterside { position: relative; }
-#top .winter-switch {
-  position: absolute;
-  z-index: 2;
-  inset: auto 12px 12px auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45em;
+/* Source: normal-portfolio/winter-edit.css */
+.winter-edit {
+  margin-block: var(--reading-section);
+  color: var(--ink);
+}
+.winter-edit-layout {
+  display: grid;
+  grid-template-columns: minmax(0,.72fr) minmax(0,1.4fr);
+  grid-template-areas: "intro print" "frames print";
+  column-gap: clamp(32px,5vw,80px);
+  row-gap: 28px;
+  align-content: start;
+  align-items: start;
+}
+.winter-edit-intro { grid-area: intro; }
+.winter-edit-intro h2 { margin: 0; }
+.winter-edit-intro p { margin: 14px 0 0; max-width: 38ch; color: var(--muted); line-height: 1.65; }
+.winter-print { grid-area: print; margin: 0; min-width: 0; }
+.winter-print-frame { aspect-ratio: 16/9; display: grid; place-items: center; }
+.winter-print-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 0;
+}
+.winter-print figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 0;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.winter-print-index { flex-shrink: 0; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; }
+.winter-frames {
+  grid-area: frames;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-self: end;
+  gap: clamp(8px,1vw,14px);
+}
+.winter-announcement:not(.visually-hidden) { grid-column: 1 / -1; font-size: .9rem; color: var(--ink); }
+.winter-frames .winter-frame {
+  display: grid;
+  gap: 7px;
   min-height: 44px;
-  padding: 0 .95rem;
-  border: 1px solid #687984;
-  border-radius: 999px;
-  color: #233748;
-  background: #f2f6f8;
-  font: 600 .875rem/1.3 var(--body);
-  cursor: pointer;
+  padding: 0 0 6px;
+  align-content: start;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  text-decoration: none;
+  background: transparent;
+  font-size: .85rem;
+  line-height: 1.3;
 }
-#top .winter-switch[hidden] { display: none; }
-#top .winter-switch-icon { width: 1.3rem; font: 1.3rem/1 system-ui, sans-serif; color: #35586c; }
-#top .winter-switch[aria-pressed="true"] { color: #f5fbff; border-color: #b8d7e4; background: #193d51; }
-#top .winter-switch[aria-pressed="true"] .winter-switch-icon { font-size: 0; }
-#top .winter-switch[aria-pressed="true"] .winter-switch-icon::after { content: '✓'; color: #b8e7ee; font: 700 1.05rem/1 system-ui, sans-serif; }
-#top .winter-switch:focus-visible {
-  outline: 3px solid #163448;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 6px #f7fcff;
+.winter-frame img { width: 100%; display: block; aspect-ratio: 16/9; height: auto; object-fit: cover; border-radius: 0; }
+.winter-frames .winter-frame[aria-current="true"] { border-color: var(--ink); color: var(--ink); font-weight: 650; }
+.winter-frames .winter-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) {
+  .winter-frames .winter-frame:hover { color: var(--ink); }
+  .winter-frame:hover span { text-decoration: underline; text-underline-offset: .2em; }
 }
-#top #winter-atmosphere { display: none; }
-
-@media screen and (forced-colors: none) {
-  #top[data-winter]::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    inset: -1.7rem -.9rem -2rem;
-    border-radius: 26px;
-    background:
-      radial-gradient(ellipse at 86% 11%, #cddaf282 0, transparent 50%),
-      radial-gradient(ellipse at 50% 86%, #a5d4df63 0, transparent 54%),
-      linear-gradient(105deg, transparent 18%, #ecf7fc8c 70%, transparent);
+@media (max-width: 740px) {
+  .winter-edit-layout {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "intro" "print" "frames";
+    row-gap: 20px;
   }
-  html[data-normal-theme="slate"] #top[data-winter]::before {
-    background:
-      radial-gradient(ellipse at 83% 7%, #53658c66 0, transparent 54%),
-      radial-gradient(ellipse at 53% 87%, #30617473 0, transparent 56%),
-      linear-gradient(105deg, transparent 15%, #293d4c80 70%, transparent);
-  }
-  #top[data-winter] #winter-atmosphere {
-    display: block;
-    position: absolute;
-    inset: 0;
-    border-radius: 24px;
-    overflow: hidden;
-    pointer-events: none;
-    contain: paint;
-    background: linear-gradient(120deg, #e8f7ff5c, transparent 39%, transparent 68%, #c0d8ee75);
-    mask-image: radial-gradient(ellipse 34% 55% at 53% 47%, transparent 70%, #000 142%);
-  }
-  #winter-atmosphere::before, #winter-atmosphere::after {
-    content: '';
-    position: absolute;
-    inset: -135px -30px 0;
-    background-repeat: repeat;
-    background-size: 133px 127px;
-    background-image:
-      radial-gradient(circle at 13px 34px, #fff 0 1.35px, transparent 2.1px),
-      radial-gradient(circle at 46px 94px, #fff 0 1.15px, transparent 1.9px),
-      radial-gradient(circle at 83px 21px, #fff 0 .8px, transparent 1.45px),
-      radial-gradient(circle at 119px 72px, #fff 0 .85px, transparent 1.65px);
-    opacity: .94;
-  }
-  #winter-atmosphere::after {
-    background-size: 151px 127px;
-    background-position: 23px 42px;
-    opacity: .62;
-  }
-}
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  #top[data-winter] #winter-atmosphere::before,
-  #top[data-winter] #winter-atmosphere::after {
-    animation: winter-portrait-drift 7.2s linear infinite;
-    animation-play-state: paused;
-  }
-  #top[data-winter] #winter-atmosphere::after {
-    animation-duration: 11.8s;
-    animation-delay: -3s;
-  }
-  html:not(.reduce-motion):not(:has(dialog[open])) #top[data-winter-moving] #winter-atmosphere::before,
-  html:not(.reduce-motion):not(:has(dialog[open])) #top[data-winter-moving] #winter-atmosphere::after {
-    animation-play-state: running;
-  }
-}
-@keyframes winter-portrait-drift {
-  0% { transform: translateY(0); }
-  48% { transform: translate(5px,61px); }
-  100% { transform: translateY(127px); }
-}
-@media (max-width: 699px) {
-  #top[data-winter]::before { inset: -.8rem -.6rem -.7rem; }
-  #top[data-winter] #winter-atmosphere { border-radius: 18px; }
-  #top .winter-switch { inset: auto 8px 8px auto; }
-}
-@media print, (forced-colors: active) {
-  #top .winter-switch, #top #winter-atmosphere { display: none; }
+  .winter-edit-intro p { max-width: 49ch; }
+  .winter-frames { max-width: 24rem; width: 100%; gap: 12px; }
 }
 
 .editorial-portfolio .portfolio-opening.wrap {
@@ -5268,4 +5202,143 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
 @media (prefers-reduced-motion: reduce) {
   #work .project-case-label::after { transition: none; }
   #work .project-link.project-case-label:is(:hover,:focus-visible)::after { transform: rotate(45deg); }
+}
+
+/* One reading surface. Use the page, a raised dialog, and the actual artifact. */
+.editorial-portfolio {
+  --editorial-rule: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  --button-face: var(--accent);
+  --button-label: white;
+}
+[data-normal-theme="slate"] .editorial-portfolio { --button-label: #152439; }
+
+#work #project-filters {
+  align-items: center;
+  gap: 0 clamp(.85rem, 2vw, 1.8rem);
+}
+#work #project-filters button {
+  min-height: 44px;
+  padding: .35rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+#work #project-filters button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 650;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .4em;
+}
+#work #project-filters button:is(:hover, :focus-visible) { color: var(--ink); }
+#work .project-grid .project-art { border-radius: 12px; }
+#work .project-link.project-case-label:focus-visible::before { outline: none; }
+#work .project-link.project-case-label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#work #project-grid[data-filter="featured"] [data-project="connectaid"] {
+  border-block-end-color: var(--editorial-rule);
+}
+
+#toolkit .toolkit-controls { gap: 0 clamp(.9rem, 2vw, 2.2rem); }
+#toolkit .toolkit-tool,
+#toolkit .toolkit-tool[aria-pressed="true"] {
+  min-height: 56px;
+  padding: .55rem .1rem;
+  gap: .7rem;
+  grid-template-columns: 1.55rem minmax(0,1fr);
+  border: 0;
+  border-bottom: 1px solid var(--editorial-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+#toolkit .toolkit-tool[aria-pressed="true"] { border-color: var(--accent); }
+#toolkit .toolkit-tool :is(.toolkit-tool-index,.toolkit-tool-name) { color: inherit; }
+#toolkit .toolkit-tool[aria-pressed="true"] .toolkit-tool-name { color: var(--ink); font-weight: 650; }
+html[data-normal-theme] #toolkit .toolkit-tool .toolkit-tool-index {
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+html[data-normal-theme] #toolkit .toolkit-tool[aria-pressed="true"] .toolkit-tool-index {
+  background: transparent;
+  color: var(--accent);
+}
+@media (hover: hover) {
+  #toolkit .toolkit-tool:not([aria-pressed="true"]):hover {
+    background: transparent;
+    border-color: var(--muted);
+    color: var(--ink);
+  }
+}
+
+.editorial-portfolio #contact.contact-section {
+  padding-inline: 0;
+  padding-block: clamp(2.3rem, 5vw, 4.5rem);
+  border-radius: 0;
+  border-block-start: 1px solid var(--editorial-rule);
+  background: transparent;
+}
+#contact .contact-freelance,
+#contact .contact-opportunities .contact-ai {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#contact .contact-opportunities { gap: 2rem; }
+#contact .contact-opportunities .contact-ai {
+  border-top: 1px solid var(--editorial-rule);
+  padding-top: 1.5rem;
+}
+#contact .contact-intro { margin-bottom: 0; }
+#contact .contact-freelance p { color: var(--muted); max-width: 40ch; }
+#contact .contact-freelance a[data-project-email],
+html[data-normal-theme] #contact .contact-opportunities .contact-ai button,
+html[data-normal-theme] #case-reader .story-hero-actions .case-design-jump {
+  color: var(--button-label);
+  background: var(--button-face);
+  border-color: transparent;
+}
+html[data-normal-theme] #contact .contact-opportunities .contact-ai button {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#case-reader .reader-portfolio-bar { border-color: var(--editorial-rule); }
+#case-reader .case-chapters { background: var(--surface); border-color: var(--editorial-rule); }
+#case-reader .case-chapters header,
+#case-reader .case-chapters ol a { border-color: var(--editorial-rule); }
+#case-reader .case-chapters ol a { border-radius: 0; }
+#case-reader .case-chapters [aria-current="location"] {
+  background: transparent;
+  box-shadow: inset 2px 0 var(--accent);
+}
+#case-reader .case-chapters :is(a,button):hover { background: var(--paper); }
+#case-reader .opening-ownership,
+#case-reader .case-decision .decision-conclusion { border-color: var(--editorial-rule); }
+#case-reader .decision-art { justify-self: start; }
+#case-reader .story-data-table { border-color: var(--editorial-rule); }
+html[data-normal-theme] #case-reader .story-data-table thead,
+html[data-normal-theme] #case-reader .story-data-table tbody tr:nth-child(even) {
+  background: transparent;
+}
+#case-reader .story-data-table :is(th,td) { border-color: var(--editorial-rule); }
+@media (max-width: 600px) {
+  #work #project-filters { column-gap: 1rem; }
+  #contact .contact-opportunities { gap: 1.4rem; }
 }
