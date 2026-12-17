@@ -7,7 +7,7 @@ import {mountToolkit} from './homepage-toolkit.js';
 import {mountPortfolioAssistant} from './portfolio-extras.js?v=ce293b5f0178';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
-import {mountCaseMotion} from './case-motion.js?v=589f3469d589';
+import {mountCaseMotion} from './case-motion.js?v=90fe7e967668';
 import {getWelcomeIntro} from './welcome-intro.js?v=3abc6f9c3003';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
@@ -121,7 +121,7 @@ async function start() {
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=89b9805cfa18'),
+        import('./case-reader.js?v=4fd711163df3'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -355,6 +355,7 @@ async function start() {
       node('p', 'This case study could not open. You can read its project summary instead.', content);
       node('a', 'Read project summary', content).href = summaryURL;
     }
+    const opener = reader.open ? null : returnFocus;
     if (!reader.open) {
       try { reader.showModal(); }
       catch { location.assign(summaryURL); return; }
@@ -366,7 +367,7 @@ async function start() {
       reader.scrollTop += related.getBoundingClientRect().top - reader.getBoundingClientRect().top - saved.y;
     }
     (related || content.querySelector('#case-title'))?.focus({preventScroll: true});
-    caseMotion.enter();
+    caseMotion.enter(opener);
     if (window.parent !== window) {
       window.parent.postMessage({type: 'lakshya:case-ready', id}, location.origin);
     }
@@ -380,6 +381,7 @@ async function start() {
     if (!reader.open) return;
     caseMotion.cancel();
     if (currentProject) readingProgress.set(currentProject, reader.scrollTop);
+    const departing = caseMotion.departing();
     reader.close();
     disposeStory?.(); disposeStory = null;
     window.scrollTo({top: returnScroll, behavior: 'instant'});
@@ -395,7 +397,7 @@ async function start() {
         if (document.activeElement === document.body || document.activeElement === launcher) {
           launcher.focus({preventScroll: true});
           window.scrollTo({top: listingScroll, behavior: 'instant'});
-          caseMotion.returnTo?.(launcher);
+          caseMotion.returnTo?.(launcher, departing);
         }
       });
     } else {

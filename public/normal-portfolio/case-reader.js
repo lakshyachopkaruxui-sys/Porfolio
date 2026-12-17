@@ -1,6 +1,6 @@
 import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=79bc2c9f36e4';
 import {mountDhanContent} from './dhan-drishti-content.js';
-import {mountCaseSectionNav} from './case-section-nav.js?v=10a83040cdb6';
+import {mountCaseSectionNav} from './case-section-nav.js?v=efabce796bf1';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountCaseImageViewer} from './case-image-viewer.js?v=3507f14fb7f4';

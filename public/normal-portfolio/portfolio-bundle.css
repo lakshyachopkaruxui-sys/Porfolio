@@ -6217,3 +6217,48 @@ a[download] { --reading-arrow-angle: 90deg; }
 #work #project-grid[data-filter="research"] > article[data-groups]:not([data-groups~="research"]),
 #work #project-grid[data-filter="physical"] > article[data-groups]:not([data-groups~="physical"]),
 #work #project-grid[data-filter="ar-vr"] > article[data-groups]:not([data-groups~="ar-vr"]) { display: none; }
+
+/* Source: normal-portfolio/studio-motion.css */
+.site-header nav {position:relative}
+.studio-nav-rule {position:absolute;bottom:0;left:0;height:2px;background:var(--accent);border-radius:4px;pointer-events:none}
+.project-print-flight {position:fixed;z-index:2147483600;pointer-events:none;overflow:hidden;border-radius:14px;transform-origin:top left}
+.project-print-flight img {width:100%;height:100%;display:block;object-fit:contain;background:var(--surface)}
+#work .project-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#work .project-grid .project-card {border-top:1px solid var(--line);padding:clamp(26px,4.8vw,70px) 0}
+#work .project-grid .project-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4.8vw,78px)}
+#work .project-grid .project-art {position:relative;box-sizing:border-box;border-radius:14px;isolation:isolate;box-shadow:0 6px 22px -16px #26333470}
+#work .project-grid .project-heading h3 {font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,4.6vw,72px);font-weight:normal;line-height:1.02;letter-spacing:-.05em}
+#work .project-grid .project-meta {order:-1;letter-spacing:.05em;font-size:.79rem}
+#work .project-grid .project-heading {margin:.55rem 0 1rem}
+#work .project-grid .project-summary {max-width:39ch}
+#work .project-grid .project-contribution {max-width:42ch}
+#work .project-card:is(:hover,:focus-within) .project-heading h3 {color:var(--accent)}
+#case-reader .reader-portfolio-bar::after {content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(var(--chapter-progress,0));pointer-events:none}
+@media(min-width:851px){
+  #work .project-card:nth-child(even) .project-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+  #work .project-card:nth-child(even) .project-art{grid-column:2;grid-row:1}
+  #work .project-card:nth-child(even) .project-copy{grid-column:1;grid-row:1}
+}
+@media(max-width:850px){
+  #work .project-grid .project-layout{display:flex;align-items:stretch;gap:15px}
+  #work .project-grid .project-heading h3{font-size:clamp(32px,7.2vw,48px)}
+  #work .project-grid .project-meta{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .studio-nav-rule{transition:transform .3s cubic-bezier(.2,.8,.2,1),width .24s}
+  #work .project-art{transition:transform .32s cubic-bezier(.22,.8,.24,1),box-shadow .32s}
+  #work .project-card:is(:hover,:focus-within) .project-art{transform:perspective(1100px) rotateX(var(--lean-x,0deg)) rotateY(var(--lean-y,0deg)) translateY(-3px);box-shadow:0 16px 32px -19px #26333499}
+  #work .project-heading h3{transition:color .2s,transform .28s}
+  #work .project-card:is(:hover,:focus-within) .project-heading h3{transform:translateX(4px)}
+}
+/* A contact print comes level as it reaches reading height. Scroll owns the
+   position; reversing direction retraces it without replaying an entrance. */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) and (min-width:851px) {
+    #work .project-grid .project-card {view-timeline-name:--print;view-timeline-axis:block}
+    #work .project-grid .project-art {animation:studio-print-settle linear both;animation-timeline:--print;animation-range:entry 0% entry 100%}
+    #work .project-grid .project-copy {animation:studio-copy-settle linear both;animation-timeline:--print;animation-range:entry 0% entry 90%}
+    @keyframes studio-print-settle {from{translate:0 26px;rotate:-.8deg} to{translate:0 0;rotate:0deg}}
+    @keyframes studio-copy-settle {from{translate:0 10px} to{translate:0 0}}
+  }
+}
