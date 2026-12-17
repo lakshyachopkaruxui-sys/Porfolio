@@ -90,6 +90,15 @@ export function enrichSyringeStory(story) {
           rows: [...SYRINGE_RATINGS.map(row => [...row]), ['Mean across all attributes', '4.14', '5.62', '+1.48']],
         },
       ]),
+      chapter('conference', 'Presenting the research at HWWE 2026', [
+        paragraph('I presented our syringe grip research at the Humanising Work & Work Environment conference at UPES School of Design in Dehradun. Publication of the paper is pending.'),
+        figure('hwwe-presentation.webp', 1280, 721, 'Lakshya receiving his presentation certificate beside the projected slides.', 'Receiving my certificate after presenting the research at UPES.'),
+        gallery([
+          figure('hwwe-at-upes.webp', 960, 1280, 'Lakshya at the HWWE 2026 conference sign.', 'At the UPES School of Design in Dehradun.'),
+          figure('hwwe-badge.webp', 960, 1280, 'Lakshya’s conference badge on the illustrated HWWE tote.', 'My conference badge and tote from HWWE 2026.'),
+          figure('hwwe-campus.webp', 960, 1280, 'A tree-lined road on the UPES campus under cloudy skies.', 'The campus on the day of my visit.'),
+        ]),
+      ]),
       chapter('reflection', 'What I would change next', [
         paragraph('I would fix the leaking channel first. Then I would ask practitioners to set and deliver the same dose with each syringe, alternate which device they try first, and weigh the fluid they deliver. That would tell us whether better-looking markings help people complete the task accurately.'),
         paragraph('I would also revisit the fit. The finger contact and spaces between the grip ribs measured 16 mm. A later check against the 22.23 mm reference for a larger middle finger showed that both needed more room. Testing smaller and larger hands and measuring plunger force would help us distinguish fit from effort.'),

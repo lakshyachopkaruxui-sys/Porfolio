@@ -141,11 +141,11 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/project-covers/evidence/giggles-editorial.webp",
-    "width": 1600,
-    "height": 838,
-    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
-    "caption": "A player tries the card reader during a Giggles play session."
+    "src": "./assets/cases/giggles/presentation/giggles-studio-v2.webp",
+    "width": 1402,
+    "height": 1122,
+    "alt": "Giggles board with four raised shape buttons, a phone, a die and four communication cards.",
+    "caption": "The board pairs a phone question with physical shapes and communication cards."
   },
   "pixel-mania": {
     "src": "./assets/project-covers/evidence/pixel-mania-editorial.webp",
@@ -199,11 +199,11 @@ export const PROJECT_COVERS = {
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/project-covers/evidence/giggles-editorial.webp",
-    "width": 1600,
-    "height": 838,
-    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
-    "caption": "A player tries the card reader during a Giggles play session."
+    "src": "./assets/cases/giggles/presentation/giggles-studio-v2.webp",
+    "width": 1402,
+    "height": 1122,
+    "alt": "Giggles board with four raised shape buttons, a phone, a die and four communication cards.",
+    "caption": "The board pairs a phone question with physical shapes and communication cards."
   },
   "pixel-mania": {
     "src": "./assets/project-covers/evidence/pixel-mania-editorial.webp",
@@ -250,7 +250,7 @@ export const PROJECT_COVERS = {
 };
 export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=a492bf296cbd",
-  "syringe": "./reader-data/syringe.json?v=1ea08633355c",
+  "syringe": "./reader-data/syringe.json?v=aa10a6609d14",
   "connectaid": "./reader-data/connectaid.json?v=0866b02f5020",
   "giggles": "./reader-data/giggles.json?v=ba33112954b8",
   "workplace-mode": "./reader-data/workplace-mode.json?v=13225af87866",

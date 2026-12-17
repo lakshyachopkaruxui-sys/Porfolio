@@ -3,7 +3,7 @@
 export function mountCaseMotion(reader) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const quiet = () => reduced.matches || document.documentElement.classList.contains('reduce-motion');
-  const ease = 'cubic-bezier(.25,.75,.2,1)';
+  const ease = 'cubic-bezier(.42,0,.26,1)';
   let active;
 
   function cancel() {
@@ -11,6 +11,7 @@ export function mountCaseMotion(reader) {
     active = null;
     if (!run) return;
     for (const effect of run.effects) effect.cancel();
+    if (run.hiddenTarget) run.hiddenTarget.style.visibility=run.targetVisibility;
     run.layer.remove();
   }
   function motion(run, element, frames, duration) {
@@ -60,16 +61,19 @@ export function mountCaseMotion(reader) {
     if (quiet() || !Element.prototype.animate) return;
     const run=make(take(photoAt(link)),reader.open?reader:document.body);
     run.layer.dataset.phase='cover';
-    await motion(run,run.paper,[{opacity:0},{opacity:1}],150);
+    await motion(run,run.paper,[{opacity:0},{opacity:1}],240);
   }
   async function land(run,target,host) {
     // Reparent before the browser paints the new modal, keeping the same print.
     host.append(run.layer);
     const dest=target?.getBoundingClientRect();
     run.layer.dataset.phase='land';
-    const jobs=[motion(run,run.paper,[{opacity:1},{opacity:0}],300)];
+    const jobs=[motion(run,run.paper,[{opacity:1},{opacity:0}],480)];
     if (run.print && visible(dest)) {
-      jobs.push(motion(run,run.print,[box(run.source.rect),box(dest)],370));
+      run.hiddenTarget=target;
+      run.targetVisibility=target.style.visibility;
+      target.style.visibility="hidden";
+      jobs.push(motion(run,run.print,[box(run.source.rect),box(dest)],630));
       // If the case image is slow, keep this real image behind it at the destination.
       if (!target.complete || !target.naturalWidth) {
         const frame=target.parentElement;
@@ -81,13 +85,14 @@ export function mountCaseMotion(reader) {
       }
     } else if (run.print) {
       // The artifact is below the fold. Let the sheet itself carry the change.
-      jobs.push(motion(run,run.print,[{opacity:1},{opacity:0}],300));
+      jobs.push(motion(run,run.print,[{opacity:1},{opacity:0}],480));
     }
     await Promise.all(jobs);
     if (active!==run) return;
     if (run.print && visible(dest)) {
+      target.style.visibility=run.targetVisibility;
       run.layer.dataset.phase='settle';
-      await motion(run,run.print,[{opacity:1},{opacity:0}],150);
+      await motion(run,run.print,[{opacity:1},{opacity:0}],240);
     }
     if (active===run) cancel();
   }
@@ -100,15 +105,21 @@ export function mountCaseMotion(reader) {
       if (!active) return;
       void land(active,reader.querySelector('.story-hero-art img'),reader);
     },
-    departing() {return take(reader.querySelector('.story-hero-art img'));},
-    returnTo(link,source) {
+    async coverReturn() {
       cancel();
-      const target=photoAt(link);
-      if (quiet() || !Element.prototype.animate || !source || !visible(target?.getBoundingClientRect())) return;
-      const run=make(source,document.body);
-      // Return comes from an already-open reader. Keep the restored list visible.
-      run.paper.hidden=true;
-      void land(run,target,document.body);
+      if (quiet() || !Element.prototype.animate) return;
+      const run=make(null,reader);
+      run.layer.dataset.phase='return-cover';
+      await motion(run,run.paper,[{opacity:0},{opacity:1}],220);
+    },
+    revealList() {
+      const run=active;
+      if (!run) return;
+      document.body.append(run.layer);
+      run.layer.dataset.phase='return-reveal';
+      motion(run,run.paper,[{opacity:1},{opacity:0}],440).then(()=>{
+        if (active===run) cancel();
+      });
     },
     destroy() {
       cancel();

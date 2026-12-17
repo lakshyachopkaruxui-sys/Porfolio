@@ -7,14 +7,14 @@ import {mountToolkit} from './homepage-toolkit.js';
 import {mountPortfolioAssistant} from './portfolio-extras.js?v=ce293b5f0178';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
-import {mountCaseMotion} from './case-motion.js?v=11dfcb0e75af';
+import {mountCaseMotion} from './case-motion.js?v=5a8bb1eb815a';
 import {getWelcomeIntro} from './welcome-intro.js?v=3abc6f9c3003';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=ae5e32f4edfb';
+} from './project-catalogue.js?v=f6cbdbf25e79';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountProjectPreview} from './project-preview.js?v=78ae06f24136';
 
@@ -281,6 +281,7 @@ async function start() {
   function openProject(id) {
     const sourceProject = PROJECTS.find(item => item.id === id);
     if (!sourceProject) return false;
+    if (returning) { returning=false; readerRevision++; caseMotion.cancel(); }
     const summaryURL = id === 'dhan-drishti' ? new URL('./dhan-drishti-reading.html', import.meta.url).href : new URL(`../bicycle-world/dist/projects.html#project-${id}`, import.meta.url).href;
     if (typeof reader.showModal !== 'function') { location.assign(summaryURL); return true; }
     if (pendingProject === id) return true;
@@ -379,14 +380,20 @@ async function start() {
     if (rendered) { try { document.dispatchEvent(new CustomEvent('portfolio:project-open', {detail:{id:project.id}})); } catch { /* Analytics is optional. */ } }
   }
 
-  function restorePage() {
-    readerRevision++;
+  let returning = false;
+  async function restorePage() {
+    if (returning) return;
+    const revision = ++readerRevision;
     clearPending();
     caseTitles.restore();
     caseMotion.cancel();
     if (!reader.open) return;
     if (currentProject) readingProgress.set(currentProject, reader.scrollTop);
-    const departing = caseMotion.departing();
+    returning = true;
+    await caseMotion.coverReturn();
+    if (readerRevision !== revision) return;
+    returning = false;
+    caseMotion.revealList();
     reader.close();
     disposeStory?.(); disposeStory = null;
     window.scrollTo({top: returnScroll, behavior: 'instant'});
@@ -402,7 +409,7 @@ async function start() {
         if (document.activeElement === document.body || document.activeElement === launcher) {
           launcher.focus({preventScroll: true});
           window.scrollTo({top: listingScroll, behavior: 'instant'});
-          caseMotion.returnTo?.(launcher, departing);
+
         }
       });
     } else {
