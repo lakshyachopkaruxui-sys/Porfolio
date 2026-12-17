@@ -85,6 +85,15 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
   return {
     ...story,
     overviewTitle: 'Designing a turn',
+    introBlocks: [
+      heading('Watch a turn on the board'),
+      {
+        type: 'video', src: 'assets/cases/giggles/tutorial/how-to-play.mp4',
+        poster: 'assets/cases/giggles/tutorial/board.jpg', width: 576, height: 576,
+        alt: 'Giggles gameplay tutorial showing the physical board and phone from above.',
+        caption: 'A player moves their piece, reads the prompt on the phone and presses a blue shape on the board. Watch the phone respond before the next player takes a turn. · 35 seconds',
+      },
+    ],
     intro: 'Suppose a child sees a picture of a lunch box they cannot open. They choose the “Can you help me?” card and tap it on the reader. We designed the board around moments like this: the situation changes, but the way to answer stays familiar.',
     // Start with a different prompt from the worked lunch-box example above.
     communicationTurn: [2, 0, 1, 3, 4, 5].map(index => GIGGLES_QUESTION_BANK.communication[index]),

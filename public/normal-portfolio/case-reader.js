@@ -419,6 +419,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   }
   const overview = section('overview', story?.overviewTitle || 'Overview');
   node('p', story?.intro || project.summary, overview, 'story-body story-overview-intro');
+  if (story?.introBlocks?.length) evidenceBlocks(overview, story.introBlocks, {reader, cleanups});
   if (story?.communicationTurn?.length && mountCardTurn) mountCardTurn(overview, story.communicationTurn);
   const processSection = node('div', undefined, overview, 'story-process-summary');
   node('h4', 'Process at a glance', processSection);
