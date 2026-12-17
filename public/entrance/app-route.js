@@ -25,7 +25,10 @@
   }
 
   function notify(action = 'replace') {
-    parent.postMessage({type:'lakshya:route',route:route(),state:history.state,action,title:document.title},location.origin);
+    const update = {type:'lakshya:route',route:route(),state:history.state,action,title:document.title};
+    if (location.pathname.startsWith('/normal-portfolio/') && typeof parent.portfolioRecordChildRoute === 'function') {
+      parent.portfolioRecordChildRoute(window, update);
+    } else parent.postMessage(update, location.origin);
   }
   // The outer document owns the single history entry. This also survives a
   // refresh, where the browser recreates the embedded browsing context.

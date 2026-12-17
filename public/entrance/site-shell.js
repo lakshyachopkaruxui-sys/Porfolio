@@ -246,6 +246,20 @@
     showApp(route);
   });
 
+  // Same-origin child history must be registered before a visitor can immediately
+  // go back again. Other cross-document notifications can stay asynchronous.
+  window.portfolioRecordChildRoute = (sender, data) => {
+    if (!frame || sender !== frame.contentWindow) return;
+    const route = routeFrom(data.route);
+    if (!route) return;
+    record(route, data.state, data.action === 'push' ? 'pushState' : 'replaceState');
+    lastRoute = route;
+    if (typeof data.title === 'string') {
+      frame.title = data.title;
+      document.title = data.title;
+    }
+  };
+
   addEventListener('message', event => {
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
     if (event.data?.type === 'lakshya:case-ready') {
@@ -273,12 +287,7 @@
       settleHandoff(route);
       return;
     }
-    record(route,event.data.state,event.data.action === 'push' ? 'pushState' : 'replaceState');
-    lastRoute = route;
-    if (typeof event.data.title === 'string') {
-      frame.title = event.data.title;
-      document.title = event.data.title;
-    }
+    window.portfolioRecordChildRoute(event.source, event.data);
   });
 
   addEventListener('popstate', () => {

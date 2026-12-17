@@ -32,7 +32,7 @@ export async function buildCaseEntries(publicRoot) {
 <script src="/normal-portfolio/normal-theme.js"></script>
 <link rel="stylesheet" href="/entrance/site-shell.css?v=94f678d58e51">
 <link rel="stylesheet" href="/normal-portfolio/case-entry.css?v=${cssVersion}">
-<script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js?v=6053be91118e"></script>
+<script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js?v=d8878de165d8"></script>
 </head><body data-case-entry="${escape(id)}"><main>
 <a href="/normal-portfolio/#work">Lakshya Chopkar · Projects</a>
 <h1>${escape(title)}</h1><p>${escape(opening.intro)}</p>

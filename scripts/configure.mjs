@@ -143,7 +143,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
       ] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/visit-session.js"></script>'] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/simple-analytics.js?v=20261114"></script>'] : []),
-      ...(!caseEntry && file !== '404.html' && file !== 'index.html' && file !== 'bicycle-world/dist/notebook/index.html' ? ['<script src="/entrance/app-route.js?v=5ea7a021aca9"></script>'] : []),
+      ...(!caseEntry && file !== '404.html' && file !== 'index.html' && file !== 'bicycle-world/dist/notebook/index.html' ? ['<script src="/entrance/app-route.js?v=3c13eed88834"></script>'] : []),
       `<link rel="canonical" href="${escapeHTML(canonical)}">`,
       `<meta property="og:url" content="${escapeHTML(canonical)}">`,
       `<meta property="og:type" content="${caseEntry ? 'article' : 'website'}">`,
