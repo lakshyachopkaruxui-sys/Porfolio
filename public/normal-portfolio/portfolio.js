@@ -1,5 +1,5 @@
 import {copyText} from './clipboard-copy.js?v=20261110-contact-copy';
-import {projectCardOpening, projectContribution} from './project-card-copy.js?v=20261217-work';
+import {projectCardOpening, projectContribution} from './project-card-copy.js?v=a5657fa8751c';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=20261109-evidence-pass';
 import {mountToolkit} from './homepage-toolkit.js';
@@ -13,7 +13,7 @@ import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js';
+} from './project-catalogue.js?v=12383157119e';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountProjectPreview} from './project-preview.js?v=20261110-space';
 
@@ -283,7 +283,7 @@ async function start() {
     let rendered = false;
     try {
       const [{renderCaseStudy}, {story, process}] = await Promise.all([
-        import('./case-reader.js?v=20261110-approved-covers'),
+        import('./case-reader.js?v=cfbcca6784f3'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
