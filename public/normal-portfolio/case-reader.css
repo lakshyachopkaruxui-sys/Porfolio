@@ -117,3 +117,121 @@
   #reader-project-label { display: none; }
   .reader-toolbar-actions { width: 100%; justify-content: space-between; }
 }
+
+/* Case openings let readers inspect source material before entering a long chapter. */
+#case-content .story-evidence-hero { align-items: start; }
+#case-reader .opening-evidence { min-width: 0; margin: 0; }
+#case-reader .opening-evidence .opening-evidence-frame {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--case-tint) 76%, #fff);
+  cursor: zoom-in;
+}
+#case-reader .opening-evidence .opening-source {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+#case-reader .opening-evidence [data-fit="cover"] .opening-source { object-fit: cover; }
+#case-reader .opening-evidence-frame[data-detail]:not([data-detail=""]) {
+  background: linear-gradient(130deg, #cbe0dd, #ebf2ec 68%, #e1ebe7);
+}
+#case-reader .opening-evidence-frame[data-detail]:not([data-detail=""]) .opening-source {
+  position: absolute;
+  inset: 6% auto auto 7%;
+  width: auto;
+  height: 87%;
+  object-fit: contain;
+  border: 1px solid #93aaa5;
+  border-radius: 9px;
+  box-shadow: 0 5px 14px #243d3b18;
+}
+#case-reader .opening-evidence .opening-detail {
+  position: absolute;
+  top: 31%;
+  right: 5%;
+  width: 52%;
+  aspect-ratio: 1.65;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #9baea8;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 9px 20px #243d3b19;
+}
+#case-reader .opening-evidence .opening-detail img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 0;
+  display: block;
+  transform: translateY(-50%);
+}
+#case-reader .opening-evidence-frame[data-detail="catalogue"] .opening-detail img { transform: translateY(-23%); }
+#case-reader .opening-evidence-frame[data-detail=""] .opening-detail { display: none; }
+#case-reader .opening-options {
+  --action-inset: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 12px;
+}
+#case-reader .opening-options button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+#case-reader .opening-options button[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--ink);
+  color: var(--paper);
+}
+#case-reader .opening-options button:focus-visible,
+#case-reader .opening-evidence-frame:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+#case-reader .opening-evidence figcaption {
+  margin-top: 10px;
+  min-height: 3.3em;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+#case-reader .opening-ownership { margin: 21px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+#case-reader .opening-ownership h3 { margin: 0 0 5px; color: var(--ink); font-size: 14px; line-height: 1.4; font-weight: 600; }
+#case-reader .opening-ownership p { margin: 0; max-width: 48ch; color: var(--muted); font-size: 16px; line-height: 1.6; }
+@media (prefers-reduced-motion: no-preference) {
+  #case-reader .opening-options button { transition: background-color 140ms ease, color 140ms ease; }
+}
+@media (max-width: 700px) {
+  #case-content .story-hero.story-evidence-hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  #case-reader .story-evidence-hero .story-hero-copy { display: contents; }
+  #case-reader .story-evidence-hero .story-status { order: 0; margin-bottom: 8px; }
+  #case-reader .story-evidence-hero h2 { order: 1; }
+  #case-reader .story-evidence-hero .story-intro { order: 2; margin: 12px 0 22px; }
+  #case-reader .story-evidence-hero .story-hero-art { order: 3; }
+  #case-reader .story-evidence-hero .opening-ownership { order: 4; margin-top: 16px; }
+  #case-reader .story-evidence-hero .story-award { order: 5; }
+  #case-reader .story-evidence-hero .story-hero-actions { order: 6; }
+}

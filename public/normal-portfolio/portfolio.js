@@ -1,5 +1,5 @@
 import {copyText} from './clipboard-copy.js?v=20261110-contact-copy';
-import {projectContribution} from './project-card-copy.js?v=20261115-evidence';
+import {projectCardOpening, projectContribution} from './project-card-copy.js?v=20261217-work';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=20261109-evidence-pass';
 import {mountToolkit} from './homepage-toolkit.js';
@@ -172,9 +172,11 @@ async function start() {
     const copy = link.querySelector('.project-copy') || node('div', undefined, link, 'project-copy');
     copy.replaceChildren();
     const context = contexts[project.id];
+    const opening = projectCardOpening(project.id, context?.type || project.subtitle || project.status, project.summary);
+    node('p', opening.category, copy, 'project-meta');
     const heading = node('div', undefined, copy, 'project-heading');
     node('h3', project.title, heading).id = `title-${project.id}`;
-    node('p', project.summary, copy, 'project-summary');
+    node('p', opening.summary, copy, 'project-summary');
     node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
     if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
     node('span', 'Read case study', copy, 'project-case-label');
@@ -305,8 +307,21 @@ async function start() {
     reader.close();
     disposeStory?.(); disposeStory = null;
     window.scrollTo({top: returnScroll, behavior: 'instant'});
-    if (returnFocus?.isConnected) returnFocus.focus({preventScroll: true});
-    else {
+    if (returnFocus?.isConnected) {
+      const launcher = returnFocus;
+      const listingUrl = location.href;
+      const listingScroll = returnScroll;
+      launcher.focus({preventScroll: true});
+      // The browser can move focus to the document while restoring a #work fragment.
+      // Reclaim the original card only if the visitor has not moved to another control.
+      requestAnimationFrame(() => {
+        if (reader.open || location.href !== listingUrl || !launcher.isConnected) return;
+        if (document.activeElement === document.body || document.activeElement === launcher) {
+          launcher.focus({preventScroll: true});
+          window.scrollTo({top: listingScroll, behavior: 'instant'});
+        }
+      });
+    } else {
       document.querySelector('#work-title').focus({preventScroll: true});
       document.querySelector('#work').scrollIntoView({block: 'start', behavior: 'instant'});
     }
@@ -382,6 +397,7 @@ async function start() {
     linkField.focus();
     linkField.select();
   });
+  document.querySelector('#reader-back').addEventListener('click', closeProject);
   closeButton.addEventListener('click', closeProject);
   reader.addEventListener('cancel', event => { event.preventDefault(); closeProject(); });
   window.addEventListener('popstate', route);

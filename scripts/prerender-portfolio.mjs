@@ -14,7 +14,7 @@ export async function loadPortfolioCards(publicRoot) {
   if (!publicRoot) throw new Error('A public root is required to prerender portfolio projects.');
   const root = path.resolve(publicRoot);
   const normal = path.join(root, 'normal-portfolio');
-  const [{PROJECTS}, additions, {CASE_CONTEXT, normalProject}, {projectContribution}, runtime, summaries] = await Promise.all([
+  const [{PROJECTS}, additions, {CASE_CONTEXT, normalProject}, {projectCardOpening, projectContribution}, runtime, summaries] = await Promise.all([
     import(pathToFileURL(path.join(root, 'bicycle-world/src/project-data.js')).href),
     import(pathToFileURL(path.join(normal, 'normal-projects.js')).href),
     import(pathToFileURL(path.join(normal, 'case-context.js')).href),
@@ -47,9 +47,9 @@ export async function loadPortfolioCards(publicRoot) {
     if (!new RegExp(`\\bid=["']project-${id}["']`).test(summaries)) {
       throw new Error(`The static project summary has no anchor for ${id}.`);
     }
+    const opening = projectCardOpening(id, contexts[id]?.type || project.subtitle || project.status, project.summary);
     return {
-      id, title: project.title, summary: project.summary,
-      type: contexts[id]?.type || project.subtitle || project.status,
+      id, title: project.title, summary: opening.summary, type: opening.category,
       contribution: projectContribution(id, contexts[id]?.role || project.role),
       cover: {...cover}, href: id === 'dhan-drishti' ? './dhan-drishti-reading.html' : `../bicycle-world/dist/projects.html#project-${id}`,
     };

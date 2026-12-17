@@ -74,7 +74,11 @@ export function mountDocumentAnchors(doc = document, view = window) {
     if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape','Tab'].includes(event.key)) release();
   }, true);
   listen(doc, 'focusin', event => { if (anchor && event.target !== anchor.heading) release(); });
-  const route = () => {
+  const route = (event) => {
+    if (event?.type === 'hashchange' && event.oldURL?.includes('#project-')) {
+      release();
+      return;
+    }
     // A case close owns exact card/reading-position restoration, not a section landing.
     if (doc.querySelector('#case-reader[open]')) { release(); return; }
     const target = targetFor(view.location.hash);

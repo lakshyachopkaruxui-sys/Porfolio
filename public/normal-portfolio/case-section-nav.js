@@ -11,12 +11,16 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
     .filter(entry => entry.section);
   if (!entries.length) return () => {};
 
+  const position = sticky.querySelector?.(':scope > p');
+  if (position) position.classList.add('chapter-position');
+
   let disposed = false;
   let frame = null;
   let current = null;
   let anchor = null;
   const cleanups = [];
-  const offset = () => Math.max(0, sticky.getBoundingClientRect().height) + 24;
+  const toolbar = scroller.querySelector('.reader-portfolio-bar');
+  const offset = () => (toolbar?.offsetHeight || 0) + sticky.getBoundingClientRect().height + 16;
 
   function revealLink(link) {
     if (nav.scrollWidth <= nav.clientWidth || !nav.scrollTo) return;
@@ -30,16 +34,20 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
   }
 
   function select(entry) {
-    if (!entry || disposed) return;
+    if (!entry || disposed || current === entry) return;
     for (const item of entries) {
       const active = item === entry;
       item.link.classList.toggle('is-current', active);
       if (active) item.link.setAttribute('aria-current', 'location');
       else item.link.removeAttribute('aria-current');
     }
-    const changed = current !== entry;
     current = entry;
-    if (changed) revealLink(entry.link);
+    if (position) {
+      const chapter = entries.indexOf(entry) + 1;
+      position.textContent = `${chapter} / ${entries.length}`;
+      position.title = `Section ${chapter} of ${entries.length}`;
+    }
+    revealLink(entry.link);
   }
 
   function update() {

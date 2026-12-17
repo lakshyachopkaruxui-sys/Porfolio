@@ -1,3 +1,5 @@
+import {PRIMARY_CASE_OPENINGS} from './case-opening-primary.js';
+import {SECONDARY_CASE_OPENINGS} from './case-opening-secondary.js';
 import {mountDhanContent} from './dhan-drishti-content.js';
 import {mountCaseSectionNav} from './case-section-nav.js?v=20261108-recruiter-audit';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
@@ -68,6 +70,52 @@ function figure(parent, visual) {
       }
     }
   }
+}
+
+function mountOpeningEvidence(figure, opening) {
+  const views = opening.views.filter(view => contentURL(view.src, {asset: true}));
+  if (!views.length) return false;
+  figure.classList.add('opening-evidence');
+  const frame = node('a', undefined, figure, 'opening-evidence-frame');
+  frame.dataset.caseImage = '';
+  frame.target = '_blank';
+  frame.rel = 'noopener';
+  const image = node('img', undefined, frame, 'opening-source');
+  image.decoding = 'async';
+  const detail = node('span', undefined, frame, 'opening-detail');
+  detail.setAttribute('aria-hidden', 'true');
+  const crop = node('img', '', detail);
+  crop.alt = '';
+  const tabs = node('div', undefined, figure, 'opening-options');
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', 'Choose a project artifact');
+  const caption = node('figcaption', undefined, figure);
+  caption.setAttribute('aria-live', 'polite');
+  function show(index) {
+    const view = views[index];
+    const src = contentURL(view.src, {asset: true}).href;
+    frame.href = contentURL(view.fullSrc, {asset: true})?.href || src;
+    frame.setAttribute('aria-label', 'Enlarge image: ' + view.alt);
+    frame.dataset.fit = view.fit || 'contain';
+    frame.dataset.detail = view.detail || '';
+    image.alt = view.alt;
+    image.width = view.width;
+    image.height = view.height;
+    image.src = contentURL(view.previewSrc, {asset: true})?.href || src;
+    if (view.detail) crop.src = src;
+    else crop.removeAttribute('src');
+    caption.textContent = view.caption;
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  }
+  const buttons = views.length > 1 ? views.map((view, index) => {
+    const button = node('button', view.label, tabs);
+    button.type = 'button';
+    button.addEventListener('click', () => show(index));
+    return button;
+  }) : [];
+  if (!buttons.length) tabs.remove();
+  show(0);
+  return true;
 }
 
 function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
@@ -166,9 +214,12 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   const hero = node('header', undefined, content, 'story-hero');
   hero.id = 'case-top';
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
-  const heroPresentation = mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
-  const heroCaption = heroPresentation?.caption || context.artifactCaption || artifact.caption;
-  if (project.id === 'dhan-drishti') {
+  const opening = PRIMARY_CASE_OPENINGS[project.id] || SECONDARY_CASE_OPENINGS[project.id];
+  const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening);
+  if (opening) hero.classList.add('story-evidence-hero');
+  const heroPresentation = hasEvidence ? null : mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
+  const heroCaption = hasEvidence ? null : heroPresentation?.caption || context.artifactCaption || artifact.caption;
+  if (project.id === 'dhan-drishti' && !hasEvidence) {
     const credit = node('figcaption', 'Paddy photograph by Sandhiya Rangasami (cropped). ', heroArt);
     node('a', 'Original photograph', credit).href = 'https://commons.wikimedia.org/wiki/File:Rice_paddies_closeup_view.jpg';
     credit.append(' / ');
@@ -177,7 +228,12 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   const heroCopy = node('div', undefined, hero, 'story-hero-copy');
   node('p', project.status, heroCopy, 'story-status');
   const title = node('h2', project.title, heroCopy); title.id = 'case-title'; title.tabIndex = -1;
-  node('p', project.summary, heroCopy, 'story-intro');
+  node('p', opening?.intro || project.summary, heroCopy, 'story-intro');
+  if (opening?.ownership) {
+    const role = node('div', undefined, heroCopy, 'opening-ownership');
+    node('h3', 'My contribution', role);
+    node('p', opening.ownership, role);
+  }
   if (story?.award || project.id === 'giggles') {
     const award = story?.award;
     node('p', `${award?.title || 'Best Project'} · ${award?.event || 'Meraki pre-grad show'}`, heroCopy, 'story-award');
@@ -188,7 +244,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     const group = node('div', undefined, facts, label === 'My contribution' ? 'story-role' : '');
     node('dt', label, group); node('dd', value, group);
   }
-  if (!story?.omitContribution) {
+  if (!opening?.ownership && !story?.omitContribution) {
   const contribution = node('section', undefined, content, 'story-contribution');
   node('h3', 'My contribution', contribution);
   node('p', project.role, contribution);
@@ -350,8 +406,9 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   };
   topLink.addEventListener('click', goTop);
   cleanups.push(() => topLink.removeEventListener('click', goTop));
-  const designTarget = story?.playable?.url ? 'overview'
+  const defaultDesignTarget = story?.playable?.url ? 'overview'
     : {connectaid: 'flow', giggles: 'interaction', syringe: 'solution', 'pixel-mania': 'interaction', 'workplace-mode': 'states', 'jan-aushadhi': 'selected-service'}[project.id];
+  const designTarget = opening?.target || defaultDesignTarget;
   const designEntry = entries.find(entry => entry.section.id === `case-${designTarget}`);
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
   if (contentURL(story?.playable?.url)) {
@@ -363,7 +420,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   if (designEntry) {
     const shortcutLabel = story?.playable?.url ? 'Read case study'
       : ['jan-aushadhi', 'workplace-mode'].includes(project.id) ? 'Jump to concept' : 'Jump to design';
-    const shortcut = node('a', shortcutLabel, heroActions, story?.playable?.url ? 'case-prototype-link case-story-jump' : 'case-design-jump');
+    const shortcut = node('a', opening?.action || shortcutLabel, heroActions, story?.playable?.url ? 'case-prototype-link case-story-jump' : 'case-design-jump');
     shortcut.href = location.href;
     shortcut.addEventListener('click', event => {
       if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -71,7 +71,7 @@ main :is(h2,.personal-section-heading h2), #contact h2 { font-size: clamp(36px,3
 #case-reader { font-size: 19px; line-height: 1.8; }
 #case-reader .story-layout { margin-top: 96px; }
 #case-reader .story-section { padding-block: 0; margin: 0; }
-#case-reader .story-section + .story-section { margin-top: 280px; }
+#case-reader .story-section + .story-section { margin-top: clamp(80px, 9vw, 144px); }
 #case-reader .story-section > h3 { font-size: clamp(30px,3vw,42px); line-height: 1.25; margin-bottom: 36px; color: var(--reading-heading); }
 #case-reader .story-section h4 { font-size: 24px; line-height: 1.4; margin-top: 44px; margin-bottom: 20px; }
 /* A component's title stays with its number, content or selected state. */
@@ -156,7 +156,7 @@ html[data-normal-theme="slate"] { --control-outline: #91a0b4; }
   #background .resume-courses { margin-top: 144px; }
   #contact.contact-section { padding-block: 32px; }
   #case-reader .story-section { padding-block: 0; }
-  #case-reader .story-section + .story-section { margin-top: 192px; }
+  #case-reader .story-section + .story-section { margin-top: 72px; }
   #case-reader .story-section > h3 { font-size: 32px; }
   #case-reader .story-section p, #case-reader .story-section li { font-size: 18px; }
   #case-reader .story-section h4 { font-size: 23px; }
@@ -197,3 +197,56 @@ html[data-normal-theme="slate"] .portfolio-assistant-dialog .assistant-error {
 html[data-normal-theme="slate"] .portfolio-assistant-dialog .assistant-error .assistant-retry {
   color: #f4d4d2;
 }
+
+/* Keep the reader's position visible as the chapter links scroll past. */
+#case-reader .story-index > .chapter-position {
+  display: block;
+  min-inline-size: 4ch;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  #case-reader .story-index { padding-block: 8px; }
+}
+
+#case-reader { --reader-bar-height: 52px; }
+#case-reader .reader-portfolio-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  height: var(--reader-bar-height);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-inline: max(16px, calc((100% - 1040px) / 2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+#case-reader #reader-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  font: 600 1rem/1.2 var(--body);
+  cursor: pointer;
+}
+#case-reader #reader-back:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+#case-reader #reader-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#case-reader .reader-portfolio-bar #reader-project-label {
+  display: block;
+  color: var(--muted);
+  font-size: .875rem;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#case-reader .story-index { top: var(--reader-bar-height); }
