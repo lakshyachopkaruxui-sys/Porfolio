@@ -1,0 +1,20 @@
+/* Device artwork: Google Pixel 8 Hazel, device-frames-media by Jonny Jackson.
+   https://github.com/jonnyjackson26/device-frames-media/tree/551098a1f40ce33e6376ab9fdcad2d0756d5a47c */
+#case-reader .story-figure > a:has(> img:is([src*="/teacher-"], [src*="/connectaid/evidence/review-"], [src$="/connectaid/home-en.png"], [src$="/process/connectaid-home.png"])) {
+  display:block; position:relative; box-sizing:border-box; width:min(100%, 294px);
+  height:auto; min-height:0; max-height:none; aspect-ratio:1271/2671;
+  margin-inline:auto; padding:0; background:transparent; border:0; border-radius:0; overflow:visible;
+}
+#case-reader .story-figure > a:has(> img:is([src*="/teacher-"], [src*="/connectaid/evidence/review-"], [src$="/connectaid/home-en.png"], [src$="/process/connectaid-home.png"]))::after {
+  content:""; position:absolute; inset:0; background:center / 100% 100% no-repeat url("./assets/android-mockup/pixel-8-hazel.webp"); pointer-events:none;
+}
+#case-reader .story-figure > a > img:is([src*="/teacher-"], [src*="/connectaid/evidence/review-"], [src$="/connectaid/home-en.png"], [src$="/process/connectaid-home.png"]) {
+  position:absolute; left:4.64%; top:2.21%; width:90.09%; height:95.43%; max-height:none;
+  object-fit:contain; background:#fafafa; border:0; border-radius:9% / 4.1%; box-shadow:none;
+}
+#case-reader .story-figure > a > img[src*="/teacher-"] {background:#fef7ef}
+#case-reader .story-figure img,#case-reader .opening-evidence-frame img,#case-reader .evidence-turn img {object-fit:contain}
+#work .project-art img[src*="android-mockup/connectaid-home"],#case-reader .opening-evidence-frame img[src*="android-mockup/connectaid-home"] {object-fit:contain;background:#cfdfdc}
+@media(max-width:700px) {
+  #case-reader .story-phone-spread:has(img[src*="/teacher-"],img[src*="/connectaid/"]) {display:grid;grid-template-columns:minmax(0,1fr);gap:32px;overflow:visible}
+}

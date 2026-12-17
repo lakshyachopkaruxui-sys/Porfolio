@@ -6,7 +6,7 @@ export const PRIMARY_CASE_OPENINGS = {
     action: 'Follow the design process',
     views: [
       {
-        label: 'The app', src: 'assets/project-covers/evidence/connectaid-phone-editorial.webp',
+        label: 'The app', src: 'assets/android-mockup/connectaid-home.webp',
         alt: 'ConnectAid on a phone, with options on Home for booking an online or in-clinic consultation.',
         caption: 'Home begins with a choice between an online consultation and a clinic visit.',
         width: 1600, height: 838, fit: 'cover',

@@ -134,10 +134,10 @@ export const NORMAL_PROJECT_CATEGORIES = {
 };
 export const NORMAL_PROJECT_ARTIFACTS = {
   "connectaid": {
-    "src": "./assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "src": "./assets/android-mockup/connectaid-home.webp",
     "width": 1600,
     "height": 838,
-    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "alt": "The ConnectAid home screen on a Google Pixel 8, with options to book care, order medicines and book lab tests.",
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
@@ -192,10 +192,10 @@ export const NORMAL_PROJECT_ARTIFACTS = {
 };
 export const PROJECT_COVERS = {
   "connectaid": {
-    "src": "./assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "src": "./assets/android-mockup/connectaid-home.webp",
     "width": 1600,
     "height": 838,
-    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "alt": "The ConnectAid home screen on a Google Pixel 8, with options to book care, order medicines and book lab tests.",
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
