@@ -83,11 +83,11 @@ export function mountPortfolioMotion() {
       return true;
     } catch { return false; }
   }
-  function lift(element, delay = 0, explicit = false) {
+  function lift(element, explicit = false) {
     return animateElement(element, [
-      {opacity: 0, transform: 'translateY(32px)'},
-      {opacity: 1, transform: 'translateY(0px)'},
-    ], {duration: 640, delay, easing: EASE_OUT}, explicit);
+      {transform: 'translateY(9px)'},
+      {transform: 'translateY(0px)'},
+    ], {duration: 290, easing: EASE_OUT}, explicit);
   }
   function topIsReady(explicit = false, fromWelcome = false) {
     const navigation = win.performance?.getEntriesByType?.('navigation')?.[0];
@@ -96,6 +96,7 @@ export function mountPortfolioMotion() {
       (explicit || ((!win.location.hash || win.location.hash === '#hero-title') && navigation?.type !== 'back_forward'));
   }
   function intro({replay = false, fromWelcome = false} = {}) {
+    if (!fromWelcome && !replay) return false;
     if (destroyed || (!replay && introAttempted) || !topIsReady(replay, fromWelcome)) return false;
     stopIntroFrame();
     const play = () => {
@@ -109,7 +110,7 @@ export function mountPortfolioMotion() {
           if (!visibleRect(part)?.visible) return;
           count += Number(animateElement(part, [
             {opacity: 0, transform: 'translateY(36px)'},
-            {opacity: 1, transform: 'translateY(0px)'},
+            {transform: 'translateY(0px)'},
           ], {duration: 800, delay: (fromWelcome ? 0 : 80) + index * 70, easing: EASE_OUT}, replay));
         });
         const portrait = doc.querySelector('.hero-portrait');
@@ -125,11 +126,10 @@ export function mountPortfolioMotion() {
     else introFrame = win.requestAnimationFrame(() => { introFrame = win.requestAnimationFrame(play); });
     return true;
   }
-  function reveal(element, delay = 0, explicit = false) {
+  function reveal(element, explicit = false) {
     let started;
     if (element.matches('.personal-photo-strip')) {
-      // The gallery and captions retain their final layout throughout. Only the
-      // photographs spread from an overlapping arrangement into their frames.
+      // Captions stay anchored as the photographs settle into their frames.
       const photos = [...element.querySelectorAll('.personal-photo-frame')];
       const wide = win.innerWidth > 739;
       let count = 0;
@@ -137,20 +137,20 @@ export function mountPortfolioMotion() {
         if (!wide && !visibleRect(photo)?.visible) return;
         const offset = (photos.length - 1) / 2 - index;
         count += Number(animateElement(photo, [
-          {opacity: .15, transform: `translate(${wide ? offset * 96 : 0}px, ${wide ? 36 : 24}px) rotate(${offset * -4}deg) scale(.92)`},
-          {opacity: 1, transform: 'translate(0px, 0px) rotate(0deg) scale(1)'},
-        ], {duration: 880, delay: index * 70, easing: EASE_OUT}, explicit));
+          {transform: `translate(${wide ? offset * 12 : 0}px, 8px) rotate(${offset * -.6}deg)`},
+          {transform: 'none'},
+        ], {duration: 360, easing: EASE_OUT}, explicit));
       });
       started = count > 0;
       if (started) root.dataset.photoSpread = 'played';
     } else if (element === playFrame) {
       started = animateElement(playFrame, [
-        {opacity: 0, transform: 'translateY(40px) scale(.94)', clipPath: 'inset(8% 5% 8% 5% round 4px)'},
-        {opacity: 1, transform: 'translateY(0px) scale(1)', clipPath: 'inset(0% 0% 0% 0% round 4px)'},
-      ], {duration: 900, easing: EASE_OUT}, explicit);
+        {transform: 'translateY(9px)'},
+        {transform: 'none'},
+      ], {duration: 320, easing: EASE_OUT}, explicit);
       const copy = doc.querySelector('.play-invitation-copy');
-      if (visibleRect(copy)?.visible) lift(copy, 100, explicit);
-    } else started = lift(element, delay, explicit);
+      if (visibleRect(copy)?.visible) lift(copy, explicit);
+    } else started = lift(element, explicit);
     if (started) {
       seen.add(element);
       pending.delete(element);
@@ -165,10 +165,9 @@ export function mountPortfolioMotion() {
   }
   function sweep() {
     sweepFrame = 0;
-    let index = 0;
     for (const element of observer ? intersecting : pending) {
       if (!element.isConnected) { pending.delete(element); intersecting.delete(element); observer?.unobserve(element); continue; }
-      if (eligible(element)) reveal(element, Math.min(index++ * 60, 180));
+      if (eligible(element)) reveal(element);
     }
   }
   function scheduleSweep() {
@@ -187,13 +186,12 @@ export function mountPortfolioMotion() {
   }
   if (typeof win.IntersectionObserver === 'function') {
     observer = new win.IntersectionObserver(entries => {
-      let index = 0;
       for (const entry of entries) {
         if (entry.isIntersecting && pending.has(entry.target)) intersecting.add(entry.target);
         else intersecting.delete(entry.target);
         // isIntersecting is also true for a single visible pixel.
         if (!entry.isIntersecting || entry.intersectionRatio < .18 || !pending.has(entry.target)) continue;
-        if (eligible(entry.target)) reveal(entry.target, Math.min(index++ * 60, 180));
+        if (eligible(entry.target)) reveal(entry.target);
       }
     }, {threshold: [0, .18], rootMargin: '0px 0px -8% 0px'});
   }
@@ -227,11 +225,12 @@ export function mountPortfolioMotion() {
         if (!rect?.visible || focusWithin(element)) continue;
         const previous = before.get(element.dataset.project);
         const moved = previous?.visible && (Math.abs(previous.left - rect.left) > .5 || Math.abs(previous.top - rect.top) > .5);
-        // A retained stationary lead card also needs feedback that the filter changed.
+        // Keep stationary evidence anchored when the pressed filter changes.
+        if (previous?.visible && !moved) { seen.add(element); continue; }
         const frames = moved ? [
-          {opacity: .4, transform: `translate(${previous.left - rect.left}px, ${previous.top - rect.top}px)`},
-          {opacity: 1, transform: 'translate(0px, 0px)'},
-        ] : [{opacity: .15, transform: 'translateY(18px)'}, {opacity: 1, transform: 'translateY(0px)'}];
+          {transform: `translate(${previous.left - rect.left}px, ${previous.top - rect.top}px)`},
+          {transform: 'translate(0px, 0px)'},
+        ] : [{transform: 'translateY(8px)'}, {transform: 'translateY(0px)'}];
         const didStart = animateElement(element, frames, {duration: moved ? 400 : 360,
           delay: Math.min(started * 50, 100), easing: moved ? EASE_MOVE : EASE_OUT});
         if (didStart) { started++; seen.add(element); }
@@ -245,13 +244,13 @@ export function mountPortfolioMotion() {
     if (!section || !allowed(true)) return false;
     cancel();
     if (section.matches('.hero')) return intro({replay: true});
-    if (playFrame && section.contains(playFrame)) return reveal(playFrame, 0, true);
+    if (playFrame && section.contains(playFrame)) return reveal(playFrame, true);
     const photoStrip = section.matches('.personal-photo-strip') ? section : section.querySelectorAll('.personal-photo-strip')[0];
-    if (photoStrip && visibleRect(photoStrip)?.visible) return reveal(photoStrip, 0, true);
+    if (photoStrip && visibleRect(photoStrip)?.visible) return reveal(photoStrip, true);
     const targets = section.querySelectorAll('.section-heading, .project-card, .toolkit-explorer, .personal-section-heading');
     let count = 0;
     for (const element of targets) {
-      if (visibleRect(element)?.visible) count += Number(lift(element, count * 60, true));
+      if (visibleRect(element)?.visible) count += Number(lift(element, true));
     }
     return count > 0;
   }

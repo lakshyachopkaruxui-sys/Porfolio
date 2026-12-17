@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
   <title>Lakshya Chopkar | AI-Native Experience Designer</title>
-  <link rel="stylesheet" href="./portfolio-bundle.css?v=a18f97f328dba9a1">
+  <link rel="stylesheet" href="./portfolio-bundle.css?v=8ea9ccef599b0e97">
   
   
   
@@ -29,7 +29,7 @@
   
   <script type="module" src="./welcome-entry.js?v=54a91d038f4e"></script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./portfolio.js?v=1e212463a918"></script>
+  <script type="module" src="./portfolio.js?v=043b4a415e09"></script>
   
   
   
@@ -95,7 +95,8 @@
     </div>
   </header>
 
-  <script type="module" src="./section-navigation.js?v=a16c0132b5d8"></script>
+  <script type="module" src="./project-workbench.js?v=d2e2d30815d3"></script>
+  <script type="module" src="./section-navigation.js?v=aa6f51e9cee2"></script>
   <main>
     <div class="portfolio-opening wrap">
     <section id="top" class="hero" aria-labelledby="hero-title">
@@ -116,14 +117,58 @@
 
     <section id="work" class="work" aria-labelledby="work-title">
       <h2 id="work-title" tabindex="-1">Projects</h2>
-      <p class="work-description">Three prototypes in people’s hands. Start with the healthcare app, the classroom game or the syringe grip to see what testing revealed.</p>
+      <div id="project-workbench" class="project-workbench" data-selection="giggles" aria-label="Interactive project workbench">
+  <div class="bench-bar">
+    <span class="bench-label" id="bench-heading">From my workbench</span>
+    <div role="tablist" class="bench-tabs" aria-labelledby="bench-heading">
+      <button type="button" id="bench-tab-giggles" role="tab" aria-selected="true" aria-controls="bench-panel-giggles" tabindex="0" data-bench-tab="giggles">Giggles</button> <button type="button" id="bench-tab-syringe" role="tab" aria-selected="false" aria-controls="bench-panel-syringe" tabindex="-1" data-bench-tab="syringe" aria-label="20 cc Syringe">Syringe</button> <button type="button" id="bench-tab-connectaid" role="tab" aria-selected="false" aria-controls="bench-panel-connectaid" tabindex="-1" data-bench-tab="connectaid">ConnectAid</button>
+    </div>
+  </div>
+  <div class="bench-spread">
+    <div class="bench-stories"><article id="bench-panel-giggles" class="bench-copy" role="tabpanel" aria-labelledby="bench-tab-giggles" data-bench-panel="giggles">
+  <p class="bench-field">Physical computing</p>
+  <h3>Answering with objects.</h3>
+  <p class="bench-note">I wired a classroom game so a child could answer an on-screen question with a picture card or a raised shape.</p>
+  <a class="normal-cta bench-open" href="#project-giggles">Read Giggles<span aria-hidden="true">↗</span></a>
+</article> <article id="bench-panel-syringe" class="bench-copy" role="tabpanel" aria-labelledby="bench-tab-syringe" data-bench-panel="syringe" inert aria-hidden="true">
+  <p class="bench-field">Ergonomics</p>
+  <h3>A grip for smaller hands.</h3>
+  <p class="bench-note">I designed a wider finger rest for a 20 cc syringe. Varun modelled it, and we printed it together to see how it sat in a practitioner’s hand.</p>
+  <a class="normal-cta bench-open" href="#project-syringe">Read 20 cc Syringe<span aria-hidden="true">↗</span></a>
+</article> <article id="bench-panel-connectaid" class="bench-copy" role="tabpanel" aria-labelledby="bench-tab-connectaid" data-bench-panel="connectaid" inert aria-hidden="true">
+  <p class="bench-field">Healthcare UX</p>
+  <h3>Finding a way into care.</h3>
+  <p class="bench-note">Our team sketched and voted on ways into the app’s services. I built the core design system and coordinated remote usability testing.</p>
+  <a class="normal-cta bench-open" href="#project-connectaid">Read ConnectAid<span aria-hidden="true">↗</span></a>
+</article></div>
+    <div class="bench-stage" aria-label="Project photographs"><button class="bench-print" type="button" tabindex="-1" data-bench-print="giggles" data-place="front" aria-label="Read Giggles">
+  <img loading="lazy" decoding="async" width="960" height="1280" src="./assets/cases/giggles/build-photos/IMG-20261007-WA0008.jpg" alt="The unfinished Giggles board, with the orange card reader and phone holders on a workshop table.">
+  <span class="bench-print-caption">Board in assembly</span>
+</button> <button class="bench-print" type="button" tabindex="-1" data-bench-print="syringe" data-place="left" aria-label="Show 20 cc Syringe">
+  <img loading="lazy" decoding="async" width="720" height="1280" src="./assets/cases/syringe/evidence/printed-prototype-grip.webp" alt="A hand holding the printed syringe, with the thumb on the black plunger and fingers against the flange.">
+  <span class="bench-print-caption">3D-printed grip</span>
+</button> <button class="bench-print" type="button" tabindex="-1" data-bench-print="connectaid" data-place="right" aria-label="Show ConnectAid">
+  <img loading="lazy" decoding="async" width="1246" height="560" src="./assets/cases/connectaid/evidence/sketch-crazy8s-cropped.webp" alt="Hand-drawn alternatives for the ConnectAid home screen, consultations, and lab services, marked with coloured voting dots.">
+  <span class="bench-print-caption">Design sprint sketches</span>
+</button></div>
+  </div>
+</div>
       <div class="filter-row">
-        <div id="project-filters" class="project-filters" role="group" aria-label="Filter projects" hidden></div>
+        <form id="project-filters" class="project-filters" action="#work" method="get" role="group" aria-label="Filter projects" hidden><button type="submit" name="filter" value="all" data-filter="all" aria-label="All work" aria-controls="project-grid">All work</button><button type="submit" name="filter" value="featured" data-filter="featured" aria-label="Featured" aria-controls="project-grid">Featured</button><button type="submit" name="filter" value="research" data-filter="research" aria-label="UX research" aria-controls="project-grid"><span class="filter-label-full" aria-hidden="true">UX research</span><span class="filter-label-short" aria-hidden="true">Research</span></button><button type="submit" name="filter" value="interaction" data-filter="interaction" aria-label="Interaction &amp; systems" aria-controls="project-grid"><span class="filter-label-full" aria-hidden="true">Interaction &amp; systems</span><span class="filter-label-short" aria-hidden="true">Interaction</span></button><button type="submit" name="filter" value="physical" data-filter="physical" aria-label="Physical products" aria-controls="project-grid"><span class="filter-label-full" aria-hidden="true">Physical products</span><span class="filter-label-short" aria-hidden="true">Physical</span></button><button type="submit" name="filter" value="ar-vr" data-filter="ar-vr" aria-label="AR / VR" aria-controls="project-grid">AR / VR</button></form>
         <p id="result-count" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">Eight projects</p>
       </div>
       <div id="project-grid" class="project-grid">
       <!-- portfolio-projects:start -->
-      <article class="project-card" data-project="connectaid">
+<script>(function initialWorkFilter() {
+  const grid = document.currentScript.parentElement;
+  const form = document.getElementById('project-filters');
+  const selected = new URLSearchParams(location.search).get('filter') || 'featured';
+  const buttons = [...form.querySelectorAll('button[data-filter]')];
+  grid.dataset.filter = buttons.some(button => button.dataset.filter === selected) ? selected : 'all';
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === grid.dataset.filter));
+  form.hidden = false;
+})();</script>
+      <article class="project-card" data-project="connectaid" data-groups="all featured research interaction">
         <div class="project-layout">
           <figure class="project-art art-connectaid is-project-cover" style="aspect-ratio: 1600 / 838">
             <img src="./assets/project-covers/evidence/connectaid-phone-editorial.webp" alt="The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests." width="1600" height="838" loading="eager" decoding="async">
@@ -133,12 +178,13 @@
             <div class="project-heading"><h3 id="title-connectaid">ConnectAid</h3></div>
             <p class="project-summary">A mobile healthcare prototype for patients and their families to book a doctor, arrange tests and find their records for the next visit.</p>
             <p class="project-contribution">I built the core design system and coordinated remote usability testing.</p>
+            <p class="card-timeline">8 weeks</p>
             <a class="project-link project-case-label" href="./work/connectaid/">Read case study<span class="visually-hidden"> for ConnectAid</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="giggles">
+      <article class="project-card" data-project="giggles" data-groups="all featured research interaction physical">
         <div class="project-layout">
           <figure class="project-art art-giggles is-project-cover" style="aspect-ratio: 1600 / 838">
             <img src="./assets/project-covers/evidence/giggles-editorial.webp" alt="The Giggles board with four raised shapes, a phone and a player holding a card over the reader." width="1600" height="838" loading="eager" decoding="async">
@@ -148,12 +194,13 @@
             <div class="project-heading"><h3 id="title-giggles">Giggles</h3></div>
             <p class="project-summary">A classroom board game for autistic children. Players answer a question on a phone by tapping a picture card or pressing a shape on the board.</p>
             <p class="project-contribution">I built the electronics and programmed the game rules.</p>
+            <p class="card-timeline">6-week course project; later testing</p>
             <a class="project-link project-case-label" href="./work/giggles/">Read case study<span class="visually-hidden"> for Giggles</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="pixel-mania">
+      <article class="project-card" data-project="pixel-mania" data-groups="all interaction">
         <div class="project-layout">
           <figure class="project-art art-pixel-mania is-project-cover" style="aspect-ratio: 1600 / 838">
             <img src="./assets/project-covers/evidence/pixel-mania-editorial.webp" alt="A graphite iPad displays the Pixel Mania drawing board with a blue, pink and orange pixel heart." width="1600" height="838" loading="lazy" decoding="async">
@@ -163,12 +210,13 @@
             <div class="project-heading"><h3 id="title-pixel-mania">Pixel Mania</h3></div>
             <p class="project-summary">An open-ended pixel drawing game. Players make pictures by tapping individual squares to change their colour.</p>
             <p class="project-contribution">I designed the visual system, assets and Figma prototype.</p>
+            <p class="card-timeline">4 weeks</p>
             <a class="project-link project-case-label" href="./work/pixel-mania/">Read case study<span class="visually-hidden"> for Pixel Mania</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="syringe">
+      <article class="project-card" data-project="syringe" data-groups="all featured research physical">
         <div class="project-layout">
           <figure class="project-art art-syringe is-project-cover" style="aspect-ratio: 1600 / 838">
             <img src="./assets/project-covers/evidence/syringe-editorial.webp" alt="A hand holds the printed syringe prototype sideways, showing the flared finger grip and black plunger." width="1600" height="838" loading="lazy" decoding="async">
@@ -178,12 +226,13 @@
             <div class="project-heading"><h3 id="title-syringe">Redesign 20 cc Syringe</h3></div>
             <p class="project-summary">A 3D-printed grip for a 20 cc syringe, designed around how healthcare practitioners steady the barrel and reach the plunger with one hand.</p>
             <p class="project-contribution">I designed the grip. Varun Panda modelled it in Maya, and we researched and printed it together.</p>
+            <p class="card-timeline">4 weeks</p>
             <a class="project-link project-case-label" href="./work/syringe/">Read case study<span class="visually-hidden"> for Redesign 20 cc Syringe</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="workplace-mode">
+      <article class="project-card" data-project="workplace-mode" data-groups="all research interaction">
         <div class="project-layout">
           <figure class="project-art art-workplace-mode is-project-cover" style="aspect-ratio: 1280 / 670">
             <img src="./assets/project-covers/evidence/workplace-drive-editorial.webp" alt="From the back seat, the road ahead and the illuminated stereo are visible together." width="1280" height="670" loading="lazy" decoding="async">
@@ -193,12 +242,13 @@
             <div class="project-heading"><h3 id="title-workplace-mode">Workplace Mode</h3></div>
             <p class="project-summary">A study of how drivers in India use in-car displays, followed by a dashboard prototype for changing music while keeping directions in view.</p>
             <p class="project-contribution">I ran the interviews, analysed the findings and built the playback prototype.</p>
+            <p class="card-timeline">Team study · Independent follow-up in November 2026</p>
             <a class="project-link project-case-label" href="./work/workplace-mode/">Read case study<span class="visually-hidden"> for Workplace Mode</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="jan-aushadhi">
+      <article class="project-card" data-project="jan-aushadhi" data-groups="all research interaction">
         <div class="project-layout">
           <figure class="project-art art-jan-aushadhi is-project-cover" style="aspect-ratio: 1280 / 670">
             <img src="./assets/project-covers/evidence/jan-aushadhi-work.webp" alt="Outdoor field-visit photograph of the Jan Aushadhi researcher and participants." width="1280" height="670" loading="lazy" decoding="async">
@@ -208,12 +258,13 @@
             <div class="project-heading"><h3 id="title-jan-aushadhi">Jan Aushadhi</h3></div>
             <p class="project-summary">A service-design study of how patients and caregivers find affordable generic medicines at Jan Aushadhi pharmacies in India.</p>
             <p class="project-contribution">I shared the fieldwork and health-card concept development, then built a collection walkthrough.</p>
+            <p class="card-timeline">2025 team project · November 2026 interface explorations</p>
             <a class="project-link project-case-label" href="./work/jan-aushadhi/">Read case study<span class="visually-hidden"> for Jan Aushadhi</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="tear">
+      <article class="project-card" data-project="tear" data-groups="all interaction ar-vr">
         <div class="project-layout">
           <figure class="project-art art-tear is-project-cover" style="aspect-ratio: 1280 / 670">
             <img src="./assets/project-covers/evidence/tear-hands-editorial.webp" alt="Two hands pull apart a room like paper, revealing a sunlit forest." width="1280" height="670" loading="lazy" decoding="async">
@@ -223,12 +274,13 @@
             <div class="project-heading"><h3 id="title-tear">TEAR</h3></div>
             <p class="project-summary">An interactive dream for desktop and VR. Visitors pull an opening in a room and step through it into an underwater world.</p>
             <p class="project-contribution">I designed the gesture, worlds and emotional arc.</p>
+
             <a class="project-link project-case-label" href="./work/tear/">Read case study<span class="visually-hidden"> for TEAR</span></a>
           </div>
         </div>
 
       </article>
-      <article class="project-card" data-project="dhan-drishti">
+      <article class="project-card" data-project="dhan-drishti" data-groups="all research interaction">
         <div class="project-layout">
           <figure class="project-art art-dhan-drishti is-project-cover" style="aspect-ratio: 1280 / 670">
             <img src="./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp" alt="Rice panicles bend above green leaves in a paddy field." width="1280" height="670" loading="lazy" decoding="async">
@@ -238,6 +290,7 @@
             <div class="project-heading"><h3 id="title-dhan-drishti">Dhan Drishti</h3></div>
             <p class="project-summary">A study of how future rice-growing systems might change water use, daily work and the decisions farmers control.</p>
             <p class="project-contribution">I conducted the research and developed the scenarios and concepts independently.</p>
+            <p class="card-timeline">3 weeks</p>
             <a class="project-link project-case-label" href="./work/dhan-drishti/">Read case study<span class="visually-hidden"> for Dhan Drishti</span></a>
           </div>
         </div>

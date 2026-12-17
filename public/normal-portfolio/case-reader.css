@@ -340,6 +340,19 @@
   #case-reader .decision-conclusion { grid-template-columns: minmax(0, 1fr); row-gap: .4rem; }
 }
 
-#case-content .case-loading-intro { max-width: 44rem; padding-block: clamp(1.5rem, 6vw, 4rem); }
-#case-content .case-loading-intro h2 { margin-top: 0; }
-#case-content .case-loading-status { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
+.case-open-status {
+  position: fixed;
+  z-index: 100;
+  inset: auto auto max(18px, env(safe-area-inset-bottom)) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 .875rem/1.4 var(--body);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.case-open-status[hidden] { display: none; }

@@ -19,6 +19,14 @@ export function mountCaseImageViewer({root, reader} = {}) {
   let actualSize = false;
   let disposed = false;
   let opened = false;
+  let imageRequest = 0;
+  let pendingLink;
+  let pendingTimer;
+  const clearPending = () => {
+    clearTimeout(pendingTimer);
+    pendingLink?.removeAttribute('aria-busy');
+    pendingLink = null;
+  };
   const cleanups = [];
 
   function create(tag, className, parent, text) {
@@ -52,7 +60,6 @@ export function mountCaseImageViewer({root, reader} = {}) {
     if (!opened) return;
     opened = false;
     if (viewer.open) viewer.close();
-    image.removeAttribute('src');
     if (reader.open) {
       reader.scrollTop = returnScroll;
       if (restoreFocus) {
@@ -99,21 +106,13 @@ export function mountCaseImageViewer({root, reader} = {}) {
       event.stopPropagation();
       finishClose();
     });
-    listen(viewer, 'close', () => finishClose());
-    listen(image, 'load', () => { if (opened && actualSize) setMode(true); });
-    listen(image, 'error', () => {
-      if (opened) {
-        image.hidden = true;
-        errorNotice.hidden = false;
-        modeButton.disabled = true;
-        status.textContent = 'This image could not load. An original image link is available.';
-      }
-    });
+    // A native close event can arrive after another click has reopened this dialog.
+    listen(viewer, 'close', () => { if (!viewer.open) finishClose(); });
     reader.append(viewer);
     return true;
   }
 
-  function activate(event) {
+  async function activate(event) {
     if (disposed || event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target?.closest?.('.story-figure a, a[data-case-image]');
     if (!link || !root.contains(link)) return;
@@ -125,17 +124,36 @@ export function mountCaseImageViewer({root, reader} = {}) {
       if (!['http:', 'https:'].includes(source.protocol) || source.origin !== view.location.origin) return;
     } catch { return; }
     if (!ensureViewer()) return;
+    event.preventDefault();
+    if (pendingLink === link || viewer.open) return;
+    clearPending();
+    pendingLink = link;
+    const revision = ++imageRequest;
+    pendingTimer = setTimeout(() => {
+      if (revision === imageRequest) link.setAttribute('aria-busy', 'true');
+    }, 180);
+    const candidate = new Image();
+    candidate.className = 'case-image-viewer-image';
+    candidate.alt = original.alt;
+    candidate.decoding = 'async';
+    candidate.src = source.href;
+    let ready = true;
+    try { await candidate.decode(); } catch { ready = false; }
+    if (disposed || revision !== imageRequest || !reader.open || !link.isConnected) return;
+    clearPending();
     returnLink = link;
     returnScroll = reader.scrollTop;
-    sourceSize = {width: original.width, height: original.height};
-    image.alt = original.alt;
-    image.width = original.width;
-    image.height = original.height;
-    image.hidden = false;
-    errorNotice.hidden = true;
-    modeButton.disabled = false;
+    sourceSize = {width: original.naturalWidth, height: original.naturalHeight};
+    if (ready) {
+      image.replaceWith(candidate);
+      image = candidate;
+      image.width = image.naturalWidth;
+      image.height = image.naturalHeight;
+    }
+    image.hidden = !ready;
+    errorNotice.hidden = ready;
+    modeButton.disabled = !ready;
     originalLink.href = source.href;
-    image.src = source.href;
     const sourceCaption = link.closest('figure')?.querySelector('figcaption');
     // Specimen labels and descriptions occupy separate visual rows. Preserve
     // their word boundary when the viewer presents them as one line of text.
@@ -145,15 +163,26 @@ export function mountCaseImageViewer({root, reader} = {}) {
     caption.textContent = captionText || original.alt;
     setMode(false);
     try { viewer.showModal(); }
-    catch { image.removeAttribute('src'); returnLink = null; return; }
+    catch { returnLink = null; link.focus({preventScroll: true}); return; }
     opened = true;
-    event.preventDefault();
+    if (!ready) status.textContent = 'This image could not load. An original image link is available.';
   }
 
+  function cancelPending(event) {
+    if (!pendingLink || event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    imageRequest++;
+    clearPending();
+  }
+  document.addEventListener('keydown', cancelPending, true);
   root.addEventListener('click', activate);
   return () => {
     if (disposed) return;
     disposed = true;
+    imageRequest++;
+    clearPending();
+    document.removeEventListener('keydown', cancelPending, true);
     root.removeEventListener('click', activate);
     finishClose({restoreFocus: false});
     cleanups.forEach(cleanup => cleanup());

@@ -1,3 +1,7 @@
+export const FEATURED_PROJECTS = new Set(['connectaid', 'giggles', 'syringe']);
+export const COMPACT_FILTER_LABELS = {research: 'Research', interaction: 'Interaction', physical: 'Physical'};
+export const VR_FILTER = Object.freeze({id: 'ar-vr', label: 'AR / VR'});
+
 // Project roles, observations and evidence are drawn from the eight authored case studies.
 export const PROJECT_CARD_CONTRIBUTIONS = Object.freeze({
   connectaid: 'I built the core design system and coordinated remote usability testing.',

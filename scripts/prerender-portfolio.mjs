@@ -1,7 +1,35 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {PROJECT_FILTERS, projectsForFilter} from '../public/bicycle-world/src/project-catalog.js';
+import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from '../public/normal-portfolio/project-card-copy.js';
 import {projectEvidencePeek} from '../public/normal-portfolio/project-evidence-peek.js';
+
+const filters = [...PROJECT_FILTERS, VR_FILTER];
+
+// The form is usable before the slower reader and case catalogue finish loading.
+function staticFilters() {
+  const short = COMPACT_FILTER_LABELS;
+  const buttons = filters.map(({id, label}) => {
+    const text = short[id]
+      ? `<span class="filter-label-full" aria-hidden="true">${escapeHTML(label)}</span><span class="filter-label-short" aria-hidden="true">${short[id]}</span>`
+      : escapeHTML(label);
+    return `<button type="submit" name="filter" value="${id}" data-filter="${id}" aria-label="${escapeHTML(label)}" aria-controls="project-grid">${text}</button>`;
+  });
+  return `<form id="project-filters" class="project-filters" action="#work" method="get" role="group" aria-label="Filter projects" hidden>${buttons.join('')}</form>`;
+}
+
+// This small parser-time choice runs before the first card is laid out.
+// With JavaScript unavailable the unfiltered catalogue remains readable.
+function initialWorkFilter() {
+  const grid = document.currentScript.parentElement;
+  const form = document.getElementById('project-filters');
+  const selected = new URLSearchParams(location.search).get('filter') || 'featured';
+  const buttons = [...form.querySelectorAll('button[data-filter]')];
+  grid.dataset.filter = buttons.some(button => button.dataset.filter === selected) ? selected : 'all';
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === grid.dataset.filter));
+  form.hidden = false;
+}
 
 const START = '<!-- portfolio-projects:start -->';
 const END = '<!-- portfolio-projects:end -->';
@@ -50,7 +78,13 @@ export async function loadPortfolioCards(publicRoot) {
     const opening = projectCardOpening(id, contexts[id]?.type || project.subtitle || project.status, project.summary);
     return {
       id, title: project.title, summary: opening.summary, type: opening.category, evidence: opening.evidence,
-      contribution: projectContribution(id, contexts[id]?.role || project.role),
+      contribution: projectContribution(id, contexts[id]?.role || project.role), timeline: contexts[id]?.timeline,
+      filters: filters.filter(({id: category}) => {
+        if (category === 'featured') return FEATURED_PROJECTS.has(id);
+        if (category === 'all') return true;
+        return additions.NORMAL_PROJECT_CATEGORIES[id]?.includes(category) ||
+          (PROJECT_FILTERS.some(filter => filter.id === category) && projectsForFilter(category).some(project => project.id === id));
+      }).map(item => item.id),
       cover: {...cover}, href: id === 'dhan-drishti' ? './dhan-drishti-reading.html' : `../bicycle-world/dist/projects.html#project-${id}`,
     };
   }));
@@ -68,7 +102,7 @@ function renderCards(cards, html) {
         || href !== (id === 'dhan-drishti' ? './dhan-drishti-reading.html' : `../bicycle-world/dist/projects.html#project-${id}`)) {
       throw new Error(`Incomplete or unsafe portfolio card: ${id}.`);
     }
-    return `      <article class="project-card" data-project="${escapeHTML(id)}">
+    return `      <article class="project-card" data-project="${escapeHTML(id)}" data-groups="${escapeHTML((card.filters || []).join(' '))}">
         <div class="project-layout">
           <figure class="project-art art-${escapeHTML(id)} is-project-cover" style="aspect-ratio: ${cover.width} / ${cover.height}">
             <img src="${escapeHTML(cover.src)}" alt="${escapeHTML(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="${['connectaid', 'giggles'].includes(id) ? 'eager' : 'lazy'}" decoding="async">
@@ -78,6 +112,7 @@ function renderCards(cards, html) {
             <div class="project-heading"><h3 id="title-${escapeHTML(id)}">${escapeHTML(title)}</h3></div>
             <p class="project-summary">${escapeHTML(summary)}</p>
             ${contribution ? `<p class="project-contribution">${escapeHTML(contribution)}</p>` : ''}
+            ${card.timeline ? `<p class="card-timeline">${escapeHTML(card.timeline)}</p>` : ''}
             <a class="project-link project-case-label" href="./work/${escapeHTML(id)}/">Read case study<span class="visually-hidden"> for ${escapeHTML(title)}</span></a>
           </div>
         </div>
@@ -96,7 +131,7 @@ export function renderPortfolioFallback(html, cards) {
   if (emptyGrids.length > 1 || (ownBlocks.length && emptyGrids.length)) {
     throw new Error('Duplicate project grids.');
   }
-  const block = `${START}\n${renderCards(cards, html)}\n      ${END}`;
+  const block = `${START}\n<script>(${initialWorkFilter.toString()})();</script>\n${renderCards(cards, html)}\n      ${END}`;
   const outside = html.replace(managed, '');
   for (const card of cards) {
     if (new RegExp(`\\bid=["']title-${card.id}["']`).test(outside)) {
@@ -110,6 +145,7 @@ export function renderPortfolioFallback(html, cards) {
 /** Build integration: returns HTML only; the caller owns writing its page. */
 export async function prerenderPortfolio({html, publicRoot} = {}) {
   let result = renderPortfolioFallback(html, await loadPortfolioCards(publicRoot));
+  result = result.replace(/<(div|form) id="project-filters"[^>]*>[\s\S]*?<\/\1>/, staticFilters);
   result = result.replace(/<!-- signature-evidence:start -->[\s\S]*?<!-- signature-evidence:end -->/, () => `<!-- signature-evidence:start -->\n${projectEvidencePeek('giggles')}\n${projectEvidencePeek('connectaid')}\n<!-- signature-evidence:end -->`);
   if (!/\bid=["']toolkit-board["']/.test(result)) return result;
   const normal = path.resolve(publicRoot, 'normal-portfolio');
