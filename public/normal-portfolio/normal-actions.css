@@ -11,7 +11,6 @@
 .portfolio-assistant-dialog .assistant-suggestion { color: var(--accent); border-color: var(--action-line); }
 .portfolio-assistant-dialog .assistant-suggestion:hover { background: var(--action-tint); border-color: var(--accent); }
 #case-reader .reader-end-actions button { color: var(--accent); background: var(--action-tint); }
-#case-reader .reader-end-actions #copy-case-link { color: var(--accent); }
 #case-reader .case-prototype-link { color: var(--accent); }
 #case-reader .story-index button.is-current { color: var(--accent); background: var(--action-tint); }
 .photo-carousel-toggle::after { color: var(--accent); }

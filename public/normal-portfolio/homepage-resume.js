@@ -209,7 +209,7 @@ export function mountResumeProfile(resume) {
     }
     const documentRow = contactRow('Resume', {id: 'resume'});
     const documentLinks = element('span', 'resume-document-links', undefined, documentRow);
-    const resumeURL = './assets/Lakshya-Chopkar-Product-Designer-Resume.pdf';
+    const resumeURL = document.querySelector('.hero-resume')?.getAttribute('href') || './assets/Lakshya-Chopkar-Product-Designer-Resume.pdf';
     profileLink('View resume', resumeURL, documentLinks, {external: true});
     const download = profileLink('Download PDF', resumeURL, documentLinks);
     download.download = 'Lakshya-Chopkar-Product-Designer-Resume.pdf';

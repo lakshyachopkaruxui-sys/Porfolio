@@ -43,13 +43,12 @@ export function mountCaseMotion(reader) {
   }
 
   function contentEntrance() {
-    const content = reader.querySelector('#case-content');
-    if (!content) return;
-    // WAAPI leaves no inline opacity/transform to strand the reading content.
-    run(content, [
-      {opacity: .45, transform: 'translateY(14px)'},
-      {opacity: 1, transform: 'translateY(0)'},
-    ], 350);
+    const opening = reader.querySelector('.story-hero, .case-loading-intro');
+    if (!opening || reader.scrollTop > 1) return;
+    run(opening, [
+      {opacity: .78, transform: 'translateY(5px)'},
+      {opacity: 1, transform: 'none'},
+    ], 190);
   }
 
   function capture(link, event) {
@@ -65,8 +64,8 @@ export function mountCaseMotion(reader) {
 
   function enter(snapshot) {
     cancel();
-    if (!snapshot?.pointer || reduced.matches || !reader.open) return;
-    if (!snapshot.rect || reader.scrollTop > 0) { contentEntrance(); return; }
+    if (reduced.matches || document.documentElement.classList.contains('reduce-motion') || !reader.open) return;
+    if (!snapshot?.rect || reader.scrollTop > 0) { contentEntrance(); return; }
     const target = reader.querySelector('.story-hero-art img');
     if (!target) { contentEntrance(); return; }
     const end = paintedRect(target, snapshot.ratio);
@@ -94,6 +93,15 @@ export function mountCaseMotion(reader) {
     else contentEntrance();
   }
 
+  function returnTo(launcher) {
+    cancel();
+    if (reduced.matches || document.documentElement.classList.contains('reduce-motion') || reader.open) return;
+    const copy = launcher.closest('.project-copy');
+    if (copy && visibleSource(copy.getBoundingClientRect())) {
+      run(copy, [{opacity: .78, transform: 'translateY(-3px)'}, {opacity: 1, transform: 'none'}], 150);
+    }
+  }
+
   const onPreference = () => { if (reduced.matches) cancel(); };
   // Assigning the restored scrollTop before enter() can queue a late event.
   // Cancel only when the actual reading position changes during this entrance.
@@ -105,7 +113,7 @@ export function mountCaseMotion(reader) {
     [document, 'keydown'], [window, 'resize'], [window, 'pagehide'], [window, 'pageshow'],
   ];
   for (const [target, type] of events) target.addEventListener(type, cancel, {passive: true});
-  return {capture, enter, cancel, destroy() {
+  return {capture, enter, cancel, returnTo, destroy() {
     cancel();
     reduced.removeEventListener('change', onPreference);
     reader.removeEventListener('scroll', onScroll);

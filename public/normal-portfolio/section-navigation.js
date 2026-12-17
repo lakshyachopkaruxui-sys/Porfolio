@@ -10,6 +10,7 @@ export function currentSection(sections, readingLine, atBottom = false) {
 /** Own a short fragment landing while asynchronous layout settles; yield on user intent. */
 export function mountDocumentAnchors(doc = document, view = window) {
   let anchor = null, frame = null, timer = null, dead = false;
+  let travelFrame = null, arrival = null;
   const off = [];
   const listen = (target, type, fn, options) => {
     target.addEventListener(type, fn, options);
@@ -19,6 +20,10 @@ export function mountDocumentAnchors(doc = document, view = window) {
     anchor = null;
     if (timer !== null) view.clearTimeout(timer);
     timer = null;
+    if (travelFrame !== null) view.cancelAnimationFrame(travelFrame);
+    travelFrame = null;
+    arrival?.cancel();
+    arrival = null;
     if (frame !== null) view.cancelAnimationFrame(frame);
     frame = null;
   }
@@ -30,17 +35,21 @@ export function mountDocumentAnchors(doc = document, view = window) {
     const target = doc.getElementById(aliases[id] || id);
     return target && !target.closest?.('dialog') ? target : null;
   }
+  function destination() {
+    const header = doc.querySelector('.site-header');
+    const inset = header && view.getComputedStyle(header).position === 'sticky'
+      ? header.getBoundingClientRect().height + 32 : 32;
+    return anchor.target.id === 'top' ? 0
+      : Math.max(0, view.scrollY + anchor.target.getBoundingClientRect().top - inset);
+  }
   function align() {
     frame = null;
-    if (dead || !anchor || doc.querySelector('#case-reader[open]')) return;
-    const header = doc.querySelector('.site-header');
-    const offset = header && view.getComputedStyle(header).position === 'sticky'
-      ? header.getBoundingClientRect().height + 32 : 32;
-    const delta = anchor.target.id === 'top' ? -view.scrollY : anchor.target.getBoundingClientRect().top - offset;
-    if (Math.abs(delta) > 1) view.scrollTo({top: Math.max(0, view.scrollY + delta), behavior: 'instant'});
+    if (dead || !anchor || travelFrame !== null || doc.querySelector('#case-reader[open]')) return;
+    const top = destination();
+    if (Math.abs(top - view.scrollY) > 1) view.scrollTo({top, behavior: 'instant'});
   }
   function schedule() {
-    if (!dead && anchor && frame === null) frame = view.requestAnimationFrame(align);
+    if (!dead && anchor && frame === null && travelFrame === null) frame = view.requestAnimationFrame(align);
   }
   function land(target, focus = false) {
     release();
@@ -50,9 +59,30 @@ export function mountDocumentAnchors(doc = document, view = window) {
       if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
       heading.focus({preventScroll: true});
     }
-    timer = view.setTimeout(release, 6000);
-    align();
-    schedule();
+    timer = view.setTimeout(release, focus ? 1200 : 6000);
+    const animate = focus && !view.matchMedia('(prefers-reduced-motion: reduce)').matches
+      && !doc.documentElement.classList.contains('reduce-motion');
+    const from = view.scrollY;
+    const distance = destination() - from;
+    if (animate && Math.abs(distance) > 12 && Math.abs(distance) < view.innerHeight) {
+      const started = view.performance.now();
+      const duration = 155 + Math.min(95, Math.abs(distance) / 7);
+      const move = now => {
+        if (!anchor || dead) return;
+        const t = Math.min(1, (now - started) / duration);
+        view.scrollTo({top: from + distance * (1 - (1 - t) ** 3), behavior: 'instant'});
+        if (t < 1) travelFrame = view.requestAnimationFrame(move);
+        else { travelFrame = null; align(); }
+      };
+      travelFrame = view.requestAnimationFrame(move);
+    } else {
+      align();
+      if (animate && heading?.animate && Math.abs(distance) >= view.innerHeight) {
+        arrival = heading.animate([{opacity: .78, transform: 'translateY(3px)'}, {opacity: 1, transform: 'none'}],
+          {duration: 170, easing: 'ease-out'});
+      }
+      schedule();
+    }
   }
   listen(doc, 'click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

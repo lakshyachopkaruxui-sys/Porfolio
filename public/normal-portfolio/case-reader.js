@@ -1,5 +1,5 @@
 import {mountDhanContent} from './dhan-drishti-content.js';
-import {mountCaseSectionNav} from './case-section-nav.js?v=20261108-recruiter-audit';
+import {mountCaseSectionNav} from './case-section-nav.js?v=10a83040cdb6';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountCaseImageViewer} from './case-image-viewer.js?v=20261105-native-captions';
@@ -266,15 +266,41 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
       wrap.tabIndex = 0; wrap.setAttribute('role', 'region');
       wrap.setAttribute('aria-label', block.caption || 'Project data table');
       const table = node('table', undefined, wrap, 'story-data-table');
+      const headers = block.headers || block.columns || [];
+      const stackOnNarrowScreens = headers.length > 2 && block.layout !== 'numeric';
+      const showCellLabels = stackOnNarrowScreens || block.layout === 'numeric';
+      table.classList.toggle('story-table-records', stackOnNarrowScreens);
+      table.classList.toggle('story-table-numeric', block.layout === 'numeric');
       if (block.caption) node('caption', block.caption, table, 'visually-hidden');
-      const head = node('tr', undefined, node('thead', undefined, table));
-      (block.headers || block.columns || []).forEach(text => node('th', text, head).setAttribute('scope', 'col'));
+      const thead = node('thead', undefined, table);
+      const head = node('tr', undefined, thead);
       const body = node('tbody', undefined, table);
+      // Preserve table navigation when a narrow screen lays each record out vertically.
+      if (showCellLabels) {
+        table.setAttribute('role', 'table');
+        thead.setAttribute('role', 'rowgroup');
+        head.setAttribute('role', 'row');
+        body.setAttribute('role', 'rowgroup');
+      }
+      headers.forEach(label => {
+        const th = node('th', label, head);
+        th.scope = 'col';
+        if (showCellLabels) th.setAttribute('role', 'columnheader');
+      });
       (block.rows || []).forEach(row => {
         const tr = node('tr', undefined, body);
+        if (showCellLabels) tr.setAttribute('role', 'row');
         row.forEach((text, column) => {
-          const cell = node(column === 0 ? 'th' : 'td', text, tr);
-          if (column === 0) cell.setAttribute('scope', 'row');
+          const cell = node(column === 0 ? 'th' : 'td', undefined, tr);
+          if (column === 0) cell.scope = 'row';
+          if (showCellLabels) {
+            cell.setAttribute('role', column === 0 ? 'rowheader' : 'cell');
+            if (stackOnNarrowScreens || column > 0) {
+              const label = node('span', headers[column], cell, 'story-cell-label');
+              label.setAttribute('aria-hidden', 'true');
+            }
+          }
+          cell.append(String(text));
         });
       });
     } else if (block.type === 'sources') {
@@ -308,7 +334,7 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
 }
 
 /** A full reading surface with semantic content and optional interactive views. */
-export function renderCaseStudy({reader, content, project, context, process, story, opening, artifact, artifactUrl, related, onRelated}) {
+export function renderCaseStudy({reader, content, project, context, process, story, opening, artifact, artifactUrl, related, onRelated, mountCardTurn}) {
   const cleanups = [];
   const dispose = () => {
     for (const cleanup of cleanups.splice(0)) {
@@ -375,6 +401,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   }
   const overview = section('overview', story?.overviewTitle || 'Overview');
   node('p', story?.intro || project.summary, overview, 'story-body story-overview-intro');
+  if (story?.communicationTurn?.length && mountCardTurn) mountCardTurn(overview, story.communicationTurn);
   const processSection = node('div', undefined, overview, 'story-process-summary');
   node('h4', 'Process at a glance', processSection);
   const sequence = node('ol', undefined, processSection, 'story-process');
@@ -534,7 +561,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     node('strong', item.title, link); node('span', item.status, link);
     link.addEventListener('click', event => {
       if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault(); onRelated(item.id);
+      event.preventDefault(); onRelated(item.id, link);
     });
   }
   cleanups.push(mountCaseSectionNav({scroller: reader, nav, sections: entries.map(entry => entry.section)}));

@@ -250,10 +250,10 @@ export const PROJECT_COVERS = {
 };
 export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=a492bf296cbd",
-  "syringe": "./reader-data/syringe.json?v=3f95e1e9d7ab",
+  "syringe": "./reader-data/syringe.json?v=1ea08633355c",
   "connectaid": "./reader-data/connectaid.json?v=0866b02f5020",
-  "giggles": "./reader-data/giggles.json?v=e3808393bd68",
-  "workplace-mode": "./reader-data/workplace-mode.json?v=7f48044e6911",
+  "giggles": "./reader-data/giggles.json?v=b64e6e810f5e",
+  "workplace-mode": "./reader-data/workplace-mode.json?v=13225af87866",
   "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=47996c181a60",
   "tear": "./reader-data/tear.json?v=12e1fdbce838",
   "dhan-drishti": "./reader-data/dhan-drishti.json?v=c02f589a13e2"

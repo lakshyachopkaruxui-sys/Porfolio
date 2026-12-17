@@ -86,6 +86,8 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
     ...story,
     overviewTitle: 'Designing a turn',
     intro: 'Suppose a child sees a picture of a lunch box they cannot open. They choose the “Can you help me?” card and tap it on the reader. We designed the board around moments like this: the situation changes, but the way to answer stays familiar.',
+    // Start with a different prompt from the worked lunch-box example above.
+    communicationTurn: [2, 0, 1, 3, 4, 5].map(index => GIGGLES_QUESTION_BANK.communication[index]),
     methodsInChapters: true,
     readingTime: 20,
     award: {title: 'Best Project', event: 'Meraki · Pre-grad show'},

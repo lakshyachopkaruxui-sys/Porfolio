@@ -23,6 +23,8 @@
   let frame;
   let lastRoute;
   let handoff;
+  let documentArrival;
+  let documentReveal;
   const pageGroup = route => route.startsWith('/bicycle-world/') ? 'play' : 'portfolio';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const fadeEase = 'cubic-bezier(.4, 0, .2, 1)';
@@ -34,7 +36,18 @@
     handoff = undefined;
   }
 
+  function settleDocument(route, caseId) {
+    if (!documentArrival) return;
+    const target = new URL(route, location.origin);
+    if (target.pathname !== documentArrival.pathname || (documentArrival.caseId && caseId !== documentArrival.caseId)) return;
+    documentArrival = null;
+    if (!reduceMotion.matches && frame?.animate) {
+      documentReveal = frame.animate([{opacity: .88}, {opacity: 1}], {duration: 165, easing: 'ease-out'});
+    }
+  }
+
   function settleHandoff(route) {
+    settleDocument(route);
     const current = handoff;
     if (!current?.navigated || current.revealing || pageGroup(route) !== pageGroup(current.route)) return;
     current.revealing = true;
@@ -61,7 +74,7 @@
     const moving = current && pageGroup(current) !== pageGroup(route);
     if (!moving || quiet || reduceMotion.matches || typeof Element.prototype.animate !== 'function') {
       record(route,null,'pushState');
-      showApp(route);
+      showApp(route, null, quiet);
       return;
     }
     const layer = document.createElement('div');
@@ -107,6 +120,8 @@
       if (url.origin !== location.origin ||
           !/^\/(normal-portfolio|bicycle-world\/dist)\//.test(url.pathname) ||
           /\.[^/]+$/.test(url.pathname) && !url.pathname.endsWith('.html')) return null;
+      const projectPage = /^\/normal-portfolio\/work\/([a-z0-9-]+)\/?$/.exec(url.pathname);
+      if (projectPage) return '/normal-portfolio/?filter=all#project-' + projectPage[1];
       if (window.portfolioPlayBlocked && url.pathname.startsWith('/bicycle-world/')) {
         const project = /^#(?:portfolio\/)?project-([a-z0-9-]+)$/.exec(url.hash);
         return project && project[1] !== 'portfolio-world' ? '/normal-portfolio/#project-' + project[1] : '/normal-portfolio/play-on-desktop.html';
@@ -138,16 +153,37 @@
     document.querySelector(selector)?.focus({preventScroll:true});
   }
 
-  function showApp(route, childState = null) {
+  function revealCaseFrame(animate = true) {
+    if (!frame?.hasAttribute('data-awaiting-case')) return;
+    frame.removeAttribute('data-awaiting-case');
+    frame.inert = false;
+    entrance.hidden = true;
+    document.documentElement.classList.add('portfolio-app-open');
+    if (animate && !reduceMotion.matches && frame.animate) {
+      frame.animate([{opacity: .85}, {opacity: 1}], {duration: 160, easing: 'ease-out'});
+    }
+    frame.focus({preventScroll: true});
+    frame.contentDocument?.querySelector('#case-title')?.focus({preventScroll: true});
+  }
+
+  function showApp(route, childState = null, quiet = false) {
+    documentReveal?.cancel();
+    documentArrival = null;
     if(!route.startsWith('/bicycle-world/'))void window.__portfolioNarrationContext?.suspend().catch(()=>{});
     lastRoute = route;
     if (frame) {
+      if (!route.endsWith('#project-' + document.body.dataset.caseEntry)) revealCaseFrame(false);
       frame.style.backgroundColor = surfaceColor(route);
       const current = frame.contentWindow.location;
       const next = new URL(route,location.origin);
       if (current.pathname === next.pathname) {
         frame.contentWindow.postMessage({type:'lakshya:restore',route,state:childState},location.origin);
       } else {
+        if (!quiet && current.pathname.startsWith('/normal-portfolio/') && next.pathname.startsWith('/normal-portfolio/')) {
+          // Keep native loading on the old document. Only the readable destination
+          // settles, so a slow connection never waits behind an opaque transition.
+          documentArrival = {pathname: next.pathname, caseId: /^#project-([a-z0-9-]+)$/.exec(next.hash)?.[1]};
+        }
         current.replace(route);
       }
       return;
@@ -179,11 +215,22 @@
         const color = view.document.querySelector('meta[name="theme-color"]')?.content;
         if (!applyThemeColor(color)) restoreEntranceTheme();
         // Focus the browsing context so the existing keyboard controls receive input.
-        frame.focus({preventScroll:true});
+        // Images can finish long after the reader becomes interactive. Refocusing
+        // its browsing context here would displace an already focused inner control.
+        if (!frame.hasAttribute('data-awaiting-case') && document.activeElement !== frame) {
+          frame.focus({preventScroll: true});
+        }
       }
     });
-    entrance.hidden = true;
-    document.documentElement.classList.add('portfolio-app-open');
+    if (document.body.dataset.caseEntry && route.endsWith('#project-' + document.body.dataset.caseEntry)) {
+      // A cold shared /work/ link has real HTML. Keep its introduction readable
+      // until the enhanced reader or its recovery view is ready to take over.
+      frame.setAttribute('data-awaiting-case', '');
+      frame.inert = true;
+    } else {
+      entrance.hidden = true;
+      document.documentElement.classList.add('portfolio-app-open');
+    }
     document.body.appendChild(frame);
   }
 
@@ -201,6 +248,11 @@
 
   addEventListener('message', event => {
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
+    if (event.data?.type === 'lakshya:case-ready') {
+      settleDocument(frame.contentWindow.location.href, event.data.id);
+      if (event.data.id === document.body.dataset.caseEntry) revealCaseFrame();
+      return;
+    }
     if (event.data?.type === 'lakshya:theme-color') {
       if (applyThemeColor(event.data.color)) frame.style.backgroundColor = event.data.color;
       return;

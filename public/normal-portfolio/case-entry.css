@@ -1,3 +1,4 @@
+@import url("./normal-cta.css");
 :root {
   --entry-paper: var(--shell-normal-light, #f2f4f7);
   --entry-ink: #26323d;

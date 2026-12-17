@@ -258,7 +258,6 @@ html[data-normal-theme="slate"] .portfolio-assistant-dialog .assistant-error .as
   min-width: 0;
   text-align: start;
 }
-#case-reader .chapter-launcher,
 #case-reader .case-chapters header button {
   display: inline-flex;
   flex: none;
@@ -274,13 +273,30 @@ html[data-normal-theme="slate"] .portfolio-assistant-dialog .assistant-error .as
   font: 600 .9rem/1.2 var(--body);
   cursor: pointer;
 }
+#case-reader .chapter-launcher {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  font: 600 1rem/1.2 var(--body);
+  cursor: pointer;
+}
 #case-reader .chapter-launcher-count {
   color: var(--muted);
   font-size: .8rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-#case-reader .chapter-launcher:hover,
+#case-reader .chapter-launcher:hover { color: var(--ink); }
 #case-reader .case-chapters :is(a, button):hover { background: var(--surface); }
 #case-reader .chapter-launcher:focus-visible,
 #case-reader .case-chapters :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -359,6 +375,11 @@ html[data-normal-theme="slate"] .portfolio-assistant-dialog .assistant-error .as
   background: var(--action-tint);
   color: var(--accent);
   font-weight: 650;
+}
+/* At phone widths the section name can shrink to a single clipped letter.
+   The complete current heading is available in Chapters. */
+@media (max-width: 359px) {
+  #case-reader .reader-portfolio-bar:has(.chapter-launcher) #reader-project-label { display: none; }
 }
 @media (max-width: 639px) {
   #case-reader .case-chapters {

@@ -105,7 +105,7 @@ export function enrichSyringeStory(story) {
         paragraph('Grip security rose from 2.3 to 7.0 out of 10, and thumb comfort rose from 2.0 to 6.7. Practitioners also found the markings easier to read, yet felt less precise setting a dose, down from 6.7 to 5.0. Physical effort stayed at 4.0. The prototype could dispense fluid, but the printed channel leaked under pressure. We did not measure the amount delivered or the force required.'),
       ]),
       chapter('evidence', 'The full handling ratings', [
-        {type: 'table', caption: 'Mean practitioner ratings across 21 attributes. Higher scores indicate a more favourable impression.',
+        {type: 'table', layout: 'numeric', caption: 'Mean practitioner ratings across 21 attributes. Higher scores indicate a more favourable impression.',
           headers: ['Attribute', 'Standard syringe', 'Prototype', 'Change in points'],
           rows: [...SYRINGE_RATINGS.map(row => [...row]), ['Mean across all attributes', '4.14', '5.62', '+1.48']],
         },

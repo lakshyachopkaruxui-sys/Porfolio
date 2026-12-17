@@ -215,7 +215,6 @@ html:has(#case-reader[open]) { overflow: hidden; scrollbar-gutter: auto; }
 #case-reader .story-related-card > span { font-size: 15px; line-height: 1.6; color: var(--muted); }
 #case-reader .reader-end-actions { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 48px 36px 90px; }
 #case-reader .reader-end-actions button { min-height: 48px; padding: 12px 22px; border: 0; border-radius: 28px; color: var(--ink); background: var(--surface); font: 500 16px/1.5 var(--body); }
-#case-reader .reader-end-actions #copy-case-link { background: none; color: var(--muted); padding-inline: 8px; }
 #case-reader .case-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 24px 36px 90px; }
 #case-reader .case-contact h3 { font-size: 32px; font-weight: 500; margin: 0 0 18px; letter-spacing: -.025em; }
 #case-reader .case-contact p { max-width: 38ch; font-size: 16px; line-height: 1.7; color: var(--muted); margin: 0; }
@@ -268,9 +267,88 @@ html:has(#case-reader[open]) { overflow: hidden; scrollbar-gutter: auto; }
   #case-reader .case-contact { grid-template-columns: 1fr; padding: 8px 20px 60px; gap: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { #case-reader { scroll-behavior: auto; } }
-/* This case uses two-column research tables; keep both columns readable on phones. */
-@media (max-width: 650px) {
-  #case-reader[data-project="workplace-mode"] .story-data-table { min-width: 0; table-layout: fixed; }
-  #case-reader[data-project="workplace-mode"] .story-data-table :is(th, td) { min-width: 0; padding: 14px 12px; overflow-wrap: anywhere; }
-  #case-reader[data-project="workplace-mode"] .story-data-table th:first-child { width: 35%; }
+/* Adapt evidence to its reading column, including a narrow split-screen tablet. */
+#case-reader .story-table-scroll { container: case-evidence / inline-size; }
+#case-reader .story-cell-label { display: none; }
+@container case-evidence (max-width: 649px) {
+  #case-reader .story-data-table { min-width: 0; table-layout: fixed; }
+  #case-reader .story-data-table :is(th, td) {
+    min-width: 0;
+    padding: 12px 8px;
+    overflow-wrap: anywhere;
+  }
+  #case-reader .story-data-table th:first-child { width: 36%; }
+  #case-reader .story-table-numeric {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  #case-reader .story-table-numeric :is(th, td) { padding: 12px 3px; }
+  #case-reader .story-table-numeric thead { font-size: 14px; }
+  #case-reader .story-table-numeric :is(th, td):not(:first-child) { text-align: end; }
+  #case-reader .story-table-records,
+  #case-reader .story-table-records tbody,
+  #case-reader .story-table-records tbody tr { display: block; }
+  #case-reader .story-table-records thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #case-reader .story-table-records tbody tr { border-top: 1px solid var(--line); padding-block: 14px; }
+  #case-reader .story-table-records tbody :is(th, td) {
+    display: block;
+    width: auto;
+    border: 0;
+    padding: 0;
+  }
+  #case-reader .story-table-records td { margin-top: 10px; }
+  #case-reader .story-table-records .story-cell-label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  #case-reader .story-table-records tbody th:first-child { width: auto; font-weight: 600; }
+}
+
+@container case-evidence (max-width: 359px) {
+  #case-reader .story-table-numeric,
+  #case-reader .story-table-numeric tbody { display: block; }
+  #case-reader .story-table-numeric thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #case-reader .story-table-numeric tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 6px;
+    border-top: 1px solid var(--line);
+    padding-block: 14px;
+  }
+  #case-reader .story-table-numeric tbody th:first-child {
+    grid-column: 1 / -1;
+    width: auto;
+    font-weight: 600;
+  }
+  #case-reader .story-table-numeric tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+    text-align: start;
+  }
+  #case-reader .story-table-numeric .story-cell-label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    min-height: 2.9em;
+  }
+}
+@media (max-width: 739px) {
+  #case-reader .story-table-scroll { border-radius: 0; background: transparent; }
 }

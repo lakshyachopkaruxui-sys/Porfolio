@@ -1,0 +1,91 @@
+/* Action buttons on the Normal portfolio follow the proportions of its two homepage actions.
+   Navigation, inline references and selector controls keep their own semantics. */
+:root {
+  --normal-cta-radius: 999px;
+  --normal-cta-height: max(48px, 3rem);
+  --normal-cta-padding: clamp(1rem, 2vw, 1.375rem);
+  --normal-cta-accent: var(--accent, #1958d3);
+  --normal-cta-hover: var(--accent-dark, #1244aa);
+  --normal-cta-on: #fff;
+}
+:root[data-normal-theme="slate"] {
+  --normal-cta-accent: var(--accent, #a6c4ff);
+  --normal-cta-hover: var(--accent-dark, #c1d5ff);
+  --normal-cta-on: #152439;
+}
+
+:root body :is(
+  .normal-cta, body[data-case-entry] main > a:last-child,
+  #work .project-grid .project-link.project-case-label, .project-cover-recovery button,
+  #resources .resources-actions a, #explore-play .portfolio-primary-action,
+  #contact .project-email-actions [data-project-email], #contact .contact-opportunities .contact-ai [data-assistant-open],
+  #case-reader .story-hero-actions a, #case-reader .reader-end-actions button,
+  #case-reader .case-image-viewer-actions button,
+  #portfolio-assistant .assistant-send, #portfolio-assistant .assistant-close, #portfolio-assistant .assistant-suggestion
+) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--normal-cta-height);
+  max-width: 100%;
+  padding: .625rem var(--normal-cta-padding);
+  border: 1px solid var(--cta-edge, var(--normal-cta-accent));
+  border-radius: var(--normal-cta-radius);
+  color: var(--cta-ink, var(--normal-cta-accent));
+  background: var(--cta-face, transparent);
+  box-shadow: none;
+  font-family: var(--body, inherit);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &[hidden] { display: none; }
+  &:disabled { cursor: default; }
+  &:focus-visible {
+    outline: 2px solid var(--normal-cta-accent);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      border-color: var(--cta-hover-edge, var(--normal-cta-accent));
+      color: var(--cta-ink, var(--normal-cta-accent));
+      background: var(--cta-hover-face, color-mix(in srgb, var(--normal-cta-accent) 8%, transparent));
+    }
+  }
+  &:active:not(:disabled) {
+    background: var(--cta-hover-face, color-mix(in srgb, var(--normal-cta-accent) 15%, transparent));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+:where(.normal-cta-primary, body[data-case-entry] main > a:last-child,
+    .resources-primary, .portfolio-primary-action, [data-project-email],
+    .case-design-jump, .case-image-viewer-close, .assistant-send) {
+  --cta-face: var(--normal-cta-accent);
+  --cta-edge: var(--normal-cta-accent);
+  --cta-ink: var(--normal-cta-on);
+  --cta-hover-face: var(--normal-cta-hover);
+  --cta-hover-edge: var(--normal-cta-hover);
+}
+
+#explore-play .play-invitation-heading > div { min-width: 0; }
+#explore-play .portfolio-primary-action { flex: none; }
+#portfolio-assistant .assistant-suggestion { --compact-height: var(--normal-cta-height); }
+:root #work #project-filters button { border-radius: var(--normal-cta-radius); }
+#case-reader .story-hero-actions { gap: var(--normal-action-gap, 12px); }
+#case-reader .case-image-viewer-actions { max-width: 100%; flex-wrap: wrap; }
+#portfolio-assistant .assistant-close { margin-inline-end: 0; }
+@media (forced-colors: active) {
+  :root { --normal-cta-accent: ButtonText; --normal-cta-on: ButtonFace; }
+}

@@ -22,6 +22,8 @@ html.portfolio-app-open,
   background: var(--shell-normal-light);
 }
 
+#portfolio-app[data-awaiting-case] { opacity: 0; pointer-events: none; }
+
 #portfolio-handoff {
   position: fixed;
   inset: 0;

@@ -1,19 +1,18 @@
-import {copyText} from './clipboard-copy.js?v=20261110-contact-copy';
 import {projectCardOpening, projectContribution} from './project-card-copy.js?v=727e83ad2377';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
 import {mountToolkit} from './homepage-toolkit.js';
 import {mountPortfolioAssistant} from './portfolio-extras.js?v=20261113-assistant-retry';
-import {mountResumeProfile} from './homepage-resume.js';
+import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=20261104-personal-space';
-import {mountCaseMotion} from './case-motion.js?v=20261103b';
-import {getWelcomeIntro} from './welcome-intro.js?v=20261122-soft';
+import {mountCaseMotion} from './case-motion.js?v=da7fd2aed558';
+import {getWelcomeIntro} from './welcome-intro.js?v=91791bdec3e1';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=b3eab7f580de';
+} from './project-catalogue.js?v=2df3757f830f';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountProjectPreview} from './project-preview.js?v=20261110-space';
 
@@ -104,10 +103,25 @@ async function start() {
   let currentProject = null;
   let disposeStory = null;
   let readerRevision = 0;
-  const shareStatus = document.querySelector('#case-link-status');
-  const manualLink = document.querySelector('#manual-case-link');
-  const linkField = manualLink.querySelector('input');
   const readingProgress = new Map();
+  const stories = new Map();
+  let closingToWork = false;
+  function loadStory(id) {
+    if (!stories.has(id)) {
+      const story = Promise.all([
+        import('./case-reader.js?v=b09ef77e02fb'),
+        fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
+          if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
+          return response.json();
+        }),
+        id === 'giggles'
+          ? import('./giggles-card-turn.js?v=8a0f4489311c').then(module => module.mountGigglesCardTurn).catch(() => null)
+          : null,
+      ]).catch(error => { stories.delete(id); throw error; });
+      stories.set(id, story);
+    }
+    return stories.get(id);
+  }
   let previews = [];
   const artPath = (artifact, id) => NORMAL_PROJECT_ARTIFACTS[id]
     ? new URL(artifact.src, import.meta.url).href
@@ -198,6 +212,9 @@ async function start() {
     const link = node('a', 'Read case study', copy, 'project-link project-case-label');
     node('span', ` for ${project.title}`, link, 'visually-hidden');
     link.href = sharePath(project.id);
+    const prepare = () => { if (!navigator.connection?.saveData) void loadStory(project.id).catch(() => {}); };
+    link.addEventListener('pointerenter', prepare, {once: true});
+    link.addEventListener('focus', prepare, {once: true});
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
@@ -261,9 +278,6 @@ async function start() {
     currentProject = project.id;
     const artifact = PROJECT_ARTIFACTS[id];
     const revision = ++readerRevision;
-    manualLink.hidden = true;
-    linkField.value = '';
-    shareStatus.textContent = '';
     content.replaceChildren();
     const intro = node('div', undefined, content, 'case-loading-intro');
     const title = node('h2', project.title, intro);
@@ -289,22 +303,26 @@ async function start() {
     const isCurrent = () => reader.open && readerRevision === revision;
     let rendered = false;
     try {
-      const [{renderCaseStudy}, {opening, story, process}] = await Promise.all([
-        import('./case-reader.js?v=8588db916efa'),
-        fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
-          if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
-          return response.json();
-        }),
-      ]);
+      const [{renderCaseStudy}, {opening, story, process}, mountCardTurn] = await loadStory(id);
       if (!isCurrent()) return;
       disposeStory = renderCaseStudy({
         reader, content, project, context: contexts[id], opening, process,
-        story, artifact, artifactUrl: artPath(artifact, id),
+        story, mountCardTurn, artifact, artifactUrl: artPath(artifact, id),
         related: (RELATED_PROJECTS[id] || []).map(relatedId => {
           const related = PROJECTS.find(item => item.id === relatedId);
           return related ? {...related, cover: PROJECT_COVERS[relatedId], href: sharePath(relatedId)} : null;
         }).filter(Boolean),
-        onRelated(nextId) { readingProgress.delete(nextId); history.replaceState(history.state, '', projectUrl(nextId)); openProject(nextId); },
+        onRelated(nextId, link) {
+          readingProgress.delete(nextId);
+          const state = history.state;
+          // The viewport can change height as figures decode. Restore this
+          // actual project at its former reading position on browser Back.
+          const y = link.getBoundingClientRect().top - reader.getBoundingClientRect().top;
+          history.replaceState({...state, relatedReturn: {id: nextId, y}}, '', location.href);
+          const depth = state?.normalPortfolioCase ? (state.normalCaseDepth || 1) + 1 : 0;
+          history.pushState({normalPortfolioCase: depth > 0, normalCaseDepth: depth}, '', projectUrl(nextId));
+          openProject(nextId);
+        },
       });
       rendered = true;
     } catch (error) {
@@ -317,8 +335,16 @@ async function start() {
       node('a', 'Read project summary', content).href = summaryURL;
     }
     reader.scrollTop = readingProgress.get(id) || 0;
-    content.querySelector('#case-title')?.focus({preventScroll: true});
+    const saved = history.state?.relatedReturn;
+    const related = saved && [...content.querySelectorAll('.story-related-card')].find(link => link.href === sharePath(saved.id));
+    if (related && Number.isFinite(saved.y)) {
+      reader.scrollTop += related.getBoundingClientRect().top - reader.getBoundingClientRect().top - saved.y;
+    }
+    (related || content.querySelector('#case-title'))?.focus({preventScroll: true});
     caseMotion.enter(imageOrigin);
+    if (window.parent !== window) {
+      window.parent.postMessage({type: 'lakshya:case-ready', id}, location.origin);
+    }
     if (rendered) { try { document.dispatchEvent(new CustomEvent('portfolio:project-open', {detail:{id:project.id}})); } catch { /* Analytics is optional. */ } }
   }
 
@@ -343,6 +369,7 @@ async function start() {
         if (document.activeElement === document.body || document.activeElement === launcher) {
           launcher.focus({preventScroll: true});
           window.scrollTo({top: listingScroll, behavior: 'instant'});
+          caseMotion.returnTo?.(launcher);
         }
       });
     } else {
@@ -353,7 +380,9 @@ async function start() {
 
   function closeProject() {
     if (history.state?.normalPortfolioCase) {
-      history.back();
+      if (closingToWork) return;
+      closingToWork = true;
+      history.go(-(history.state.normalCaseDepth || 1));
     } else {
       const url = new URL(location.href);
       url.hash = 'work';
@@ -363,6 +392,7 @@ async function start() {
   }
 
   function route() {
+    closingToWork = false;
     const nextFilter = filterFromUrl();
     if (nextFilter !== active) render(nextFilter);
     const id = location.hash.startsWith('#project-') ? location.hash.slice(9) : null;
@@ -405,22 +435,6 @@ async function start() {
       history.pushState({normalPortfolioCase: true}, '', projectUrl(id)); openProject(id);
     },
   }));
-  document.querySelector('#copy-case-link').addEventListener('click', async () => {
-    const revision = readerRevision;
-    const url = sharePath(currentProject);
-    const isCurrent = () => reader.open && revision === readerRevision;
-    const result = await copyText(url, {isCurrent});
-    if (!isCurrent()) return;
-    manualLink.hidden = result.status === 'copied';
-    if (manualLink.hidden) {
-      shareStatus.textContent = 'Project link copied.';
-      return;
-    }
-    linkField.value = url;
-    shareStatus.textContent = 'Project link selected. Use your device’s Copy command.';
-    linkField.focus();
-    linkField.select();
-  });
   document.querySelector('#reader-back').addEventListener('click', closeProject);
   closeButton.addEventListener('click', closeProject);
   reader.addEventListener('cancel', event => { event.preventDefault(); closeProject(); });
@@ -449,7 +463,7 @@ async function start() {
     });
   }
   alignInitialSection();
-  welcome.finished.then(({shown}) => { if (!shown) motion.intro(); });
+  welcome.finished.then(({shown}) => { if (!shown && !location.hash) motion.intro(); });
   if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URL(location.href).searchParams.get('motion-review') === '1') {
     import('./motion-review.js?v=20261104-personal-space').then(({mountMotionReview}) => mountMotionReview(motion, welcome)).catch(error => console.warn('Motion review is unavailable.', error));
   }

@@ -2,6 +2,7 @@ import {bundlePlayEntry} from './bundle-play-entry.mjs';
 import {buildModelTransfers} from './build-model-transfers.mjs';
 import {buildCaseEntries} from './build-case-entries.mjs';
 import {buildReaderData} from './build-reader-data.mjs';
+import {prepareResume} from './preview-resume.mjs';
 import {prerenderPortfolio} from './prerender-portfolio.mjs';
 import {bundlePortfolioCSS, bundlePlayCSS} from './bundle-portfolio-css.mjs';
 import fs from 'node:fs/promises';
@@ -72,6 +73,11 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     const deployment = new URL(env.CF_PAGES_URL);
     if (deployment.protocol === 'https:' && deployment.hostname.endsWith('.' + config.projectName + '.pages.dev')) caseOrigin = deployment.origin;
   }
+  const branch = env.CF_PAGES_BRANCH || '';
+  const verifiedPreview = config.preview && caseOrigin !== config.publicOrigin;
+  const previewOrigin = verifiedPreview && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(branch)
+    ? 'https://' + branch + '.' + config.projectName + '.pages.dev' : verifiedPreview ? caseOrigin : null;
+  const resumeName = await prepareResume({publicRoot, productionOrigin: config.publicOrigin, previewOrigin});
   const files = await listFiles(publicRoot);
   const sitemap = [];
   const hashes = new Set();
@@ -80,6 +86,8 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     // Match HTML parser newline normalization before calculating script hashes.
     let html = (await fs.readFile(target,'utf8')).replace(/\r\n?/g,'\n').replace(block,'');
     if (file === 'normal-portfolio/index.html') {
+      html = html.replace(/(href=["']\.\/assets\/)Lakshya-Chopkar-Product-Designer-Resume(?:\.preview)?\.pdf(["'])/g,
+        (_, prefix, quote) => prefix + resumeName + quote);
       html = await prerenderPortfolio({html, publicRoot});
       ({html} = await bundlePortfolioCSS({siteRoot, html}));
     }

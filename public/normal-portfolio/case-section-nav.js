@@ -16,6 +16,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
 
   let disposed = false;
   let frame = null;
+  let headingReveal;
   let current;
   let anchor = null;
   const cleanups = [];
@@ -96,6 +97,15 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
       select(entry);
       // A chapter shortcut should deliver its heading immediately, even in a long case.
       scroller.scrollTo({top, behavior: 'instant'});
+      // Land at the requested passage immediately; a brief local reveal connects
+      // the selected chapter with its heading without a long scroll past content.
+      headingReveal?.cancel();
+      if (heading.animate && !view.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          !scroller.ownerDocument.documentElement.classList.contains('reduce-motion')) {
+        headingReveal = heading.animate([
+          {opacity: .72, transform: 'translateY(3px)'}, {opacity: 1, transform: 'none'},
+        ], {duration: 150, easing: 'ease-out'});
+      }
     };
     entry.link.addEventListener('click', activate);
     cleanups.push(() => entry.link.removeEventListener('click', activate));
@@ -136,6 +146,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
   return () => {
     if (disposed) return;
     disposed = true;
+    headingReveal?.cancel();
     anchor = null;
     cleanups.forEach(cleanup => cleanup());
     index?.dispose();
