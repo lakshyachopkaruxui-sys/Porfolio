@@ -2,7 +2,7 @@ import {projectCardOpening, projectContribution} from './project-card-copy.js?v=
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
 import {mountToolkit} from './homepage-toolkit.js';
-import {mountPortfolioAssistant} from './portfolio-extras.js?v=20261113-assistant-retry';
+import {mountPortfolioAssistant} from './portfolio-extras.js?v=ce293b5f0178';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=20261104-personal-space';
 import {mountCaseMotion} from './case-motion.js?v=da7fd2aed558';
