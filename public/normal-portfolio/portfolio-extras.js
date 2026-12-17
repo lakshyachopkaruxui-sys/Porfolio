@@ -1,6 +1,5 @@
 // Optional normal-portfolio interactions. Conversation history stays in memory;
 // the browser never asks for or stores an API key.
-import {mountAssistantDiscovery} from './assistant-discovery.js?v=20261104-fab';
 
 let extraInstanceCount = 0;
 
@@ -64,55 +63,19 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   const lifecycle = new AbortController();
   const listen = (node, type, handler) => node.addEventListener(type, handler, {signal: lifecycle.signal});
   const launcher = button('portfolio-assistant-launcher', undefined, host);
-  const launcherIcon = element('span', 'assistant-launcher-icon', undefined, launcher);
-  launcherIcon.setAttribute('aria-hidden', 'true');
-  const portrait = element('img', undefined, undefined, launcherIcon);
-  portrait.src = new URL('/entrance/6b1d19dcca9dba55.webp', import.meta.url).href;
-  portrait.alt = ''; portrait.width = 36; portrait.height = 36;
-  const launcherCopy = element('span', 'assistant-launcher-copy', undefined, launcher);
-  element('span', 'assistant-launcher-label', 'Ask my AI', launcherCopy);
-  element('span', 'assistant-launcher-hint', 'My work, explained', launcherCopy);
-  launcher.setAttribute('aria-label', 'Ask my AI about Lakshya’s work');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  icon.setAttribute('viewBox', '0 0 28 28');
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = '<path d="M23.5 13.1c0 5.4-4.2 9.4-9.7 9.4-1.4 0-2.8-.3-4.1-.8l-5.1 1.7 1.3-5.1a9.3 9.3 0 0 1-1.5-5.2c0-5.2 4.1-9.1 9.6-9.1s9.5 3.9 9.5 9.1Z"/><path d="m14.3 8.4 1.25 3.5 3.55 1.2-3.55 1.25-1.25 3.5-1.2-3.5-3.55-1.25 3.55-1.2Z"/>';
+  launcher.append(icon);
+  const fabLabel = element('span', 'assistant-fab-label', 'Ask AI', launcher);
+  fabLabel.setAttribute('aria-hidden', 'true');
+  launcher.setAttribute('aria-label', 'Ask AI about Lakshya’s work');
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-controls', prefix);
-  launcher.setAttribute('aria-expanded', 'false');
-  const entryPoints = [...(document.querySelectorAll?.('[data-assistant-open]') || [])];
-  let returnTrigger = launcher;
-  for (const entry of entryPoints) {
-    entry.hidden = false;
-    entry.setAttribute('aria-haspopup', 'dialog');
-    entry.setAttribute('aria-controls', prefix);
-    entry.setAttribute('aria-expanded', 'false');
-  }
-  let footerVisible = false;
-  let restoringLauncherFocus = false;
-  const footerPanel = entryPoints.find(entry => entry.closest('.contact-ai'))?.closest('.contact-ai');
-  const updateFooterDock = () => {
-    // The footer has its own AI entry. Keep that copy readable, while retaining
-    // a keyboard visitor's currently focused launcher until focus moves away.
-    host.dataset.footerAssistant = String(footerVisible && !restoringLauncherFocus && document.activeElement !== launcher);
-  };
-  const footerObserver = footerPanel && typeof window.IntersectionObserver === 'function'
-    ? new window.IntersectionObserver(entries => {
-      footerVisible = entries.some(entry => entry.isIntersecting);
-      updateFooterDock();
-    }) : null;
-  footerObserver?.observe(footerPanel);
-  listen(document, 'focusin', updateFooterDock);
-  listen(document, 'focusout', updateFooterDock);
-
-  function expanded(value) {
-    for (const entry of [launcher, ...entryPoints]) entry.setAttribute('aria-expanded', String(value));
-  }
-
-  const invitation = element('aside', 'assistant-invitation', undefined, host);
-  invitation.hidden = true;
-  invitation.setAttribute('aria-label', 'Portfolio AI introduction');
-  const invitationDismiss = button('assistant-invitation-dismiss', 'Dismiss', invitation);
-  invitationDismiss.setAttribute('aria-label', 'Dismiss AI introduction');
-  element('p', 'assistant-invitation-title', 'Questions about my work?', invitation);
-  element('p', 'assistant-invitation-copy', 'Ask my portfolio AI about a project, my experience or how I work.', invitation);
-  const invitationOpen = button('assistant-invitation-open', 'Ask a question', invitation);
+  const returnTrigger = launcher;
+  const expanded = value => launcher.setAttribute('aria-expanded', String(value));
+  expanded(false);
 
   const dialog = element('dialog', 'portfolio-assistant-dialog', undefined, host);
   dialog.id = prefix;
@@ -128,6 +91,7 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   identity.setAttribute('aria-hidden', 'true');
   const heading = element('h2', 'assistant-title', 'Portfolio AI', header);
   heading.id = `${prefix}-title`;
+  heading.tabIndex = -1;
   const closeButton = button('assistant-close', 'Close', header);
   const intro = element('p', 'assistant-intro', 'Ask about my projects, experience or approach.', shell);
   intro.id = `${prefix}-intro`;
@@ -178,8 +142,7 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   let requestVersion = 0;
   let busy = false;
   let destroyed = false;
-  // Explicit in-page entry points keep the assistant available without interrupting reading.
-  const discovery = null;
+
 
   function updateBusy(value) {
     busy = value;
@@ -195,6 +158,13 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
     currentTurn.loading.hidden = true;
     currentTurn.error.hidden = false;
     currentTurn.errorText.textContent = message;
+    const {sources, question} = currentTurn;
+    sources.replaceChildren();
+    const words = question.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const projectId = [...PROJECT_IDS].find(id => words.includes(id.replaceAll('-', '')));
+    if (projectId) sourceLink({label: 'Read the case study', url: '#project-' + projectId}, sources);
+    sourceLink({label: 'Browse projects', url: '#work'}, sources);
+    sourceLink({label: 'About Lakshya', url: '#about'}, sources);
     currentTurn.retry.disabled = false;
     status.textContent = 'No answer was received.';
     transcript.scrollTop = transcript.scrollHeight;
@@ -213,26 +183,40 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
     stopPending('That request was stopped. You can try it again when you’re ready.');
     if (dialog.open) dialog.close();
     expanded(false);
-    const trigger = returnTrigger?.isConnected ? returnTrigger : launcher;
-    restoringLauncherFocus = trigger === launcher;
-    if (restoringLauncherFocus) host.dataset.footerAssistant = 'false';
-    try { if (trigger.isConnected) trigger.focus({preventScroll: true}); }
-    finally { restoringLauncherFocus = false; updateFooterDock(); }
+    if (launcher.isConnected && !host.hidden) launcher.focus({preventScroll: true});
   }
 
-  function openAssistant(trigger = launcher) {
-    if (destroyed) return;
-    returnTrigger = trigger?.isConnected ? trigger : launcher;
-    discovery?.consume();
-    if (!dialog.open) dialog.showModal();
+  function openAssistant() {
+    if (destroyed || dialog.open) return;
+    dialog.showModal();
     expanded(true);
-    input.focus({preventScroll: true});
+    const target = matchMedia('(pointer: coarse)').matches ? heading : input;
+    target.focus({preventScroll: true});
   }
+
+  // A fixed document button is inert behind a native modal. Move the same
+  // control into the full-screen reader. Small task dialogs retain their focus.
+  const reader = document.getElementById('case-reader');
+  function placeLauncher() {
+    const readingOverlay = document.querySelector('.case-image-viewer[open], #giggles-board-inspector[open]');
+    const target = readingOverlay || (reader?.open ? reader : document.body);
+    if (host.parentElement !== target) {
+      if (dialog.open) closeAssistant();
+      target.append(host);
+    }
+    host.hidden = [...document.querySelectorAll('dialog[open]')]
+      .some(modal => modal !== reader && modal !== readingOverlay && modal !== dialog);
+  }
+  const layers = new MutationObserver(records => {
+    if (!host.isConnected || records.some(item => item.type === 'attributes')) placeLauncher();
+  });
+  layers.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['open']});
+  placeLauncher();
 
   function sourceLink(source, parent) {
     if (!source || typeof source.url !== 'string') return;
     let url;
-    try { url = new URL(source.url, window.location.href); } catch { return; }
+    try { url = new URL(source.url, new URL('/normal-portfolio/', location.origin)); } catch { return; }
     if (!['http:', 'https:'].includes(url.protocol)) return;
     const item = element('li', undefined, undefined, parent);
     const link = element('a', 'assistant-source-link', typeof source.label === 'string' && source.label.trim() ? source.label : url.hostname, item);
@@ -286,10 +270,12 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
     error.setAttribute('role', 'alert');
     const errorText = element('p', undefined, '', error);
     const retry = button('assistant-retry', 'Try again', error);
+    const sources = element('ul', 'assistant-source-list', undefined, error);
+    sources.setAttribute('aria-label', 'Read the portfolio directly');
     listen(retry, 'click', () => {
       if (currentTurn) requestAnswer(currentTurn.question);
     });
-    currentTurn = {question, user, userText, loading, error, errorText, retry};
+    currentTurn = {question, user, userText, loading, error, errorText, retry, sources};
   }
 
   async function requestAnswer(rawQuestion) {
@@ -367,10 +353,9 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
     if (dialog.open) input.focus({preventScroll: true});
   }
 
-  listen(launcher, 'click', () => openAssistant(launcher));
-  for (const entry of entryPoints) listen(entry, 'click', () => openAssistant(entry));
+  listen(launcher, 'click', openAssistant);
   listen(closeButton, 'click', closeAssistant);
-  listen(dialog, 'cancel', event => { event.preventDefault(); closeAssistant(); });
+  listen(dialog, 'cancel', event => { event.preventDefault(); event.stopPropagation(); closeAssistant(); });
   listen(dialog, 'close', () => {
     expanded(false);
     stopPending('That request was stopped. You can try it again when you’re ready.');
@@ -389,13 +374,10 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
       destroyed = true;
       requestVersion += 1;
       requestController?.abort();
-      discovery?.destroy();
+      layers.disconnect();
       lifecycle.abort();
-      footerObserver?.disconnect();
-      for (const entry of entryPoints) { entry.hidden = true; entry.removeAttribute('aria-controls'); entry.setAttribute('aria-expanded', 'false'); }
       if (dialog.open) dialog.close();
       launcher.remove();
-      invitation.remove();
       dialog.remove();
       history = [];
     },

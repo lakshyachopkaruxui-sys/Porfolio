@@ -1,8 +1,9 @@
+import {addBoardInspector} from './board-inspector.js?v=06857cdbd045';
 import {projectCardOpening, projectContribution} from './project-card-copy.js?v=727e83ad2377';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
 import {mountToolkit} from './homepage-toolkit.js';
-import {mountPortfolioAssistant} from './portfolio-extras.js?v=20261113-assistant-retry';
+import {mountPortfolioAssistant} from './portfolio-extras.js?v=adfc9d4e389a';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=20261104-personal-space';
 import {mountCaseMotion} from './case-motion.js?v=da7fd2aed558';
@@ -225,6 +226,7 @@ async function start() {
       const imageOrigin = cover ? (event.detail > 0 ? {pointer: true} : null) : caseMotion.capture(layout, event);
       openProject(project.id, imageOrigin);
     });
+    if (project.id === 'giggles') addBoardInspector(link);
     enhanced.add(article);
     return article;
   }

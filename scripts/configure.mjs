@@ -128,6 +128,14 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     } : null;
     const metadata = [
       '<!-- portfolio-publishing:start -->',
+      ...(file.startsWith('normal-portfolio/') ? [
+        ...(!homepage && !caseEntry ? [
+          '<link rel="stylesheet" href="/normal-portfolio/portfolio-extras.css">',
+          '<link rel="stylesheet" href="/normal-portfolio/assistant-ui.css">',
+          '<script type="module" src="/normal-portfolio/assistant-standalone.js?v=20261217"></script>',
+        ] : []),
+        '<link rel="stylesheet" href="/normal-portfolio/assistant-fab.css?v=20261217">',
+      ] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/visit-session.js"></script>'] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/simple-analytics.js?v=20261114"></script>'] : []),
       ...(!caseEntry && file !== '404.html' && file !== 'index.html' && file !== 'bicycle-world/dist/notebook/index.html' ? ['<script src="/entrance/app-route.js?v=5ea7a021aca9"></script>'] : []),
@@ -169,7 +177,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   await fs.writeFile(path.join(publicRoot,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.sort().map(url=>`  <url><loc>${escapeHTML(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
   const library = path.join(siteRoot,'functions','_lib');
   await fs.mkdir(library,{recursive:true});
-  await fs.writeFile(path.join(library,'config.mjs'),`export const publicOrigin = ${JSON.stringify(config.publicOrigin)};\n`);
+  await fs.writeFile(path.join(library,'config.mjs'),`export const publicOrigin = ${JSON.stringify(config.publicOrigin)};\nexport const previewOrigins = ${JSON.stringify(verifiedPreview ? [...new Set([caseOrigin, previewOrigin])] : [])};\n`);
   const report = {publicOrigin:config.publicOrigin,projectName:config.projectName,productionBranch:config.productionBranch,preview:config.preview,googleVerificationConfigured:Boolean(config.googleSiteVerification),indexedURLs:sitemap.sort(),published:false};
   await fs.writeFile(path.join(siteRoot,'publishing-report.json'),JSON.stringify(report,null,2)+'\n');
   return report;

@@ -1,5 +1,5 @@
+@import url("./board-inspector.css");
 @import url("./normal-cta.css");
-@import url("./winter-edit.css");
 .editorial-portfolio .portfolio-opening.wrap {
   display: block;
   width: min(1328px, calc(100% - 112px));
@@ -696,11 +696,10 @@ a[download] { --reading-arrow-angle: 90deg; }
 #case-reader .story-related-card:is(:hover,:focus-visible) strong,
 #case-reader #reader-back:is(:hover,:focus-visible),
 #contact .resume-contact-value:is(:hover,:focus-visible),
-#contact .resume-copy-button:is(:hover,:focus-visible),
-#winter-edit .winter-frame:is(:hover,:focus-visible) span { text-decoration: none; }
+#contact .resume-copy-button:is(:hover,:focus-visible) { text-decoration: none; }
 #case-reader .story-related-card strong::after { color: var(--accent); }
 
-:is(#work,#about,#toolkit,#resources,#explore-play,#winter-edit,#contact,#case-reader)
+:is(#work,#about,#toolkit,#resources,#explore-play,#contact,#case-reader)
   :is(a[href],button):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
