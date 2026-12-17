@@ -21,7 +21,7 @@ export function mountCaseMotion(reader) {
   function photoAt(link) {
     const card = link?.closest('.project-card,.story-related-card');
     return card?.querySelector('.project-art img,img') ||
-      link?.closest('#project-workbench')?.querySelector('.bench-print[data-place="front"] img');
+      link?.closest('#project-workbench')?.querySelector('.grip-photo img');
   }
   function visible(r) {
     return r?.width > 12 && r.height > 12 && r.bottom > 12 && r.top < innerHeight-12 &&

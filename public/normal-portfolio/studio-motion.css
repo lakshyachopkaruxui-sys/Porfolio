@@ -11,7 +11,7 @@ html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
 #work .project-grid .project-card {border-top:1px solid var(--line);padding:clamp(26px,4.8vw,70px) 0}
 #work .project-grid .project-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4.8vw,78px)}
 #work .project-grid .project-art {position:relative;box-sizing:border-box;border-radius:14px;isolation:isolate;box-shadow:0 6px 22px -16px #26333470}
-#work .project-grid .project-heading h3 {font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,4.6vw,72px);font-weight:normal;line-height:1.02;letter-spacing:-.05em}
+#work .project-grid .project-heading h3 {font-family:var(--display);font-size:clamp(32px,4.6vw,72px);font-weight:500;line-height:1.08;letter-spacing:-.05em}
 #work .project-grid .project-meta {order:-1;letter-spacing:.05em;font-size:.79rem}
 #work .project-grid .project-heading {margin:.55rem 0 1rem}
 #work .project-grid .project-summary {max-width:39ch}
@@ -46,13 +46,6 @@ html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
     @keyframes studio-copy-settle {from{translate:0 10px} to{translate:0 0}}
   }
 }
-.bench-stage {touch-action:pan-y pinch-zoom;user-select:none}
-.bench-stage .bench-print {cursor:grab}
-.bench-stage.is-dragging .bench-print {cursor:grabbing}
-.bench-stage.is-dragging .bench-print[data-place="front"] {translate:var(--pull,0px) 0;rotate:var(--cant,0deg)}
-.bench-gesture-hint {grid-column:2;text-align:center;color:var(--bench-soft);font-size:.82rem;line-height:1.6;letter-spacing:.015em}
-.bench-gesture-hint::before {content:'↔';display:inline-block;margin-right:.45rem}
-@media(max-width:760px){.bench-gesture-hint{grid-column:1;grid-row:2}.bench-spread .bench-stories{grid-row:3}}
 #work #project-grid, #work #project-grid[data-filter="featured"] {grid-template-columns:minmax(0,1fr);gap:0}
 #work #project-grid .project-card {min-width:0}
 #work #project-grid .project-copy {align-self:center}
@@ -60,4 +53,16 @@ html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
 @media(max-width:850px){
   #work #project-grid[data-filter="featured"] [data-project="connectaid"] .project-layout{display:flex;align-items:stretch;gap:15px}
   #work #project-grid .project-copy{align-self:stretch}
+}
+
+/* Shared reader typography includes headings inside project-specific exhibits. */
+body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
+#case-reader :is(h1,h2,h3,h4,h5,h6) {font-family:var(--display) !important}
+#case-reader :is(p,figcaption,dt,dd,li,button,th,td) {font-family:var(--body)}
+#case-reader .opening-evidence figcaption {font-size: .95rem; line-height:1.5;color:var(--ink);max-width:62ch}
+@media(max-width:700px) {
+  #case-reader .story-evidence-hero .story-hero-art {order:3;margin:0 0 20px}
+  #case-reader .story-evidence-hero .opening-ownership {order:4}
+  #case-reader .story-evidence-hero .story-award {order:5}
+  #case-reader .story-evidence-hero .story-hero-actions {order:6}
 }

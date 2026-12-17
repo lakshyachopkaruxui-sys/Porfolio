@@ -561,6 +561,15 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); designEntry.jump.click();
   });
+  const turn = project.id === 'giggles' && content.querySelector('.giggles-turn');
+  if (turn) {
+    const playTurn = node('button', 'Try one turn', heroActions, 'normal-cta');
+    playTurn.type = 'button';
+    playTurn.addEventListener('click', () => {
+      turn.querySelector('.giggles-turn-question').focus({preventScroll: true});
+      turn.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    });
+  }
   if (contentURL(story?.playable?.url)) {
     const play = node('a', story.playable.label || 'Play the game', heroActions, 'case-prototype-link case-play-link');
     play.href = story.playable.url;
