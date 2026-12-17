@@ -123,7 +123,9 @@ if (bench && window.PointerEvent) {
   }
   stage.addEventListener('pointerup',finish);
   stage.addEventListener('pointercancel',finish);
-  stage.addEventListener('lostpointercapture',finish);
+  stage.addEventListener('lostpointercapture',event => {
+    if (event.target === stage) finish(event);
+  });
   stage.addEventListener('click',event=>{
     if (!suppressClick || event.detail===0) return;
     event.preventDefault();event.stopImmediatePropagation();suppressClick=false;

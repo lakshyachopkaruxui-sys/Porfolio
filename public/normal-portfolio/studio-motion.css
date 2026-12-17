@@ -48,3 +48,11 @@
 .bench-gesture-hint {grid-column:2;text-align:center;color:var(--bench-soft);font-size:.82rem;line-height:1.6;letter-spacing:.015em}
 .bench-gesture-hint::before {content:'↔';display:inline-block;margin-right:.45rem}
 @media(max-width:760px){.bench-gesture-hint{grid-column:1;grid-row:2}.bench-spread .bench-stories{grid-row:3}}
+#work #project-grid, #work #project-grid[data-filter="featured"] {grid-template-columns:minmax(0,1fr);gap:0}
+#work #project-grid .project-card {min-width:0}
+#work #project-grid .project-copy {align-self:center}
+#work #project-grid .project-art {outline:1px solid color-mix(in srgb,var(--ink) 8%,transparent);outline-offset:-1px}
+@media(max-width:850px){
+  #work #project-grid[data-filter="featured"] [data-project="connectaid"] .project-layout{display:flex;align-items:stretch;gap:15px}
+  #work #project-grid .project-copy{align-self:stretch}
+}
