@@ -51,8 +51,7 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
   height: 54px;
   min-width: 54px;
   min-height: 54px;
-  /* Shared text CTAs have horizontal padding. The icon uses its full circle. */
-  padding: 0 !important;
+  padding: 0;
   margin: 0;
   border: 1px solid var(--fab-ring);
   border-radius: 50%;
@@ -134,3 +133,9 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
   #portfolio-assistant .portfolio-assistant-dialog[open] { animation: none; }
 }
 @media print { #portfolio-assistant { display: none !important; } }
+
+/* The site's named geometry layer deliberately has precedence for important
+   declarations. Icon-only actions use the circle in place of text CTA insets. */
+@layer portfolio-control-geometry {
+  #portfolio-assistant > button.portfolio-assistant-launcher { padding: 0 !important; }
+}

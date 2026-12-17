@@ -100,7 +100,8 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   suggestions.setAttribute('aria-label', 'Suggested questions');
   const suggestionButtons = SUGGESTED_QUESTIONS.map(({label, question}) => {
     const control = button('assistant-suggestion', label, suggestions);
-    listen(control, 'click', () => requestAnswer(question));
+    control.dataset.question = question;
+    listen(control, 'click', () => requestAnswer(control.dataset.question));
     return control;
   });
 
@@ -188,6 +189,15 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
 
   function openAssistant() {
     if (destroyed || dialog.open) return;
+    const caseName = reader?.open && reader.querySelector('#case-title')?.textContent.trim();
+    const first = suggestionButtons[0];
+    const defaultPrompt = SUGGESTED_QUESTIONS[0];
+    first.textContent = caseName ? `Lakshya’s contribution to ${caseName}` : defaultPrompt.label;
+    first.dataset.question = caseName ? `What did Lakshya contribute to ${caseName}?` : defaultPrompt.question;
+    const second = suggestionButtons[1];
+    const giggles = caseName === 'Giggles';
+    second.textContent = giggles ? 'How does one turn work?' : SUGGESTED_QUESTIONS[1].label;
+    second.dataset.question = giggles ? 'How does one turn work in Giggles?' : SUGGESTED_QUESTIONS[1].question;
     dialog.showModal();
     expanded(true);
     const target = matchMedia('(pointer: coarse)').matches ? heading : input;
