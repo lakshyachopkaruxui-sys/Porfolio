@@ -96,7 +96,10 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
   #about .campus-strip .personal-photo { flex-basis:calc((100% - var(--space))/2); }
 }
 @media(max-width:600px) {
-  #about .campus-strip .personal-photo { flex-basis:86%; }
+  #about .campus-strip .personal-photo { flex-basis:100%; margin-top:0; }
+  #about .campus-strip .personal-photo:nth-child(even) { margin-top:0; }
+  .editorial-portfolio main > #about.personal-about { padding-bottom:24px; }
+  .editorial-portfolio main > #toolkit.practice-section { padding-top:32px; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .campus-strip.is-moving .personal-photo { animation:campus-float 7s ease-in-out infinite alternate; }
