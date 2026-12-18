@@ -1,8 +1,9 @@
+import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=79bc2c9f36e4';
 import {mountDhanContent} from './dhan-drishti-content.js';
-import {mountCaseSectionNav} from './case-section-nav.js?v=10a83040cdb6';
+import {mountCaseSectionNav} from './case-section-nav.js?v=efabce796bf1';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountCaseImageViewer} from './case-image-viewer.js?v=3507f14fb7f4';
+import {mountCaseImageViewer} from './case-image-viewer.js?v=d2d49b657f17';
 import {mountCaseVideo} from './case-video.js?v=20261104-project-evidence';
 import {mountPixelManiaSpecimen} from './pixel-mania-presentation.js?v=20261109-state-trace';
 
@@ -57,6 +58,19 @@ function figure(parent, visual) {
     frame.replaceChildren(); node('p', 'This process image is unavailable.', frame);
     if (visual.caption) node('figcaption', visual.caption, frame);
   }, {once: true});
+  if (source.pathname.includes('/giggles/evidence/teacher-') && visual.height / visual.width > 2.35) {
+    frame.classList.add('teacher-scroll-figure');
+    const handset = node('div', undefined, frame, 'teacher-handset');
+    const screen = node('div', undefined, handset, 'teacher-viewport');
+    screen.tabIndex = 0;
+    screen.setAttribute('role', 'region');
+    screen.setAttribute('aria-label', visual.caption + '. Scroll to read this screen.');
+    screen.append(image);
+    link.textContent = 'Open full-size image';
+    link.dataset.scrollOriginal = '';
+    frame.append(link);
+    node('span', 'Scroll inside the phone', frame, 'teacher-scroll-hint');
+  }
   if (visual.caption || visual.sourcePage) {
     const caption = node('figcaption', visual.caption, frame);
     if (visual.sourcePage) {
@@ -117,7 +131,18 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
     frame.dataset.fit = view.fit || 'contain';
     if (decodedImage && decodedImage !== image) {
       decodedImage.className = image.className;
+      const previous = image;
       image.replaceWith(decodedImage);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && previous.complete && previous.naturalWidth && previous.animate) {
+        frame.querySelector('.artifact-wipe')?.remove();
+        previous.classList.add('artifact-wipe');
+        previous.alt = '';
+        previous.setAttribute('aria-hidden','true');
+        frame.append(previous);
+        const wipe = previous.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],
+          {duration:260,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
+        wipe.finished.then(()=>previous.remove(),()=>previous.remove());
+      }
       image = decodedImage;
     }
     image.alt = view.alt;
@@ -540,6 +565,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   };
   topLink.addEventListener('click', goTop);
   cleanups.push(() => topLink.removeEventListener('click', goTop));
+  if (project.id === 'syringe') mountSyringeRatingStudy(content, story);
   const designEntry = entries.find(entry => entry.section.id === 'case-overview');
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
   const shortcut = node('a', opening?.action || 'Follow the design process', heroActions, 'case-design-jump case-story-jump');
@@ -548,6 +574,15 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); designEntry.jump.click();
   });
+  const turn = project.id === 'giggles' && content.querySelector('.giggles-turn');
+  if (turn) {
+    const playTurn = node('button', 'Try one turn', heroActions, 'normal-cta');
+    playTurn.type = 'button';
+    playTurn.addEventListener('click', () => {
+      turn.querySelector('.giggles-turn-question').focus({preventScroll: true});
+      turn.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    });
+  }
   if (contentURL(story?.playable?.url)) {
     const play = node('a', story.playable.label || 'Play the game', heroActions, 'case-prototype-link case-play-link');
     play.href = story.playable.url;

@@ -45,16 +45,18 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
 #portfolio-assistant > button.portfolio-assistant-launcher {
   position: relative;
   inset: auto;
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  min-width: 54px;
-  min-height: 54px;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: max-content;
+  height: 56px;
+  min-width: 0;
+  font: 650 16px/1 var(--body);
+  white-space: nowrap;
   margin: 0;
   border: 1px solid var(--fab-ring);
-  border-radius: 50%;
+  border-radius: 999px;
   color: var(--fab-ink);
   background: var(--fab-fill);
   box-shadow: 0 2px 5px #10274625, 0 6px 20px #1027461d;
@@ -63,35 +65,51 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
   -webkit-tap-highlight-color: transparent;
   transition: transform 165ms cubic-bezier(.2,.8,.2,1), box-shadow 165ms ease;
 }
-#portfolio-assistant .portfolio-assistant-launcher svg {
-  display: block;
+#portfolio-assistant .assistant-mascot {
+  position: relative;
   width: 29px;
-  height: 29px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+  height: 24px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--fab-ink);
 }
-#portfolio-assistant .assistant-fab-label {
+#portfolio-assistant .assistant-mascot::before {
+  content: '';
   position: absolute;
-  inset: auto calc(100% + 8px) auto auto;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 14px/1.4 var(--body);
-  white-space: nowrap;
-  visibility: hidden;
-  pointer-events: none;
+  inset: 6px auto auto 8px;
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--fab-fill);
+  box-shadow: 10px 0 var(--fab-fill);
 }
-@media (hover: hover) and (pointer: fine) {
-  #portfolio-assistant .portfolio-assistant-launcher:hover { transform: translateY(-2px); }
-  #portfolio-assistant .portfolio-assistant-launcher:hover .assistant-fab-label { visibility: visible; }
+#portfolio-assistant .assistant-smile {
+  position: absolute;
+  inset: 12px auto auto 10px;
+  width: 9px;
+  height: 6px;
+  border: solid var(--fab-fill);
+  border-width: 0 0 2px;
+  border-radius: 50%;
+}
+#portfolio-assistant .assistant-glint {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  color: #ffdb79;
+  background: currentColor;
+  clip-path: polygon(50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0 50%, 35% 35%);
+}
+#portfolio-assistant:where([data-assistant-theme="slate"]) .assistant-glint,
+html[data-normal-theme="slate"] #portfolio-assistant .assistant-glint { color: #273990; }
+@media (prefers-reduced-motion:no-preference) {
+  #portfolio-assistant .assistant-mascot,
+  #portfolio-assistant .assistant-glint { transition: transform 360ms cubic-bezier(.2,.75,.2,1); }
+  #portfolio-assistant button:is(:hover,:focus-visible) .assistant-mascot { transform: translateY(-2px) rotate(-7deg); }
+  #portfolio-assistant button:is(:hover,:focus-visible) .assistant-glint { transform: rotate(90deg) scale(1.2); }
 }
 #portfolio-assistant .portfolio-assistant-launcher:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-#portfolio-assistant .portfolio-assistant-launcher:focus-visible .assistant-fab-label { visibility: visible; }
 #portfolio-assistant .portfolio-assistant-launcher:active { transform: scale(.94); }
 #portfolio-assistant .portfolio-assistant-dialog {
   color: var(--ink);
@@ -116,8 +134,7 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
 #portfolio-assistant .assistant-privacy { color: var(--muted); }
 #portfolio-assistant .assistant-shell [hidden] { display: none; }
 @media (max-width: 640px) {
-  #portfolio-assistant > button.portfolio-assistant-launcher { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
-  #portfolio-assistant .portfolio-assistant-launcher svg { width: 26px; height: 26px; }
+  #portfolio-assistant > button.portfolio-assistant-launcher { height: 50px; font-size: 15px; }
   #portfolio-assistant .portfolio-assistant-dialog {
     inset: auto max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
     width: auto;
@@ -135,9 +152,9 @@ body:has(dialog[open]:not(.portfolio-assistant-dialog)) #portfolio-assistant { v
 @media print { #portfolio-assistant { display: none !important; } }
 
 /* The site's named geometry layer deliberately has precedence for important
-   declarations. Icon-only actions use the circle in place of text CTA insets. */
+   declarations. */
 @layer portfolio-control-geometry {
-  #portfolio-assistant > button.portfolio-assistant-launcher { padding: 0 !important; }
+  #portfolio-assistant > button.portfolio-assistant-launcher { padding: 0 20px 0 15px !important; }
 }
 
 #portfolio-assistant .assistant-excerpt-note {

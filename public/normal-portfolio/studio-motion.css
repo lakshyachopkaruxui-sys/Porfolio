@@ -1,0 +1,80 @@
+.site-header nav {position:relative}
+.studio-nav-rule {position:absolute;bottom:0;left:0;height:2px;background:var(--accent);border-radius:4px;pointer-events:none}
+.case-paper {position:fixed;inset:0;pointer-events:none;z-index:2147483600}
+.case-paper-surface {position:absolute;inset:0;background:#faf9f5}
+html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
+#case-reader .opening-evidence-frame{position:relative}
+#case-reader .opening-evidence .opening-source.artifact-wipe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.project-print-flight {position:fixed;z-index:2147483600;pointer-events:none;overflow:hidden;border-radius:14px;transform-origin:top left}
+.project-print-flight img {width:100%;height:100%;display:block;object-fit:contain;background:var(--surface)}
+#work .project-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#work .project-grid .project-card {border-top:1px solid var(--line);padding:clamp(26px,4.8vw,70px) 0}
+#work .project-grid .project-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4.8vw,78px)}
+#work .project-grid .project-art {position:relative;box-sizing:border-box;border-radius:14px;isolation:isolate;box-shadow:0 6px 22px -16px #26333470}
+#work .project-grid .project-heading h3 {font-family:var(--display);font-size:clamp(32px,4.6vw,72px);font-weight:500;line-height:1.08;letter-spacing:-.05em}
+#work .project-grid .project-meta {order:-1;letter-spacing:.05em;font-size:.79rem}
+#work .project-grid .project-heading {margin:.55rem 0 1rem}
+#work .project-grid .project-summary {max-width:39ch}
+#work .project-grid .project-contribution {max-width:42ch}
+#work .project-card:is(:hover,:focus-within) .project-heading h3 {color:var(--accent)}
+#case-reader .reader-portfolio-bar::after {content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(var(--chapter-progress,0));pointer-events:none}
+@media(min-width:851px){
+  #work .project-card:nth-child(even) .project-layout{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+  #work .project-card:nth-child(even) .project-art{grid-column:2;grid-row:1}
+  #work .project-card:nth-child(even) .project-copy{grid-column:1;grid-row:1}
+}
+@media(max-width:850px){
+  #work .project-grid .project-layout{display:flex;align-items:stretch;gap:15px}
+  #work .project-grid .project-heading h3{font-size:clamp(32px,7.2vw,48px)}
+  #work .project-grid .project-meta{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .studio-nav-rule{transition:transform .3s cubic-bezier(.2,.8,.2,1),width .24s}
+  #work .project-art{transition:transform .32s cubic-bezier(.22,.8,.24,1),box-shadow .32s}
+  #work .project-card:is(:hover,:focus-within) .project-art{transform:perspective(1100px) rotateX(var(--lean-x,0deg)) rotateY(var(--lean-y,0deg)) translateY(-3px);box-shadow:0 16px 32px -19px #26333499}
+  #work .project-heading h3{transition:color .2s,transform .28s}
+  #work .project-card:is(:hover,:focus-within) .project-heading h3{transform:translateX(4px)}
+}
+/* A contact print comes level as it reaches reading height. Scroll owns the
+   position; reversing direction retraces it without replaying an entrance. */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) and (min-width:851px) {
+    #work .project-grid .project-card {view-timeline-name:--print;view-timeline-axis:block}
+    #work .project-grid .project-art {animation:studio-print-settle linear both;animation-timeline:--print;animation-range:entry 0% entry 100%}
+    #work .project-grid .project-copy {animation:studio-copy-settle linear both;animation-timeline:--print;animation-range:entry 0% entry 90%}
+    @keyframes studio-print-settle {from{translate:0 26px;rotate:-.8deg} to{translate:0 0;rotate:0deg}}
+    @keyframes studio-copy-settle {from{translate:0 10px} to{translate:0 0}}
+  }
+}
+#work #project-grid, #work #project-grid[data-filter="featured"] {grid-template-columns:minmax(0,1fr);gap:0}
+#work #project-grid .project-card {min-width:0}
+#work #project-grid .project-copy {align-self:center}
+#work #project-grid .project-art {outline:1px solid color-mix(in srgb,var(--ink) 8%,transparent);outline-offset:-1px}
+@media(max-width:850px){
+  #work #project-grid[data-filter="featured"] [data-project="connectaid"] .project-layout{display:flex;align-items:stretch;gap:15px}
+  #work #project-grid .project-copy{align-self:stretch}
+}
+
+/* Shared reader typography includes headings inside project-specific exhibits. */
+body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
+#case-reader :is(h1,h2,h3,h4,h5,h6) {font-family:var(--display) !important}
+#case-reader :is(p,figcaption,dt,dd,li,button,th,td) {font-family:var(--body)}
+#case-reader .opening-evidence figcaption {font-size: .95rem; line-height:1.5;color:var(--ink);max-width:62ch}
+@media(max-width:700px) {
+  #case-reader .story-evidence-hero .story-hero-art {order:3;margin:0 0 20px}
+  #case-reader .story-evidence-hero .opening-ownership {order:4}
+  #case-reader .story-evidence-hero .story-award {order:5}
+  #case-reader .story-evidence-hero .story-hero-actions {order:6}
+}
+
+#work .project-card[data-project="giggles"] .project-preview,
+#case-reader[data-project="giggles"] .story-video-player {background:#ffefd7}
+#work .project-card[data-project="pixel-mania"] .project-preview,
+#case-reader[data-project="pixel-mania"] .story-video-player {background:#000}
+#work .project-card[data-project="giggles"] .project-art > img {background:#d9cbe8;object-fit:contain}
+.conference-feature {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(22px,5vw,80px);border-top:1px solid var(--line);padding-block:clamp(22px,3vw,42px)}
+.conference-feature figure {margin:0}
+.conference-feature img {width:100%;height:auto;display:block;border-radius:14px}
+#work .conference-feature h4 {margin:0;font:500 clamp(1.5rem,3vw,2.65rem)/1.12 var(--display);letter-spacing:-.035em;max-width:20ch}
+.conference-feature p {max-width:48ch}
+@media(max-width:760px){.conference-feature{grid-template-columns:1fr}.conference-feature figure{order:1}}

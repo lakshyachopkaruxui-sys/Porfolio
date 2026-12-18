@@ -1,3 +1,5 @@
+import {SYRINGE_RATINGS} from './syringe-pilot.js';
+export {SYRINGE_RATINGS};
 // Adapted from the owner's preserved nine-section HFID interactive case study.
 // Source and transfer record: docs/serene-source-coverage-20261104.md.
 const paragraph = text => ({type: 'paragraph', text});
@@ -9,29 +11,7 @@ const figure = (file, width, height, alt, caption, preview) => ({
 const gallery = visuals => ({type: 'gallery', visuals: visuals.map(item => item.visual)});
 const chapter = (id, title, blocks) => ({id, title, body: [], blocks});
 
-export const SYRINGE_RATINGS = [
-  ['Grip security against slipping', '2.3', '7.0', '+4.7'],
-  ['Thumb strain', '2.0', '6.7', '+4.7'],
-  ['Glove usability', '2.0', '6.0', '+4.0'],
-  ['Finger strain', '3.0', '6.3', '+3.3'],
-  ['Secure hold', '3.7', '6.7', '+3.0'],
-  ['One-hand use', '2.7', '5.7', '+3.0'],
-  ['Hand stability', '3.3', '6.0', '+2.7'],
-  ['Measurement readability', '4.0', '6.0', '+2.0'],
-  ['Pain level', '4.0', '5.7', '+1.7'],
-  ['Hand fatigue', '3.3', '5.0', '+1.7'],
-  ['Wrist posture', '3.7', '5.3', '+1.6'],
-  ['Overall comfort', '4.3', '5.7', '+1.4'],
-  ['Overall design', '5.7', '6.3', '+0.6'],
-  ['User confidence', '5.7', '6.0', '+0.3'],
-  ['Physical effort', '4.0', '4.0', '0.0'],
-  ['Safety feeling', '5.7', '5.7', '0.0'],
-  ['Plunger force', '4.3', '4.0', '−0.3'],
-  ['Usage strain', '5.0', '4.7', '−0.3'],
-  ['Plunger control', '5.3', '5.0', '−0.3'],
-  ['Plunger smoothness', '6.3', '5.3', '−1.0'],
-  ['Perceived dose-setting precision', '6.7', '5.0', '−1.7'],
-];
+
 
 /** Retain the full HFID research, concept, prototype and evaluation arc. */
 export function enrichSyringeStory(story) {
@@ -109,6 +89,15 @@ export function enrichSyringeStory(story) {
           headers: ['Attribute', 'Standard syringe', 'Prototype', 'Change in points'],
           rows: [...SYRINGE_RATINGS.map(row => [...row]), ['Mean across all attributes', '4.14', '5.62', '+1.48']],
         },
+      ]),
+      chapter('conference', 'Presenting the research at HWWE 2026', [
+        paragraph('I presented our syringe grip research at the Humanising Work & Work Environment conference at UPES School of Design in Dehradun. Publication of the paper is pending.'),
+        figure('hwwe-presentation.webp', 1280, 721, 'Lakshya receiving his presentation certificate beside the projected slides.', 'Receiving my certificate after presenting the research at UPES.'),
+        gallery([
+          figure('hwwe-at-upes.webp', 960, 1280, 'Lakshya at the HWWE 2026 conference sign.', 'At the UPES School of Design in Dehradun.'),
+          figure('hwwe-badge.webp', 960, 1280, 'Lakshya’s conference badge on the illustrated HWWE tote.', 'My conference badge and tote from HWWE 2026.'),
+          figure('hwwe-campus.webp', 960, 1280, 'A tree-lined road on the UPES campus under cloudy skies.', 'The campus on the day of my visit.'),
+        ]),
       ]),
       chapter('reflection', 'What I would change next', [
         paragraph('I would fix the leaking channel first. Then I would ask practitioners to set and deliver the same dose with each syringe, alternate which device they try first, and weigh the fluid they deliver. That would tell us whether better-looking markings help people complete the task accurately.'),

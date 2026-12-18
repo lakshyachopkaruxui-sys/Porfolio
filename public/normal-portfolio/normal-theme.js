@@ -8,7 +8,7 @@
     theme = value;
     root.dataset.normalTheme = value;
     const meta = document.querySelector('meta[name="theme-color"]');
-    const color = value === 'slate' ? '#1b2129' : '#f2f4f7';
+    const color = value === 'slate' ? '#1b2129' : '#f7f5ef';
     if (meta) meta.content = color;
     // Browser chrome reads the outer document, not this same-origin app frame.
     try {

@@ -17,6 +17,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
   let disposed = false;
   let frame = null;
   let headingReveal;
+  let travelFrame = null;
   let current;
   let anchor = null;
   const cleanups = [];
@@ -55,6 +56,9 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
 
   function update() {
     if (disposed) return;
+    const range = scroller.scrollHeight - scroller.clientHeight;
+    toolbar?.style.setProperty('--chapter-progress', String(range > 0 ? Math.max(0, Math.min(1, scroller.scrollTop / range)) : 0));
+    if (travelFrame !== null) return;
     // Late media can change the height of earlier chapters after a shortcut.
     // Preserve the requested reading position until the visitor takes control.
     if (anchor) {
@@ -95,23 +99,33 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
       heading.focus({preventScroll: true});
       anchor = {entry, heading};
       select(entry);
-      // A chapter shortcut should deliver its heading immediately, even in a long case.
-      scroller.scrollTo({top, behavior: 'instant'});
-      // Land at the requested passage immediately; a brief local reveal connects
-      // the selected chapter with its heading without a long scroll past content.
+      cancelFrame?.(travelFrame);
+      travelFrame = null;
       headingReveal?.cancel();
-      if (heading.animate && !view.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          !scroller.ownerDocument.documentElement.classList.contains('reduce-motion')) {
-        headingReveal = heading.animate([
-          {opacity: .72, transform: 'translateY(3px)'}, {opacity: 1, transform: 'none'},
-        ], {duration: 150, easing: 'ease-out'});
+      const quiet = view.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        scroller.ownerDocument.documentElement.classList.contains('reduce-motion');
+      if (quiet || !requestFrame) {
+        scroller.scrollTo({top, behavior:'instant'});
+        return;
       }
+      // Keep a long jump short enough to read without racing past intervening chapters.
+      const distance = top - scroller.scrollTop;
+      const start = top - Math.sign(distance) * Math.min(Math.abs(distance), scroller.clientHeight * .55);
+      const since = view.performance.now();
+      const move = now => {
+        if (!anchor || disposed) return;
+        const t = Math.min(1,(now-since)/330);
+        scroller.scrollTo({top:start+(top-start)*(1-(1-t)**3),behavior:'instant'});
+        if (t < 1) travelFrame = requestFrame(move);
+        else {travelFrame = null; schedule();}
+      };
+      travelFrame = requestFrame(move);
     };
     entry.link.addEventListener('click', activate);
     cleanups.push(() => entry.link.removeEventListener('click', activate));
   }
 
-  function releaseAnchor() { anchor = null; }
+  function releaseAnchor() { anchor = null; if (travelFrame !== null) cancelFrame?.(travelFrame); travelFrame = null; }
   function onKey(event) {
     if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar', 'Escape'].includes(event.key)) releaseAnchor();
   }
@@ -147,7 +161,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
     if (disposed) return;
     disposed = true;
     headingReveal?.cancel();
-    anchor = null;
+    releaseAnchor();
     cleanups.forEach(cleanup => cleanup());
     index?.dispose();
     observer?.disconnect();

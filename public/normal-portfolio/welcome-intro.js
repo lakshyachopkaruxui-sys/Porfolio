@@ -28,6 +28,7 @@ export function mountWelcomeIntro() {
     if (!force && win.location.hash && win.location.hash !== '#top') return false;
     if (!force && ((!win.location.hash && Math.abs(win.scrollY || 0) > 2) ||
       win.performance?.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward')) return false;
+    if (!force && new URLSearchParams(win.location.search).get('entry') === 'work') return false;
     const focus = doc.activeElement;
     return force || !focus || focus === doc.body || focus === doc.documentElement;
   }

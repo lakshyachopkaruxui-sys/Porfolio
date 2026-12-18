@@ -134,18 +134,18 @@ export const NORMAL_PROJECT_CATEGORIES = {
 };
 export const NORMAL_PROJECT_ARTIFACTS = {
   "connectaid": {
-    "src": "./assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "src": "./assets/android-mockup/connectaid-home.webp",
     "width": 1600,
     "height": 838,
-    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "alt": "The ConnectAid home screen on a Google Pixel 8, with options to book care, order medicines and book lab tests.",
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/project-covers/evidence/giggles-editorial.webp",
+    "src": "./assets/android-mockup/giggles-landscape.webp",
     "width": 1600,
     "height": 838,
-    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
-    "caption": "A player tries the card reader during a Giggles play session."
+    "alt": "Giggles board with four raised shape buttons, a phone, a die and four communication cards.",
+    "caption": "The board pairs a phone question with physical shapes and communication cards."
   },
   "pixel-mania": {
     "src": "./assets/project-covers/evidence/pixel-mania-editorial.webp",
@@ -192,18 +192,18 @@ export const NORMAL_PROJECT_ARTIFACTS = {
 };
 export const PROJECT_COVERS = {
   "connectaid": {
-    "src": "./assets/project-covers/evidence/connectaid-phone-editorial.webp",
+    "src": "./assets/android-mockup/connectaid-home.webp",
     "width": 1600,
     "height": 838,
-    "alt": "The ConnectAid home screen on a graphite phone, with options to book care, order medicines and book lab tests.",
+    "alt": "The ConnectAid home screen on a Google Pixel 8, with options to book care, order medicines and book lab tests.",
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/project-covers/evidence/giggles-editorial.webp",
+    "src": "./assets/android-mockup/giggles-landscape.webp",
     "width": 1600,
     "height": 838,
-    "alt": "The Giggles board with four raised shapes, a phone and a player holding a card over the reader.",
-    "caption": "A player tries the card reader during a Giggles play session."
+    "alt": "Giggles board with four raised shape buttons, a phone, a die and four communication cards.",
+    "caption": "The board pairs a phone question with physical shapes and communication cards."
   },
   "pixel-mania": {
     "src": "./assets/project-covers/evidence/pixel-mania-editorial.webp",
@@ -250,7 +250,7 @@ export const PROJECT_COVERS = {
 };
 export const READER_URLS = {
   "pixel-mania": "./reader-data/pixel-mania.json?v=a492bf296cbd",
-  "syringe": "./reader-data/syringe.json?v=44c5b388c9a5",
+  "syringe": "./reader-data/syringe.json?v=1b2e48168d6b",
   "connectaid": "./reader-data/connectaid.json?v=0866b02f5020",
   "giggles": "./reader-data/giggles.json?v=ba33112954b8",
   "workplace-mode": "./reader-data/workplace-mode.json?v=13225af87866",

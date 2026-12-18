@@ -42,7 +42,59 @@ export function mountCaseImageViewer({root, reader} = {}) {
     cleanups.push(() => target.removeEventListener(name, handler));
   }
 
+  let enlargement;
+  let returning = false;
+  let lastLink;
+  let waitingForBack = false;
+  function motionAllowed() {
+    return !view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function originOf(link) {
+    return link?.querySelector('img') || link?.closest('figure')?.querySelector('.teacher-viewport');
+  }
+  function transformAt(source, target) {
+    const scale = Math.min(source.width / target.width, source.height / target.height);
+    const dx = source.left + source.width / 2 - target.left - target.width / 2;
+    const dy = source.top + source.height / 2 - target.top - target.height / 2;
+    return 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+  }
+  function animateReturn() {
+    if (!opened || returning) return;
+    returning = true;
+    const origin = originOf(returnLink)?.getBoundingClientRect();
+    if (!motionAllowed() || !image.animate || image.hidden || !origin?.width) { finishClose(); return; }
+    if (enlargement && !actualSize) {
+      enlargement.reverse();
+    } else {
+      const end = image.getBoundingClientRect();
+      enlargement = image.animate([{transform:transformAt(origin,end)}, {transform:'none'}],
+        {duration:320,easing:'cubic-bezier(.22,.75,.2,1)',direction:'reverse',fill:'both'});
+    }
+    viewer.dataset.returning = '';
+    enlargement.finished.then(() => finishClose(), () => { if (returning) finishClose(); });
+  }
+  function requestReturn() {
+    if (returning || waitingForBack) return;
+    if (view.history.state?.caseImageViewer) {
+      waitingForBack = true;
+      view.history.back();
+    } else animateReturn();
+  }
+  function historyChanged(event) {
+    if (opened && !event.state?.caseImageViewer) {
+      event.stopImmediatePropagation();
+      waitingForBack = false;
+      animateReturn();
+    } else if (!opened && event.state?.caseImageViewer && lastLink?.isConnected && reader.open) {
+      event.stopImmediatePropagation();
+      lastLink.click();
+    }
+  }
+  view.addEventListener('popstate', historyChanged, true);
   function setMode(actual) {
+    if (returning) return;
+    enlargement?.cancel();
+    enlargement = null;
     actualSize = actual;
     stage.dataset.view = actual ? 'actual' : 'fit';
     modeButton.textContent = actual ? 'Fit image' : 'Actual size';
@@ -58,6 +110,11 @@ export function mountCaseImageViewer({root, reader} = {}) {
 
   function finishClose({restoreFocus = true} = {}) {
     if (!opened) return;
+    returning = false;
+    waitingForBack = false;
+    delete viewer.dataset.returning;
+    enlargement?.cancel();
+    enlargement = null;
     opened = false;
     if (viewer.open) viewer.close();
     if (reader.open) {
@@ -100,11 +157,11 @@ export function mountCaseImageViewer({root, reader} = {}) {
     status = create('span', 'case-image-viewer-status', viewer);
     status.setAttribute('role', 'status');
     listen(modeButton, 'click', () => setMode(!actualSize));
-    listen(closeButton, 'click', () => finishClose());
+    listen(closeButton, 'click', requestReturn);
     listen(viewer, 'cancel', event => {
       event.preventDefault();
       event.stopPropagation();
-      finishClose();
+      requestReturn();
     });
     // A native close event can arrive after another click has reopened this dialog.
     listen(viewer, 'close', () => { if (!viewer.open) finishClose(); });
@@ -116,7 +173,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
     if (disposed || event.defaultPrevented || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target?.closest?.('.story-figure a, a[data-case-image]');
     if (!link || !root.contains(link)) return;
-    const original = link.querySelector('img');
+    const original = link.querySelector('img') || (link.hasAttribute('data-scroll-original') && link.closest('figure').querySelector('.teacher-viewport img'));
     if (!original) return;
     let source;
     try {
@@ -162,9 +219,20 @@ export function mountCaseImageViewer({root, reader} = {}) {
       : sourceCaption?.textContent?.trim();
     caption.textContent = captionText || original.alt;
     setMode(false);
+    const start = originOf(link).getBoundingClientRect();
     try { viewer.showModal(); }
     catch { returnLink = null; link.focus({preventScroll: true}); return; }
     opened = true;
+    lastLink = link;
+    if (!view.history.state?.caseImageViewer) view.history.pushState({...view.history.state, caseImageViewer:true}, '', view.location.href);
+    if (ready && image.animate && start.width > 0 && start.bottom > 0 && start.top < view.innerHeight &&
+        !view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const end = image.getBoundingClientRect();
+      if (end.width && end.height) enlargement = image.animate([
+        {transform: transformAt(start, end)},
+        {transform: 'none'},
+      ], {duration: 320, easing: 'cubic-bezier(.22,.75,.2,1)', fill:'both'});
+    }
     if (!ready) status.textContent = 'This image could not load. An original image link is available.';
   }
 
@@ -182,6 +250,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
     disposed = true;
     imageRequest++;
     clearPending();
+    view.removeEventListener('popstate', historyChanged, true);
     document.removeEventListener('keydown', cancelPending, true);
     root.removeEventListener('click', activate);
     finishClose({restoreFocus: false});

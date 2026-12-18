@@ -1,19 +1,20 @@
+import {addBoardInspector} from './board-inspector.js?v=06857cdbd045';
 import {projectCardOpening, projectContribution} from './project-card-copy.js?v=590ba4a13000';
 import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=e940a183d138';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
 import {mountToolkit} from './homepage-toolkit.js';
-import {mountPortfolioAssistant} from './portfolio-extras.js?v=ce293b5f0178';
+import {mountPortfolioAssistant} from './portfolio-extras.js?v=efaf34bca2e8';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
-import {mountCaseMotion} from './case-motion.js?v=589f3469d589';
-import {getWelcomeIntro} from './welcome-intro.js?v=91791bdec3e1';
+import {mountCaseMotion} from './case-motion.js?v=5a8bb1eb815a';
+import {getWelcomeIntro} from './welcome-intro.js?v=3abc6f9c3003';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=eba74393850d';
+} from './project-catalogue.js?v=aade4abfc0b0';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountProjectPreview} from './project-preview.js?v=08793c5187d1';
 
@@ -120,7 +121,7 @@ async function start() {
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=b0dd104e4395'),
+        import('./case-reader.js?v=336b504c39e6'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -237,6 +238,7 @@ async function start() {
       history[pendingProject ? 'replaceState' : 'pushState']({normalPortfolioCase: true}, '', projectUrl(project.id));
       openProject(project.id);
     });
+    if (project.id === 'giggles') addBoardInspector(link);
     enhanced.add(article);
     return article;
   }
@@ -279,12 +281,14 @@ async function start() {
   function openProject(id) {
     const sourceProject = PROJECTS.find(item => item.id === id);
     if (!sourceProject) return false;
+    if (returning) { returning=false; readerRevision++; caseMotion.cancel(); }
     const summaryURL = id === 'dhan-drishti' ? new URL('./dhan-drishti-reading.html', import.meta.url).href : new URL(`../bicycle-world/dist/projects.html#project-${id}`, import.meta.url).href;
     if (typeof reader.showModal !== 'function') { location.assign(summaryURL); return true; }
     if (pendingProject === id) return true;
     if (reader.open && currentProject === id) {
       if (pendingProject) {
         readerRevision++;
+        caseMotion.cancel();
         clearPending();
       }
       return true;
@@ -321,6 +325,11 @@ async function start() {
       const [{renderCaseStudy, prepareCaseOpening}, {opening, story, process}, mountCardTurn] = await loadStory(id);
       if (!isCurrent()) return;
       const preparedImage = await prepareCaseOpening(opening, artPath(artifact, id));
+      if (!isCurrent()) return;
+      // Keep the old page visible during fetch and decode. Cover it only once
+      // we can synchronously commit the next page under the same sheet.
+      const launcher = reader.open ? document.activeElement : returnFocus;
+      if (launcher || reader.open) await caseMotion.cover(launcher);
       if (!isCurrent()) return;
       commit();
       disposeStory = renderCaseStudy({
@@ -371,13 +380,20 @@ async function start() {
     if (rendered) { try { document.dispatchEvent(new CustomEvent('portfolio:project-open', {detail:{id:project.id}})); } catch { /* Analytics is optional. */ } }
   }
 
-  function restorePage() {
-    readerRevision++;
+  let returning = false;
+  async function restorePage() {
+    if (returning) return;
+    const revision = ++readerRevision;
     clearPending();
     caseTitles.restore();
-    if (!reader.open) return;
     caseMotion.cancel();
+    if (!reader.open) return;
     if (currentProject) readingProgress.set(currentProject, reader.scrollTop);
+    returning = true;
+    await caseMotion.coverReturn();
+    if (readerRevision !== revision) return;
+    returning = false;
+    caseMotion.revealList();
     reader.close();
     disposeStory?.(); disposeStory = null;
     window.scrollTo({top: returnScroll, behavior: 'instant'});
@@ -393,7 +409,7 @@ async function start() {
         if (document.activeElement === document.body || document.activeElement === launcher) {
           launcher.focus({preventScroll: true});
           window.scrollTo({top: listingScroll, behavior: 'instant'});
-          caseMotion.returnTo?.(launcher);
+
         }
       });
     } else {
