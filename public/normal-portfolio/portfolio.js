@@ -247,6 +247,11 @@ async function start() {
     const before = motion.captureProjects(grid);
     for (const preview of previews) preview.dispose();
     previews = [];
+    const featuredGrip = document.querySelector('.grip-photo a');
+    if (featuredGrip) {
+      const preview = optionalFeature(() => mountProjectPreview(featuredGrip, featuredGrip, 'syringe'));
+      if (preview) previews.push(preview);
+    }
     active = normalizeProjectFilter(filter);
     grid.dataset.filter = active;
     for (const button of filters.querySelectorAll('button')) {
