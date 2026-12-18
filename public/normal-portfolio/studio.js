@@ -205,6 +205,10 @@ export function mountStudio(grid, filters) {
   });
   more.classList.add('studio-more');
   grid.after(more);
+  const compact = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('studio-scrolled', !entry.isIntersecting);
+  });
+  compact.observe(document.querySelector('#top'));
   const title = document.querySelector('#hero-title');
   const portrait = document.querySelector('.hero-portrait');
   if (!title || !portrait || !all) return;
