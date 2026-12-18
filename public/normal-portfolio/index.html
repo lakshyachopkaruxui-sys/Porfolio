@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
   <title>Lakshya Chopkar | AI-Native Experience Designer</title>
-  <link rel="stylesheet" href="./portfolio-bundle.css?v=149ce0c3d12e">
+  <link rel="stylesheet" href="./portfolio-bundle.css?v=campus20261218">
   
   
   
@@ -29,7 +29,7 @@
   
   <script type="module" src="./welcome-entry.js?v=7db4267f6ae5"></script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./portfolio.js?v=hwwe-second-20261218"></script>
+  <script type="module" src="./portfolio.js?v=campus-20261218"></script>
   
   
   
@@ -48,9 +48,6 @@
 
 <style>
   #work .project-copy .paper-selection { color: var(--accent); font-weight: 650; margin: .65rem 0 .25rem; line-height: 1.45; }
-  .personal-photo-strip.college-gallery .personal-photo-frame img { aspect-ratio: 1.12; object-fit: cover; }
-  .college-gallery .puppy-portrait { object-position: center 12%; }
-  @media (min-width: 740px) { .personal-photo-strip.college-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
 <!-- portfolio-publishing:start -->
 <script defer src="/entrance/visit-session.js"></script>
@@ -284,25 +281,32 @@
       </div>
     </div>
   </div>
-  <h3>Campus moments from my master’s</h3>
-  <div class="personal-photo-strip college-gallery" aria-label="Everyday moments at college"><figure class="personal-photo"><div class="personal-photo-frame"><img src="./assets/cases/pixel-mania/evidence/exhibition-drawing.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Two exhibition visitors making a colourful pattern on an iPad."></div><figcaption>Watching visitors try Pixel Mania at our exhibition.</figcaption></figure>
-<figure class="personal-photo"><div class="personal-photo-frame"><img src="./assets/personal/table-review.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A classmate gestures to a sheet as another student follows along at the table."></div><figcaption>Comparing our designs in class.</figcaption></figure>
-<figure class="personal-photo"><div class="personal-photo-frame"><img class="puppy-portrait" src="./assets/personal/carousel/p54.webp" width="506" height="900" loading="lazy" decoding="async" alt="Lakshya holding a little black puppy on campus."></div><figcaption>The little ones seemed to love campus life as much as we did.</figcaption></figure>
-</div>
-  <h3>Research, exhibitions and performance</h3>
-  <div class="personal-photo-strip college-gallery" aria-label="Moments from college">
-    <figure class="personal-photo">
+  <div class="campus-gallery" role="region" aria-labelledby="campus-title" aria-roledescription="carousel">
+    <div class="campus-header">
+      <h3 id="campus-title">Moments from my M.Des</h3>
+      <div class="campus-controls" hidden>
+        <button type="button" aria-label="Previous photo">←</button>
+        <button type="button" aria-label="Pause carousel">Ⅱ</button>
+        <button type="button" aria-label="Next photo">→</button>
+      </div>
+    </div>
+    <div class="campus-strip college-gallery" tabindex="0" role="group" aria-label="Campus photos">
+      <figure class="personal-photo"><div class="personal-photo-frame"><img src="./assets/cases/pixel-mania/evidence/exhibition-drawing.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Two exhibition visitors making a colourful pattern on an iPad."></div><figcaption>Watching visitors try Pixel Mania at our exhibition.</figcaption></figure>
+      <figure class="personal-photo"><div class="personal-photo-frame"><img src="./assets/personal/table-review.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A classmate gestures to a sheet as another student follows along at the table."></div><figcaption>Comparing our designs in class.</figcaption></figure>
+      <figure class="personal-photo"><div class="personal-photo-frame"><img class="puppy-portrait" src="./assets/personal/carousel/p54.webp" width="506" height="900" loading="lazy" decoding="async" alt="Lakshya holding a little black puppy on campus."></div><figcaption>The little ones seemed to love campus life as much as we did.</figcaption></figure>
+      <figure class="personal-photo">
       <div class="personal-photo-frame"><img src="./assets/personal/research-board-restored.webp" loading="lazy" decoding="async" alt="Restored image of handwritten research notes grouped by reasons for using branded medicines and concerns about side effects."></div>
       <figcaption>Sorting research notes about medicine choices</figcaption>
     </figure>
-    <figure class="personal-photo">
+      <figure class="personal-photo">
       <div class="personal-photo-frame"><img src="./assets/personal/meraki-syringe.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Lakshya seated beside the syringe redesign display at Meraki."></div>
       <figcaption>With my syringe project at Meraki</figcaption>
     </figure>
-    <figure class="personal-photo">
+      <figure class="personal-photo">
       <div class="personal-photo-frame"><img src="./assets/personal/junoon.webp" width="899" height="900" loading="lazy" decoding="async" alt="Lakshya holding a microphone on stage at Junoon."></div>
       <figcaption>On stage at Junoon</figcaption>
     </figure>
+    </div>
   </div>
 </section>
 

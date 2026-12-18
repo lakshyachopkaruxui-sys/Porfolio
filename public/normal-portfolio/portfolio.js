@@ -1,3 +1,4 @@
+import {mountCampusGallery} from './campus-gallery.js';
 import {addBoardInspector} from './board-inspector.js?v=06857cdbd045';
 import {projectCardOpening, projectContribution} from './project-card-copy.js?v=hwwe20261218';
 import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=e940a183d138';
@@ -42,6 +43,8 @@ function optionalFeature(mount, fallback = null) {
 }
 
 optionalFeature(() => mountToolkit(document.querySelector('#toolkit-board')));
+const campusGallery = document.querySelector('.campus-gallery');
+if (campusGallery) optionalFeature(() => mountCampusGallery(campusGallery));
 const photoCarousels = [...document.querySelectorAll('[data-photo-carousel]')]
   .map(host => optionalFeature(() => mountPhotoCarousel(host)))
   .filter(Boolean);

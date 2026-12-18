@@ -414,20 +414,6 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: clamp(2.5rem, 4vw, 4rem) clamp(1.4rem, 2.6vw, 2.5rem);
   }
-  #work #project-grid[data-filter="featured"] [data-project="connectaid"] {
-    grid-column: 1 / -1;
-    padding-block-end: clamp(1.8rem,3vw,3rem);
-    border-block-end: 1px solid var(--line);
-  }
-  #work #project-grid[data-filter="featured"] [data-project="connectaid"] .project-layout {
-    display: grid;
-    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
-    gap: clamp(2rem,4vw,5rem);
-    align-items: center;
-  }
-  #work #project-grid[data-filter="featured"] [data-project="connectaid"] .project-meta { margin-top: 0; }
-  #work #project-grid[data-filter="featured"] [data-project="connectaid"] h3 { font-size: clamp(2.3rem,3.3vw,3.5rem); }
-  #work #project-grid[data-filter="featured"] [data-project="connectaid"] .project-summary { max-width: 40ch; }
 }
 @media (min-width: 700px) and (max-width: 969px) {
   #work #project-grid, #work #project-grid[data-filter="featured"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -478,9 +464,6 @@ html[data-normal-theme="slate"] :is(#top .hero-primary, .portfolio-primary-actio
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 3px;
-}
-#work #project-grid[data-filter="featured"] [data-project="connectaid"] {
-  border-block-end-color: var(--editorial-rule);
 }
 
 #toolkit .toolkit-controls { gap: 0 clamp(.9rem, 2vw, 2.2rem); }
