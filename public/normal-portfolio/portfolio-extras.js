@@ -63,19 +63,11 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   const lifecycle = new AbortController();
   const listen = (node, type, handler) => node.addEventListener(type, handler, {signal: lifecycle.signal});
   const launcher = button('portfolio-assistant-launcher', undefined, host);
-  const photo = element('span', 'assistant-photo', undefined, launcher);
-  const portrait = element('img', 'assistant-portrait', undefined, photo);
-  portrait.alt = '';
-  portrait.src = new URL('./assets/personal/carousel/p11.webp', import.meta.url).href;
-  portrait.width = 675;
-  portrait.height = 900;
-  const arcId = prefix + '-label-arc';
-  const arcLabel = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  arcLabel.setAttribute('viewBox', '0 0 100 100');
-  arcLabel.setAttribute('aria-hidden', 'true');
-  arcLabel.innerHTML = `<defs><path id="${arcId}" d="M 13,50 A 37,37 0 0 1 87,50"/></defs>
-    <text text-anchor="middle"><textPath href="#${arcId}" startOffset="50%">Ask my AI</textPath></text>`;
-  launcher.append(arcLabel);
+  const mascot = element('span', 'assistant-mascot', undefined, launcher);
+  mascot.setAttribute('aria-hidden', 'true');
+  element('span', 'assistant-smile', undefined, mascot);
+  element('span', 'assistant-glint', undefined, mascot);
+  element('span', 'assistant-action', 'Ask my AI', launcher);
   launcher.setAttribute('aria-label', 'Ask my AI about Lakshya’s work');
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-controls', prefix);
