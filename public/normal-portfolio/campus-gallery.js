@@ -1,82 +1,81 @@
 export function mountCampusGallery(host) {
   const strip = host.querySelector('.campus-strip');
-  const controls = host.querySelector('.campus-controls');
-  const [previous, toggle, next] = controls.querySelectorAll('button');
   const slides = [...strip.children];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
+  const readingTime = 3900;
+  const glideTime = 1200;
+  let step = 0;
   let visible = false;
-  let hovered = false;
-  let frame, lastTime, distance, step, position = 0;
+  let hovering = false;
+  let touching = false;
+  let timer, frame;
 
-  // The repeated set lets the last caption cross the edge without a jump.
+  // A second set keeps the last-to-first transition continuous.
   for (const slide of slides) {
     const copy = slide.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     strip.append(copy);
   }
-  function measure() {
-    const fraction = distance ? strip.scrollLeft / distance : 0;
-    distance = strip.children[slides.length].offsetLeft - slides[0].offsetLeft;
-    step = distance / slides.length;
-    position = fraction * distance;
-    strip.scrollLeft = position;
-  }
-  function move(time) {
-    const elapsed = lastTime ? Math.min(50, time - lastTime) : 0;
-    lastTime = time;
-    position = (position + elapsed * 0.016) % distance;
-    strip.scrollLeft = position;
-    frame = requestAnimationFrame(move);
-  }
-  function update() {
+
+  function schedule() {
+    clearTimeout(timer);
     cancelAnimationFrame(frame);
-    const stopped = paused || hovered || !visible || document.hidden || !distance;
-    strip.classList.toggle('is-paused', stopped);
-    toggle.textContent = paused ? '▶' : 'Ⅱ';
-    toggle.setAttribute('aria-label', paused ? 'Play carousel' : 'Pause carousel');
-    if (!stopped) {
-      position = strip.scrollLeft;
-      lastTime = 0;
-      frame = requestAnimationFrame(move);
+    const paused = !visible || !step || reduced.matches || document.hidden ||
+      hovering || touching || strip.matches(':focus-visible');
+    strip.classList.toggle('is-paused', paused);
+    if (!paused) timer = setTimeout(advance, readingTime);
+  }
+
+  function advance() {
+    const cycle = step * slides.length;
+    const start = Math.max(0, strip.scrollLeft) % cycle;
+    const end = (Math.floor((start + 1) / step) + 1) * step;
+    const began = performance.now();
+    function glide(now) {
+      const t = Math.min(1, Math.max(0, (now - began) / glideTime));
+      const eased = (1 - Math.cos(Math.PI * t)) / 2;
+      strip.scrollLeft = start + (end - start) * eased;
+      if (t < 1) frame = requestAnimationFrame(glide);
+      else {
+        strip.scrollLeft = end % cycle;
+        schedule();
+      }
     }
+    frame = requestAnimationFrame(glide);
   }
-  function pause() {
-    paused = true;
-    update();
+
+  strip.onpointerenter = event => { hovering = event.pointerType === 'mouse'; schedule(); };
+  strip.onpointerleave = () => { hovering = false; schedule(); };
+  strip.onpointerdown = () => { touching = true; schedule(); };
+  function release() {
+    if (!touching) return;
+    touching = false;
+    schedule();
   }
-  function advance(direction) {
-    pause();
-    let target = (Math.round(strip.scrollLeft / step) + direction) * step;
-    if (target < 0) {
-      strip.scrollLeft += distance;
-      target += distance;
-    } else if (target > strip.scrollWidth - strip.clientWidth) {
-      strip.scrollLeft -= distance;
-      target -= distance;
-    }
-    strip.scrollTo({left:target, behavior:reduced.matches ? 'instant' : 'smooth'});
-  }
-  previous.onclick = () => advance(-1);
-  next.onclick = () => advance(1);
-  toggle.onclick = () => { paused = !paused; update(); };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  strip.onfocus = strip.onblur = schedule;
+  strip.addEventListener('wheel', schedule, {passive:true});
   strip.onkeydown = event => {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      advance(event.key === 'ArrowRight' ? 1 : -1);
-    }
+    if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+    event.preventDefault();
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    const index = Math.round(strip.scrollLeft / step);
+    const target = (index + direction + slides.length) % slides.length;
+    strip.scrollLeft = target * step;
+    schedule();
   };
-  strip.onpointerenter = event => { hovered = event.pointerType === 'mouse'; update(); };
-  strip.onpointerleave = () => { hovered = false; update(); };
-  strip.onpointerdown = pause;
-  strip.onfocus = pause;
-  strip.addEventListener('wheel', event => { if (event.deltaX) pause(); }, {passive:true});
-  reduced.addEventListener('change', () => { paused = reduced.matches; update(); });
-  document.addEventListener('visibilitychange', update);
-  new ResizeObserver(() => { measure(); update(); }).observe(strip);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(strip);
-  controls.hidden = false;
+  reduced.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  new ResizeObserver(() => {
+    const index = step ? Math.round(strip.scrollLeft / step) : 0;
+    step = (strip.children[slides.length].offsetLeft - slides[0].offsetLeft) / slides.length;
+    strip.scrollLeft = index * step;
+    schedule();
+  }).observe(strip);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(strip);
   strip.classList.add('is-moving');
-  measure();
-  update();
 }

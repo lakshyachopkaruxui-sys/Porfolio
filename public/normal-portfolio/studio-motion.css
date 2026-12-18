@@ -11,7 +11,7 @@ html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
 #work .project-grid .project-card {border-top:1px solid var(--line);padding:clamp(26px,4.8vw,70px) 0}
 #work .project-grid .project-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4.8vw,78px)}
 #work .project-grid .project-art {position:relative;box-sizing:border-box;border-radius:14px;isolation:isolate;box-shadow:0 6px 22px -16px #26333470}
-#work .project-grid .project-heading h3 {font-family:var(--display);font-size:clamp(32px,4.6vw,72px);font-weight:500;line-height:1.08;letter-spacing:-.05em}
+#work .project-grid .project-heading h3 {font-family:var(--display);font-size:clamp(40px,4.6vw,72px);font-weight:500;line-height:1.08;letter-spacing:-.05em}
 #work .project-grid .project-meta {order:-1;letter-spacing:.05em;font-size:.79rem}
 #work .project-grid .project-heading {margin:.55rem 0 1rem}
 #work .project-grid .project-summary {max-width:39ch}
@@ -79,20 +79,12 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
 @media(max-width:760px){.conference-feature{grid-template-columns:1fr}.conference-feature figure{order:1}}
 
 .campus-gallery { margin-top: clamp(36px,5vw,72px); min-width: 0; }
-.campus-header, .campus-controls:not([hidden]) { display:flex; align-items:center; gap:8px; }
-.campus-header { justify-content:space-between; flex-wrap:wrap; gap:16px; }
-#about .campus-header h3 { margin:0; }
-.campus-controls button {
-  display:grid; place-items:center; width:44px; height:44px; padding:0;
-  color:var(--accent); background:transparent; border:1px solid currentColor;
-  border-radius:50%; font:500 20px/1 var(--body); cursor:pointer;
-}
-.campus-controls button:nth-child(2) { font-size:15px; }
-.campus-controls button:is(:hover,:focus-visible) { background:var(--surface); }
+#about #campus-title { margin:0; }
 .campus-strip {
+
   --space:clamp(20px,3vw,44px);
   display:flex; align-items:flex-start; gap:var(--space);
-  overflow-x:auto; scrollbar-width:none; padding:32px 0 14px;
+  overflow-x:auto; scrollbar-width:none; padding:clamp(24px,2.5vw,36px) 0 14px;
   overscroll-behavior-x:contain; scroll-behavior:auto;
 }
 .campus-strip::-webkit-scrollbar { display:none; }
@@ -101,10 +93,10 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
 #about .campus-strip .personal-photo-frame img { width:100%; aspect-ratio:1.12; object-fit:cover; }
 .campus-strip .puppy-portrait { object-position:center 12%; }
 @media(max-width:950px) {
-  #about .campus-strip .personal-photo { flex-basis:43%; }
+  #about .campus-strip .personal-photo { flex-basis:calc((100% - var(--space))/2); }
 }
 @media(max-width:600px) {
-  #about .campus-strip .personal-photo { flex-basis:80%; }
+  #about .campus-strip .personal-photo { flex-basis:86%; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .campus-strip.is-moving .personal-photo { animation:campus-float 7s ease-in-out infinite alternate; }
@@ -112,4 +104,21 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
   .campus-strip.is-moving .personal-photo:nth-child(3n) { animation-delay:-3s; }
   .campus-strip.is-moving.is-paused .personal-photo { animation-play-state:paused; }
   @keyframes campus-float { from { translate:0 -6px; } to { translate:0 6px; } }
+}
+
+#about .campus-strip figcaption { margin-top:12px; line-height:1.45; text-wrap:balance; }
+#work #project-grid .project-heading { margin:10px 0 16px; }
+#work #project-grid .project-heading h3 { text-wrap:balance; }
+#work #project-grid .paper-selection { order:2; margin:14px 0 0; max-width:42ch; }
+#work #project-grid .project-contribution { margin-top:12px; }
+#work #project-grid .card-timeline { margin-top:8px; }
+@media (max-width:850px) {
+  #work #project-grid .project-layout { gap:clamp(20px,4vw,30px); }
+  #work #project-grid .project-card { padding-block:clamp(32px,6vw,48px); }
+  #work #project-grid .project-heading { margin:8px 0 12px; }
+  #work #project-grid :is(.project-summary,.project-contribution,.paper-selection) { max-width:60ch; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #about .campus-strip img { transition:transform 550ms cubic-bezier(.22,.7,.25,1); }
+  #about .campus-strip figure:hover img { transform:scale(1.025); }
 }
