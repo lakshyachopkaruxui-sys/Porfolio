@@ -139,7 +139,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
           '<link rel="stylesheet" href="/normal-portfolio/assistant-ui.css">',
           `<script type="module" src="/normal-portfolio/assistant-standalone.js?v=${assistantEntryVersion}"></script>`,
         ] : []),
-        `<link rel="stylesheet" href="/normal-portfolio/assistant-fab.css?v=${assistantStyleVersion}">`,
+        ...(!homepage ? [`<link rel="stylesheet" href="/normal-portfolio/assistant-fab.css?v=${assistantStyleVersion}">`] : []),
       ] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/visit-session.js"></script>'] : []),
       ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/simple-analytics.js?v=20261114"></script>'] : []),
@@ -165,6 +165,9 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
       '<!-- portfolio-publishing:end -->',
     ].join('\n')+'\n';
     html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i,metadata+'</head>') : html.replace(/<title\b/i,metadata+'<title');
+    // Function.toString() in prerendering may reintroduce CRLF. Hash the LF
+    // form that HTML parsers use for inline scripts on every platform.
+    html = html.replace(/\r\n?/g, '\n');
     await fs.writeFile(target,html);
     if ((indexCandidates.has(file) || caseEntry) && !noindex && !config.preview) sitemap.push(canonical);
     for (const [,attributes,code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {

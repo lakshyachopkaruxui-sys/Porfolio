@@ -101,8 +101,8 @@ export function enrichJanConceptStory(story) {
       disclosure('How enrolment and prescription collection would work', [
         figure(JAN_SOURCE_MODELS.selectedService),
         p('Our first enrolment flow placed biometric capture before consent, asked for up to ten years of medical history and allowed about a month to issue a card. I would revisit that burden and the timing of consent with staff and patients. The walkthrough starts after enrolment, with a prepared account.'),
-        sourceFigure('doctor-flow-source.png',510,1261,'Diagram of the proposed doctor visit and access to prescription records.','The proposed doctor visit links identity verification with access to the patient’s prescription record.'),
-        sourceFigure('pharmacy-flow-source.png',1041,1453,'Original proposed Kendra and local-pharmacy prescription and collection flow.','The pharmacy flow branches according to prescription and stock availability. Staff are responsible for fulfilment.'),
+        sourceFigure('doctor-flow-source.png',510,1261,'Diagram of the proposed doctor visit and access to prescription records.','Staff could scan a card or enter the code manually. The proposal also explores extracting text from a handwritten prescription. Accuracy and clinical verification remain unresolved.'),
+        sourceFigure('pharmacy-flow-source.png',1041,1453,'Original proposed Kendra and local-pharmacy prescription and collection flow.','At the counter, a pharmacist would check stock before handing over the medicine. The proposed delivery route adds quantity review, an address, payment and tracking.'),
       ]),
       disclosure('Five perspectives on the service', [
         p('We storyboarded how five people might use the proposed card and app. These scenes illustrate the concept.'),

@@ -62,7 +62,7 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
     // Late media can change the height of earlier chapters after a shortcut.
     // Preserve the requested reading position until the visitor takes control.
     if (anchor) {
-      const delta = anchor.entry.section.getBoundingClientRect().top
+      const delta = anchor.position.getBoundingClientRect().top
         - scroller.getBoundingClientRect().top - offset();
       if (Math.abs(delta) > 1) {
         scroller.scrollTo({top: Math.max(0, scroller.scrollTop + delta), behavior: 'instant'});
@@ -91,13 +91,16 @@ export function mountCaseSectionNav({scroller, nav, sections = []} = {}) {
       if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       index?.dismiss();
-      const top = Math.max(0, scroller.scrollTop + entry.section.getBoundingClientRect().top
+      const choice = entry.link.reviewChoice;
+      delete entry.link.reviewChoice;
+      const position = choice?.closest('details') || entry.section;
+      const top = Math.max(0, scroller.scrollTop + position.getBoundingClientRect().top
         - scroller.getBoundingClientRect().top - offset());
-      const heading = entry.section.querySelector('h2, h3, h4') || entry.section;
+      const heading = choice || entry.section.querySelector('h2, h3, h4') || entry.section;
       // Every target is focusable without becoming an extra Tab stop.
       if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
       heading.focus({preventScroll: true});
-      anchor = {entry, heading};
+      anchor = {entry, heading, position};
       select(entry);
       cancelFrame?.(travelFrame);
       travelFrame = null;

@@ -67,8 +67,9 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   mascot.setAttribute('aria-hidden', 'true');
   element('span', 'assistant-smile', undefined, mascot);
   element('span', 'assistant-glint', undefined, mascot);
-  element('span', 'assistant-action', 'Ask my AI', launcher);
-  launcher.setAttribute('aria-label', 'Ask my AI about Lakshya’s work');
+  element('span', 'assistant-action', 'Ask about my work', launcher);
+  launcher.setAttribute('aria-label', 'Ask about my work');
+  launcher.title = 'Ask about my work';
   launcher.setAttribute('aria-haspopup', 'dialog');
   launcher.setAttribute('aria-controls', prefix);
   const returnTrigger = launcher;
@@ -87,11 +88,11 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   identity.width = 40;
   identity.height = 33;
   identity.setAttribute('aria-hidden', 'true');
-  const heading = element('h2', 'assistant-title', 'Ask Lakshya', header);
+  const heading = element('h2', 'assistant-title', 'Ask about my work', header);
   heading.id = `${prefix}-title`;
   heading.tabIndex = -1;
   const closeButton = button('assistant-close', 'Close', header);
-  const intro = element('p', 'assistant-intro', 'I’m Lakshya’s AI portfolio assistant. Ask about his projects, experience or approach.', shell);
+  const intro = element('p', 'assistant-intro', 'Find project evidence, team roles and work experience.', shell);
   intro.id = `${prefix}-intro`;
   const suggestions = element('div', 'assistant-suggestions', undefined, shell);
   suggestions.setAttribute('role', 'group');
@@ -193,9 +194,8 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
     first.textContent = caseName ? `Lakshya’s contribution to ${caseName}` : defaultPrompt.label;
     first.dataset.question = caseName ? `What did Lakshya contribute to ${caseName}?` : defaultPrompt.question;
     const second = suggestionButtons[1];
-    const giggles = caseName === 'Giggles';
-    second.textContent = giggles ? 'How does one turn work?' : SUGGESTED_QUESTIONS[1].label;
-    second.dataset.question = giggles ? 'How does one turn work in Giggles?' : SUGGESTED_QUESTIONS[1].question;
+    second.textContent = caseName ? 'What did the project show?' : SUGGESTED_QUESTIONS[1].label;
+    second.dataset.question = caseName ? 'What was the outcome of '+caseName+'?' : SUGGESTED_QUESTIONS[1].question;
     dialog.showModal();
     expanded(true);
     const target = matchMedia('(pointer: coarse)').matches ? heading : input;
@@ -207,10 +207,11 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   const reader = document.getElementById('case-reader');
   function placeLauncher() {
     const readingOverlay = document.querySelector('.case-image-viewer[open], #giggles-board-inspector[open]');
-    const target = readingOverlay || (reader?.open ? reader : document.body);
+    const toolbar = reader?.open && reader.querySelector('.reader-portfolio-bar');
+    const target = readingOverlay || toolbar || document.querySelector('.studio-help') || document.body;
     if (host.parentElement !== target) {
       if (dialog.open) closeAssistant();
-      target.append(host);
+      target.insertBefore(host, target === toolbar ? toolbar.querySelector('.chapter-launcher') : null);
     }
     host.hidden = [...document.querySelectorAll('dialog[open]')]
       .some(modal => modal !== reader && modal !== readingOverlay && modal !== dialog);

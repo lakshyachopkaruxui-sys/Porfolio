@@ -249,12 +249,12 @@ export const PROJECT_COVERS = {
   }
 };
 export const READER_URLS = {
-  "pixel-mania": "./reader-data/pixel-mania.json?v=a492bf296cbd",
-  "syringe": "./reader-data/syringe.json?v=1b2e48168d6b",
-  "connectaid": "./reader-data/connectaid.json?v=0866b02f5020",
-  "giggles": "./reader-data/giggles.json?v=ba33112954b8",
-  "workplace-mode": "./reader-data/workplace-mode.json?v=13225af87866",
-  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=47996c181a60",
-  "tear": "./reader-data/tear.json?v=12e1fdbce838",
-  "dhan-drishti": "./reader-data/dhan-drishti.json?v=c02f589a13e2"
+  "pixel-mania": "./reader-data/pixel-mania.json?v=cea07e19c82e",
+  "syringe": "./reader-data/syringe.json?v=473c5c4db6f8",
+  "connectaid": "./reader-data/connectaid.json?v=d091a2284fd9",
+  "giggles": "./reader-data/giggles.json?v=a0f298cf347a",
+  "workplace-mode": "./reader-data/workplace-mode.json?v=32b5de8a3cc0",
+  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=94205731d37e",
+  "tear": "./reader-data/tear.json?v=b4861368dea3",
+  "dhan-drishti": "./reader-data/dhan-drishti.json?v=b3dac51b0cfd"
 };

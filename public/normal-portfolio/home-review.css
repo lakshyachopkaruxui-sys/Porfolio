@@ -1,0 +1,124 @@
+/* Keep the opening airy. Let the compact headline grow at a steadier rate. */
+.editorial-portfolio .portfolio-opening #top.hero{margin-bottom:clamp(104px,9.2vw,160px)}
+@media(max-width:680px){
+ .editorial-portfolio .portfolio-opening #top.hero{margin-bottom:clamp(84px,16vw,100px)}
+}
+@media(min-width:421px) and (max-width:494px){
+ #top.hero #hero-title{font-size:46px}
+}
+@media(min-width:495px) and (max-width:680px){
+ #top.hero #hero-title{font-size:clamp(42px,57px - 2.2vw,46px)}
+}
+@media(min-width:681px) and (max-width:750px){
+ #top.hero #hero-title{font-size:40px}
+}
+@media(min-width:554px) and (max-width:680px){
+ #top.hero .hero-copy .hero-actions{row-gap:3px}
+ #top .hero-actions .studio-help{flex-basis:100%}
+}
+/* The comparison view keeps a single link to each study’s strongest evidence. */
+#work #project-grid:not([data-format=index]) .my-part{display:none}
+#work #project-grid[data-format=index] .project-card .project-layout .project-meta{display:none}
+#work #project-grid[data-format=index] .project-card .project-layout .project-copy .project-heading{
+ display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center;margin:0
+}
+#work #project-grid[data-format=index] .project-card .project-layout .project-copy .my-part,
+#work #project-grid[data-format=index] .project-card .project-layout .project-copy .study-scope{
+ display:block;color:var(--muted);font:450 clamp(15px,1.12vw,18px)/1.4 'DM Sans',sans-serif;
+ text-wrap:pretty;letter-spacing:normal;font-variant-numeric:tabular-nums
+}
+#work #project-grid[data-format=index] .project-card .project-layout .project-copy .study-scope{color:var(--ink)}
+#work #project-grid[data-format=index] .project-card .project-layout .project-copy .card-proof{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;margin:0
+}
+#work #project-grid[data-format=index] .project-card .project-copy .card-proof .quick-evidence{
+ padding-inline-start:0;min-height:38px;font-weight:520;white-space:normal
+}
+#work #project-grid[data-format=index] .project-card .project-copy .card-proof .quick-evidence::before{display:none}
+#work #project-grid[data-format=index] .project-card .project-copy .card-proof .quick-evidence::after{left:0;bottom:14%}
+@media(min-width:701px){
+ #work #project-grid[data-format=index] .project-card .project-layout{
+  display:grid;grid-template-columns:clamp(100px,9.6vw,168px) minmax(0,1fr);gap:clamp(21px,2.15vw,40px);align-items:center
+ }
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);grid-template-rows:auto;gap:14px clamp(18px,2.1vw,36px);align-items:center
+ }
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .card-proof{grid-area:1/2}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .project-heading{grid-area:1/1}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .project-heading h3{font-size:clamp(25px,2vw,34px);line-height:1.12;margin:0}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .studio-controls{
+  margin:0;grid-row:2;grid-column:1/-1;justify-content:flex-start;max-width:none;column-gap:22px
+ }
+}
+@media(min-width:1101px){
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 326px
+ }
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .studio-controls{grid-area:1/3;justify-content:end;column-gap:20px}
+}
+@media(min-width:701px) and (max-width:1100px){
+ #work #project-grid[data-format=index] .project-card .project-layout .project-art{align-self:start;margin-top:4px}
+}
+@media(max-width:700px){
+ #work #project-grid[data-format=index] .project-card .project-layout{
+  display:grid;grid-template-columns:clamp(77px,21vw,118px) minmax(0,1fr);gap:14px 16px;align-items:center
+ }
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy{display:contents}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .project-heading{grid-area:1/2;gap:5px}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .project-heading h3{margin:0;line-height:1.1;font-size:clamp(22px,6vw,29px)}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .card-proof{grid-area:2/1/3/-1;gap:0}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .studio-controls{grid-area:3/1/4/-1;margin:0;max-width:none;justify-content:flex-start}
+ #work #project-grid[data-format=index] .project-card .project-layout .project-copy .study-scope{font-size:16px}
+}
+/* Field inspection is secondary to the classroom test. */
+#work #project-grid[data-format=notes] .field-entry .board-inspector-actions{
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:14px
+}
+#work #project-grid[data-format=notes] .field-entry .board-inspector-actions a{margin:0}
+#work #project-grid[data-format=notes] .field-entry button.board-inspector-open{
+ background:none;color:var(--ink);border:none;min-height:44px;text-decoration:underline;
+ text-underline-offset:5px;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);cursor:pointer
+}
+#work #project-grid[data-format=notes] .field-entry button.board-inspector-open:hover{color:var(--studio)}
+@layer portfolio-control-geometry{
+ #work #project-grid[data-format=notes] .field-entry button.board-inspector-open{font:500 1rem/1.3 'DM Sans',sans-serif!important;padding-inline:0!important;min-height:44px!important}
+}
+
+/* Keep labels and their counts on the same line when a row wraps. */
+#work #project-grid[data-format=index] .project-card .project-layout .project-copy .study-scope{text-wrap:balance}
+@media(max-width:374px){
+ @layer portfolio-control-geometry{
+  #work #project-grid .project-copy .studio-controls :is(.project-link,.demo-open){font-size:14px!important}
+  #work #project-grid .project-copy .studio-controls .project-link{padding-inline:13px!important}
+ }
+}
+
+/* Avoid a large height change when the portrait moves beside the headline. */
+@media(min-width:554px) and (max-width:680px){
+ .editorial-portfolio .portfolio-opening #top.hero{row-gap:23px}
+ #top.hero #studio-frame .proof-frame{aspect-ratio:1.2}
+ #top.hero #hero-title{margin-bottom:3px}
+}
+@media(min-width:610px) and (max-width:680px){
+ #top.hero .hero-copy .hero-actions{flex-wrap:nowrap;gap:14px}
+ #top .hero-actions .studio-help{flex-basis:auto}
+ @layer portfolio-control-geometry{
+  #top.hero .hero-copy .hero-actions .hero-primary{font-size:14px!important;padding-inline:16px!important;min-height:48px!important}
+  #top.hero .hero-copy .hero-actions #portfolio-assistant>button.portfolio-assistant-launcher{font-size:14px!important}
+ }
+}
+.study-modal .phone .visit-actions button:disabled{color:#384e50;background:#e0eaea;border-color:#b5c5c4;cursor:default;opacity:1}
+/* In split view a taller portrait keeps the drawing aligned with the two actions.
+   At the next size the actions move onto a single line. */
+@media(min-width:495px) and (max-width:553px){
+ #top.hero #studio-frame.hero-portrait{width:min(100%,420px);justify-self:center}
+}
+@media(min-width:554px) and (max-width:680px){
+ #top.hero #studio-frame .proof-frame{height:clamp(228px,calc(682px - 65vw),322px);aspect-ratio:auto}
+ #top.hero .hero-copy .hero-description{margin-top:0}
+ #top.hero .hero-copy .hero-actions{align-self:start}
+}
+@media(min-width:681px) and (max-width:880px){
+ .editorial-portfolio .portfolio-opening.wrap{padding-top:clamp(60px,calc(131px - 8.2vw),76px)}
+ .editorial-portfolio .portfolio-opening #top.hero{margin-bottom:clamp(104px,calc(164px - 7vw),117px)}
+}

@@ -79,15 +79,48 @@ export function mountResumeProfile(resume) {
   let copyVersion = 0;
   let destroyed = false;
 
+  // In reduced motion, offer the originals as one keyboard and touch scroll area.
+  const strip = about?.querySelector('.campus-strip');
+  if (strip) {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const hint = element('p', 'gallery-instruction', 'Swipe or use the arrow keys to browse.');
+    hint.id = prefix + '-photo-help';
+    created.push(hint);
+    strip.before(hint);
+    const syncStrip = () => {
+      hint.hidden = !preference.matches;
+      if (preference.matches) {
+        strip.tabIndex = 0;
+        strip.setAttribute('role', 'group');
+        strip.setAttribute('aria-label', 'Campus photos');
+        strip.setAttribute('aria-describedby', hint.id);
+      } else {
+        strip.scrollLeft = 0;
+        for (const key of ['tabindex','role','aria-label','aria-describedby']) strip.removeAttribute(key);
+      }
+    };
+    syncStrip();
+    listen(preference, 'change', syncStrip);
+    listen(strip, 'keydown', event => {
+      if (!preference.matches || event.altKey || event.ctrlKey || event.metaKey || !['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const [first, second] = strip.children;
+      const width = second.offsetLeft - first.offsetLeft;
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const target = event.key === 'Home' ? 0 : event.key === 'End' ? strip.scrollWidth : strip.scrollLeft + direction * width;
+      strip.scrollTo({left:target, behavior:'instant'});
+    });
+  }
   if (bio) {
     bio.replaceChildren();
     const masters = resume.education?.find(entry => /^M\.Des\b/i.test(entry.qualification));
-    const study = masters ? ` I’m now studying User Experience at ${masters.institution.split(',')[0]}.` : '';
-    element('p', 'personal-bio-intro', `My route to UX began in Electronics & Telecommunication.${study}`, bio);
-    element('p', undefined, 'I’m often the one starting a conversation. Away from design, I sing, dance Garba and photograph clouds. I performed at Junoon during my M.Des, and I still make time for Pokémon GO.', bio);
+    const study = masters ? ` Now I study UX at ${masters.institution.split(',')[0]}.` : '';
+    element('p', 'personal-bio-intro', `I studied electronics and telecommunication.${study}`, bio);
+    element('p', undefined, 'I sing, dance Garba, photograph clouds and play Pokémon GO. That’s me on stage at Junoon in the gallery below.', bio);
     const recognition = element('p', 'resume-recognition', undefined, bio);
+    recognition.append(document.createTextNode('I wired the buttons and programmed the rules for '));
     profileLink('Giggles', '#project-giggles', recognition);
-    recognition.append(document.createTextNode(' received Best Project at Meraki, our college’s pre-grad show.'));
+    recognition.append(document.createTextNode(', our classroom game. It won Best Project at Meraki, our pre-grad show.'));
     bio.querySelector('.personal-bio-intro').after(recognition);
   }
 
@@ -131,9 +164,9 @@ export function mountResumeProfile(resume) {
     }
 
     if (resume.certifications?.length) {
-      const courses = element('section', 'resume-courses', undefined, journey);
+      const courses = element('details', 'resume-courses course-disclosure', undefined, journey);
       courses.setAttribute('aria-labelledby', `${prefix}-courses`);
-      element('h2', 'resume-courses-heading', 'Courses & workshops', courses).id = `${prefix}-courses`;
+      element('summary', 'course-summary', 'Courses & workshops (' + resume.certifications.length + ')', courses).id = `${prefix}-courses`;
       const list = element('ul', 'resume-course-list', undefined, courses);
       for (const course of resume.certifications) {
         const item = element('li', undefined, undefined, list);
@@ -207,10 +240,10 @@ export function mountResumeProfile(resume) {
       const copy = copyButton('Copy email address', row);
       listen(copy, 'click', () => copyContact(email, 'email', copy));
     }
-    const documentRow = contactRow('Resume', {id: 'resume'});
+    const documentRow = contactRow('Résumé', {id: 'resume'});
     const documentLinks = element('span', 'resume-document-links', undefined, documentRow);
     const resumeURL = document.querySelector('.hero-resume')?.getAttribute('href') || './assets/Lakshya-Chopkar-Product-Designer-Resume.pdf';
-    profileLink('View resume', resumeURL, documentLinks, {external: true});
+    profileLink('View résumé', resumeURL, documentLinks, {external: true});
     const download = profileLink('Download PDF', resumeURL, documentLinks);
     download.download = 'Lakshya-Chopkar-Product-Designer-Resume.pdf';
     const profiles = contactRow('Profiles');
@@ -237,6 +270,7 @@ export function mountResumeProfile(resume) {
       destroyed = true;
       copyVersion += 1;
       lifecycle.abort();
+      if (strip) for (const key of ['tabindex','role','aria-label','aria-describedby']) strip.removeAttribute(key);
       created.forEach(node => node.remove());
       if (retainedBackground && backgroundChildren) retainedBackground.replaceChildren(...backgroundChildren);
       if (bio) bio.replaceChildren(...originalBio);

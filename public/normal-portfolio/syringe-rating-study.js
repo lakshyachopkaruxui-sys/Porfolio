@@ -1,5 +1,5 @@
 // Use the same pilot rows as the full case-study table.
-import {measures} from './syringe-pilot.js';
+import {measures} from './syringe-pilot.js?v=5840a18ac586';
 
 export function mountSyringeRatingStudy(content, story) {
   const chart = content.querySelector('#case-evaluation .story-figure');

@@ -54,7 +54,7 @@ export const NORMAL_PROJECT_PROCESS = {
 export const NORMAL_PROJECT_STORIES = {
   'jan-aushadhi': {
     overviewTitle: 'The brief and our approach',
-    intro: 'We began with the money families spend on medicines. To understand what happens between receiving a prescription and taking medicines home, we followed purchases and spoke with the people on both sides of the pharmacy counter.',
+    intro: 'When is it worth making the trip? One caregiver contacted the pharmacy before travelling. Uncertain questionnaire counts prevent us from estimating how common this was. Our team proposed a health card and app. I built a walkthrough separating the customer’s request from the pharmacy’s confirmation. The walkthrough uses fictional prescriptions and stock. A field pilot would need to measure staff workload, waiting time and cost.',
     readingTime: 11,
     prototype: {url: './design/jan-kiosk-lab-20261108/card-app.html', label: 'Try the card/app walkthrough'},
     sections: [

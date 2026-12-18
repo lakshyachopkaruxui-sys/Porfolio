@@ -87,7 +87,7 @@ export function mountPortfolioMotion() {
     return animateElement(element, [
       {transform: 'translateY(9px)'},
       {transform: 'translateY(0px)'},
-    ], {duration: 290, easing: EASE_OUT}, explicit);
+    ], {duration: 240, easing: EASE_OUT}, explicit);
   }
   function topIsReady(explicit = false, fromWelcome = false) {
     const navigation = win.performance?.getEntriesByType?.('navigation')?.[0];
@@ -96,7 +96,8 @@ export function mountPortfolioMotion() {
       (explicit || ((!win.location.hash || win.location.hash === '#hero-title') && navigation?.type !== 'back_forward'));
   }
   function intro({replay = false, fromWelcome = false} = {}) {
-    if (!fromWelcome && !replay) return false;
+    // A late load must never pull a headline back after the visitor has read it.
+    if (!fromWelcome && !replay && win.performance.now() > 1000) return false;
     if (destroyed || (!replay && introAttempted) || !topIsReady(replay, fromWelcome)) return false;
     stopIntroFrame();
     const play = () => {
@@ -109,16 +110,16 @@ export function mountPortfolioMotion() {
         parts.forEach((part, index) => {
           if (!visibleRect(part)?.visible) return;
           count += Number(animateElement(part, [
-            {opacity: 0, transform: 'translateY(36px)'},
+            {opacity: .84, transform: 'translateY(10px)'},
             {transform: 'translateY(0px)'},
-          ], {duration: 800, delay: (fromWelcome ? 0 : 80) + index * 70, easing: EASE_OUT}, replay));
+          ], {duration: 600, delay: index * 42, easing: EASE_OUT}, replay));
         });
         const portrait = doc.querySelector('.hero-portrait');
         if (visibleRect(portrait)?.visible) {
           count += Number(animateElement(portrait, [
-            {opacity: 0, clipPath: 'inset(12% 8% 12% 8%)', transform: 'translateY(24px) scale(.96)'},
+            {opacity: .82, clipPath: 'inset(2% 1% 2% 1%)', transform: 'translateY(12px) scale(.99)'},
             {opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', transform: 'translateY(0px) scale(1)'},
-          ], {duration: 900, delay: fromWelcome ? 80 : 180, easing: EASE_OUT}, replay));
+          ], {duration: 540, delay: fromWelcome ? 80 : 180, easing: EASE_OUT}, replay));
         }
         root.dataset.motionIntro = count ? 'played' : 'static';
     };
@@ -143,6 +144,18 @@ export function mountPortfolioMotion() {
       });
       started = count > 0;
       if (started) root.dataset.photoSpread = 'played';
+    } else if (element.matches('.project-card')) {
+      // Lead with the object, then its design rationale. Neither is hidden before JS.
+      const notes = element.closest('[data-format="notes"]');
+      const art = element.querySelector(notes ? '.field-entry figure' : '.project-art');
+      const copy = element.querySelector(notes ? '.field-entry > div' : '.project-copy');
+      started = animateElement(art, [
+        {opacity: .86, translate: '0 16px'},
+        {opacity: 1, translate: '0 0'},
+      ], {duration: 510, easing: EASE_OUT}, explicit);
+      if (copy) animateElement(copy, [
+        {translate: '0 12px'}, {translate: '0 0'},
+      ], {duration: 560, delay: 56, easing: EASE_OUT}, explicit);
     } else if (element === playFrame) {
       started = animateElement(playFrame, [
         {transform: 'translateY(9px)'},

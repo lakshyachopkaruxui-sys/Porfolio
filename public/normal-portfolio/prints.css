@@ -1,0 +1,61 @@
+/* Original process details printed beside the finished work. No layout cost in Index or Notes. */
+#top .paper-sliver span svg{display:inline-block;width:.73em;height:.73em;margin-left:.18em;vertical-align:middle}
+#top #studio-frame .sample-tip{font:500 clamp(13px,1.07vw,17px)/1.2 'DM Sans',sans-serif;color:var(--ink);text-align:right;max-width:52%}
+:is(#work,.case-paper) .print-detail{display:none}
+:is(#work #project-grid:not([data-format=index],[data-format=notes]),.case-paper) .project-art:is(.art-connectaid,.art-syringe,.art-giggles){
+ container-type:inline-size;isolation:isolate;overflow:hidden
+}
+:is(#work #project-grid:not([data-format=index],[data-format=notes]),.case-paper) .project-art .print-detail{
+ display:block;position:absolute;pointer-events:none;z-index:1;font:600 4.5cqw/1 Caveat,cursive;color:#164ab5;transition:opacity .25s var(--ease),translate .36s var(--ease)
+}
+:is(#work #project-grid,.case-paper) .project-art .print-detail img{display:block;position:relative;height:auto;max-width:none;object-fit:fill;transform:none;scale:1;inset:auto;border:0;border-radius:0}
+:is(#work #project-grid,.case-paper) .project-art.is-preview-playing .print-detail{opacity:0;translate:0 6%}
+:is(#work #project-grid:not([data-format=index],[data-format=notes]),.case-paper) .art-connectaid{background:linear-gradient(122deg,#eaf3f2,#c2dcd9 82%,#b9d5d0)}
+:is(#work #project-grid:not([data-format=index],[data-format=notes]),.case-paper) .art-connectaid>img{
+ position:absolute;width:133%;max-width:none;height:auto;inset:-.1% auto auto -40%;mask-image:linear-gradient(90deg,#000 57%,transparent 81%);transform:rotate(-3deg);transform-origin:50% 35%
+}
+:is(#work,.case-paper) .search-study{width:44%;right:6.5%;top:26%;rotate:1deg}
+:is(#work,.case-paper) .field-strip{display:block;width:100%;aspect-ratio:233/124;overflow:hidden;background:white;border-radius:1.7cqw;box-shadow:0 1.7cqw 4cqw -1.1cqw #2c554c50}
+:is(#work #project-grid,.case-paper) .project-art .field-strip img{width:1236.05%;translate:-44.6875% -61.173%}
+:is(#work,.case-paper) .specialty-note{display:block;margin-top:8%;text-align:center;rotate:-3deg}
+:is(#work,.case-paper) .search-study svg{position:absolute;top:72%;left:-20%;width:27%;rotate:-8deg}
+:is(#work,.case-paper) .grip-study{top:8%;left:5%;width:26%;rotate:-6deg;padding:1%;background:white;box-shadow:0 1.3cqw 3cqw -.7cqw #22384a54}
+:is(#work,.case-paper) .grip-paper{display:block;overflow:hidden;aspect-ratio:1.65}
+:is(#work #project-grid,.case-paper) .project-art .grip-paper img{width:352%;translate:-2.8% -4.3%}
+:is(#work,.case-paper) .board-study{width:34%;right:3.7%;bottom:12%;background:#fffcf5;padding:1.3% 1.3% .9%;rotate:5deg;text-align:center;box-shadow:0 1.8cqw 4cqw -.9cqw #40261666}
+:is(#work #project-grid,.case-paper) .project-art .board-study img{width:100%;aspect-ratio:1.05;object-fit:cover;object-position:50% 65%;filter:brightness(1.11)}
+:is(#work,.case-paper) .board-study span{display:block;margin-top:4%}
+@media (prefers-reduced-motion:reduce){#work #project-grid .project-art .print-detail{transition:none!important}}
+/* Keep the full grip in frame as the arched photograph becomes a demo. */
+#top #studio-frame .proof-frame [data-view=connectaid] img{object-fit:cover}
+#top #studio-frame .proof-frame [data-view=syringe]{
+ display:grid;place-items:center;
+ background:linear-gradient(32deg,#7193a6 6%,#658798 40%,#30434f);
+}
+#top #studio-frame .proof-frame [data-view=syringe] video{
+ position:relative;width:100%;height:auto;aspect-ratio:16/9;background:transparent;
+ mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
+}
+@media(max-width:680px){
+ #top #studio-frame .proof-frame [data-view=syringe] video{width:109%;max-width:none}
+}
+
+.case-paper .project-print-flight.project-art{position:fixed;margin:0;padding:0;transition:none;max-width:none;max-height:none}
+.case-paper .project-print-flight.project-art > img{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:681px) and (max-width:760px){
+ #top #studio-frame .proof-caption:has(.hero-demo:not([hidden])) #proof-title{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+ #top #studio-frame .proof-caption:has(.hero-demo:not([hidden])){justify-content:space-between}
+}
+#work .project-art .process-reveal{display:none}
+#work #project-grid:not([data-format=index],[data-format=notes]) .project-art .process-reveal{
+ position:absolute;inset:0;z-index:2;background:#182829;display:grid;place-items:center;overflow:hidden;
+ pointer-events:none;opacity:0;transition:opacity .45s var(--ease)
+}
+#work #project-grid .project-art .process-reveal img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;scale:1;transform:none}
+#work #project-grid .art-workplace-mode .process-reveal img{object-fit:contain}
+#work #project-grid .project-art .process-reveal span{
+ position:absolute;bottom:0;left:0;padding:7px 13px 8px;color:#fff;background:#141916ed;
+ font:500 clamp(14px,1.1vw,17px)/1.25 'DM Sans',sans-serif;border-radius:0 10px 0 0
+}
+#work #project-grid:not([data-format=index],[data-format=notes]) .project-art .process-reveal.shown{opacity:1}
+@media(prefers-reduced-motion:reduce){#work #project-grid .project-art .process-reveal{transition:none!important}}

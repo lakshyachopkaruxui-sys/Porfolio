@@ -1,17 +1,15 @@
-// The paper and the print have separate lifetimes. The print stays opaque
-// until it is resting over the photograph that will replace it.
+// Keep the visible crop and its print details together through a case change.
 export function mountCaseMotion(reader) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const quiet = () => reduced.matches || document.documentElement.classList.contains('reduce-motion');
-  const ease = 'cubic-bezier(.42,0,.26,1)';
+  const quiet = () => document.hidden || reduced.matches || document.documentElement.classList.contains('reduce-motion') || !Element.prototype.animate;
+  const ease = 'cubic-bezier(.36,0,.24,1)';
   let active;
 
   function cancel() {
     const run = active;
-    active = null;
     if (!run) return;
+    active = null;
     for (const effect of run.effects) effect.cancel();
-    if (run.hiddenTarget) run.hiddenTarget.style.visibility=run.targetVisibility;
     run.layer.remove();
   }
   function motion(run, element, frames, duration) {
@@ -21,110 +19,164 @@ export function mountCaseMotion(reader) {
   }
   function photoAt(link) {
     const card = link?.closest('.project-card,.story-related-card');
-    return card?.querySelector('.project-art img,img') ||
+    return link?.closest('.field-entry')?.querySelector('img') ||
+      card?.querySelector('.project-art > img') || card?.querySelector('.project-art img') ||
       link?.closest('#project-workbench')?.querySelector('.grip-photo img');
   }
+  const opening = () => reader.querySelector('.story-hero-art img:not(.artifact-wipe)');
+  const frameOf = image => image?.closest('.opening-evidence-frame,.inspect-print,.project-art') || image;
   function visible(r) {
-    return r?.width > 12 && r.height > 12 && r.bottom > 12 && r.top < innerHeight-12 &&
-      r.right > 0 && r.left < innerWidth;
+    if (!r || r.width < 12 || r.height < 12) return false;
+    const height = Math.min(r.bottom,innerHeight)-Math.max(0,r.top);
+    return height > Math.min(70,r.height/3) && r.right > 0 && r.left < innerWidth;
   }
   function take(image) {
-    const rect=image?.getBoundingClientRect();
-    if (!image?.complete || !image.naturalWidth || !visible(rect)) return null;
-    return {url:image.currentSrc,rect,fit:getComputedStyle(image).objectFit};
+    if (!image?.complete || !image.naturalWidth) return null;
+    const frame = frameOf(image);
+    const rect = frame.getBoundingClientRect();
+    if (!visible(rect)) return null;
+    const art = frame.matches('#project-grid:not([data-format="index"],[data-format="notes"]) .project-art') &&
+      frame.querySelector(':scope > .print-detail') ? frame : null;
+    const style = getComputedStyle(image);
+    const edge = getComputedStyle(frame);
+    return {
+      rect, art, url:image.currentSrc || image.src, fit:style.objectFit, position:style.objectPosition,
+      radius:edge.borderRadius, background:style.backgroundColor === 'rgba(0, 0, 0, 0)' ? edge.backgroundColor : style.backgroundColor
+    };
   }
-  function box(r) {
-    return {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'};
-  }
-  function make(source,host) {
+  function make(source, host) {
     const layer=document.createElement('div');
     layer.className='case-paper';
     layer.setAttribute('aria-hidden','true');
+    layer.inert=true;
     const paper=document.createElement('div');
     paper.className='case-paper-surface';
     layer.append(paper);
     let print;
     if (source) {
-      print=new Image();
-      print.alt='';
-      print.className='project-print-flight';
-      print.src=source.url;
-      Object.assign(print.style,box(source.rect),{objectFit:source.fit});
+      if (source.art) {
+        // Restrict the moving copy to the cached art. Leave interactive controls,
+        // live media, focus targets and element identifiers in the original.
+        print=document.createElement('div');
+        print.className=Array.from(source.art.classList).filter(c=>c.startsWith('art-')).join(' ')+' project-art';
+        for (const child of source.art.querySelectorAll(':scope > img,:scope > .print-detail')) {
+          const part=child.cloneNode(true);
+          if (part.tagName==='IMG') {
+            part.removeAttribute('srcset');
+            part.src=child.currentSrc || child.src;
+            part.loading='eager';
+            part.style.objectFit=source.fit;
+            part.style.objectPosition=source.position;
+          }
+          print.append(part);
+        }
+        for (const node of print.querySelectorAll('[id]')) node.removeAttribute('id');
+      } else {
+        print=new Image();
+        print.alt='';
+        print.src=source.url;
+        Object.assign(print.style,{objectFit:source.fit,objectPosition:source.position,backgroundColor:source.background});
+      }
+      const r=source.rect;
+      print.classList.add('project-print-flight');
+      Object.assign(print.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',
+        borderRadius:source.radius,transformOrigin:'center'});
       layer.append(print);
     }
     host.append(layer);
     active={layer,paper,print,source,effects:[]};
     return active;
   }
-  async function cover(link) {
+
+  async function cover(link, chapter=false) {
     cancel();
-    if (quiet() || !Element.prototype.animate) return;
+    if (quiet()) return;
     const run=make(take(photoAt(link)),reader.open?reader:document.body);
     run.layer.dataset.phase='cover';
-    await motion(run,run.paper,[{opacity:0},{opacity:1}],240);
+    run.chapter=chapter;
+    // A chapter already has a short reading jump. Never wait for its hero.
+    if (!chapter) await motion(run,run.paper,[{opacity:0},{opacity:1}],130);
   }
-  async function land(run,target,host) {
-    // Reparent before the browser paints the new modal, keeping the same print.
-    host.append(run.layer);
+  async function land(run, image, host) {
+    if (active!==run) return;
+    if (run.layer.parentElement!==host) host.append(run.layer);
+    const target=frameOf(image);
     const dest=target?.getBoundingClientRect();
-    run.layer.dataset.phase='land';
-    const jobs=[motion(run,run.paper,[{opacity:1},{opacity:0}],480)];
+    run.layer.dataset.phase=run.chapter?'evidence':'land';
+    const jobs=[];
     if (run.print && visible(dest)) {
-      run.hiddenTarget=target;
-      run.targetVisibility=target.style.visibility;
-      target.style.visibility="hidden";
-      jobs.push(motion(run,run.print,[box(run.source.rect),box(dest)],630));
-      // If the case image is slow, keep this real image behind it at the destination.
-      if (!target.complete || !target.naturalWidth) {
-        const frame=target.parentElement;
-        frame.style.backgroundImage='url('+JSON.stringify(run.source.url)+')';
-        frame.style.backgroundSize='contain';
-        frame.style.backgroundRepeat='no-repeat';
-        frame.style.backgroundPosition='center';
-        target.addEventListener('load',()=>frame.style.removeProperty('background-image'),{once:true});
+      // Keep both crops on one centreline. Each scales uniformly, so the
+      // phone and the product retain their aspect ratio even across formats.
+      const o=run.source.rect;
+      const dx=dest.left+dest.width/2-o.left-o.width/2;
+      const dy=dest.top+dest.height/2-o.top-o.height/2;
+      const scale=Math.min(dest.width/o.width,dest.height/o.height);
+      const back=Math.min(o.width/dest.width,o.height/dest.height);
+      jobs.push(motion(run,run.paper,[{opacity:1},{opacity:0}],440));
+      jobs.push(motion(run,run.print,[
+        {transform:'translate(0,0) scale(1)',opacity:1},
+        {opacity:1,offset:.48},
+        {transform:'translate('+dx+'px,'+dy+'px) scale('+scale+')',opacity:0}
+      ],560));
+      jobs.push(motion(run,target,[
+        {translate:(-dx)+'px '+(-dy)+'px',scale:back,opacity:0},
+        {opacity:0,offset:.38},{opacity:1,offset:.88},
+        {translate:'0 0',scale:1,opacity:1}
+      ],560));
+      if (!image.complete && target.matches('.opening-evidence-frame')) {
+        const fallback=new Image();
+        fallback.alt='';
+        fallback.src=run.source.url;
+        fallback.className='case-transition-preview';
+        image.before(fallback);
+        const clean=()=>fallback.remove();
+        image.addEventListener('load',clean,{once:true});
+        image.addEventListener('error',clean,{once:true});
+        setTimeout(clean, 4500);
       }
-    } else if (run.print) {
-      // The artifact is below the fold. Let the sheet itself carry the change.
-      jobs.push(motion(run,run.print,[{opacity:1},{opacity:0}],480));
+    } else {
+      // The destination may be text, or its photo may be offscreen. Keep the
+      // visible note in place as the requested evidence comes into focus.
+      const duration=run.chapter?330:380;
+      jobs.push(motion(run,run.paper,[{opacity:1},{opacity:0}],duration));
+      if (run.print) jobs.push(motion(run,run.print,[
+        {opacity:1,scale:1},{opacity:0,scale:.98}
+      ],duration));
+      else if (visible(dest)) jobs.push(motion(run,target,[
+        {opacity:.72,scale:.98},{opacity:1,scale:1}
+      ],duration));
     }
     await Promise.all(jobs);
-    if (active!==run) return;
-    if (run.print && visible(dest)) {
-      target.style.visibility=run.targetVisibility;
-      run.layer.dataset.phase='settle';
-      await motion(run,run.print,[{opacity:1},{opacity:0}],240);
-    }
     if (active===run) cancel();
   }
-  const interrupts=[[reader,'wheel'],[reader,'touchstart'],[window,'resize'],[window,'pagehide']];
+  const interrupts=[[window,'wheel'],[window,'pointerdown'],[window,'touchmove'],[window,'keydown'],
+    [window,'resize'],[window,'pagehide'],[document,'visibilitychange']];
   for (const [target,type] of interrupts) target.addEventListener(type,cancel,{passive:true});
   reduced.addEventListener('change',cancel);
   return {
     cover,cancel,
     enter() {
-      if (!active) return;
-      void land(active,reader.querySelector('.story-hero-art img'),reader);
+      if (active) void land(active,active.chapter?null:opening(),reader);
     },
     async coverReturn() {
       cancel();
-      if (quiet() || !Element.prototype.animate) return;
-      const run=make(null,reader);
+      if (quiet()) return;
+      const run=make(take(opening()),reader);
       run.layer.dataset.phase='return-cover';
-      await motion(run,run.paper,[{opacity:0},{opacity:1}],220);
+      run.chapter=!run.print;
+      if (run.print) await motion(run,run.paper,[{opacity:0},{opacity:1}],130);
     },
-    revealList() {
+    revealList(link) {
       const run=active;
       if (!run) return;
       document.body.append(run.layer);
-      run.layer.dataset.phase='return-reveal';
-      motion(run,run.paper,[{opacity:1},{opacity:0}],440).then(()=>{
-        if (active===run) cancel();
-      });
+      // Measure only once the original focus and scroll have been restored.
+      requestAnimationFrame(()=>{if (active===run) void land(run,photoAt(link),document.body)});
     },
     destroy() {
       cancel();
       reduced.removeEventListener('change',cancel);
-      for(const [target,type] of interrupts) target.removeEventListener(type,cancel);
+      for (const [target,type] of interrupts) target.removeEventListener(type,cancel);
     }
   };
 }

@@ -60,7 +60,7 @@ export const DHAN_PROCESS = {
 };
 export const DHAN_STORY = {
   "overviewTitle": "The brief and my approach",
-  "intro": "I began with two practical questions: how much water different growing systems might need, and what new work would fall to the farmer. I used published research and historical accounts to build scenarios and compare those trade-offs.",
+  "intro": "Who fixes the nozzle when it clogs? Equipment intended to save water can add maintenance costs. Access to repairs could determine who can use it. I used published research to imagine four cultivation systems. For the mist chamber, I traced what happens when the pump fails. One published indoor trial found faster development without significantly higher grain yield. My concepts still need farmer feedback and crop trials.",
   "readingTime": 18,
   "overviewBlocks": [
     {

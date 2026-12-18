@@ -1,6 +1,8 @@
-import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=79bc2c9f36e4';
+import {mountReviewEvidence, openReviewEvidence} from './review-evidence.js?v=0d0f7e18981b';
+export {openReviewEvidence};
+import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=fa0ab5182ec8';
 import {mountDhanContent} from './dhan-drishti-content.js';
-import {mountCaseSectionNav} from './case-section-nav.js?v=efabce796bf1';
+import {mountCaseSectionNav} from './case-section-nav.js?v=d5324d12606e';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
 import {mountCaseImageViewer} from './case-image-viewer.js?v=d2d49b657f17';
@@ -55,8 +57,9 @@ function figure(parent, visual) {
   image.style.maxWidth = `min(100%, ${visual.width}px)`; image.style.marginInline = 'auto';
   image.loading = 'lazy'; image.decoding = 'async';
   image.addEventListener('error', () => {
+    const caption = frame.querySelector('figcaption');
     frame.replaceChildren(); node('p', 'This process image is unavailable.', frame);
-    if (visual.caption) node('figcaption', visual.caption, frame);
+    if (caption) frame.append(caption);
   }, {once: true});
   if (source.pathname.includes('/giggles/evidence/teacher-') && visual.height / visual.width > 2.35) {
     frame.classList.add('teacher-scroll-figure');
@@ -566,6 +569,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   topLink.addEventListener('click', goTop);
   cleanups.push(() => topLink.removeEventListener('click', goTop));
   if (project.id === 'syringe') mountSyringeRatingStudy(content, story);
+  if (project.id === 'syringe' || project.id === 'connectaid') mountReviewEvidence(content, story);
   const designEntry = entries.find(entry => entry.section.id === 'case-overview');
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
   const shortcut = node('a', opening?.action || 'Follow the design process', heroActions, 'case-design-jump case-story-jump');

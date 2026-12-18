@@ -1,3 +1,4 @@
+import {studioCards} from './studio-cards.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -24,7 +25,7 @@ function staticFilters() {
 function initialWorkFilter() {
   const grid = document.currentScript.parentElement;
   const form = document.getElementById('project-filters');
-  const selected = new URLSearchParams(location.search).get('filter') || 'featured';
+  const selected = new URLSearchParams(location.search).get('filter') || 'all';
   const buttons = [...form.querySelectorAll('button[data-filter]')];
   grid.dataset.filter = buttons.some(button => button.dataset.filter === selected) ? selected : 'all';
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === grid.dataset.filter));
@@ -95,7 +96,7 @@ function renderCards(cards, html) {
     throw new Error('Exactly eight unique portfolio cards are required.');
   }
   return cards.map(card => {
-    const {id, title, summary, type, evidence, contribution, cover, href} = card;
+    const {id, title, summary, type, evidence, contribution, cover, href, artwork = ''} = {...card, ...studioCards[card.id]};
     if (!/^[a-z0-9-]+$/.test(id) || [title, summary, type, contribution, cover?.alt].some(value => typeof value !== 'string' || !value.trim())
         || !/^\.\/assets\/[a-zA-Z0-9/_.-]+$/.test(cover?.src)
         || !Number.isInteger(cover?.width) || cover.width <= 0 || !Number.isInteger(cover?.height) || cover.height <= 0
@@ -105,7 +106,7 @@ function renderCards(cards, html) {
     return `      <article class="project-card" data-project="${escapeHTML(id)}" data-groups="${escapeHTML((card.filters || []).join(' '))}">
         <div class="project-layout">
           <figure class="project-art art-${escapeHTML(id)} is-project-cover" style="aspect-ratio: ${cover.width} / ${cover.height}">
-            <img src="${escapeHTML(cover.src)}" alt="${escapeHTML(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="${['connectaid', 'giggles'].includes(id) ? 'eager' : 'lazy'}" decoding="async">
+            <img src="${escapeHTML(cover.src)}" alt="${escapeHTML(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy" decoding="async">${artwork}
           </figure>
           <div class="project-copy">
             <p class="project-meta"><span>${escapeHTML(type)}</span>${evidence ? `<span class="visually-hidden"> · </span><span class="project-evidence-type">${escapeHTML(evidence)}</span>` : ''}</p>

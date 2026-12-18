@@ -1,0 +1,41 @@
+/* Existing study and board, with one native disclosure per project. */
+#case-reader details.review-evidence {
+  text-align:left; margin-top:.6rem; min-width:0; max-width:100%;
+  font:500 .93rem/1.5 var(--body,sans-serif); color:var(--ink);
+}
+#case-reader .review-evidence summary {
+  cursor:pointer; padding:11px 0; min-height:44px; display:list-item;
+  list-style-position:inside; width:fit-content; font-weight:550;
+}
+#case-reader .review-evidence select {
+  box-sizing:border-box; width:100%; min-width:0; max-width:32rem;
+  padding-inline:10px; height:46px; font:500 1rem/1.35 var(--body,sans-serif);
+  color:inherit; border:1px solid currentColor; border-radius:8px;
+  background-color:transparent; cursor:pointer;
+}
+#case-reader .review-evidence :is(summary,select):focus-visible {
+  outline:2px solid currentColor; outline-offset:3px;
+}
+#case-reader #syringe-rating-study .review-evidence { color:var(--steel); }
+#case-reader #syringe-rating-study .review-evidence select {
+  color:var(--study-ink); border-color:#79909c; color-scheme:dark;
+}
+#case-reader #syringe-rating-study .review-delta { color:var(--steel); font-weight:600 }
+#case-reader .review-evidence .review-response {
+  margin-top:1.25rem; display:flow-root; max-width:67ch;
+}
+#case-reader .review-evidence .review-response p {
+  margin:0 0 .8rem; color:inherit; font:400 1rem/1.55 var(--body,sans-serif);
+}
+#case-reader .review-evidence .review-response strong { display:block; font-weight:600; }
+#case-reader .review-evidence .review-note {
+  position:relative; overflow:hidden; display:block; float:left;
+  width:170px; margin:.2rem 1.5rem .75rem 0; box-shadow:0 3px 9px #26124522;
+}
+#case-reader .review-evidence .review-note img {
+  position:absolute; display:block; width:666.66667%; max-width:none; height:auto;
+  max-height:none; margin:0; border-radius:0;
+}
+@media(max-width:680px) {
+  #case-reader .review-evidence .review-note { float:none; margin:.2rem auto 1.1rem; }
+}

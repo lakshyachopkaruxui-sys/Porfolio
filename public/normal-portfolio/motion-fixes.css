@@ -1,0 +1,66 @@
+.campus-controls:not([hidden]) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:18px 0 4px;
+}
+#about .campus-controls button {
+  margin:0;
+  min-height:44px;
+  border:1px solid currentColor;
+  background:transparent;
+  border-radius:99px;
+  color:var(--studio);
+  font:600 15px/1.3 var(--body);
+  cursor:pointer;
+}
+@layer portfolio-control-geometry {
+  #about .campus-controls button {
+    padding:9px 13px!important;
+    min-height:44px!important;
+    font-size:15px!important;
+    line-height:1.3!important;
+  }
+  @media(max-width:400px) {
+    #about .campus-controls button {padding-inline:9px!important;font-size:14px!important}
+  }
+}
+#about .campus-controls button:is(:hover,:focus-visible) {color:var(--sheet);background:var(--studio)}
+#about .campus-controls .campus-step {border-color:transparent}
+.editorial-portfolio :is(a,button,summary,input,textarea,select):focus-visible {
+  outline:3px solid var(--studio);
+  outline-offset:3px;
+  scroll-margin-block:110px 64px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #about .campus-controls button {transition:background .22s,color .22s,scale .12s}
+  #about .campus-controls button:active {scale:.97}
+}
+.case-transition-preview {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce){
+  #work .project-card .project-art,
+  #work .project-card .project-heading h3,
+  #about .campus-strip .personal-photo-frame img{transform:none!important}
+}
+/* Match the transition surface to the active paper colour in both themes. */
+html .case-paper .case-paper-surface {background:var(--paper)}
+.case-paper .project-print-flight {max-width:none;max-height:none;pointer-events:none}
+.case-paper .project-print-flight.project-art {isolation:isolate;overflow:hidden;container-type:inline-size}
+#work #project-grid .project-art .project-preview {z-index:2;transition:opacity .24s var(--ease)}
+#work #project-grid .project-art.is-preview-playing > .print-detail {opacity:0;pointer-events:none}
+@media (hover:none),(pointer:coarse) {
+  #work #project-grid .project-card .project-layout .project-art,
+  #work #project-grid .project-card .project-layout .project-heading h3 {transform:none}
+  #work #project-grid .project-card .project-art.is-project-cover:hover > img {scale:1}
+}
+@media (prefers-reduced-motion:reduce) {
+  #work #project-grid .project-art .project-preview {transition:none}
+}

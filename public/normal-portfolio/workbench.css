@@ -1,0 +1,56 @@
+/* A shared baseline for the short pilot comparison and the rotatable model. */
+.studio-modal .trial-note .pilot-pair{
+ display:table;width:100%;background:none;border:0;margin:12px 0;table-layout:fixed;border-collapse:collapse;
+ font:normal 14px/1.35 'DM Sans',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums
+}
+.pilot-pair caption{text-align:left;font-weight:600;padding:0 0 7px}
+.pilot-pair thead{display:table-header-group}
+.pilot-pair tr{display:table-row}
+.pilot-pair :is(th,td){position:relative;display:table-cell;font-size:inherit;white-space:normal;padding:7px 4px 12px;vertical-align:middle;text-align:center;background:none;color:inherit;border:0}
+.pilot-pair th{font-weight:500}
+.pilot-pair tr th:first-child{width:44%;text-align:left;padding-left:0}
+.pilot-pair td{font-weight:650}
+.pilot-pair td:last-child{color:var(--studio)}
+.pilot-pair td::after{content:'';position:absolute;inset:auto 8% 5px;height:3px;background:linear-gradient(to right,currentColor var(--mark),var(--line) 0);border-radius:2px}
+.study-modal .bench.syringe .turntable{overflow:hidden;isolation:isolate;background:#587483 url('./assets/cases/syringe/evidence/syringe-studio-v2.webp') center/cover}
+.study-modal .turntable .grip-sheet{position:absolute;top:0;left:0;max-width:none;width:500%;height:800%;border-radius:0;pointer-events:none;display:block}
+.study-modal .turntable .grip-sheet[hidden],.study-modal .syringe input[hidden]{display:none}
+.study-modal .turntable .grip-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:white;stroke-width:1.25;stroke-linecap:round;fill:none;filter:drop-shadow(0 1px 1px #18314888)}
+.study-modal .bench.syringe .turntable .spot{background:#fff;color:#164ab5;margin:0;height:34px;min-height:34px;width:34px;border:0;box-shadow:0 0 0 3px #fff5,0 3px 12px #19355244;line-height:1}
+.study-modal .bench.syringe .turntable .spot:is(:hover,:focus-visible,[aria-pressed=true]){background:#134cc4;color:white;outline-color:white}
+.study-modal .turntable .spot::before{content:'';position:absolute;inset:-5px}
+.study-modal .bench.syringe .details-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 10px}
+.study-modal .bench.syringe .details-nav button{margin:0;white-space:normal;line-height:1.18;min-height:44px}
+.studio-modal .trial-note .pilot-pair{font-size:15px;margin-top:18px}
+.study-modal .trial-note:has(.pilot-pair){border-inline-start:0}
+@media(max-width:560px){.study-modal .bench.syringe .details-nav{padding:0 6px}.studio-modal .trial-note .pilot-pair{font-size:14px}}
+@layer portfolio-control-geometry{
+ .studio-modal.study-modal .bench.syringe .turntable .spot{padding:0!important;min-width:34px!important;min-height:34px!important;width:34px!important}
+}
+/* In the quick list, a contribution and its source share one line when possible. */
+#work #project-grid[data-format=index] .project-copy .card-proof{display:flex;flex-wrap:wrap;gap:0 .65em;align-items:center;font-size:16px}
+#work #project-grid[data-format=index] .quick-evidence{color:var(--ink);display:inline-flex;gap:.35em;align-items:center;min-height:34px;line-height:1.3;font-size:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line)}
+#work .quick-evidence::after{content:'↗';color:var(--studio);text-decoration:none;font-size:.88em}
+#work #project-grid[data-format=index] .quick-evidence:is(:hover,:focus-visible){color:var(--studio);text-decoration-color:currentColor}
+@media(max-width:760px){
+ #work #project-grid[data-format=index] .project-copy .card-proof{font-size:15px;line-height:1.35}
+ #work #project-grid[data-format=index] .quick-evidence{min-height:40px}
+}
+@media(max-width:380px){
+ #work .work-format:not([hidden]){gap:0;justify-content:space-between}
+ @layer portfolio-control-geometry{#work .work-format button[data-format]{font-size:15px!important}}
+}
+@media(min-width:554px) and (max-width:680px){
+ .editorial-portfolio .portfolio-opening #top.hero{grid-template-rows:auto auto auto auto;row-gap:26px}
+ #top.hero #studio-frame.hero-portrait{align-self:start}
+ #top.hero #studio-frame .paper-sliver{width:max(84px,31%)}
+ #top.hero .hero-copy .hero-description,#top.hero:has(.proof-frame:not([data-show=portrait])) .hero-copy .hero-description{align-self:start;margin-top:8px}
+ #top.hero .hero-copy .hero-actions{align-self:start}
+}
+#work #project-grid[data-format=index] .card-proof .quick-evidence{position:relative;line-height:1.36;padding-left:.82em}
+#work #project-grid[data-format=index] .card-proof .quick-evidence::before{content:'';position:absolute;inset-inline-start:0;top:calc(50% - .4em);height:.8em;border-left:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+@media(max-width:420px){
+ #work #project-grid[data-format=index] .project-copy .card-proof{display:grid;justify-items:start;gap:1px}
+ #work #project-grid[data-format=index] .card-proof .quick-evidence{padding-left:0;min-height:36px}
+ #work #project-grid[data-format=index] .card-proof .quick-evidence::before{display:none}
+}

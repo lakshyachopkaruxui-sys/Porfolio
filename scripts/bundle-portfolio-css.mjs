@@ -14,6 +14,7 @@ export const PORTFOLIO_CSS_SOURCES = Object.freeze([
   'pixel-mania-presentation.css', 'case-hero-art.css', 'case-image-viewer.css',
   'mode-selector.css', 'normal-actions.css', 'normal-reading.css',
   'approved-opening.css', 'resources-section.css', 'dhan-drishti.css', 'homepage-release.css', 'studio-motion.css', 'android-presentation.css',
+  'assistant-fab.css', 'studio.css', 'motion-fixes.css', 'demos.css', 'design.css', 'lower.css', 'space.css', 'prints.css', 'workbench.css', 'exhibit.css', 'home-review.css', 'review-evidence.css',
 ]);
 
 const ORIGIN = 'https://portfolio.invalid';

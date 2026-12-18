@@ -1,8 +1,8 @@
 // Each opening points at an original artifact and a chapter from the authored case.
 export const PRIMARY_CASE_OPENINGS = {
   connectaid: {
-    intro: 'ConnectAid is a mobile healthcare prototype for patients and their families. A patient can book a doctor, arrange a lab test and find the report for their next visit.',
-    ownership: 'I co-designed the app with four teammates, built our core Figma design system and coordinated the remote usability sessions.',
+    intro: 'I built our five-person team’s Figma library for a healthcare prototype. We added specialty search after watching people look for a doctor.',
+    ownership: 'I co-designed the app and coordinated remote usability testing with six participants. The study covered 11 tasks, including booking care and finding prescriptions.',
     action: 'Follow the design process',
     views: [
       {
@@ -20,8 +20,8 @@ export const PRIMARY_CASE_OPENINGS = {
     ],
   },
   giggles: {
-    intro: 'Giggles is a board game for autistic children to practise everyday phrases, recognise emotions and match shapes. A phone asks each question. The child answers on the board with a picture card or a shape button.',
-    ownership: 'I built and wired the prototype, then programmed how it reads cards, gives hints and passes the turn. My teammates designed the screens, and I helped review them.',
+    intro: 'I wired and programmed our board game for autistic children. In class, a finger counting spaces could trigger a question before the pawn arrived.',
+    ownership: 'My teammates designed the screens. I connected the card reader and buttons to the game, including retries and hints. Teachers guided one adult and three children during one classroom visit.',
     action: 'Follow the design process',
     views: [
       {
@@ -39,8 +39,8 @@ export const PRIMARY_CASE_OPENINGS = {
     ],
   },
   syringe: {
-    intro: 'We redesigned the grip of a 20 cc syringe for healthcare practitioners, especially those with smaller hands. The challenge was to keep the barrel steady with two fingers while the thumb reached for the plunger.',
-    ownership: 'I designed the thumb rest, finger supports and barrel markings. Varun Panda modelled the selected form in Maya. We did the research and 3D printing together.',
+    intro: 'I redesigned the grip and Varun Panda modelled it. The prototype scored higher for grip security and lower for perceived dose precision.',
+    ownership: 'I designed the thumb rest, finger supports and barrel markings. Varun and I shared the research and 3D printing. We surveyed 25 people and ran a pilot with three practitioners.',
     action: 'Follow the design process',
     views: [
       {

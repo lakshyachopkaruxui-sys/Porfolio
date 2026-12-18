@@ -20,25 +20,25 @@ const TOOL_LOGOS = {
 export const TOOLKIT_ITEMS = [
   {
     id: 'research', name: 'Research with people', short: 'Research',
-    description: "I start by understanding who will use the product, what they need and where they face problems. I use interviews, observation and surveys to collect information, then group the findings to decide which problems need attention. I also check existing designs and test prototypes with people to see what is clear and what needs to change.",
+    description: "I watch people use a prototype and ask where the steps feel unclear. Then I group what I saw and heard to decide what to test next.",
     methods: ['5W1H', 'User Research', 'Usability Testing', 'Eye Tracking'],
     tools: ['Miro', 'Notion', 'FigJam'], tone: 'blue',
   },
   {
     id: 'experience', name: 'Shape the experience', short: 'Experience design',
-    description: "I turn the findings into a clear order of steps, pages and actions. I sketch possible layouts, compare ideas and build a clickable prototype so people can try the design before it is developed. I use feedback and prioritisation methods to decide what to improve first.",
+    description: "I sketch different routes through a task. A clickable prototype lets people try those routes before the team starts building.",
     methods: ['Interaction Design', 'Information Architecture', 'Prototyping', 'Priority matrix', 'Impact–effort matrix'],
     tools: ['Figma', 'Framer'], tone: 'pink',
   },
   {
     id: 'systems', name: 'Think in systems', short: 'Systems thinking',
-    description: "I look at the complete experience, including the people, services and steps around the screen. Journey maps help me see where a problem happens; 5 Whys and Fishbone help me explore possible causes. I connect these findings so that a change in one part does not create a new problem elsewhere.",
+    description: "I map the people and services behind each screen. Following a handoff often points to the cause of a delay or a missing detail.",
     methods: ['Journey Mapping', 'Service Design', 'Systems Mapping', '5 Whys', 'Fishbone diagram'],
     tools: [], tone: 'mint',
   },
   {
     id: 'collaboration', name: 'Work across disciplines', short: 'Cross-disciplinary',
-    description: "I discuss the problem, ideas and practical limits with my teammates so we can make decisions together. I explain my design choices and prepare the screens, components and notes needed for the next stage. In physical projects, I contribute concept development, electronics or prototype work according to my role.",
+    description: "I work with teammates to agree on constraints, then share the components, notes or working electronics they need to test a decision.",
     methods: ['Collaboration', 'Communication', 'Problem Solving'],
     tools: ['GitHub'], tone: 'yellow',
   },
@@ -57,7 +57,7 @@ export const TOOLKIT_ITEMS = [
 ];
 
 const projectExamples = {
-  research: ['connectaid', 'ConnectAid', 'Usability sessions showed that people started by typing a specialty.'],
+  research: ['connectaid', 'ConnectAid', 'In ConnectAid testing, people typed the specialty they needed before choosing a doctor.'],
   experience: ['tear', 'TEAR', 'I gave the help gesture a visible target after an early visitor missed it.'],
   systems: ['jan-aushadhi', 'Jan Aushadhi', 'We mapped who would keep medicine stock information accurate.'],
   collaboration: ['giggles', 'Giggles', 'I connected the shape controls and card reader so the team could test the working board.'],
@@ -80,7 +80,11 @@ export function mountToolkit(host) {
   host.replaceChildren();
   host.classList.add('toolkit-explorer');
   const workbench = element('div', 'capability-workbench', undefined, host);
-  element('p', 'capability-board-label', 'Ways I work', workbench);
+  const picker = element('div', 'capability-picker', undefined, workbench);
+  const menu = element('select', 'capability-menu', undefined, picker);
+  menu.setAttribute('aria-label', 'Choose a design discipline');
+  for (const {id, short} of TOOLKIT_ITEMS) element('option', undefined, short, menu).value = id;
+  menu.addEventListener('change', () => select(menu.value, true, 'menu'));
   const controls = element('div', 'toolkit-controls', undefined, workbench);
   controls.setAttribute('role', 'group');
   controls.setAttribute('aria-label', 'Explore design capabilities');
@@ -90,14 +94,12 @@ export function mountToolkit(host) {
   status.setAttribute('aria-live', 'polite');
   status.setAttribute('aria-atomic', 'true');
 
-  const records = TOOLKIT_ITEMS.map((item, index) => {
+  const records = TOOLKIT_ITEMS.map((item) => {
     const button = element('button', `toolkit-tool toolkit-tone-${item.tone}`, undefined, controls);
     button.type = 'button';
     button.dataset.capability = item.id;
     button.setAttribute('aria-controls', `${idPrefix}-${item.id}`);
     button.setAttribute('aria-pressed', 'false');
-    const number = element('span', 'toolkit-tool-index', String(index + 1).padStart(2, '0'), button);
-    number.setAttribute('aria-hidden', 'true');
     element('span', 'toolkit-tool-name', item.short, button);
 
     const panel = element('section', `toolkit-panel toolkit-tone-${item.tone}`, undefined, detail);
@@ -113,7 +115,10 @@ export function mountToolkit(host) {
     const projectLink = element('a', undefined, 'Read ' + projectName, proof);
     projectLink.href = '#project-' + projectId;
     if (additions?.note) element('p', 'capability-more-note', additions.note, overview);
-    const methodBlock = element('div', 'toolkit-method-block', undefined, panel);
+    const inventory = element('details', 'toolkit-inventory', undefined, panel);
+    const allTools = [...new Set([...item.tools, ...(additions?.tools || [])])];
+    element('summary', undefined, allTools.length ? 'Methods and tools' : 'Methods and skills', inventory);
+    const methodBlock = element('div', 'toolkit-method-block', undefined, inventory);
     element('h4', 'capability-subheading', 'Methods & skills', methodBlock);
     const methods = [...new Set([...item.methods, ...(additions?.methods || [])])];
     const renderMethods = (parent, entries) => {
@@ -121,15 +126,15 @@ export function mountToolkit(host) {
       for (const method of entries) element('li', 'capability-method-name', method, list);
     };
     renderMethods(methodBlock, methods);
-    const allTools = [...new Set([...item.tools, ...(additions?.tools || [])])];
     if (allTools.length) {
-      const toolBlock = element('div', 'toolkit-tools-block', undefined, panel);
+      const toolBlock = element('div', 'toolkit-tools-block', undefined, inventory);
       element('h4', 'capability-subheading', 'Tools I use', toolBlock);
       const tools = element('ul', 'capability-tools', undefined, toolBlock);
       for (const tool of allTools.filter(name => TOOL_LOGOS[name])) {
         const toolItem = element('li', undefined, undefined, tools);
         const logoFrame = element('span', 'capability-logo', undefined, toolItem);
         const logo = element('img', undefined, undefined, logoFrame);
+        logo.loading = 'lazy';
         logo.src = new URL(`./assets/toolkit/${TOOL_LOGOS[tool]}`, import.meta.url).href;
         logo.alt = ''; // The adjacent name identifies the software without repetition.
         logo.width = 40; logo.height = 40; logo.decoding = 'async';
@@ -220,7 +225,7 @@ export function mountToolkit(host) {
     if (!animate || !wasVisible || !motionAllowed() || motionEngine !== 'waapi' || typeof marker.animate !== 'function') return;
     try {
       const animation = marker.animate([{transform: from}, {transform: to}], {
-        duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        duration: 240, easing: 'cubic-bezier(.2,.7,.25,1)',
       });
       markerAnimation = animation;
       animation.finished?.catch(() => {});
@@ -235,13 +240,13 @@ export function mountToolkit(host) {
   }
   function enterPanel(panel) {
     if (!motionAllowed()) return;
-    const easing = 'cubic-bezier(0.23, 1, 0.32, 1)';
+    const easing = 'cubic-bezier(.2,.7,.25,1)';
     if (motionEngine === 'waapi') {
       try {
         trackPanelAnimation(panel, [
-          {opacity: .25, transform: 'translateY(12px)'},
+          {opacity: .25, transform: 'translateY(6px)'},
           {opacity: 1, transform: 'translateY(0)'},
-        ], {duration: 380, easing});
+        ], {duration: 320, easing});
         [...panel.querySelectorAll('.capability-tools > li')].forEach((tool, index) => {
           trackPanelAnimation(tool, [
             {opacity: .2, transform: 'translateY(8px)'},
@@ -289,14 +294,15 @@ export function mountToolkit(host) {
     }
     cancelPanelAnimation();
     activeId = id;
+    menu.value = id;
     for (const record of records) {
       const selected = record.item.id === id;
       record.button.setAttribute('aria-pressed', String(selected));
       record.panel.hidden = !selected;
     }
     positionMarker(input === 'pointer');
-    if (input === 'pointer') enterPanel(next.panel);
-    if (announce) status.textContent = `${next.item.short}: methods and tools shown.`;
+    if (input === 'pointer' || input === 'menu') enterPanel(next.panel);
+    if (announce) status.textContent = next.item.name + ' selected.';
   }
   function selectedButton(event) {
     const button = event.target.closest('button[data-capability]');
@@ -344,7 +350,7 @@ export function mountToolkit(host) {
     clearHoverIntent();
     if (event.buttons) return;
     const button = selectedButton(event);
-    if (!button || button.dataset.capability === activeId) return;
+    if (!button || button.dataset.capability === activeId || detail.querySelector('.toolkit-panel:not([hidden]) details[open]')) return;
     hoverButton = button;
     // Immediate hover styling acknowledges the target; reveal only after intent.
     hoverTimer = setTimeout(() => {

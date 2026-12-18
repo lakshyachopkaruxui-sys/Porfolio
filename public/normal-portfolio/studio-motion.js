@@ -24,7 +24,7 @@ if (nav) {
   nav.addEventListener('pointerleave',reset);
   nav.addEventListener('focusout',reset);
   new MutationObserver(align).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  new ResizeObserver(align).observe(nav);
+  new ResizeObserver(() => requestAnimationFrame(align)).observe(nav);
   document.fonts.ready.then(align);
   align();
 }

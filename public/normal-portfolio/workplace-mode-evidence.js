@@ -23,7 +23,7 @@ export const WORKPLACE_SOURCES = [
 
 const WORKPLACE_SOURCE_STORY = {
   overviewTitle: 'The brief and the driver study',
-  intro: 'Our study began with a broad question: when drivers switch between dashboard functions, what draws their attention back to the screen? I returned to our fieldwork in November 2026 to choose a task small enough to prototype in detail.',
+  intro: 'Did the car hear me, or did the track change? One driver described awkward switches between music and maps, then repeated checks when a song took time to change. I kept the map visible in both prototypes. One acknowledges the button press separately from confirming the next track. Extra text could cost another glance. I still need to check whether drivers understand a pending, failed or uncertain request.',
   readingTime: 13,
   prototype: {url: './design/workplace-audio-lab-20261108/', label: 'Try the audio/navigation prototype'},
   sections: [
@@ -39,7 +39,7 @@ const WORKPLACE_SOURCE_STORY = {
     chapter('research', 'User research', [
       p('We used two questionnaires with ratings and open questions. They produced 34 responses. We also interviewed 13 drivers. Some people may have taken part in both activities.'),
       p('We asked about smartphone use, trying unfamiliar features and connecting devices. The private-driver form also covered stress, friction and safety preferences. These answers describe people’s experience in their own words.'),
-      graphic('study-scope.svg', 1000, 820, 'Surveys included 20 digitally confident drivers and 14 commercial drivers. Separate interviews included six private and seven commercial drivers.', 'Survey responses helped us find recurring themes. Interviews gave us examples of what happened at the wheel.'),
+      graphic('study-scope.svg', 1000, 820, 'Surveys included 20 digitally confident drivers and 14 commercial drivers. Separate interviews included six private and seven commercial drivers.', 'We received 34 survey responses and interviewed six private and seven commercial drivers. Some interviewees may also have answered the survey.'),
       table('How we gathered the responses', ['Method', 'How we interpreted it'], [
         ['Private-driver form · English, online', 'Digital comfort and interface experience are self-reported; no objective literacy or attention test is established.'],
         ['Commercial-driver form · English/Hindi adaptation', 'Simplified functional wording helps contextual fit. Equivalent measurement across forms is not established merely by using the same response scale.'],
@@ -51,7 +51,7 @@ const WORKPLACE_SOURCE_STORY = {
     ]),
     chapter('findings', 'Research findings', [
       p('We grouped the findings into context-related stress, interaction depth, physical or visual displacement, and a preference for useful simplicity. A lower reported error count can coexist with avoiding the screen. That makes “more completed tasks” an incomplete definition of success.'),
-      {type: 'figure', visual: {src: 'assets/cases/workplace-mode/evidence/affinity-map-original.jpg', previewSrc: 'assets/cases/workplace-mode/evidence/affinity-map-preview.webp', width: 2000, height: 2301, alt: 'Colour-coded research notes grouped in seven columns on the team’s affinity board.', caption: 'We grouped the field notes into seven clusters. This board let us compare problems that appeared in different driving contexts.'}},
+      {type: 'figure', visual: {src: 'assets/cases/workplace-mode/evidence/affinity-map-original.jpg', previewSrc: 'assets/cases/workplace-mode/evidence/affinity-map-preview.webp', width: 2000, height: 2301, alt: 'Colour-coded research notes grouped in seven columns on the team’s affinity board.', caption: 'Seven clusters capture behaviour, trust, attention, errors, recovery, system limits and perceived safety. One recovery strategy was to press Home after a mistake.'}},
       table('Reported pattern → interpretation to investigate', ['What drivers described', 'Interpretation and boundary'], [
         ['Menu steps and switching', 'Task structure may create unnecessary search. The exact task and existing shortest route still need inspection.'],
         ['Freezing, lag or unexpected responses', 'Feedback uncertainty is one possible mechanism. Network delay, a frozen display and a wrong action need different remedies.'],
@@ -77,7 +77,7 @@ const WORKPLACE_SOURCE_STORY = {
     ]),
     chapter('synthesis', 'Design requirements', [
       p('I grouped the difficulties by what drivers had to do: find a control, understand its response, reach it or decide whether to carry on. I turned those patterns into questions each concept would have to answer.'),
-      graphic('evidence-to-requirements.svg', 1000, 1050, 'Four research patterns connect to design questions about finding controls, interpreting a response, reaching the screen and leaving a task.', 'A driver who stops using a display may be making a deliberate choice. That became a requirement: let people leave a task without losing their place.'),
+      graphic('evidence-to-requirements.svg', 1000, 1050, 'Four research patterns connect to design questions about finding controls, interpreting a response, reaching the screen and leaving a task.', 'Our requirements cover predictable routes, clear request status, physical reach and leaving a task unfinished. Testing reach requires real seat and display geometry.'),
       table('Requirements that can fail a concept', ['ID / requirement', 'Acceptance question'], [
         ['R1 · Predictable access', 'Does the comparison retain the shortest supported route and necessary context without adding another navigation detour?'],
         ['R2 · Truthful state', 'Can someone distinguish a received command, pending response, confirmed playback and an unknown result?'],
@@ -114,11 +114,11 @@ const WORKPLACE_SOURCE_STORY = {
         ['4 · Leave or return', 'Does navigation remain available? Returning must not repeat the relative Next command.'],
       ]),
       p('This is a proposed goal model with conditional plans, not an observed click path. The opportunity map follows three distinct branches: remove unnecessary search; make known and unknown state understandable; preserve useful context. Physical reach remains a separate investigation because a desktop preference test cannot settle it.'),
-      graphic('opportunity-map.svg', 1000, 980, 'Three ways to reduce effort: predictable controls, understandable responses and the freedom to leave.', 'I considered easier access, clearer responses and continuity. Each needed a different test.'),
+      graphic('opportunity-map.svg', 1000, 980, 'Three ways to reduce effort: predictable controls, understandable responses and the freedom to leave.', 'We considered removing a detour, explaining uncertain results and returning to a saved draft. Each idea needs a comparison against the controls drivers already use.'),
     ]),
     chapter('task', 'Choosing the task', [
       p('One private driver described frustrating switches between music and navigation. They also remembered checking repeatedly after a delayed song change. I brought those two observations together in a design scenario.'),
-      audioGraphic('task-evidence.svg', 1000, 1010, 'Private-driver interview observations and the wider study informed a scenario about changing a track while keeping the route visible.', 'A delayed song change gave me a concrete question: how can the display acknowledge a request before it knows which track is playing?'),
+      audioGraphic('task-evidence.svg', 1000, 1010, 'Private-driver interview observations and the wider study informed a scenario about changing a track while keeping the route visible.', 'One driver repeatedly checked whether an unwanted song had changed. The account suggested a task to compare, without establishing a task time.'),
       table('Task choice and boundaries', ['Evidence or decision', 'What changes in the prototype'], [
         ['Primary task · change music and retain guidance', 'I narrowed the prototype to skipping an unwanted track while route guidance stays visible. The delay came from a driver’s account. The scenario is a design exercise.'],
         ['Current comparison context · existing Android Auto patterns', 'Keep widgets, recent-app access and steering controls. A real unit/version check is still needed before claiming a faithful product baseline.'],
@@ -145,12 +145,12 @@ const WORKPLACE_SOURCE_STORY = {
     ]),
     chapter('states', 'Comparison prototype', [
       p('The new desktop prototype compares two feedback approaches for the same music/navigation task. Both retain navigation context, media shortcuts and simulated steering controls. The proposed action receipt separates a captured command from a confirmed playback change, with no extra approval step for a normal track skip.'),
-      audioGraphic('audio-comparison.svg', 1000, 1030, 'A competent existing-pattern comparison and an explicit action receipt share navigation, playback controls and response states; the proposed difference is the meaning of feedback.', 'Matched comparison · Original illustrative interface informed by documented patterns. This is not a verified Maruti firmware screen or an Android Auto integration.'),
+      audioGraphic('audio-comparison.svg', 1000, 1030, 'A competent existing-pattern comparison and an explicit action receipt share navigation, playback controls and response states; the proposed difference is the meaning of feedback.', 'Both desktop versions keep the same map, shortcuts and simulated service. One acknowledges input separately. This illustration does not reproduce verified vehicle firmware or connect to Android Auto.'),
       table('What each alternative must demonstrate', ['Approach', 'Keep it only if…'], [
         ['A · Existing-pattern comparison', 'I kept the existing shortcuts and feedback for pending, failed and unknown playback states. That gave the proposed design a fair comparison.'],
         ['B · Explicit action receipt', 'People understand the command and result more accurately without extra reading, extra controls or an unwanted action when returning.'],
       ]),
-      audioGraphic('audio-state-contract.svg', 1000, 1220, 'Confirmed, locally received, pending, failed and unknown playback states stay distinct; matching responses or an authoritative state read establish the result without replaying Next.', 'Proposed state contract · Last confirmed playback may be stale when the result is unknown. A local output mute is independent of a remote track request.'),
+      audioGraphic('audio-state-contract.svg', 1000, 1220, 'Confirmed, locally received, pending, failed and unknown playback states stay distinct; matching responses or an authoritative state read establish the result without replaying Next.', 'The proposed player distinguishes confirmed, pending, failed and unknown results. After a lost reply, it checks the current track without replaying Next. Local mute remains independent.'),
       p('The simulation includes delayed, failed and unknown results. It models one relative track command at a time: returning or reloading cannot send another Next. Reading playback state requests information rather than repeating the action. Local mute changes the modeled output state; it does not cancel or confirm the track request.'),
       p('This is a silent model. In a real car, hearing the next song is also feedback. The first desktop evaluation can examine displayed-state understanding; it cannot establish how much the receipt changes real listening or repeated screen checking.'),
       {type: 'sources', items: [{title: 'Open the audio/navigation prototype', href: './design/workplace-audio-lab-20261108/', note: 'Compare both feedback approaches and the researcher-controlled response states. Track names and route drawing are illustrative; no audio, live navigation or vehicle is connected.'}]},
