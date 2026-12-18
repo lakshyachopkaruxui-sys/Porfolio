@@ -1,3 +1,4 @@
+import {addPreview, mountStudio} from './studio.js';
 import {mountCampusGallery} from './campus-gallery.js?v=steady52';
 import {addBoardInspector} from './board-inspector.js?v=06857cdbd045';
 import {projectCardOpening, projectContribution} from './project-card-copy.js?v=hwwe20261218';
@@ -8,7 +9,7 @@ import {mountToolkit} from './homepage-toolkit.js';
 import {mountPortfolioAssistant} from './portfolio-extras.js?v=efaf34bca2e8';
 import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
-import {mountCaseMotion} from './case-motion.js?v=5a8bb1eb815a';
+import {mountCaseMotion} from './case-motion.js?v=studio53';
 import {getWelcomeIntro} from './welcome-intro.js?v=3abc6f9c3003';
 import {mountPhotoCarousel} from './photo-carousel.js?v=20261104-carousel-fast';
 import {
@@ -124,7 +125,7 @@ async function start() {
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=336b504c39e6'),
+        import('./case-reader.js?v=studio53'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
@@ -243,6 +244,7 @@ async function start() {
       openProject(project.id);
     });
     if (project.id === 'giggles') addBoardInspector(link);
+    addPreview(article, project, link);
     enhanced.add(article);
     return article;
   }
@@ -397,10 +399,10 @@ async function start() {
     await caseMotion.coverReturn();
     if (readerRevision !== revision) return;
     returning = false;
-    caseMotion.revealList();
     reader.close();
     disposeStory?.(); disposeStory = null;
     window.scrollTo({top: returnScroll, behavior: 'instant'});
+    caseMotion.revealList(returnFocus);
     if (returnFocus?.isConnected) {
       const launcher = returnFocus;
       const listingUrl = location.href;
@@ -491,6 +493,7 @@ async function start() {
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
   render(active);
+  mountStudio(grid, filters);
   document.querySelector('#load-error').hidden = true;
   filters.hidden = false;
   // The initial case or section must not stack another modal over its greeting.

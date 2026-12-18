@@ -68,7 +68,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
     } else {
       const end = image.getBoundingClientRect();
       enlargement = image.animate([{transform:transformAt(origin,end)}, {transform:'none'}],
-        {duration:320,easing:'cubic-bezier(.22,.75,.2,1)',direction:'reverse',fill:'both'});
+        {duration: 540,easing:'cubic-bezier(.22,.75,.2,1)',direction:'reverse',fill:'both'});
     }
     viewer.dataset.returning = '';
     enlargement.finished.then(() => finishClose(), () => { if (returning) finishClose(); });
@@ -231,7 +231,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
       if (end.width && end.height) enlargement = image.animate([
         {transform: transformAt(start, end)},
         {transform: 'none'},
-      ], {duration: 320, easing: 'cubic-bezier(.22,.75,.2,1)', fill:'both'});
+      ], {duration: 540, easing: 'cubic-bezier(.22,.75,.2,1)', fill:'both'});
     }
     if (!ready) status.textContent = 'This image could not load. An original image link is available.';
   }

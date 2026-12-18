@@ -1,9 +1,10 @@
+import {addFinding} from './studio.js';
 import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=79bc2c9f36e4';
 import {mountDhanContent} from './dhan-drishti-content.js';
 import {mountCaseSectionNav} from './case-section-nav.js?v=efabce796bf1';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountCaseImageViewer} from './case-image-viewer.js?v=d2d49b657f17';
+import {mountCaseImageViewer} from './case-image-viewer.js?v=studio53';
 import {mountCaseVideo} from './case-video.js?v=20261104-project-evidence';
 import {mountPixelManiaSpecimen} from './pixel-mania-presentation.js?v=20261109-state-trace';
 
@@ -567,6 +568,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   cleanups.push(() => topLink.removeEventListener('click', goTop));
   if (project.id === 'syringe') mountSyringeRatingStudy(content, story);
   const designEntry = entries.find(entry => entry.section.id === 'case-overview');
+  addFinding(heroCopy, project.id, entries);
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
   const shortcut = node('a', opening?.action || 'Follow the design process', heroActions, 'case-design-jump case-story-jump');
   shortcut.href = location.href;

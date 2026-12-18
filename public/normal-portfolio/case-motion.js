@@ -61,7 +61,7 @@ export function mountCaseMotion(reader) {
     if (quiet() || !Element.prototype.animate) return;
     const run=make(take(photoAt(link)),reader.open?reader:document.body);
     run.layer.dataset.phase='cover';
-    await motion(run,run.paper,[{opacity:0},{opacity:1}],240);
+    await motion(run,run.paper,[{opacity:0},{opacity:1}],170);
   }
   async function land(run,target,host) {
     // Reparent before the browser paints the new modal, keeping the same print.
@@ -73,7 +73,7 @@ export function mountCaseMotion(reader) {
       run.hiddenTarget=target;
       run.targetVisibility=target.style.visibility;
       target.style.visibility="hidden";
-      jobs.push(motion(run,run.print,[box(run.source.rect),box(dest)],630));
+      jobs.push(motion(run,run.print,[box(run.source.rect),box(dest)],500));
       // If the case image is slow, keep this real image behind it at the destination.
       if (!target.complete || !target.naturalWidth) {
         const frame=target.parentElement;
@@ -92,7 +92,7 @@ export function mountCaseMotion(reader) {
     if (run.print && visible(dest)) {
       target.style.visibility=run.targetVisibility;
       run.layer.dataset.phase='settle';
-      await motion(run,run.print,[{opacity:1},{opacity:0}],240);
+      await motion(run,run.print,[{opacity:1},{opacity:0}],170);
     }
     if (active===run) cancel();
   }
@@ -108,18 +108,12 @@ export function mountCaseMotion(reader) {
     async coverReturn() {
       cancel();
       if (quiet() || !Element.prototype.animate) return;
-      const run=make(null,reader);
+      const run=make(take(reader.querySelector('.story-hero-art img')),reader);
       run.layer.dataset.phase='return-cover';
-      await motion(run,run.paper,[{opacity:0},{opacity:1}],220);
+      await motion(run,run.paper,[{opacity:0},{opacity:1}],170);
     },
-    revealList() {
-      const run=active;
-      if (!run) return;
-      document.body.append(run.layer);
-      run.layer.dataset.phase='return-reveal';
-      motion(run,run.paper,[{opacity:1},{opacity:0}],440).then(()=>{
-        if (active===run) cancel();
-      });
+    revealList(link) {
+      if (active) void land(active, photoAt(link), document.body);
     },
     destroy() {
       cancel();

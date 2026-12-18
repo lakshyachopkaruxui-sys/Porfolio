@@ -29,7 +29,7 @@
   
   <script type="module" src="./welcome-entry.js?v=7db4267f6ae5"></script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./portfolio.js?v=steady52"></script>
+  <script type="module" src="./portfolio.js?v=studio53"></script>
   
   
   
@@ -75,6 +75,100 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://lakshyachopkar.com/normal-portfolio/","mainEntity":{"@type":"Person","name":"Lakshya Chopkar","jobTitle":"AI-Native Experience Designer","url":"https://lakshyachopkar.com/normal-portfolio/","sameAs":["https://www.linkedin.com/in/lakshyachopkar/","https://www.behance.net/lakshyachopkaruiux"]}}</script>
 <meta name="google-site-verification" content="V0VfB5g6nvba-wPfJufHcsvkC3dOxJhuvvGjsuthHSE">
 <!-- portfolio-publishing:end -->
+<style>
+.studio-button {
+  font: 600 1rem/1.3 var(--body);
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .65rem 1.1rem;
+  min-height: 46px;
+  cursor: pointer;
+  transition: background-color .24s, color .24s, scale .12s;
+}
+.studio-button:is(:hover,:focus-visible,[aria-pressed=true]), .studio-copy .studio-button {
+  background: var(--accent);
+  color: var(--paper);
+}
+.studio-button:active {scale:.97}
+.studio-button:focus-visible {outline: 2px solid var(--accent);outline-offset:3px}
+#hero-title .studio-button {
+  display:inline; padding:0; min-height:0; font:inherit; letter-spacing:inherit;
+  border:none; border-radius:0; color:inherit; background:transparent; text-align:inherit;
+  text-decoration:underline; text-underline-offset:.12em; text-decoration-thickness:.028em;
+  text-decoration-color:color-mix(in srgb,var(--accent) 38%,transparent);
+}
+#hero-title .studio-button:is(:hover,:focus-visible) {color:var(--accent)}
+.hero-portrait {position:relative}
+.hero-portrait .studio-overlay {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity .52s; pointer-events:none; border-radius:inherit;
+}
+.hero-portrait .studio-overlay.is-shown {opacity:1}
+.studio-actions, .studio-controls, .studio-dialog header {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.studio-actions {order:12; margin-top:14px}
+#project-grid .studio-actions > * {margin:0; order:0; position:relative; z-index:2}
+.studio-more {display:none}
+#project-grid[data-filter="featured"] + .studio-more {display:block;margin:2rem auto}
+body:has(.studio-dialog[open]) {overflow:hidden}
+dialog.studio-dialog {
+  position:fixed; inset:0; margin:auto; width:min(940px,94vw); max-height:92dvh;
+  color:var(--ink); background:var(--paper); border:0; border-radius:20px;
+  padding:clamp(16px,3vw,36px); overflow:auto; overscroll-behavior:contain;
+  font:400 1rem/1.55 var(--body);
+}
+.studio-dialog::backdrop {background:#10182399}
+.studio-dialog header {justify-content:space-between;margin-bottom:1rem;position:static}
+.studio-layout {display:grid; grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(20px,4vw,48px)}
+.studio-copy h2 {font:550 clamp(1.75rem,3vw,2.65rem)/1.1 var(--display);letter-spacing:-.045em;color:var(--ink);margin:0}
+.studio-copy p {margin:1rem 0}
+.studio-panel {text-align:center;min-width:0}
+.studio-stage {display:grid;place-items:center;min-height:190px;overflow:hidden;border-radius:12px;margin-bottom:12px}
+.studio-stage :is(img,video) {grid-area:1/1;width:100%;height:auto;max-height:52dvh;object-fit:contain}
+.studio-stage [hidden] {display:none}
+[data-study=tear] .studio-stage img {height:clamp(200px,34vh,380px);object-fit:cover}
+.studio-controls {justify-content:center;gap:6px;margin-top:10px}
+.studio-controls input {width:96%;height:44px;accent-color:var(--accent);cursor:ew-resize}
+.studio-controls button {padding:6px 12px;font-size:.925rem}
+.studio-caption {margin:.5rem 0;color:var(--muted)}
+.studio-result {border-top:1px solid var(--line);padding-top:.85rem; font-size:1rem;line-height:1.55}
+#case-reader .studio-result {order:4;margin-top:1rem;max-width:58ch}
+.studio-result p {margin:0 0 10px}
+.pixel-sketch {display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:min(100%,324px)}
+.pixel-sketch button {aspect-ratio:1;min-height:0;min-width:0;padding:0;border-radius:5px}
+@media(max-width:760px) {
+  .studio-layout {grid-template-columns:1fr}
+  .studio-dialog header {flex-wrap:nowrap}
+  .studio-stage :is(img,video) {max-height:46dvh}
+  #case-reader[open] .reader-portfolio-bar {padding-right:64px!important}
+  #case-reader #reader-project-label {display:none}
+  #case-reader[open] #portfolio-assistant {inset:4px 9px auto auto;width:44px}
+  #case-reader #portfolio-assistant .assistant-action {display:none}
+  #case-reader #portfolio-assistant > button.portfolio-assistant-launcher {
+    min-width:44px!important;width:44px!important;height:44px!important;min-height:44px!important;
+    justify-content:center;gap:0
+  }
+}
+@layer portfolio-control-geometry {
+  @media(max-width:760px) {
+    #case-reader #portfolio-assistant > button.portfolio-assistant-launcher {padding:0!important}
+  }
+}
+@media(max-width:480px) {
+  #project-grid .studio-actions {width:100%;display:grid;grid-template-columns:1fr}
+  #project-grid .studio-actions > * {width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .studio-dialog[open] {animation:studio-enter .36s ease-out}
+  @keyframes studio-enter {from {opacity:0;translate:0 10px}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .studio-button,.hero-portrait .studio-overlay {transition:none}
+}
+</style>
 </head>
 <body class="editorial-portfolio">
   <a class="skip-link" href="#work">Skip to work</a>
