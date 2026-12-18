@@ -25,6 +25,51 @@
   let handoff;
   let documentArrival;
   let documentReveal;
+  let documentWait;
+
+  // A change of document precedes the destination's own scripts and styles.
+  // Cover cold frames immediately, but never flash a spinner on fast links.
+  function clearWait() {
+    if (!documentWait) return;
+    clearTimeout(documentWait.delay);
+    clearTimeout(documentWait.deadline);
+    documentWait.layer.remove();
+    documentWait = null;
+  }
+  function waitForDocument(route, cold) {
+    clearWait();
+    if (!route.startsWith('/normal-portfolio/')) return;
+    const next = new URL(route, location.origin);
+    const sharedCase = document.body.dataset.caseEntry;
+    const inline = cold && sharedCase && next.hash === '#project-' + sharedCase;
+    const layer = document.createElement('div');
+    layer.className = 'folio-wait';
+    layer.id = 'portfolio-loading';
+    layer.setAttribute('role','status');
+    layer.style.pointerEvents = 'none';
+    if (surfaceColor(route) === 'var(--shell-normal-slate)') layer.dataset.slate = '';
+    const text = document.createElement('span');
+    text.className = 'wait-title';
+    text.textContent = next.hash.startsWith('#project-') ? 'Loading case study…' :
+      next.pathname.endsWith('/map.html') ? 'Loading map…' : 'Loading portfolio…';
+    layer.append(text);
+    const task = documentWait = {layer, path:next.pathname, caseId:inline ? sharedCase : null};
+    const display = () => {
+      if (documentWait !== task) return;
+      if (inline) {
+        layer.dataset.inline = '';
+        entrance.querySelector('h1')?.after(layer);
+      } else document.body.append(layer);
+    };
+    if (cold && !inline && !reduceMotion.matches) {
+      layer.dataset.cold = '';
+      display();
+    } else task.delay = setTimeout(display,280);
+    // A failed navigation must never strand the previous document under a veil.
+    task.deadline = setTimeout(clearWait,12000);
+  }
+  addEventListener('pagehide',clearWait);
+  addEventListener('keydown',event => { if (event.key === 'Escape') clearWait(); });
   const pageGroup = route => route.startsWith('/bicycle-world/') ? 'play' : 'portfolio';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const fadeEase = 'cubic-bezier(.4, 0, .2, 1)';
@@ -37,8 +82,10 @@
   }
 
   function settleDocument(route, caseId) {
-    if (!documentArrival) return;
     const target = new URL(route, location.origin);
+    if (documentWait?.path === target.pathname &&
+        (!documentWait.caseId || documentWait.caseId === caseId)) clearWait();
+    if (!documentArrival) return;
     if (target.pathname !== documentArrival.pathname || (documentArrival.caseId && caseId !== documentArrival.caseId)) return;
     documentArrival = null;
     if (!reduceMotion.matches && frame?.animate) {
@@ -140,6 +187,7 @@
   }
 
   function showEntrance() {
+    clearWait();
     if (document.body.dataset.caseEntry) { location.replace('/'); return; }
     clearHandoff();
     void window.__portfolioNarrationContext?.suspend().catch(()=>{});
@@ -166,7 +214,8 @@
     frame.contentDocument?.querySelector('#case-title')?.focus({preventScroll: true});
   }
 
-  function showApp(route, childState = null, quiet = false) {
+  function showApp(route, childState = null, quiet = false, restoring = false) {
+    clearWait();
     documentReveal?.cancel();
     documentArrival = null;
     if(!route.startsWith('/bicycle-world/'))void window.__portfolioNarrationContext?.suspend().catch(()=>{});
@@ -184,6 +233,11 @@
           // settles, so a slow connection never waits behind an opaque transition.
           documentArrival = {pathname: next.pathname, caseId: /^#project-([a-z0-9-]+)$/.exec(next.hash)?.[1]};
         }
+        // The Play handoff already covers the old surface while the frame changes.
+        if (pageGroup(route)==='portfolio') {
+          frame.dataset.portfolioRestore = 'true';
+          waitForDocument(route, false);
+        }
         current.replace(route);
       }
       return;
@@ -195,6 +249,8 @@
     frame.title = route.startsWith('/bicycle-world/') ? 'Lakshya’s bicycle garden' : 'Lakshya’s portfolio';
     frame.allow = 'autoplay; clipboard-write; fullscreen';
     frame.allowFullscreen = true;
+    if (restoring) frame.dataset.portfolioRestore = 'true';
+    waitForDocument(route, true);
     frame.src = route;
     frame.addEventListener('load', () => {
       if (!frame) return;
@@ -294,7 +350,7 @@
     clearHandoff();
     const route = routeFrom(history.state?.[stateKey]);
     if (!route) showEntrance();
-    else showApp(route,history.state?.[childStateKey]);
+    else showApp(route,history.state?.[childStateKey],false,true);
   });
 
   const requested = location.pathname === '/' && routeFrom(new URLSearchParams(location.hash.slice(1)).get('open'));
@@ -302,7 +358,8 @@
   if (requested) {
     record(requested);
     showApp(requested);
-  } else if (restored) showApp(restored,history.state?.[childStateKey]);
+  } else if (restored) showApp(restored,history.state?.[childStateKey],false,
+    performance.getEntriesByType('navigation')[0]?.type === 'back_forward');
   else if (document.body.dataset.caseEntry) {
     const route = '/normal-portfolio/?filter=all#project-' + document.body.dataset.caseEntry;
     record(route);

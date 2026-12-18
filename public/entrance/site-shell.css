@@ -1,6 +1,7 @@
 @import url("../control-sizing.css");
+@import url("./portfolio-wait.css");
 :root {
-  --shell-normal-light: #f2f4f7;
+  --shell-normal-light: #f7f5ef;
   --shell-normal-slate: #1b2129;
   --shell-play: #dce9e5;
 }

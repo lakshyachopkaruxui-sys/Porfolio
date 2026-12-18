@@ -1,0 +1,80 @@
+/* The same small ink mark accompanies page and project requests. */
+.folio-wait {
+  --wait-paper:#f7f5ef;
+  --wait-ink:#20231f;
+  --wait-pen:#184cb4;
+  position:fixed;
+  inset:0;
+  z-index:15;
+  box-sizing:border-box;
+  width:100%; height:100%; height:100dvh;
+  max-width:none; max-height:none;
+  margin:0; border:0; border-radius:0;
+  padding:22px;
+  color:var(--wait-ink);
+  background:var(--wait-paper);
+  text-align:center;
+  font:500 1rem/1.4 "DM Sans",system-ui,sans-serif;
+}
+.folio-wait[data-slate],html[data-normal-theme="slate"] .folio-wait {
+  --wait-paper:#1b2129; --wait-ink:#f4f5ee; --wait-pen:#b1cdff;
+}
+div.folio-wait,dialog.folio-wait[open] {
+  display:grid;
+  align-content:center; justify-items:center;
+  gap:24px;
+}
+dialog.folio-wait::backdrop {background:transparent}
+.folio-wait > .wait-title {
+  display:grid;
+  justify-items:center;
+  max-width:28rem;
+  gap:17px;
+  margin:0;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.folio-wait > .wait-title::before {
+  content:"";
+  width:min(100px,23vw,22vh);
+  aspect-ratio:771/635;
+  background:currentColor;
+  -webkit-mask:url("../normal-portfolio/assets/identity/shared-curve/lc-ink.svg") center/contain no-repeat;
+  mask:url("../normal-portfolio/assets/identity/shared-curve/lc-ink.svg") center/contain no-repeat;
+}
+.folio-wait > .wait-title::after {
+  content:"";
+  width:132px;
+  height:6px;
+  margin-top:-10px;
+  border-top:3px solid var(--wait-pen);
+  border-radius:58% 46% 0 0;
+  transform:rotate(-1deg);
+  clip-path:inset(0 0 0 0);
+}
+.folio-wait .wait-cancel {
+  background:transparent; color:inherit; border:0;
+  font:inherit; font-size:.9rem; line-height:1.25; text-decoration:underline;
+  text-underline-offset:4px; min-height:44px; padding:8px 20px; cursor:pointer;
+}
+.folio-wait .wait-cancel:focus-visible {outline:2px solid var(--wait-pen);outline-offset:2px}
+.folio-wait .wait-cancel:hover {color:var(--wait-pen)}
+/* A shared case already has a readable, server-rendered opening. */
+.folio-wait[data-inline] {
+  display:flex;position:static;height:auto;width:auto;justify-content:start;
+  padding:0; background:none; color:inherit; margin:0 0 12px;
+}
+.folio-wait[data-inline] > .wait-title {font-size:.875rem;gap:6px;justify-items:start}
+.folio-wait[data-inline] > .wait-title::before {display:none}
+.folio-wait[data-inline] > .wait-title::after {margin:0}
+@media (prefers-reduced-motion:no-preference) {
+  .folio-wait > .wait-title::after {animation:folio-pencil 1.55s cubic-bezier(.58,.04,.27,.98) infinite}
+  .folio-wait:not([data-cold]) {animation:folio-paper-in 160ms ease-out both}
+  .folio-wait[data-cold] > .wait-title {animation:folio-paper-in 200ms 270ms both}
+}
+@keyframes folio-paper-in {from{opacity:0}to{opacity:1}}
+@keyframes folio-pencil {
+  0% {clip-path:inset(0 100% 0 0)}
+  46%,57% {clip-path:inset(0)}
+  100% {clip-path:inset(0 0 0 100%)}
+}

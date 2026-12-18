@@ -24,11 +24,15 @@ export function mountWelcomeIntro() {
     }
   }
   function eligible(force) {
-    if (preference?.matches || !force || !available || destroyed || doc.hidden || doc.querySelector('dialog[open]')) return false;
+    if (preference?.matches || !available || destroyed || doc.hidden || doc.querySelector('dialog[open]')) return false;
     if (!force && win.location.hash && win.location.hash !== '#top') return false;
     if (!force && ((!win.location.hash && Math.abs(win.scrollY || 0) > 2) ||
       win.performance?.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward')) return false;
-    if (!force && new URLSearchParams(win.location.search).get('entry') === 'work') return false;
+    // The Portfolio ticket uses ?entry=work. A saved list or a history
+    // traversal must restore the visitor's position without a new greeting.
+    const params = new URLSearchParams(win.location.search);
+    if (!force && (params.has('view') || params.has('filter') ||
+        win.history.state?.workReturn || win.frameElement?.dataset.portfolioRestore === 'true')) return false;
     const focus = doc.activeElement;
     return force || !focus || focus === doc.body || focus === doc.documentElement;
   }
@@ -46,7 +50,7 @@ export function mountWelcomeIntro() {
     const timers = new Set();
     const effects = new Set();
     const removeListeners = [];
-    let restoreTarget = null;
+    const restorers = [];
     let resolve;
     const promise = new Promise(done => { resolve = done; });
     const run = {id, dialog, promise, phase: 'composition', shown: false, revealed: false};
@@ -67,7 +71,16 @@ export function mountWelcomeIntro() {
           <div class="welcome-assembled">${mark}</div>
         </div></div>
         <div class="welcome-caption"><p class="welcome-name">Lakshya Chopkar</p><p>AI-Native Experience Designer</p></div>
-      </div>`;
+      </div>
+      <div class="welcome-meta"><button class="welcome-skip" type="button">Skip intro
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h12M9 4l5 5-5 5"/></svg>
+      </button></div>`;
+    const sketch = doc.querySelector('#studio-frame .flight-sketch');
+    const birds = sketch?.cloneNode(true);
+    if (birds) {
+      birds.setAttribute('class','welcome-birds');
+      dialog.querySelector('.welcome-composition').append(birds);
+    }
     const live = () => current?.id === id;
     const listen = (target, type, handler, options) => {
       target.addEventListener(type, handler, options);
@@ -86,9 +99,8 @@ export function mountWelcomeIntro() {
         try { remove(); } catch { /* Continue releasing the other owned listeners. */ }
       }
       // The real header must survive every interruption, including a failed flight.
-      if (restoreTarget) {
-        try { restoreTarget(); } catch { /* The temporary dialog still needs to close. */ }
-        restoreTarget = null;
+      for (const restore of restorers) {
+        try { restore(); } catch { /* Always release the dialog. */ }
       }
       try { if (dialog.open) dialog.close(); } catch { /* Removal is the final fallback. */ }
       dialog.remove();
@@ -127,6 +139,10 @@ export function mountWelcomeIntro() {
         return promise;
       }
       dialog.showModal();
+      // The parent can uncover the logo immediately, even when the project
+      // catalogue or fonts are still downloading.
+      if (win.parent !== win) win.parent.postMessage({type:'lakshya:surface-ready', route:win.location.href},win.location.origin);
+      listen(dialog, 'click', () => finish('user-skip'));
       run.shown = true;
       doc.documentElement.dataset.welcomeState = 'composition';
       listen(dialog, 'cancel', event => { event.preventDefault(); finish('user-skip'); });
@@ -140,11 +156,15 @@ export function mountWelcomeIntro() {
       listen(win, 'pagehide', () => finish('navigation'));
       listen(win, 'pageshow', event => { if (event.persisted) finish('navigation'); });
       listen(win, 'hashchange', () => finish('navigation'));
+      listen(win, 'popstate', () => finish('navigation'));
       listen(win, 'scroll', () => { if (Math.abs((win.scrollY || 0) - initialScroll) > 2) finish('restored-scroll'); }, {passive: true});
-      listen(win, 'resize', () => finish('resize'));
+      const width = win.innerWidth, height = win.innerHeight;
+      listen(win, 'resize', () => {
+        if (win.innerWidth !== width || win.innerHeight !== height) finish('resize');
+      });
       listen(doc, 'visibilitychange', () => { if (doc.hidden) finish('hidden'); });
       if (preference?.addEventListener) listen(preference, 'change', () => finish('preference'));
-      after(() => finish('timeout'), 5400);
+      after(() => finish('timeout'), 6500);
       const logo = dialog.querySelector('.welcome-logo');
       const caption = dialog.querySelector('.welcome-caption');
       const viewBox = sourceLogo.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number);
@@ -152,22 +172,19 @@ export function mountWelcomeIntro() {
         ? viewBox[2] / viewBox[3] : 1.2;
       logo.style.aspectRatio = String(ratio);
       const sourceBox = logo.getBoundingClientRect();
-      caption.style.top = `${sourceBox.bottom + 26}px`;
-      // A cold case/section link still receives the owner's logo greeting, then
-      // reaches its intended reading destination without a full homepage flight.
-      if (preference?.matches || (!force && win.location.hash)) {
-        if (preference?.matches) dialog.dataset.reduced = 'true';
-        dialog.dataset.compact = 'true';
-        animate(dialog.querySelector('.welcome-composition'), [{opacity: 0}, {opacity: 1}], {duration: 160, easing: EASE_OUT});
-        after(() => {
-          reveal();
-          if (!live()) return;
-          animate(dialog, [{opacity: 1}, {opacity: 0}], {duration: 220, easing: EASE_OUT});
-        }, 2500);
-        after(() => finish('completed'), 2740);
-        return promise;
+      caption.style.top = `${sourceBox.bottom + Math.min(30,win.innerHeight*.036)}px`;
+      // Draw the portrait's own pencil marks beside the assembled initials.
+      if (birds) {
+        birds.style.width = `${sourceBox.width*.33}px`;
+        birds.style.left = `${sourceBox.right - sourceBox.width*.1}px`;
+        birds.style.top = `${sourceBox.top - sourceBox.height*.11}px`;
+        for (const line of birds.querySelectorAll('path')) {
+          const length = line.getTotalLength();
+          line.style.strokeDasharray = String(length);
+          animate(line, [{strokeDashoffset:length}, {strokeDashoffset:0}],
+            {delay:620, duration:950, easing:'cubic-bezier(.22,.58,.35,1)'});
+        }
       }
-
       const plane = dialog.querySelector('.welcome-logo-plane');
       const slices = [...dialog.querySelectorAll('.welcome-slice')];
       animate(plane, [
@@ -180,7 +197,7 @@ export function mountWelcomeIntro() {
       ], {duration: 900, delay: index * 75, easing: EASE_OUT}));
       animate(caption, [
         {opacity: 0, transform: 'translate(-50%, 12px)'}, {opacity: 1, transform: 'translate(-50%, 0)'},
-      ], {duration: 320, delay: 180, easing: EASE_OUT});
+      ], {duration: 540, delay: 460, easing: EASE_OUT});
       after(() => {
         dialog.dataset.phase = 'resolved';
         doc.documentElement.dataset.welcomeState = 'resolved';
@@ -188,42 +205,49 @@ export function mountWelcomeIntro() {
         slices.forEach(slice => animate(slice, [{opacity: 1}, {opacity: 0}], {duration: 100, easing: EASE_OUT}));
       }, 1150);
 
+      // Both marks have an SVG viewBox. Fit the ink to the middle of the
+      // destination, including the square touch boxes used on narrow screens.
+      function land(mark, target, centered, duration) {
+        const dest = target?.getBoundingClientRect();
+        const start = mark.getBoundingClientRect();
+        if (!dest?.width || !dest.height || !start.width || !start.height ||
+            dest.top < -1 || dest.left < -1 || dest.bottom > win.innerHeight + 1 ||
+            dest.right > win.innerWidth + 1 || win.getComputedStyle(target).visibility === 'hidden') {
+          animate(mark, [{opacity:1},{opacity:0}], {duration:300,easing:EASE_OUT});
+          return;
+        }
+        const value = target.style.getPropertyValue('visibility');
+        const priority = target.style.getPropertyPriority('visibility');
+        restorers.push(() => value ? target.style.setProperty('visibility',value,priority) : target.style.removeProperty('visibility'));
+        target.style.setProperty('visibility','hidden');
+        const scale = Math.min(dest.width/start.width, dest.height/start.height);
+        const x = dest.left - start.left + (dest.width - start.width*scale)/2;
+        const y = dest.top - start.top + (dest.height - start.height*scale)/2;
+        const origin = centered ? 'translate(-50%, -50%) ' : '';
+        animate(mark, [
+          {transform: origin + 'translate(0px,0px) scale(1)'},
+          {transform: origin + `translate(${x}px,${y}px) scale(${scale})`},
+        ], {duration,easing:EASE_MOVE});
+      }
       after(() => {
-        // Prime homepage content while it is still covered, then move this exact mark home.
+        // Measure before the portrait's own short entrance changes its bounds.
+        land(logo, sourceLogo, true, 1100);
+        if (birds) land(birds, sketch, false, 1160);
         reveal();
         if (!live()) return;
-        const target = doc.querySelector('.wordmark .brand-logo');
-        const destination = target?.getBoundingClientRect();
-        const source = logo.getBoundingClientRect();
-        const valid = box => box && ['left', 'top', 'width', 'height'].every(key => Number.isFinite(box[key])) &&
-          box.width > 0 && box.height > 0;
-        if (valid(source) && valid(destination) && destination.top >= 0 && destination.left >= 0 &&
-          destination.top + destination.height <= win.innerHeight && destination.left + destination.width <= win.innerWidth &&
-          Math.abs(destination.width / destination.height - source.width / source.height) < .04) {
-          const oldValue = target.style.getPropertyValue('visibility');
-          const oldPriority = target.style.getPropertyPriority('visibility');
-          restoreTarget = () => oldValue
-            ? target.style.setProperty('visibility', oldValue, oldPriority)
-            : target.style.removeProperty('visibility');
-          target.style.setProperty('visibility', 'hidden');
-          const dx = destination.left - source.left;
-          const dy = destination.top - source.top;
-          const scale = destination.width / source.width;
-          animate(logo, [
-            {transform: 'translate(-50%, -50%) scale(1)'},
-            {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${scale})`},
-          ], {duration: 1100, easing: EASE_MOVE});
-        } else {
-          animate(logo, [{opacity: 1}, {opacity: 0}], {duration: 300, easing: EASE_OUT});
-        }
         animate(caption, [
-          {opacity: 1, transform: 'translate(-50%, 0)'}, {opacity: 0, transform: 'translate(-50%, -8px)'},
-        ], {duration: 250, easing: EASE_OUT});
-        animate(dialog.querySelector('.welcome-backdrop'), [
-          {opacity: 1}, {opacity: 0},
-        ], {duration: 1100, delay: 100, easing: EASE_MOVE});
-      }, 3000);
-      after(() => finish('completed'), 4300);
+          {opacity:1,transform:'translate(-50%,0)'},
+          {opacity:0,transform:'translate(-50%,-9px)'},
+        ], {duration:280, easing:EASE_OUT});
+        animate(dialog.querySelector('.welcome-meta'), [{opacity:1},{opacity:0}], {duration:200,easing:EASE_OUT});
+        const unveiling = animate(dialog.querySelector('.welcome-backdrop'), [{opacity:1},{opacity:0}],
+          {duration:1050,delay:95,easing:EASE_MOVE});
+        // A congested main thread can start the flight late. Let the final
+        // frame paint before swapping the flying mark for the real header.
+        unveiling.finished.then(() => {
+          if (live()) win.requestAnimationFrame(() => finish('completed'));
+        }, () => finish('interrupted'));
+      }, 2210);
     } catch { finish('error'); }
     return promise;
   }

@@ -10,7 +10,7 @@ import {mountPortfolioAssistant} from './portfolio-extras.js?v=bef738afb64f';
 import {mountResumeProfile} from './homepage-resume.js?v=bf737aa79d16';
 import {mountPortfolioMotion} from './portfolio-motion.js?v=debac7b3f046';
 import {mountCaseMotion} from './case-motion.js?v=9e21891c3ba0';
-import {getWelcomeIntro} from './welcome-intro.js?v=7eb48170c068';
+import {getWelcomeIntro} from './welcome-intro.js?v=4bad67503621';
 
 import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
@@ -129,16 +129,34 @@ async function start() {
   let disposeStory = null;
   let readerRevision = 0;
   let pendingProject = null;
-  const openingStatus = node('p', '', document.body, 'case-open-status');
-  openingStatus.setAttribute('role', 'status');
-  openingStatus.hidden = true;
+  // The old page stays usable while fast transitions prepare. Slower
+  // requests get the same LC loading surface as a cross-document navigation.
+  const waiting = node('dialog', undefined, document.body, 'folio-wait');
+  waiting.id = 'case-loading';
+  const openingStatus = node('span', '', waiting, 'wait-title');
+  openingStatus.id = 'loading-title';
+  waiting.setAttribute('aria-labelledby', openingStatus.id);
+  openingStatus.setAttribute('role','status');
+  const cancelLoad = node('button', 'Cancel', waiting, 'wait-cancel');
+  cancelLoad.type = 'button';
   let statusTimer;
   function clearPending() {
     clearTimeout(statusTimer);
     pendingProject = null;
-    openingStatus.hidden = true;
+    if (waiting.open) waiting.close();
     openingStatus.textContent = '';
   }
+  function cancelOpening(event) {
+    event.preventDefault();
+    if (!pendingProject) return;
+    readerRevision++;
+    caseMotion.cancel();
+    clearPending();
+    if (reader.open && history.state?.normalPortfolioCase) history.back();
+    else closeProject();
+  }
+  cancelLoad.addEventListener('click', cancelOpening);
+  waiting.addEventListener('cancel', cancelOpening);
   const readingProgress = new Map();
   const stories = new Map();
   let closingToWork = false;
@@ -441,10 +459,11 @@ async function start() {
     const artifact = PROJECT_ARTIFACTS[id];
     statusTimer = setTimeout(() => {
       if (revision !== readerRevision) return;
-      (reader.open ? reader : document.body).append(openingStatus);
+      // A direct /work/ link already shows the project's static introduction.
+      if (window.frameElement?.hasAttribute('data-awaiting-case')) return;
       openingStatus.textContent = 'Opening ' + project.title + '…';
-      openingStatus.hidden = false;
-    }, 240);
+      if (!waiting.open) waiting.showModal();
+    }, 280);
     void fillReader({id, project, artifact, summaryURL, revision});
     return true;
   }
@@ -461,7 +480,18 @@ async function start() {
     let openReviewEvidence;
     let rendered = false;
     try {
-      const [renderer, {opening, story, process}, mountCardTurn] = await loadStory(id);
+      let timeout;
+      let result;
+      const loading = loadStory(id);
+      try {
+        result = await Promise.race([loading, new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error('Loading timed out.')), 20000);
+        })]);
+      } catch (error) {
+        if (stories.get(id) === loading) stories.delete(id);
+        throw error;
+      } finally { clearTimeout(timeout); }
+      const [renderer, {opening, story, process}, mountCardTurn] = result;
       const {renderCaseStudy, prepareCaseOpening} = renderer;
       openReviewEvidence = renderer.openReviewEvidence;
       if (!isCurrent()) return;
@@ -472,6 +502,8 @@ async function start() {
       if (!isCurrent()) return;
       // Keep the old page visible during fetch and decode. Cover it only once
       // we can synchronously commit the next page under the same sheet.
+      // Never start a loader during the final 130 ms cover animation.
+      clearTimeout(statusTimer);
       const launcher = reader.open ? document.activeElement : returnFocus;
       if (launcher || reader.open) await caseMotion.cover(launcher, hasChapter);
       if (!isCurrent()) return;
@@ -493,7 +525,13 @@ async function start() {
       disposeStory = null;
       content.replaceChildren();
       const heading = node('h2', project.title, content); heading.id = 'case-title'; heading.tabIndex = -1;
-      node('p', 'This case study could not open. You can read its project summary instead.', content);
+      node('p', 'The study could not load. Try again or read the project summary.', content);
+      const retry = node('button','Try again',content,'normal-cta');
+      retry.type = 'button';
+      retry.addEventListener('click', () => {
+        currentProject = null;
+        openProject(id);
+      });
       node('a', 'Read project summary', content).href = summaryURL;
     }
     if (!reader.open) {
@@ -696,11 +734,12 @@ async function start() {
   closeButton.addEventListener('click', closeProject);
   reader.addEventListener('cancel', event => { event.preventDefault(); closeProject(); });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && pendingProject && !reader.open) {
-      event.preventDefault();
-      closeProject();
-    }
+    if (event.key === 'Escape' && pendingProject && !waiting.open) cancelOpening(event);
   });
+  window.addEventListener('pagehide', () => {
+    if (pendingProject) { readerRevision++; clearPending(); caseMotion.cancel(); }
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) route(); });
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
   render(active);
