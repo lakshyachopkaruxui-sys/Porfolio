@@ -63,7 +63,7 @@ welcome.onFinish(({shown, reason}) => {
   for (const carousel of photoCarousels) carousel.refresh();
 });
 const caseMotion = optionalFeature(() => mountCaseMotion(reader), {cancel() {}, enter() {}});
-const PROJECT_ORDER = ['connectaid', 'giggles', 'pixel-mania', 'syringe', 'workplace-mode', 'jan-aushadhi', 'tear', 'dhan-drishti'];
+const PROJECT_ORDER = ['connectaid', 'syringe', 'giggles', 'pixel-mania', 'workplace-mode', 'jan-aushadhi', 'tear', 'dhan-drishti'];
 const RELATED_PROJECTS = {
   'dhan-drishti': ['workplace-mode', 'jan-aushadhi'],
   tear: ['pixel-mania', 'giggles'],
@@ -247,11 +247,6 @@ async function start() {
     const before = motion.captureProjects(grid);
     for (const preview of previews) preview.dispose();
     previews = [];
-    const featuredGrip = document.querySelector('.grip-photo a');
-    if (featuredGrip) {
-      const preview = optionalFeature(() => mountProjectPreview(featuredGrip, featuredGrip, 'syringe'));
-      if (preview) previews.push(preview);
-    }
     active = normalizeProjectFilter(filter);
     grid.dataset.filter = active;
     for (const button of filters.querySelectorAll('button')) {
