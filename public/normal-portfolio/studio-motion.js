@@ -29,7 +29,8 @@ if (nav) {
   align();
 }
 
-for (const grid of document.querySelectorAll('#project-grid, .library-preview, .play-preview, .personal-photo-frame, .personal-portrait')) {
+const grid=document.querySelector('#project-grid');
+if (grid) {
   let art, frame=0, x=0, y=0;
   function flatten() {
     if(frame) cancelAnimationFrame(frame);
@@ -39,9 +40,7 @@ for (const grid of document.querySelectorAll('#project-grid, .library-preview, .
   }
   grid.addEventListener('pointermove',event=>{
     if(event.pointerType!=='mouse'||reduced.matches) return;
-    const next = grid.id === 'project-grid'
-      ? event.target.closest('.project-card')?.querySelector('.project-art')
-      : grid;
+    const next=event.target.closest('.project-card')?.querySelector('.project-art');
     if(next!==art){flatten();art=next;}
     if(!art) return;
     x=event.clientX;y=event.clientY;
