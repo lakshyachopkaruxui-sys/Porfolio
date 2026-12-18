@@ -1,5 +1,5 @@
 import {addBoardInspector} from './board-inspector.js?v=06857cdbd045';
-import {projectCardOpening, projectContribution} from './project-card-copy.js?v=590ba4a13000';
+import {projectCardOpening, projectContribution} from './project-card-copy.js?v=hwwe20261218';
 import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=e940a183d138';
 // This proposal consumes the audited catalog without changing shared source.
 import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
@@ -220,6 +220,7 @@ async function start() {
       const heading = node('div', undefined, copy, 'project-heading');
       node('h3', project.title, heading).id = `title-${project.id}`;
       node('p', opening.summary, copy, 'project-summary');
+      if (opening.recognition) node('p', opening.recognition, copy, 'paper-selection');
       node('p', projectContribution(project.id, context?.role || project.role), copy, 'project-contribution');
       if (context?.timeline) node('p', context.timeline, copy, 'card-timeline');
       link = node('a', 'Read case study', copy, 'project-link project-case-label');

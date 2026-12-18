@@ -4,7 +4,7 @@ export {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter
 export const PROJECT_CARD_CONTRIBUTIONS = Object.freeze({
   connectaid: 'I built the core design system and coordinated remote usability testing.',
   giggles: 'I built the electronics and programmed the game rules.',
-  syringe: 'I designed the grip. Varun Panda modelled it in Maya, and we researched and printed it together.',
+  syringe: 'Varun Panda modelled my design in Maya. We researched and 3D-printed the grip together.',
   'pixel-mania': 'I designed the visual system, assets and Figma prototype.',
   'workplace-mode': 'I ran the interviews, analysed the findings and built the playback prototype.',
   'jan-aushadhi': 'I shared the fieldwork and health-card concept development, then built a collection walkthrough.',
@@ -27,7 +27,8 @@ const PROJECT_CARD_OPENINGS = {
   },
   syringe: {
     category: 'Ergonomics', evidence: 'Physical prototype',
-    summary: 'A 3D-printed grip for a 20 cc syringe, designed around how healthcare practitioners steady the barrel and reach the plunger with one hand.',
+    summary: 'I redesigned the grip of a 20 cc syringe to help practitioners with smaller hands reach the plunger with one hand.',
+    recognition: 'My paper on this redesign was selected for publication. I presented the research at HWWE 2026 in Dehradun.',
   },
   'pixel-mania': {
     category: 'Interaction design', evidence: 'Playable drawing game',

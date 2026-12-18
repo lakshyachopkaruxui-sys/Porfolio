@@ -77,7 +77,7 @@ export async function loadPortfolioCards(publicRoot) {
     }
     const opening = projectCardOpening(id, contexts[id]?.type || project.subtitle || project.status, project.summary);
     return {
-      id, title: project.title, summary: opening.summary, type: opening.category, evidence: opening.evidence,
+      id, title: project.title, summary: opening.summary, recognition: opening.recognition, type: opening.category, evidence: opening.evidence,
       contribution: projectContribution(id, contexts[id]?.role || project.role), timeline: contexts[id]?.timeline,
       filters: filters.filter(({id: category}) => {
         if (category === 'featured') return FEATURED_PROJECTS.has(id);
@@ -111,6 +111,7 @@ function renderCards(cards, html) {
             <p class="project-meta"><span>${escapeHTML(type)}</span>${evidence ? `<span class="visually-hidden"> · </span><span class="project-evidence-type">${escapeHTML(evidence)}</span>` : ''}</p>
             <div class="project-heading"><h3 id="title-${escapeHTML(id)}">${escapeHTML(title)}</h3></div>
             <p class="project-summary">${escapeHTML(summary)}</p>
+            ${card.recognition ? `<p class="paper-selection">${escapeHTML(card.recognition)}</p>` : ''}
             ${contribution ? `<p class="project-contribution">${escapeHTML(contribution)}</p>` : ''}
             ${card.timeline ? `<p class="card-timeline">${escapeHTML(card.timeline)}</p>` : ''}
             <a class="project-link project-case-label" href="./work/${escapeHTML(id)}/">Read case study<span class="visually-hidden"> for ${escapeHTML(title)}</span></a>
