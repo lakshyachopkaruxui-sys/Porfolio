@@ -58,6 +58,19 @@ function figure(parent, visual) {
     frame.replaceChildren(); node('p', 'This process image is unavailable.', frame);
     if (visual.caption) node('figcaption', visual.caption, frame);
   }, {once: true});
+  if (source.pathname.includes('/giggles/evidence/teacher-') && visual.height / visual.width > 2.35) {
+    frame.classList.add('teacher-scroll-figure');
+    const handset = node('div', undefined, frame, 'teacher-handset');
+    const screen = node('div', undefined, handset, 'teacher-viewport');
+    screen.tabIndex = 0;
+    screen.setAttribute('role', 'region');
+    screen.setAttribute('aria-label', visual.caption + '. Scroll to read this screen.');
+    screen.append(image);
+    link.textContent = 'Open full-size image';
+    link.dataset.scrollOriginal = '';
+    frame.append(link);
+    node('span', 'Scroll inside the phone', frame, 'teacher-scroll-hint');
+  }
   if (visual.caption || visual.sourcePage) {
     const caption = node('figcaption', visual.caption, frame);
     if (visual.sourcePage) {

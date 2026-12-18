@@ -141,9 +141,9 @@ export const NORMAL_PROJECT_ARTIFACTS = {
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/cases/giggles/presentation/giggles-studio-v2.webp",
-    "width": 1402,
-    "height": 1122,
+    "src": "./assets/android-mockup/giggles-landscape.webp",
+    "width": 1600,
+    "height": 838,
     "alt": "Giggles board with four raised shape buttons, a phone, a die and four communication cards.",
     "caption": "The board pairs a phone question with physical shapes and communication cards."
   },
@@ -199,9 +199,9 @@ export const PROJECT_COVERS = {
     "caption": "The home screen brings the four main care services together."
   },
   "giggles": {
-    "src": "./assets/cases/giggles/presentation/giggles-studio-v2.webp",
-    "width": 1402,
-    "height": 1122,
+    "src": "./assets/android-mockup/giggles-landscape.webp",
+    "width": 1600,
+    "height": 838,
     "alt": "Giggles board with four raised shape buttons, a phone, a die and four communication cards.",
     "caption": "The board pairs a phone question with physical shapes and communication cards."
   },

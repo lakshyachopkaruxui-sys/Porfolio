@@ -6160,3 +6160,15 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
 @media(max-width:700px) {
   #case-reader .story-phone-spread:has(img[src*="/teacher-"],img[src*="/connectaid/"]) {display:grid;grid-template-columns:minmax(0,1fr);gap:32px;overflow:visible}
 }
+html[data-normal-theme="light"],html[data-normal-theme="light"] body.editorial-portfolio {--paper:#f7f5ef;--surface:#fffdf8;background-color:var(--paper)}
+#work #project-grid .project-art.is-project-cover {aspect-ratio:1600 / 838 !important}
+#case-reader .teacher-handset {position:relative;width:min(100%,320px);aspect-ratio:1271/2671;margin-inline:auto}
+#case-reader .teacher-handset::after {content:"";position:absolute;inset:0;pointer-events:none;background:center/100% 100% url("./assets/android-mockup/pixel-8-hazel.webp")}
+#case-reader .teacher-viewport {position:absolute;inset:2.21% 5.27% 2.36% 4.64%;overflow:auto hidden;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;background:#fef7ef;border-radius:9% / 4.1%}
+#case-reader .teacher-viewport:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+#case-reader .teacher-viewport img {display:block;width:100%;height:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
+#case-reader .teacher-scroll-figure {display:flex;flex-direction:column;align-items:center}
+#case-reader .teacher-scroll-figure figcaption {align-self:stretch;order:1}
+#case-reader .teacher-scroll-hint {order:2;color:var(--muted);font-size:.875rem}
+#case-reader .teacher-scroll-figure > a[data-scroll-original] {order:3;margin:.25rem 0 0;padding:6px 12px;min-height:32px;width:auto;height:auto;font-size:.875rem;display:inline-flex;align-items:center;justify-content:center}
+.case-image-viewer[data-returning] .case-image-viewer-actions {pointer-events:none}
