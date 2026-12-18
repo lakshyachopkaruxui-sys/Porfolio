@@ -2,56 +2,53 @@ export function mountCampusGallery(host) {
   const strip = host.querySelector('.campus-strip');
   const slides = [...strip.children];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const readingTime = 2000;
-  const glideTime = 800;
-  let step = 0;
+  const duration = slides.length * 2800;
   let visible = false;
-  let timer, frame;
+  let animations = [];
 
-  // A second set keeps the last-to-first transition continuous.
+  // One matching set fills the viewport across the loop boundary.
   for (const slide of slides) {
     const copy = slide.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     strip.append(copy);
   }
 
-  function schedule() {
-    clearTimeout(timer);
-    cancelAnimationFrame(frame);
-    const paused = !visible || !step || reduced.matches || document.hidden;
+  function syncPlayback() {
+    const paused = !visible || document.hidden || reduced.matches;
     strip.classList.toggle('is-paused', paused);
-    if (!paused) timer = setTimeout(advance, readingTime);
-  }
-
-  function advance() {
-    const cycle = step * slides.length;
-    const start = Math.max(0, strip.scrollLeft) % cycle;
-    const end = (Math.floor((start + 1) / step) + 1) * step;
-    const began = performance.now();
-    function glide(now) {
-      const t = Math.min(1, Math.max(0, (now - began) / glideTime));
-      const eased = (1 - Math.cos(Math.PI * t)) / 2;
-      strip.scrollLeft = start + (end - start) * eased;
-      if (t < 1) frame = requestAnimationFrame(glide);
-      else {
-        strip.scrollLeft = end % cycle;
-        schedule();
-      }
+    for (const animation of animations) {
+      if (paused) animation.pause();
+      else animation.play();
     }
-    frame = requestAnimationFrame(glide);
   }
 
-  reduced.addEventListener('change', schedule);
-  document.addEventListener('visibilitychange', schedule);
-  new ResizeObserver(() => {
-    const index = step ? Math.round(strip.scrollLeft / step) : 0;
-    step = (strip.children[slides.length].offsetLeft - slides[0].offsetLeft) / slides.length;
-    strip.scrollLeft = index * step;
-    schedule();
-  }).observe(strip);
+  function measure() {
+    const elapsed = animations[0]?.currentTime ?? 0;
+    for (const animation of animations) animation.cancel();
+    animations = [];
+    if (!reduced.matches && strip.clientWidth) {
+      const first = slides[0].getBoundingClientRect();
+      const repeat = strip.children[slides.length].getBoundingClientRect();
+      const distance = repeat.left - first.left;
+      // Horizontal motion is independent of the vertical float and image tilt.
+      animations = Array.from(strip.children, slide => {
+        const animation = slide.animate(
+          [{transform:'translateX(0)'}, {transform:`translateX(-${distance}px)`}],
+          {duration, iterations:Infinity, easing:'linear'}
+        );
+        animation.currentTime = elapsed;
+        return animation;
+      });
+    }
+    syncPlayback();
+  }
+
+  strip.classList.add('is-moving');
+  reduced.addEventListener('change', measure);
+  document.addEventListener('visibilitychange', syncPlayback);
+  new ResizeObserver(measure).observe(strip);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    schedule();
+    syncPlayback();
   }).observe(strip);
-  strip.classList.add('is-moving');
 }
