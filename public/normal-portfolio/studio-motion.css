@@ -84,7 +84,7 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
 
   --space:clamp(20px,3vw,44px);
   display:flex; align-items:flex-start; gap:var(--space);
-  overflow-x:hidden; scrollbar-width:none; padding:clamp(24px,2.5vw,36px) 0 14px;
+  overflow-x:auto; scrollbar-width:none; padding:clamp(24px,2.5vw,36px) 0 14px;
   overscroll-behavior-x:contain; scroll-behavior:auto;
 }
 .campus-strip::-webkit-scrollbar { display:none; }
@@ -124,39 +124,4 @@ body.editorial-portfolio :is(h1,h2,h3,h4,h5,h6),
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   #about .campus-strip img { transition:transform 550ms cubic-bezier(.22,.7,.25,1); }
   #about .campus-strip figure:hover img { transform:scale(1.025); }
-}
-
-#explore-play .play-preview {
-  width:min(90%, 1060px);
-  margin-inline:auto;
-  border-radius:14px;
-}
-#explore-play .play-preview video {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:0;
-  transition:opacity 240ms ease;
-}
-#explore-play .play-preview[data-playing] video { opacity:1; }
-@media (max-width:700px) {
-  #explore-play .play-preview { width:96%; }
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  :is(#about .personal-photo-frame,#about .personal-portrait,#resources .library-preview,#explore-play .play-preview) {
-    transform-origin:center;
-    transition:transform .32s cubic-bezier(.22,.8,.24,1),box-shadow .32s;
-  }
-  :is(#about .personal-photo-frame,#about .personal-portrait,#resources .library-preview,#explore-play .play-preview):is(:hover,:focus-within) {
-    transform:perspective(1100px) rotateX(var(--lean-x,0deg)) rotateY(var(--lean-y,0deg)) translateY(-3px);
-    box-shadow:0 16px 32px -19px #26333499;
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  #about .campus-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
-  #about .campus-strip .personal-photo { margin:0; }
-  #about .campus-strip [aria-hidden] { display:none; }
-  #explore-play .play-preview video { transition:none; }
 }
