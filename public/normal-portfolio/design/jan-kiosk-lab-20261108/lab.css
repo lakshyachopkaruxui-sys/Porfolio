@@ -76,21 +76,9 @@ p { margin-bottom: 1rem; }
   font-size: .95rem;
   font-weight: 700;
 }
-.product-name { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; align-items: center; }
-.product-name::before {
-  content: '+';
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 2px solid #66e4d5;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1.65rem;
-  line-height: 1;
-}
-.product-name small { display: block; font-size: .75rem; font-weight: 400; color: #dceeff; }
+.product-name { display: flex; align-items: center; gap: 12px; min-width:0; }
+.product-name img, .demo-health-card img { flex:none; width:68px; height:auto; padding:4px; background:white; border-radius:6px; }
+.product-name small { font-size: 1rem; line-height:1.35; font-weight:600; color:white; }
 .demo-badge { flex: none; padding: 4px 10px; border: 1px solid #93c2eb; border-radius: 20px; color: #fff; font-size: .75rem; font-weight: 400; }
 .progress { display: flex; list-style: none; gap: 8px; padding: 0; margin: 0 0 28px; }
 .progress li { flex: 1; min-width: 0; border-bottom: 4px solid #e3ebf2; padding: 0 0 12px; font-size: .75rem; color: var(--muted); line-height: 1.4; }
@@ -154,7 +142,7 @@ footer { padding-block: 0 30px; font-size: .8rem; color: var(--muted); }
   background: linear-gradient(145deg, #064c98 15%, #0759ad 58%, #007d78 58%, #006b68);
   box-shadow: 0 10px 24px #0759ad20;
 }
-.demo-health-card strong { font-size: 1.1rem; }
+.demo-health-card img { width:58px; }
 .demo-health-card span { font-size: .85rem; }
 .demo-health-card small { justify-self: end; padding: 2px 8px; border: 1px solid #b0eee5; border-radius: 6px; font-size: .7rem; }
 .demo-health-card::after { content: ''; position: absolute; bottom: 24px; left: 22px; width: 35px; height: 28px; border: 1px solid #ccac5b; border-radius: 5px; background: #f0da92; }
@@ -167,9 +155,9 @@ footer { padding-block: 0 30px; font-size: .8rem; color: var(--muted); }
   .lab-header { padding-top: 24px; }
   .kiosk { padding: 20px 16px; border-radius: 18px; }
   .kiosk-brand { margin: -20px -16px 24px; padding: 20px 16px; border-radius: 17px 17px 0 0; font-size: .85rem; gap: 10px; align-items: flex-start; }
-  .product-name { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; }
-  .product-name::before { width: 28px; height: 28px; font-size: 1.3rem; }
-  .product-name small { font-size: .75rem; }
+  .product-name { flex-wrap:wrap; gap:8px; }
+  .product-name img {width:56px;}
+  .product-name small {font-size:.9rem;}
   .demo-badge { font-size: .75rem; padding: 3px 7px; }
   .progress { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .progress li { font-size: .8rem; }

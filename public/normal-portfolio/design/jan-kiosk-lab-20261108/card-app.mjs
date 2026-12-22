@@ -52,7 +52,9 @@ function render(initial = false) {
       title('Use a prepared account', 'This stands in for an account linked to the selected health-card/app concept. No sign-in details are requested.');
       {
         const card = node('div', undefined, screen, 'demo-health-card');
-        node('strong', 'Jan Aushadhi', card);
+        const logo = node('img', undefined, card);
+        logo.src = '../../assets/cases/jan-aushadhi/patient-app/pmbjp.svg';
+        logo.alt = 'Jan Aushadhi';
         node('span', 'Unified Health Card', card);
         node('small', 'DEMO', card);
       }

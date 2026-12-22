@@ -1,3 +1,4 @@
+import {prepareJanAushadhi} from './jan-aushadhi-reader.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -13,6 +14,7 @@ export async function buildReaderData(publicRoot) {
     load('case-opening-primary.js'), load('case-opening-secondary.js'),
   ]);
   const openings = {...PRIMARY_CASE_OPENINGS, ...SECONDARY_CASE_OPENINGS};
+  prepareJanAushadhi(additions, openings);
   const directory = path.join(normal, 'reader-data');
   await fs.mkdir(directory, {recursive: true});
   const urls = {};

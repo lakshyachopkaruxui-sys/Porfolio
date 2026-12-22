@@ -270,11 +270,83 @@ function mountDecisionSpread(parent, decision) {
   node('p', decision.conclusion.text, conclusion);
 }
 
+function mountPatientScreens(parent, chapters) {
+  const root = node('div', undefined, parent, 'ja-patient');
+  root.setAttribute('role','region');
+  root.setAttribute('aria-label','Patient app walkthrough');
+  const base = 'assets/cases/jan-aushadhi/patient-app/';
+  const brand = node('div', undefined, root, 'ja-head');
+  const mark = node('img', undefined, brand);
+  mark.src = contentURL(base+'pmbjp.svg',{asset:true}).href;
+  mark.alt = 'Pradhan Mantri Bhartiya Janaushadhi Pariyojana';
+  mark.width = 66; mark.height = 57;
+  const select = node('select',undefined,brand);
+  select.setAttribute('aria-label','Choose a part of the patient journey');
+  const number = i => String(i + 1).padStart(2, '0');
+  chapters.forEach(([name],i) => select.add(new Option(number(i)+'  '+name,String(i))));
+  const stage = node('div',undefined,root,'ja-screen');
+  const link = node('a',undefined,stage);
+  link.dataset.caseImage = '';
+  link.target = '_blank'; link.rel = 'noopener';
+  const screen = node('img',undefined,link);
+  screen.loading = 'lazy'; screen.decoding = 'async';
+  const copy = node('div', undefined,root,'ja-copy');
+  copy.setAttribute('aria-live','polite'); copy.setAttribute('aria-atomic','true');
+  const title = node('h4',undefined,copy);
+  const description = node('p',undefined,copy);
+  const toggles = node('div',undefined,root,'ja-states');
+  toggles.setAttribute('role','group');
+  toggles.setAttribute('aria-label','View related screens');
+  const actions = node('div',undefined,root,'ja-controls');
+  const back = node('button',undefined,actions);
+  const count = node('span',undefined,actions);
+  const next = node('button',undefined,actions);
+  for(const [button,d] of [[back,'M19 12H5m6-6-6 6 6 6'],[next,'M5 12h14m-6-6 6 6-6 6']]) {
+    button.type = 'button';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true');
+    const path = document.createElementNS(svg.namespaceURI,'path'); path.setAttribute('d',d);
+    svg.append(path); button.append(svg);
+  }
+  let step = 0;
+  function render(idx) {
+    step = (idx + chapters.length) % chapters.length;
+    const [,heading,body,states] = chapters[step];
+    select.value = String(step);
+    title.textContent = heading; description.textContent = body;
+    count.textContent = number(step) + ' / ' + number(chapters.length-1);
+    back.setAttribute('aria-label', step ? 'Previous chapter' : 'Last chapter');
+    next.setAttribute('aria-label', step === chapters.length-1 ? 'Restart walkthrough' : 'Next chapter');
+    toggles.replaceChildren();
+    function show(i) {
+      const [name,label,alt] = states[i];
+      const src = contentURL(base+name+'.png',{asset:true}).href;
+      link.href = src; link.setAttribute('aria-label','Enlarge '+label+'. '+alt);
+      screen.src = src; screen.alt = alt;
+      screen.width = name==='mr'?320:name==='hi'?360:390;
+      screen.height = name==='mr'?570:name==='hi'?720:830;
+      [...toggles.children].forEach((btn,k) => btn.setAttribute('aria-pressed',String(i===k)));
+    }
+    states.forEach(([name,label],i) => {
+      const btn = node('button',label,toggles); btn.type = 'button';
+      if (name==='mr'||name==='hi') btn.lang = name;
+      btn.addEventListener('click',()=>show(i));
+    });
+    show(0);
+  }
+  select.addEventListener('change',()=>render(Number(select.value)));
+  back.addEventListener('click',()=>render(step-1));
+  next.addEventListener('click',()=>render(step+1));
+  render(0);
+}
+
+
 function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
   for (let index = 0; index < blocks.length; index++) {
     const block = blocks[index];
     if (block.type === 'dhan-content') { mountDhanContent(parent, block.nodes, {reader, cleanups}); }
     else if (block.type === 'paragraph') node('p', block.text, parent, block.sourceNote ? 'story-body story-source-note' : 'story-body');
+    else if (block.type === 'patient-screens') mountPatientScreens(parent, block.chapters);
     else if (block.type === 'decision-spread') mountDecisionSpread(parent, block);
     else if (block.type === 'heading') node('h4', block.text, parent, 'story-block-heading');
     else if (block.type === 'supporting-artifacts') {
@@ -578,6 +650,19 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault(); designEntry.jump.click();
   });
+  if (story?.appChapter) {
+    const destination = entries.find(entry => entry.section.id === 'case-' + story.appChapter);
+    if (destination) {
+      const seeApp = node('button', 'See app screens', heroActions, 'normal-cta');
+      seeApp.type = 'button';
+      seeApp.addEventListener('click', () => {
+        const tour = destination.section.querySelector('.ja-patient');
+        if (!tour) return destination.jump.click();
+        tour.querySelector('select').focus({preventScroll:true});
+        reader.scrollTo({top:reader.scrollTop + tour.getBoundingClientRect().top - reader.getBoundingClientRect().top - 72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      });
+    }
+  }
   const turn = project.id === 'giggles' && content.querySelector('.giggles-turn');
   if (turn) {
     const playTurn = node('button', 'Try one turn', heroActions, 'normal-cta');

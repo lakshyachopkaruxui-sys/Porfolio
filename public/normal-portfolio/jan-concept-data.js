@@ -44,6 +44,44 @@ export const JAN_STORYBOARDS = [
   ['pharmacy-storyboard-source.png',840,1415,'Local pharmacy operator','At the pharmacy counter, staff check the prescription and available medicines before collection.'],
 ];
 
+// Each chapter opens on its key screen. Alternative states stay available in place.
+const patientChapters = [
+  ['Prescription', 'Two medicines on one list', 'Ramesh has a prescription from Lake Clinic. He can open it from Home or add a paper copy. The list keeps both medicines together while he checks what each costs.', [
+    ['home','Home','Ramesh’s home screen shows a Lake Clinic prescription for two medicines with an estimated total of ₹20.'],
+    ['scan','Add a copy','Take a photo, select a file or use a practice prescription.'],
+    ['rx','Records','The prescriptions list shows the clinic, date, doctor and number of medicines.']]],
+  ['Pack price', 'What does ₹12 buy?', 'A price means little without a quantity. Ramesh can check the strength and pack size together. If he wants to compare options, he can ask a professional to review the match.', [
+    ['drug','Pack','Paracetamol 500 mg, 10 tablets per pack, for ₹12.'],
+    ['match','Search','A single result shows the strength, number of tablets and price per pack.'],
+    ['compare','Compare','A comparison for the same pack quantity offers professional review or keeping the original.'],
+    ['cart','List','One pack of tablets and one ORS sachet bring the estimated total to ₹20.']]],
+  ['Kendras', 'Is the shorter trip worth it?', 'Park Lane is 600 metres away and lists only the tablets. Market Road is twice as far and lists both items. Ramesh can weigh the extra distance against a second trip.', [
+    ['partial','Options','Market Road offers both items for ₹20. Park Lane offers one for ₹12, with the ₹8 sachet still needed.'],
+    ['stores','Nearby','A list of nearby Kendras shows distance, hours and the next pickup time.'],
+    ['store','Details','Park Lane has directions, a phone number and a pickup window.']]],
+  ['Language', 'The same choice in three languages', 'A patient reading in Marathi or Hindi still needs to spot the missing pack. I kept the complete and partial options in the same order, with the outstanding amount beside the missing item.', [
+    ['mr','मराठी','The two pickup options and outstanding ₹8 are shown in Marathi.'],
+    ['hi','हिन्दी','The same comparison in Hindi keeps the remaining ORS item below the partial option.'],
+    ['partial','English','The English view lists full and partial pickup with the same quantities.']]],
+  ['Partial pickup', 'The missing ₹8 stays visible', 'Ramesh chooses Park Lane. Before he sends the request, he sees exactly what the pharmacy can supply. The sachet stays on his list. It has not been reserved or paid for.', [
+    ['partialConfirm','Confirm','The confirmation lists ₹12 payable and ₹8 still needed, with a choice to keep looking.'],
+    ['review','Review','Pickup review shows the store, date, time and the two separate amounts.']]],
+  ['Pickup time', 'Packed today. Collect tomorrow.', 'The pharmacy has packed the tablets. Ramesh’s slot is tomorrow from 4 to 5 pm. Until then he can contact the Kendra. The counter action appears during the booked hour.', [
+    ['waiting','Before pickup','Packed tablets are listed with tomorrow’s time and a contact option.'],
+    ['ready','During pickup','During the booked hour, At the counter becomes available.']]],
+  ['Receipt', 'Where did the sachet go?', 'Ramesh pays ₹12 for the tablets. The receipt lists the unfilled sachet at ₹0 and returns it to his cart. The ₹8 difference is a purchase he still needs to make.', [
+    ['receipt','Receipt','The receipt records ₹12 paid for tablets and ₹0 for the unfilled ORS.'],
+    ['cart','Original list','Before pickup, the two items together cost an estimated ₹20.']]],
+  ['Consent', 'Who can see the prescription?', 'On a separate visit, Ramesh can show his card or a prescription QR. A scan opens a request. He can check the pharmacy, person and record before allowing one view or declining.', [
+    ['consent','Request','A request from Market Road Kendra asks to view only the Lake Clinic prescription once.'],
+    ['wallet','Card','The card hides the photo and full number and offers an identification code.'],
+    ['staffAsk','Card scan','A staff check of the card leads to a private choice about sharing.'],
+    ['share','Recipient','Select who will scan the code and confirm the prescription.'],
+    ['showcode','QR','A temporary QR identifies the request. The scan is simulated.'],
+    ['shared','Allow','Access history distinguishes an allowed request from a viewed record.'],
+    ['denied','Decline','Access history confirms there is no active permission.']]]
+];
+
 export function enrichJanConceptStory(story) {
   const direction = story.sections.find(section => section.id === 'direction');
   const earlier = direction.blocks;
@@ -52,9 +90,10 @@ export function enrichJanConceptStory(story) {
   const oldKioskFigures = earlier.slice(kioskStart).filter(block => block.type === 'figure');
   const selected = {
     id: 'selected-service', title: 'Selected card and app', body: [], blocks: [
-      p('We chose a shared health card and app. The card would identify the account, and the app would bring together the prescription, medicine details and a request to collect an order. We developed the service as a concept.'),
-      {type: 'sources', items: [{title: 'Try the collection walkthrough', href: './design/jan-kiosk-lab-20261108/card-app.html', note: 'An AI-assisted simulation with fictional prescriptions. Stock and collection requests are simulated.'}]},
-      figure({src: 'assets/cases/jan-aushadhi/presentation-20261108/card-app-original-v2.webp', width: 1536, height: 1024, alt: 'Blue concept health card beside a phone displaying fictional prescription items and a stock-check action.', caption: 'AI-generated illustration of our proposed health card beside an example collection screen. The prescription details are fictional.'}),
+      p('Our team proposed a card to identify the patient and an app to manage prescriptions. I followed one fictional prescription through the app to see what a patient could decide before leaving home.'),
+      {type: 'patient-screens', chapters: patientChapters},
+      p('These screens come from the Android prototype, v2.3.1. The pharmacies, stock, payments and sharing requests are simulated. This is an independent design study.'),
+      {type: 'sources', items: [{title: 'Try the earlier collection simulation', href: './design/jan-kiosk-lab-20261108/card-app.html', note: 'Explore how the service handles unavailable stock, an unclear prescription or a request that needs staff help.'}]},
       h('Who can promise a medicine is ready?'),
       {
         "type": "decision-spread",
@@ -139,7 +178,7 @@ export function enrichJanConceptStory(story) {
     ]}, selected];
     if (section.id === 'proposed-journey') return [{...section, body: [], blocks: [
       ...(section.body || []).map(p),
-      {type: 'sources', items: [{title: 'Try the separate kiosk interface exploration', href: './design/jan-kiosk-lab-20261108/', note: 'Later learning exercise · New AI-assisted November 2026 prototype. All identity, stock, payment and collection states are simulated; not evaluated with participants.'}]},
+      {type: 'sources', items: [{title: 'Try the separate kiosk interface exploration', href: './design/jan-kiosk-lab-20261108/', note: 'Later learning exercise · AI-assisted prototype. All identity, stock, payment and collection states are simulated; not evaluated with participants.'}]},
     ]}];
     if (section.id === 'next') return [{...section, body: [], points: undefined, blocks: [
       ...(section.body || []).map(p), ...(section.blocks || []),
