@@ -1,3 +1,4 @@
+import {transform} from 'esbuild';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -196,7 +197,10 @@ async function bundleStylesheets({siteRoot, html, write, directory, name, source
   const chunks = [];
   for (const route of expected) chunks.push(await compile(route));
   const mode = directory === 'normal-portfolio' ? 'Normal' : 'Play';
-  const css = `/* Generated from the approved ${mode} stylesheet order. Edit source files, then rebuild. */\n` + chunks.join('\n');
+  let css = `/* Generated from the approved ${mode} stylesheet order. Edit source files, then rebuild. */\n` + chunks.join('\n');
+  const compact = await transform(css, {loader:'css',minifyWhitespace:true,minifySyntax:false,legalComments:'inline',target:['safari16','chrome108']});
+  if(!compact.warnings.length) css=compact.code;
+  else console.warn('Kept original CSS', compact.warnings.map(w=>w.text));
   const sha256 = hash(css);
   const href = './' + name + '?v=' + sha256.slice(0, 16);
   const replacement = `<link rel="stylesheet" href="${href}">`;

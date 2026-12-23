@@ -22,9 +22,12 @@ export function disposeCharacterAsset(root){
 /** All imported garden models keep their original meshes and textures. */
 export async function loadModelScene(url,{signal,onProgress,onBytes,stallMs,requestRetry}={}){
   let bytes;
+  const transfer=url===WOODY_MODEL_URL ? globalThis.document?.getElementById('play-boot')?.rideTransfer : null;
+  let started=transfer?.take(url,{signal,onProgress});
   for(;;){
-    try{bytes=await loadAssetBytes(url,{signal,onProgress,stallMs});break;}
+    try{bytes=await (started??loadAssetBytes(url,{signal,onProgress,stallMs}));break;}
     catch(error){
+      started=null;
       if(signal?.aborted||!requestRetry)throw error;
       onProgress?.({waiting:true});
       await requestRetry(signal);

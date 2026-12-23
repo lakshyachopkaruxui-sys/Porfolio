@@ -116,8 +116,8 @@ let pendingWelcomeLine=null,entryGuideStopped=false;
 let tour=null,tourUI=null,tourAudio=null,tourDestination=null,tourRoom=null,pendingTourIntro=false,tourJumped=false,tourAirborne=false,tourExplored=false;
 let tourFocusOrigin=null;
 let tourFocused=true;
-const welcomeFlow=createWelcomeFlow();
-const cloudTransition=createCloudTransition(),cloudCurtain=mountCloudCurtain($('welcome-handoff'));
+const welcomeFlow=createWelcomeFlow({departureDuration:.48});
+const cloudTransition=createCloudTransition({coverDuration:.48,revealDuration:.55}),cloudCurtain=mountCloudCurtain($('welcome-handoff'));
 let cloudVolume;
 const FIRST_STOP='about';
 const PERSONAL_ROUTES=Object.freeze({about:'#meet-lakshya',work:'#hobbies',music:'#oak-lab',cloud:'#cloud-lookout'});
@@ -139,6 +139,7 @@ const welcomeVoice=createWelcomeRecordings({clips:WELCOME_AUDIO,AudioClass:creat
 $('welcome-about').textContent=WELCOME_TRANSCRIPTS.welcome.split('world. ')[1] || '';
 $('welcome-controls-question').textContent=WELCOME_TRANSCRIPTS['controls-offer'];
 const startupController=new AbortController();
+startupController.signal.addEventListener('abort',()=>$('play-boot')?.rideTransfer?.cancel(),{once:true});
 let abandoned=false;
 // Optional local QA only. Normal portfolio visits never fetch the profiler.
 let rideProfile;
@@ -1101,7 +1102,7 @@ function placeRider(){
 }
 async function initialize(){
   try{
-  if(document.body.dataset.startupState==='failed')return;
+  if(document.body.dataset.startupState==='failed'){$('play-boot')?.rideTransfer?.cancel();return;}
   const saved=store.get();
   enteredGarden=!welcomeLayoutReview&&hasEnteredGarden(saved,{mapVersion:MAP_VERSION,spawn:newState()});
   document.body.dataset.gardenEntry=enteredGarden?'resume':'preparing';

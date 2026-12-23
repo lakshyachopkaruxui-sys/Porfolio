@@ -734,10 +734,6 @@ async function start() {
   await welcome.finished;
   route();
   welcome.finished.then(({shown}) => { if (!shown && !location.hash) motion.intro(); });
-  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URL(location.href).searchParams.get('motion-review') === '1') {
-    import('./motion-review.js?v=20261104-personal-space').then(({mountMotionReview}) => mountMotionReview(motion, welcome)).catch(error => console.warn('Motion review is unavailable.', error));
-  }
-
   function bindSectionLinks() {
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       if (boundSectionLinks.has(link) || link.closest?.('#case-reader')) return;

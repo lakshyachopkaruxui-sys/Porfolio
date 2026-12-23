@@ -1,5 +1,5 @@
 /** Shared two-destination navigation. The displayed page owns selection state. */
-const SWITCH_DURATION = 160;
+
 const selectorStates = new WeakMap();
 const movingSelectors = new Set();
 const lifecycleWindows = new WeakSet();
@@ -26,24 +26,20 @@ function bindWindowLifecycle(view) {
       host.dataset.visualMode = host.dataset.mode;
       delete host.dataset.modeMoving;
       const state = selectorStates.get(host);
-      if (state) state.committed = false;
+      if (state) cancelSwitch(state);
     }
   });
 }
 
 function bindModeClick(host) {
   const view = host.ownerDocument?.defaultView;
-  const state = {host, view, timer: null, replaying: false, committed: false, navigationHandled: false};
+  const state = {host, view, timer: null, navigationHandled: false};
   selectorStates.set(host, state);
   bindWindowLifecycle(view);
   host.addEventListener('click', event => {
     const link = event.target.closest?.('[data-mode-link]');
     if (!link || link.parentElement !== host) {
       event.stopImmediatePropagation();
-      return;
-    }
-    if (state.replaying) {
-      if (state.navigationHandled) event.preventDefault();
       return;
     }
     if (link.dataset.modeLink === host.dataset.mode) {
@@ -57,42 +53,18 @@ function bindModeClick(host) {
       event.stopImmediatePropagation();
       return;
     }
-    if (state.timer !== null || state.committed) {
+    if (state.timer !== null) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
     }
-    const reduced = view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      || host.ownerDocument?.documentElement?.classList.contains('reduce-motion');
-    // Reduced motion retains immediate native navigation.
-    if (reduced || !view?.setTimeout || typeof link.click !== 'function') {
-      if (state.navigationHandled) event.preventDefault();
-      return;
-    }
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const initialMode = host.dataset.mode;
-    host.dataset.modeMoving = 'true';
+    // Let the selector move while the destination request starts.
+    // Play owns saving the ride, audio cleanup and any exit confirmation.
+    if (state.navigationHandled) event.preventDefault();
+    if (view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     host.dataset.visualMode = link.dataset.modeLink;
     movingSelectors.add(state);
-    state.timer = view.setTimeout(() => {
-      state.timer = null;
-      movingSelectors.delete(state);
-      delete host.dataset.modeMoving;
-      if (host.isConnected === false || host.dataset.mode !== initialMode) {
-        host.dataset.visualMode = host.dataset.mode;
-        return;
-      }
-      // A single native activation now reaches the original Play owner, which
-      // saves the ride and releases audio/room resources before navigating.
-      state.replaying = true;
-      state.committed = true;
-      try {
-        link.click();
-      } finally {
-        state.replaying = false;
-      }
-    }, SWITCH_DURATION);
+    state.timer = view.setTimeout(() => cancelSwitch(state), 240);
   }, true);
   return state;
 }

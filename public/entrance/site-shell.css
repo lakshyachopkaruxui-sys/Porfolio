@@ -1,5 +1,134 @@
-@import url("../control-sizing.css");
-@import url("./portfolio-wait.css");
+/* Shared control geometry. Themes continue to own colour, borders and shadows.
+   Important layer intentionally supersedes legacy per-room sizing overrides. */
+@layer portfolio-control-geometry {
+  :root { --action-height:48px; --action-inset:24px; --compact-height:44px; --compact-inset:16px; --control-gap:12px; }
+  :where(:is(body.hybrid-world, body.editorial-portfolio, body.portfolio-static) button:not(:has(img)):not(.toolkit-tool):not(.pixel-break-square):not([data-pixel]):not(.photo-carousel-toggle):not(.cloud-photo-card):not(.cloud-gallery-index-card):not(.journal-photo-button):not(.hobby-photo-open),
+  body.editorial-portfolio :is(.hero-actions a, .play-invitation-heading .text-action, .case-design-jump, .resources-actions a),
+  body.portfolio-static .project-case-action .primary,
+  body > .entrance .peek, body .peek) {
+    box-sizing:border-box!important; min-height:var(--action-height)!important;
+    padding:11px var(--action-inset)!important; font-size:16px!important; line-height:24px!important;
+    white-space:normal!important; overflow-wrap:normal!important; flex-shrink:0!important;
+  }
+  body.editorial-portfolio :is(#project-filters, .story-index, .story-state-controls, .story-tool-selectors) button,
+  body.editorial-portfolio .assistant-suggestion,
+  body.hybrid-world :is(#ride-tools, #world-map, .oak-tools, .woody-tour, .cloud-gallery-rolls, .cloud-gallery-subjects) button {
+    min-height:var(--compact-height)!important; padding:10px var(--compact-inset)!important;
+    font-size:14px!important; line-height:20px!important;
+  }
+  body.hybrid-world #welcome :is(#start,#welcome-voice,#welcome-replay),
+  body.hybrid-world .woody-welcome-choice button { min-width:162px!important; }
+  body.editorial-portfolio .resume-copy-button,
+  body.hybrid-world #help-close {
+    min-width:44px!important; width:44px!important; height:44px!important;
+    min-height:44px!important; padding:10px!important;
+  }
+  body.hybrid-world #touch-controls button { min-width:48px!important; padding:11px!important; }
+  body.editorial-portfolio :is(.hero-actions,.case-image-viewer-actions),
+  body.hybrid-world :is(.welcome-audio,.welcome-actions,.woody-tour-controls,.woody-tour-choice,.oak-narration-controls,.cloud-gallery-header-actions) {
+    gap:var(--control-gap)!important; flex-wrap:wrap!important;
+  }
+  body.editorial-portfolio .case-image-viewer-header { flex-wrap:wrap!important; }
+  body.editorial-portfolio :is(.assistant-close,.assistant-reset,.assistant-retry) { margin-inline:0!important; }
+  body.hybrid-world .oak-tools { flex-wrap:wrap!important; gap:12px!important; }
+  body.hybrid-world .oak-narration-controls { white-space:normal!important; }
+  @media(min-width:761px) and (max-width:1100px) {
+    body.hybrid-world #oak-lab .oak-shell { display:grid!important; grid-template-rows:auto auto minmax(0,1fr)!important; padding-bottom:136px!important; }
+    body.hybrid-world #oak-lab .oak-header { position:relative!important; inset:auto!important; grid-row:1!important; flex-wrap:wrap!important; gap:12px!important; }
+    body.hybrid-world #oak-lab .oak-header nav { flex-wrap:wrap!important; }
+    body.hybrid-world #oak-lab .oak-zones { position:relative!important; inset:auto!important; grid-row:2!important; margin:8px 24px 0!important; }
+    body.hybrid-world #oak-lab :is(.oak-comic,.oak-making) { position:relative!important; inset:auto!important; grid-row:3!important; grid-column:1!important; width:min(500px,54vw)!important; min-height:0!important; margin:16px 0 0 24px!important; }
+  }
+  @media(max-width:760px) {
+    body.hybrid-world :is(.cloud-gallery-pages,.cloud-gallery-actions) {
+      display:flex!important; flex-wrap:wrap!important; justify-content:space-between!important; gap:12px!important;
+    }
+    body.hybrid-world :is(.cloud-gallery-pages,.cloud-gallery-actions)>p { flex:1 0 100%!important; max-width:none!important; order:2!important; }
+    body.editorial-portfolio .case-image-viewer-actions { width:100%!important; }
+  }
+}
+
+/* The same small ink mark accompanies page and project requests. */
+.folio-wait {
+  --wait-paper:#f7f5ef;
+  --wait-ink:#20231f;
+  --wait-pen:#184cb4;
+  position:fixed;
+  inset:0;
+  z-index:15;
+  box-sizing:border-box;
+  width:100%; height:100%; height:100dvh;
+  max-width:none; max-height:none;
+  margin:0; border:0; border-radius:0;
+  padding:22px;
+  color:var(--wait-ink);
+  background:var(--wait-paper);
+  text-align:center;
+  font:500 1rem/1.4 "DM Sans",system-ui,sans-serif;
+}
+.folio-wait[data-slate],html[data-normal-theme="slate"] .folio-wait {
+  --wait-paper:#1b2129; --wait-ink:#f4f5ee; --wait-pen:#b1cdff;
+}
+div.folio-wait,dialog.folio-wait[open] {
+  display:grid;
+  align-content:center; justify-items:center;
+  gap:24px;
+}
+dialog.folio-wait::backdrop {background:transparent}
+.folio-wait > .wait-title {
+  display:grid;
+  justify-items:center;
+  max-width:28rem;
+  gap:17px;
+  margin:0;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.folio-wait > .wait-title::before {
+  content:"";
+  width:min(100px,23vw,22vh);
+  aspect-ratio:771/635;
+  background:currentColor;
+  -webkit-mask:url("/normal-portfolio/assets/identity/shared-curve/lc-ink.svg") center/contain no-repeat;
+  mask:url("/normal-portfolio/assets/identity/shared-curve/lc-ink.svg") center/contain no-repeat;
+}
+.folio-wait > .wait-title::after {
+  content:"";
+  width:132px;
+  height:6px;
+  margin-top:-10px;
+  border-top:3px solid var(--wait-pen);
+  border-radius:58% 46% 0 0;
+  transform:rotate(-1deg);
+  clip-path:inset(0 0 0 0);
+}
+.folio-wait .wait-cancel {
+  background:transparent; color:inherit; border:0;
+  font:inherit; font-size:.9rem; line-height:1.25; text-decoration:underline;
+  text-underline-offset:4px; min-height:44px; padding:8px 20px; cursor:pointer;
+}
+.folio-wait .wait-cancel:focus-visible {outline:2px solid var(--wait-pen);outline-offset:2px}
+.folio-wait .wait-cancel:hover {color:var(--wait-pen)}
+/* A shared case already has a readable, server-rendered opening. */
+.folio-wait[data-inline] {
+  display:flex;position:static;height:auto;width:auto;justify-content:start;
+  padding:0; background:none; color:inherit; margin:0 0 12px;
+}
+.folio-wait[data-inline] > .wait-title {font-size:.875rem;gap:6px;justify-items:start}
+.folio-wait[data-inline] > .wait-title::before {display:none}
+.folio-wait[data-inline] > .wait-title::after {margin:0}
+@media (prefers-reduced-motion:no-preference) {
+  .folio-wait > .wait-title::after {animation:folio-pencil 1.55s cubic-bezier(.58,.04,.27,.98) infinite}
+  .folio-wait:not([data-cold]) {animation:folio-paper-in 160ms ease-out both}
+  .folio-wait[data-cold] > .wait-title {animation:folio-paper-in 200ms 270ms both}
+}
+@keyframes folio-paper-in {from{opacity:0}to{opacity:1}}
+@keyframes folio-pencil {
+  0% {clip-path:inset(0 100% 0 0)}
+  46%,57% {clip-path:inset(0)}
+  100% {clip-path:inset(0 0 0 100%)}
+}
+
 :root {
   --shell-normal-light: #f7f5ef;
   --shell-normal-slate: #1b2129;
@@ -25,9 +154,48 @@ html.portfolio-app-open,
 
 #portfolio-app[data-awaiting-case] { opacity: 0; pointer-events: none; }
 
-#portfolio-handoff {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  opacity: 0;
+/* Keep the LC mark still while a line of ink connects the two destinations. */
+.folio-wait[data-destination] {
+  --transfer-paper:#f7f5ef;
+  --transfer-ink:#20231f;
+  --transfer-accent:#174bcc;
+  position:fixed; inset:0; z-index:100;
+  margin:0; gap:0; align-content:center; justify-items:center;
+  background:var(--transfer-paper); color:var(--transfer-ink);
+  font:500 1rem/1.4 'DM Sans',system-ui,sans-serif;
 }
+.folio-wait[data-destination][data-slate] {
+  --transfer-paper:#1b2129; --transfer-ink:#f6f4ec; --transfer-accent:#accdff;
+}
+.folio-wait[data-destination="garden"] {
+  --transfer-ink:#193c31; --transfer-accent:#205c49;
+  background:linear-gradient(#dcece8 0%,#edf4e8 78%,#e2edda 100%);
+}
+.folio-wait[data-destination] .transfer-logo {
+  width:clamp(76px,12vh,112px); aspect-ratio:771/635;
+  -webkit-mask:url('../normal-portfolio/assets/identity/shared-curve/lc-ink.svg') center / contain no-repeat;
+  mask:url('../normal-portfolio/assets/identity/shared-curve/lc-ink.svg') center / contain no-repeat;
+  background-color:currentColor;
+}
+.folio-wait[data-destination] .transfer-sketch {
+  color:var(--transfer-accent);width:clamp(136px,23vh,200px);margin:.6rem 0 .7rem;
+}
+.transfer-sketch svg{display:block;width:100%}
+.folio-wait[data-destination] .wait-title {font:inherit;letter-spacing:-.015em;animation:none}
+.folio-wait[data-destination] .wait-title::before,
+.folio-wait[data-destination] .wait-title::after {display:none}
+.folio-wait[data-destination][data-quiet],.folio-wait[data-quiet] * {animation:none!important}
+@media (prefers-reduced-motion:no-preference) {
+  .folio-wait[data-destination][data-crossing] { animation:ticket-in .14s ease-out both }
+  .folio-wait[data-destination] > * {animation:stamp-in .24s .12s ease-out both}
+  .folio-wait[data-destination] > .wait-title {animation:stamp-in .2s .24s ease-out both}
+  .transfer-bike {animation:ride-ink 2.8s ease-in-out both infinite}
+  .transfer-pen {animation:pen-ink 2.8s ease-in-out both infinite}
+  .transfer-stroke {stroke-dasharray:188;animation:draw-ink 2.8s ease-in-out both infinite}
+}
+@keyframes stamp-in { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)} }
+@keyframes ticket-in {from{opacity:0}to{opacity:1}}
+@keyframes draw-ink {0%{stroke-dashoffset:180}68%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:-188}}
+@keyframes ride-ink {0%{transform:translate(-62px,0);opacity:0}9%,68%{opacity:1}80%,100%{transform:translate(56px,0);opacity:0}}
+@keyframes pen-ink {0%{transform:translate(-82px,0);opacity:0}8%,65%{opacity:1}68%{transform:translate(44px,-1px)}82%,100%{transform:translate(47px,-7px);opacity:0}}
+

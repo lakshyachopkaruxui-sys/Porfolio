@@ -1,3 +1,4 @@
+import {bundleStudio} from './studio-modules.mjs';
 import {bundlePlayEntry} from './bundle-play-entry.mjs';
 import {buildModelTransfers} from './build-model-transfers.mjs';
 import {buildCaseEntries} from './build-case-entries.mjs';
@@ -67,6 +68,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   await buildModelTransfers(publicRoot);
   const playEntry = await bundlePlayEntry(publicRoot);
   await verifyStudio(publicRoot);
+  const studioHTML=await bundleStudio(publicRoot);
   const caseEntries = await buildCaseEntries(publicRoot);
   let caseOrigin = config.publicOrigin;
   if (config.preview && env.CF_PAGES_URL) {
@@ -94,6 +96,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
       html = html.replace(/(href=["']\.\/assets\/)Lakshya-Chopkar-Product-Designer-Resume(?:\.preview)?\.pdf(["'])/g,
         (_, prefix, quote) => prefix + resumeName + quote);
 
+      html = studioHTML(html);
       ({html} = await bundlePortfolioCSS({siteRoot, html}));
     }
     if (file === 'bicycle-world/dist/index.html') {

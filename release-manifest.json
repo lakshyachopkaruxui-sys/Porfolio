@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:59:07.219Z",
+  "generatedAt": "2026-12-23T06:11:17.594Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 908,
-      "sha256": "6a119231a1887432e52ec6d999c7bc164f95673fc056adfd7c54de5a5edb5acb"
+      "sha256": "7dc53f7781125dc1d3492c9ccb86b844993c9ce75df7a87f9670a443708c9289"
     },
     {
       "path": "_redirects",
@@ -3215,7 +3215,7 @@
     {
       "path": "bicycle-world/dist/exhibition.html",
       "size": 21879,
-      "sha256": "90729c2d3ed1e8689bac3957bc038b77f84ab8402591a916396eb569534f6053"
+      "sha256": "b801f11d67144c45b04a2ff172a1734662fccabf708b0e8be39a4f192d882255"
     },
     {
       "path": "bicycle-world/dist/exhibition.js",
@@ -3225,12 +3225,12 @@
     {
       "path": "bicycle-world/dist/index.html",
       "size": 51199,
-      "sha256": "f8dcec2d8c9be923bc659358fdd2b764e22bc4f2458ee317e70043d7d0872a14"
+      "sha256": "7ce709b5344670e25be8d67e59914ce6bf4f6bca26edeb603184bb1137284a31"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
       "size": 1756,
-      "sha256": "2020593b234d3b37429691525e2a7f9964d252be3a5779127d78aa75f9474471"
+      "sha256": "93f7dece2ae60cb810be63685cb565f0c7f611e47547d42f83ce4255827ff56f"
     },
     {
       "path": "bicycle-world/dist/notebook/reader.js",
@@ -3244,8 +3244,8 @@
     },
     {
       "path": "bicycle-world/dist/play-bundle.css",
-      "size": 409084,
-      "sha256": "b509164ec34d449ce0cef55a5afbdf9222c0f847c9ce0b49ec7f74ae2bf0c2ff"
+      "size": 363121,
+      "sha256": "263843c95aef8c1941a47383a3dea790e81deafa1e1ace836f8f956534ae481b"
     },
     {
       "path": "bicycle-world/dist/pokemon-credits.html",
@@ -3260,7 +3260,7 @@
     {
       "path": "bicycle-world/dist/sections.html",
       "size": 21996,
-      "sha256": "ca3df68c61acd435f6637d658dbc833f97c42f50d4b3822ccf01a273187251e4"
+      "sha256": "a13bdb33d5a306a1461e89025f34e41abc2db1344160d1045e69c8d315e5ab64"
     },
     {
       "path": "bicycle-world/dist/sections.js",
@@ -3379,8 +3379,8 @@
     },
     {
       "path": "bicycle-world/dist/src/boot.js",
-      "size": 2268,
-      "sha256": "79f568bf4b9b6f2de3907c08ef373abcd5416c827b15fb99cfb1cce205d99154"
+      "size": 4263,
+      "sha256": "2f9c10fa458f7ec2ca4d624d8c229078902d69ac6a48d4f6b6c1481fd57f979a"
     },
     {
       "path": "bicycle-world/dist/src/bridge-decks.js",
@@ -3399,8 +3399,8 @@
     },
     {
       "path": "bicycle-world/dist/src/character-loader.js",
-      "size": 2133,
-      "sha256": "8a9d7fb093d6f2a170730112ad047ac81361c95a6c8ced9991accd27f313c576"
+      "size": 2331,
+      "sha256": "6c7c5bca37397298023757a1346926b6f20e0c7cd46925d3e01abf169bf51f25"
     },
     {
       "path": "bicycle-world/dist/src/charizard-colour.js",
@@ -3553,9 +3553,9 @@
       "sha256": "dc30ab88c472059a6b20dfed7b472ac466372e9ff5f5773328d8eccc09bce361"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-XY2U7F2S.js",
-      "size": 1278241,
-      "sha256": "db29787349d7ba112ee83650ee6bb19ae7f3f2f5f8d594e413bd74f5749d447b"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-5PEUHXXO.js",
+      "size": 1277977,
+      "sha256": "0ddab04e4b6375ae591588e16707fa51032fb517e53589821c428eb228e3ffe4"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3709,8 +3709,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 105784,
-      "sha256": "69e1215b951037796b5abfd40bbb08cb4038b48e610d0a3ff1f98226ce7b65f2"
+      "size": 105994,
+      "sha256": "6409e9ff80487af95af09db0180a7f736175e10037f4a1e21c54c8f336f5fcb0"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -3749,8 +3749,8 @@
     },
     {
       "path": "bicycle-world/dist/src/mode-selector.js",
-      "size": 5847,
-      "sha256": "10ee0065387ec87a09794157d2000ea1cf3312940740abe9e8cddcfe897d186f"
+      "size": 4842,
+      "sha256": "27b1799deece9dc1255c5f1c7a412cdd29eb419de96b5c2ac7ac4024d0eba889"
     },
     {
       "path": "bicycle-world/dist/src/model-files.js",
@@ -4599,13 +4599,13 @@
     },
     {
       "path": "entrance/site-shell.css",
-      "size": 630,
-      "sha256": "7fa872a7fb86b41a06629047f12ca806b63f9cbe81663fc1199594920f5b2bd9"
+      "size": 10136,
+      "sha256": "fad1fc9e9a9e8e8dc597c7369fcbd424b7dc450bd662d15cfe12355b5c78fc1e"
     },
     {
       "path": "entrance/site-shell.js",
-      "size": 15969,
-      "sha256": "18ddcb8db419fdb349d37c3c03a8f442f416c62fc49aeea2f8387914f71a7f24"
+      "size": 16000,
+      "sha256": "f188bfd34eb149603071a5f07873bab2fe55b1182890690a6879caa63012714c"
     },
     {
       "path": "entrance/tickets-262fcf5bd2.css",
@@ -4660,7 +4660,7 @@
     {
       "path": "index.html",
       "size": 5328,
-      "sha256": "295aeb98ea52ddfe48a3e429488d09c6e6e9cc6e8225d84dd3b5b87a1a76d628"
+      "sha256": "c279d9ed061c37b0c3ef7a9cbdb728b4b01726ce3bb9ff3add822dbbbcc43ed2"
     },
     {
       "path": "interface-controls.css",
@@ -8149,8 +8149,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 50581,
-      "sha256": "c5ebe591a442540a4b61fc312c6f6bdbb7af9e38f9d5faadf749023a74384d65"
+      "size": 50938,
+      "sha256": "8894f7c936a673873a92522a37d6f3cc3b7b35717bf8851840dd6462c61adb0c"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -8209,8 +8209,8 @@
     },
     {
       "path": "normal-portfolio/mode-selector.js",
-      "size": 5847,
-      "sha256": "10ee0065387ec87a09794157d2000ea1cf3312940740abe9e8cddcfe897d186f"
+      "size": 4842,
+      "sha256": "27b1799deece9dc1255c5f1c7a412cdd29eb419de96b5c2ac7ac4024d0eba889"
     },
     {
       "path": "normal-portfolio/motion-fixes.css",
@@ -8289,13 +8289,13 @@
     },
     {
       "path": "normal-portfolio/play-on-desktop.html",
-      "size": 2913,
-      "sha256": "87dd00dc6c56bf9ff05148c91bf36f771a8245c68dccdce6de1468f591851ae1"
+      "size": 3257,
+      "sha256": "51ebfd5b9abdf61e4580b4b9810c64b0ab148b94e431c8ff2c67a6174d872783"
     },
     {
       "path": "normal-portfolio/portfolio-bundle.css",
-      "size": 684779,
-      "sha256": "ee3825265cba94b8fc1cac918c018d52f16db0486363d75180c86642d8803d24"
+      "size": 623810,
+      "sha256": "474563a81e278c2d0afee8ad10271df3e44ba7730a06ada26131d8dc95982d66"
     },
     {
       "path": "normal-portfolio/portfolio-extras.css",
@@ -8319,8 +8319,8 @@
     },
     {
       "path": "normal-portfolio/portfolio.js",
-      "size": 37975,
-      "sha256": "ecd47fc2c4a063de54304a4df360acc62d52fab9f42c54c8dd6c8281f04f28ef"
+      "size": 37630,
+      "sha256": "7d061b1dea621e6865c017fd1da67257165d82ee56a96a58579228094ff6bd13"
     },
     {
       "path": "normal-portfolio/prints.css",
@@ -8488,6 +8488,41 @@
       "sha256": "c0bc488826745197b555d9df7bc67786bed07588ced3c5749a7a0ecaa4235b25"
     },
     {
+      "path": "normal-portfolio/studio-entry-case-reader-H6AJSWBH.js",
+      "size": 133222,
+      "sha256": "d2b21b1db92a833250af9cc56b372426d2cce4e670c12aa0beb983d055374f05"
+    },
+    {
+      "path": "normal-portfolio/studio-entry-library-demo-LY6TK7BF.js",
+      "size": 1607,
+      "sha256": "1da626a7e90537cd92a30546a6462071be551d7be6f44e6e254bba8c49a1af2e"
+    },
+    {
+      "path": "normal-portfolio/studio-entry-mode-entry-VZEI7MMQ.js",
+      "size": 3738,
+      "sha256": "2ca6deebfa0ab2bbd32784a00b6f05d3eb44692cbb63afec174c9725b5a0fda0"
+    },
+    {
+      "path": "normal-portfolio/studio-entry-portfolio-WARFJIYP.js",
+      "size": 83351,
+      "sha256": "507aa65153fd0e6aaed2185ee14d2087fdec88d458b03b53254da2f37e57a16d"
+    },
+    {
+      "path": "normal-portfolio/studio-entry-section-navigation-SXZXY3YI.js",
+      "size": 4552,
+      "sha256": "37c5a668d8126e35a1b7fcab4ccf942ed78317dbb0a622840f3ad3898255762d"
+    },
+    {
+      "path": "normal-portfolio/studio-entry-studio-motion-2BXVJWH2.js",
+      "size": 1840,
+      "sha256": "bef149edd08052d6928d1bb26f0d4835495c454f9281d3324f12f0a68f084c00"
+    },
+    {
+      "path": "normal-portfolio/studio-entry-welcome-entry-CWVGS7NP.js",
+      "size": 51,
+      "sha256": "5584eb73d247fa59820f49a8afa5bfe8597ee77d0f364494028758aadee6b857"
+    },
+    {
       "path": "normal-portfolio/studio-foundation.css",
       "size": 299070,
       "sha256": "cc70a450965687420cf4d3f28abc4ec0c63ea6c637c8d0e3a0d11dbcf9796d67"
@@ -8501,6 +8536,81 @@
       "path": "normal-portfolio/studio-motion.js",
       "size": 2612,
       "sha256": "f1e417287a5d3b814cfd4956ba38e0e692f46780670c95788e0c74f6c026a5cb"
+    },
+    {
+      "path": "normal-portfolio/studio-part-2SQL2USK.js",
+      "size": 3450,
+      "sha256": "0ccbcfbfbd5d02296a1cce7a57dc4119340a04d69b9b5f54e41f6cc5561e7da0"
+    },
+    {
+      "path": "normal-portfolio/studio-part-5ABY6I6D.js",
+      "size": 188,
+      "sha256": "c28acaf60e17b41741f7d552e12d8871f754b8e3648244d226c77c778b927c16"
+    },
+    {
+      "path": "normal-portfolio/studio-part-5X6RYD5T.js",
+      "size": 114107,
+      "sha256": "7cdb3be8d8ea5750c7f42078020b159034f3a99221eb8e6a6e73abd6c9691fe4"
+    },
+    {
+      "path": "normal-portfolio/studio-part-AP7CEXXO.js",
+      "size": 12524,
+      "sha256": "197a2aa3a10bddc082398cae3d4d8440dae252176b9e1115e91d4d93d0ef1ac7"
+    },
+    {
+      "path": "normal-portfolio/studio-part-CM25RSMR.js",
+      "size": 2833,
+      "sha256": "4b63f32d2abfa07b301eed6027fa2cc9c66cd462e192f30b37eb0c5135bae8c7"
+    },
+    {
+      "path": "normal-portfolio/studio-part-EEZRFHMA.js",
+      "size": 4509,
+      "sha256": "86de40d2e7af6fc1cf1b4d9fa398cf43c3679532f00c3945de9f26fa091ceac2"
+    },
+    {
+      "path": "normal-portfolio/studio-part-ETVVSCM7.js",
+      "size": 7575,
+      "sha256": "3a02d8f1aa9899404832764fa7ddc4ec9da09be455e20788acf41514cbc711f7"
+    },
+    {
+      "path": "normal-portfolio/studio-part-EUPYG24L.js",
+      "size": 13923,
+      "sha256": "287fb7d1043b4530800b223db9b62d47c6a1d31afb4922f61500816fe79f8553"
+    },
+    {
+      "path": "normal-portfolio/studio-part-FNA3VQUP.js",
+      "size": 21327,
+      "sha256": "d41939b22b9c213c9367356a6724aba56e6478a9d43301aa13021bc3e6a286ab"
+    },
+    {
+      "path": "normal-portfolio/studio-part-KSBT4YEI.js",
+      "size": 111,
+      "sha256": "2d8e68df467edf1d6f2912e7ccb60a48a8fcf43fbe908e8a27c1bf98f6febbf7"
+    },
+    {
+      "path": "normal-portfolio/studio-part-LODCQ6MB.js",
+      "size": 2109,
+      "sha256": "dc7f639212707a0a57dff76179eea278dbe877dc2050c3613f5300a12ca4aed0"
+    },
+    {
+      "path": "normal-portfolio/studio-part-MDJ6QLIW.js",
+      "size": 888,
+      "sha256": "6fbaecae40c3a4e7b087f83264489d30da8a197118bd9b807cd90d8cf789d60c"
+    },
+    {
+      "path": "normal-portfolio/studio-part-QNRQSNZR.js",
+      "size": 80,
+      "sha256": "7dd2dc6a72bcaf2cb4dafdf1d5c8c9371b511d0d610ab191c5ed7efde45e822a"
+    },
+    {
+      "path": "normal-portfolio/studio-part-SHKEUDZF.js",
+      "size": 1365,
+      "sha256": "61e336b09b9d05e7584e026e66bb16c84ab7dd20b7ba43fd83da5977d7a5b576"
+    },
+    {
+      "path": "normal-portfolio/studio-part-W3X2KQ33.js",
+      "size": 59305,
+      "sha256": "805889f8c5ea9477e530651f2abfbcd6bafeb4fa82ec46d085717acf06be16ef"
     },
     {
       "path": "normal-portfolio/studio.css",
@@ -8589,8 +8699,8 @@
     },
     {
       "path": "normal-portfolio/welcome-intro.js",
-      "size": 13901,
-      "sha256": "4bad67503621adacbcbbbaf56843b9e3639c05eda445497412d3ba933e016218"
+      "size": 13896,
+      "sha256": "ae0fa7348640cfbd73e992e07ed0f4a58802360cef3839a073ff46f4c4ae4ef9"
     },
     {
       "path": "normal-portfolio/work-filter-options.js",
@@ -8600,42 +8710,42 @@
     {
       "path": "normal-portfolio/work/connectaid/index.html",
       "size": 4176,
-      "sha256": "63dd38c3124f80cc1462224742b24b1ec829491a0b275fe45e31c05b9e3233b3"
+      "sha256": "345bdd53843b9b7ac02b23cf65fe84bae627eadf69316a7fcb3b571e3de14caa"
     },
     {
       "path": "normal-portfolio/work/dhan-drishti/index.html",
       "size": 4113,
-      "sha256": "e280195dd91160ee71e4de079d3af44e77fe9c7afc2a5f96f25692abcc0ebdbe"
+      "sha256": "9ce8674b607e67dee64258119696e87f808bf228472c27e34f7f9c172dcfda73"
     },
     {
       "path": "normal-portfolio/work/giggles/index.html",
       "size": 4147,
-      "sha256": "b1c2f8f1a2334ac29318f173b7b9c58444646d1b7c0b7e4ff0cd1da7531bbc84"
+      "sha256": "e5d8f773ae4c5efe58b7d0f85ef12c3b5db3a313a8077087c6a21deb76bac9ca"
     },
     {
       "path": "normal-portfolio/work/jan-aushadhi/index.html",
       "size": 3824,
-      "sha256": "0f5e3b935fc043059ce509ce435f8bcf41479b2d7ff60cd48aecea6594ebc370"
+      "sha256": "ebd2cdf4a006467fefc9880894d3f41874ac14522bcf196e6fbc6dad45018d84"
     },
     {
       "path": "normal-portfolio/work/pixel-mania/index.html",
       "size": 4223,
-      "sha256": "f09783f53bfdd2c32208880c645385fe5ec90164524f9fc5f332b9c1d9898a16"
+      "sha256": "6146aacf8b4fc7ff57764e3091bc8432cfa6eceb2c01233088b57cd91834fde1"
     },
     {
       "path": "normal-portfolio/work/syringe/index.html",
       "size": 3936,
-      "sha256": "80f80a305f4026944cee8fc450fa02e6e62c2e0341a6289dbaa63ee4a8f037a8"
+      "sha256": "8a6af932a5410a433f75903232cc11572c4e9e6d7cb1f366b0b00b8f2a2e6017"
     },
     {
       "path": "normal-portfolio/work/tear/index.html",
       "size": 4122,
-      "sha256": "b0ce1495a00e34212b1173641a3c801816ca69adb49c086e76b38b3763673077"
+      "sha256": "dace5d8c0d45579f3fe7aed96e47a31ca83db775056f59905858362612da8759"
     },
     {
       "path": "normal-portfolio/work/workplace-mode/index.html",
       "size": 4311,
-      "sha256": "b2cf0d2bf7cc3b720ccaffe349a6e7195250abcc7964d31130fafd2e11d27d60"
+      "sha256": "97d8865440520744d269498754c60d303a07184ea710ffdd3f159726783f9b77"
     },
     {
       "path": "normal-portfolio/workbench.css",

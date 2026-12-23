@@ -24,23 +24,26 @@
       if(as==='fetch') link.crossOrigin='anonymous';
       document.head.append(link);
     }
-    import('./case-reader.js?v=8aa487b3bc3f').catch(()=>{});
+    import('./studio-entry-case-reader-H6AJSWBH.js').catch(()=>{});
     hint(routes[key][0],'fetch');
+    document.addEventListener('DOMContentLoaded',()=>{const img=document.querySelector('[data-lead-portrait]'); if(img)img.fetchPriority='low'},{once:true});
     if (!navigator.connection?.saveData && !new URLSearchParams(location.search).has('chapter')) hint(routes[key][1],'image');
-    for(const file of ['project-data','project-catalog','project-artifacts']) hint('../bicycle-world/src/'+file+'.js');
   })();
   </script>
   <link rel="icon" type="image/svg+xml" href="./assets/identity/shared-curve/favicon.svg?v=07">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
-  <title>Lakshya Chopkar | AI-Native Experience Designer</title>
-  <link rel="stylesheet" href="./portfolio-bundle.css?v=ee3825265cba94b8">
+  <link data-studio-preload rel="modulepreload" href="./studio-part-MDJ6QLIW.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-W3X2KQ33.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-ETVVSCM7.js">
+<title>Lakshya Chopkar | AI-Native Experience Designer</title>
+  <link rel="stylesheet" href="./portfolio-bundle.css?v=474563a81e278c2d">
 
-  <script type="module" src="./welcome-entry.js?v=cef6d36b374d"></script>
+  <script type="module" src="./studio-entry-welcome-entry-CWVGS7NP.js"></script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./portfolio.js?v=ecd47fc2c4a0"></script>
+  <script type="module" src="./studio-entry-portfolio-WARFJIYP.js"></script>
 
-  <script type="module" src="./mode-entry.js?v=20261122-soft"></script>
+  <script type="module" src="./studio-entry-mode-entry-VZEI7MMQ.js"></script>
 
 <style>
   #about .campus-strip img.puppy-portrait {
@@ -91,9 +94,9 @@
     </div>
   </header>
 
-  <script type="module" src="./library-demo.js?v=tour51"></script>
-  <script type="module" src="./studio-motion.js?v=tour51"></script>
-  <script type="module" src="./section-navigation.js?v=aa6f51e9cee2"></script>
+  <script type="module" src="./studio-entry-library-demo-LY6TK7BF.js"></script>
+  <script type="module" src="./studio-entry-studio-motion-2BXVJWH2.js"></script>
+  <script type="module" src="./studio-entry-section-navigation-SXZXY3YI.js"></script>
   <main>
     <div class="portfolio-opening wrap">
     <section id="top" class="hero" aria-labelledby="hero-title">
@@ -110,7 +113,7 @@
       <figure class="hero-portrait hero-waterside" id="studio-frame">
         <div class="proof-frame" data-show="portrait">
         <div class="still print" data-view="portrait">
-        <img src="./assets/personal/carousel/n103-waterside.webp" width="1600" height="900" fetchpriority="high" alt="Lakshya in profile beside the water, in black and white.">
+        <img data-lead-portrait src="./assets/personal/carousel/n103-waterside.webp" width="1600" height="900" fetchpriority="high" alt="Lakshya in profile beside the water, in black and white.">
         </div>
         <div class="still" data-view="connectaid" aria-hidden="true"></div>
         <div class="still" data-view="syringe" aria-hidden="true"></div>

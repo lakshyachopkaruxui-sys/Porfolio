@@ -182,28 +182,28 @@ export function mountWelcomeIntro() {
           const length = line.getTotalLength();
           line.style.strokeDasharray = String(length);
           animate(line, [{strokeDashoffset:length}, {strokeDashoffset:0}],
-            {delay:620, duration:950, easing:'cubic-bezier(.22,.58,.35,1)'});
+            {delay:405, duration:665, easing:'cubic-bezier(.22,.58,.35,1)'});
         }
       }
       const plane = dialog.querySelector('.welcome-logo-plane');
       const slices = [...dialog.querySelectorAll('.welcome-slice')];
       animate(plane, [
         {transform: 'scale(1.12)'}, {transform: 'scale(1)'},
-      ], {duration: 1100, easing: EASE_MOVE});
+      ], {duration: 810, easing: EASE_MOVE});
       animate(plane, [{opacity: 0}, {opacity: 1}], {duration: 540, easing: EASE_OUT});
       const offsets = ['translate(19%, -6%)', 'translate(-14%, 0)', 'translate(10%, 7%)'];
       slices.forEach((slice, index) => animate(slice, [
         {transform: offsets[index]}, {transform: 'translate(0, 0)'},
-      ], {duration: 900, delay: index * 75, easing: EASE_OUT}));
+      ], {duration: 650, delay: index * 50, easing: EASE_OUT}));
       animate(caption, [
         {opacity: 0, transform: 'translate(-50%, 12px)'}, {opacity: 1, transform: 'translate(-50%, 0)'},
-      ], {duration: 540, delay: 460, easing: EASE_OUT});
+      ], {duration: 395, delay: 310, easing: EASE_OUT});
       after(() => {
         dialog.dataset.phase = 'resolved';
         doc.documentElement.dataset.welcomeState = 'resolved';
         animate(dialog.querySelector('.welcome-assembled'), [{opacity: 0}, {opacity: 1}], {duration: 100, easing: EASE_OUT});
         slices.forEach(slice => animate(slice, [{opacity: 1}, {opacity: 0}], {duration: 100, easing: EASE_OUT}));
-      }, 1150);
+      }, 835);
 
       // Both marks have an SVG viewBox. Fit the ink to the middle of the
       // destination, including the square touch boxes used on narrow screens.
@@ -231,8 +231,8 @@ export function mountWelcomeIntro() {
       }
       after(() => {
         // Measure before the portrait's own short entrance changes its bounds.
-        land(logo, sourceLogo, true, 1100);
-        if (birds) land(birds, sketch, false, 1160);
+        land(logo, sourceLogo, true, 760);
+        if (birds) land(birds, sketch, false, 800);
         reveal();
         if (!live()) return;
         animate(caption, [
@@ -241,13 +241,13 @@ export function mountWelcomeIntro() {
         ], {duration:280, easing:EASE_OUT});
         animate(dialog.querySelector('.welcome-meta'), [{opacity:1},{opacity:0}], {duration:200,easing:EASE_OUT});
         const unveiling = animate(dialog.querySelector('.welcome-backdrop'), [{opacity:1},{opacity:0}],
-          {duration:1050,delay:95,easing:EASE_MOVE});
+          {duration:740,delay:75,easing:EASE_MOVE});
         // A congested main thread can start the flight late. Let the final
         // frame paint before swapping the flying mark for the real header.
         unveiling.finished.then(() => {
           if (live()) win.requestAnimationFrame(() => finish('completed'));
         }, () => finish('interrupted'));
-      }, 2210);
+      }, 1360);
     } catch { finish('error'); }
     return promise;
   }

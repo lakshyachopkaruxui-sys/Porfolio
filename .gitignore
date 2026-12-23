@@ -6,3 +6,6 @@
 /publishing-report.json
 /public/garden-models/
 /public/bicycle-world/dist/src/garden-bundle-*.js
+
+/public/normal-portfolio/studio-entry-*.js
+/public/normal-portfolio/studio-part-*.js
