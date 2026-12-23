@@ -1,24 +1,24 @@
-import {mountNote} from './notes.js?v=b1ffe767e18d';
-import {installDemo} from './studio.js?v=c778fd5bedad';
-import {mountCampusGallery} from './campus-gallery.js?v=8b801370b24c';
-import {projectCardOpening, projectContribution} from './project-card-copy.js?v=hwwe20261218';
-import {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=e940a183d138';
+import {mountNote} from './notes.js?v=f2a034b60c00';
+import {installDemo} from './studio.js?v=285c44a9ae31';
+import {mountCampusGallery} from './campus-gallery.js?v=steady52';
+import {projectCardOpening, projectContribution} from './project-card-copy.js?v=5bdd7aa12480';
+import {FEATURED_PROJECTS, PROJECT_ORDER, followingProjects, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=ec15a8aa75a4';
 // This proposal consumes the audited catalog without changing shared source.
-import {CASE_CONTEXT, normalProject} from './case-context.js?v=70ad9b604273';
+import {CASE_CONTEXT, normalProject} from './case-context.js?v=a6790b593f78';
 
-import {mountPortfolioAssistant} from './portfolio-extras.js?v=bef738afb64f';
-import {mountResumeProfile} from './homepage-resume.js?v=bf737aa79d16';
-import {mountPortfolioMotion} from './portfolio-motion.js?v=debac7b3f046';
-import {mountCaseMotion} from './case-motion.js?v=9e21891c3ba0';
+import {mountPortfolioAssistant} from './portfolio-extras.js?v=a9883e062915';
+import {mountResumeProfile} from './homepage-resume.js?v=71109d657ffd';
+import {mountPortfolioMotion} from './portfolio-motion.js?v=1fb6391d7b51';
+import {mountCaseMotion} from './case-motion.js?v=5a8bb1eb815a';
 import {getWelcomeIntro} from './welcome-intro.js?v=4bad67503621';
 
 import {
   NORMAL_PROJECTS, NORMAL_PROJECT_CONTEXT, READER_URLS,
   NORMAL_PROJECT_ARTIFACTS, NORMAL_PROJECT_CATEGORIES,
   PROJECT_COVERS,
-} from './project-catalogue.js?v=227602a47aa2';
+} from './project-catalogue.js?v=0d93db3cd989';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountProjectPreview} from './project-preview.js?v=f0c515b580a6';
+import {mountProjectPreview} from './project-preview.js?v=e954adb50034';
 
 /** Keep browser tabs and the optional shell title aligned with the visible reader. */
 export function createCaseTitleController(pageDocument) {
@@ -26,7 +26,7 @@ export function createCaseTitleController(pageDocument) {
   return {
     show(title) {
       const name = typeof title === 'string' ? title.trim() : '';
-      pageDocument.title = name === 'Dhan Drishti' ? `${name} | ${homepageTitle}` : name ? `${name} \u2014 ${homepageTitle}` : homepageTitle;
+      pageDocument.title = name ? `${name} | ${homepageTitle}` : homepageTitle;
     },
     restore() { pageDocument.title = homepageTitle; },
   };
@@ -47,7 +47,7 @@ function optionalFeature(mount, fallback = null) {
 // remains readable when a slow network delays the interactive toolkit.
 const toolkit = document.querySelector('#toolkit-board');
 if (toolkit) {
-  const enhance = () => import('./homepage-toolkit.js?v=3c58d34b933b')
+  const enhance = () => import('./homepage-toolkit.js')
     .then(({mountToolkit}) => mountToolkit(toolkit))
     .catch(() => {}); // Keep the static toolkit on a failed optional import.
   if (window.IntersectionObserver) {
@@ -87,16 +87,6 @@ welcome.onFinish(({shown, reason}) => {
   for (const carousel of photoCarousels) carousel.refresh();
 });
 const caseMotion = optionalFeature(() => mountCaseMotion(reader), {cancel() {}, enter() {}, cover() {}, coverReturn() {}, revealList() {}});
-const PROJECT_ORDER = ['connectaid', 'syringe', 'giggles', 'pixel-mania', 'workplace-mode', 'jan-aushadhi', 'tear', 'dhan-drishti'];
-const RELATED_PROJECTS = {
-  'dhan-drishti': ['workplace-mode', 'jan-aushadhi'],
-  tear: ['pixel-mania', 'giggles'],
-  connectaid: ['giggles', 'pixel-mania'], giggles: ['syringe', 'connectaid'],
-  'pixel-mania': ['connectaid', 'giggles'], syringe: ['giggles', 'workplace-mode'],
-  'workplace-mode': ['connectaid', 'syringe'],
-  'jan-aushadhi': ['connectaid', 'syringe'],
-};
-
 function node(tag, text, parent, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -123,14 +113,13 @@ async function start() {
   const contexts = {...CASE_CONTEXT, ...NORMAL_PROJECT_CONTEXT};
   const filterFromUrl = () => normalizeProjectFilter(new URL(location.href).searchParams.get('filter') || 'all');
   let active = filterFromUrl();
+  let visibleIds = PROJECT_ORDER;
   let returnFocus = null;
   let returnScroll = 0;
   let currentProject = null;
   let disposeStory = null;
   let readerRevision = 0;
   let pendingProject = null;
-  // The old page stays usable while fast transitions prepare. Slower
-  // requests get the same LC loading surface as a cross-document navigation.
   const waiting = node('dialog', undefined, document.body, 'folio-wait');
   waiting.id = 'case-loading';
   const openingStatus = node('span', '', waiting, 'wait-title');
@@ -147,6 +136,7 @@ async function start() {
     openingStatus.textContent = '';
   }
   function cancelOpening(event) {
+    document.documentElement.removeAttribute('data-study-entry');
     event.preventDefault();
     if (!pendingProject) return;
     readerRevision++;
@@ -163,15 +153,15 @@ async function start() {
   function loadStory(id) {
     if (!stories.has(id)) {
       const story = Promise.all([
-        import('./case-reader.js?v=5d3169adcaf7'),
+        import('./case-reader.js?v=8aa487b3bc3f'),
         fetch(new URL(READER_URLS[id], import.meta.url)).then(response => {
           if (!response.ok) throw new Error('Case study data unavailable: ' + response.status);
           return response.json();
         }),
         id === 'giggles'
-          ? import('./giggles-card-turn.js?v=8a0f4489311c').then(module => module.mountGigglesCardTurn).catch(() => null)
+          ? import('./giggles-card-turn.js?v=36258aaab7f5').then(module => module.mountGigglesCardTurn).catch(() => null)
           : null,
-      ]).catch(error => { stories.delete(id); throw error; });
+      ]).catch(error => { if (stories.get(id) === story) stories.delete(id); throw error; });
       stories.set(id, story);
     }
     return stories.get(id);
@@ -305,7 +295,7 @@ async function start() {
       image.alt = artifact.alt;
       image.width = artifact.width;
       image.height = artifact.height;
-      image.loading = ['connectaid', 'giggles'].includes(project.id) ? 'eager' : 'lazy';
+      image.loading = 'lazy';
       image.decoding = 'async';
       image.src = cover ? new URL(cover.src, import.meta.url).href : artPath(artifact, project.id);
       if (project.id === 'connectaid' && !cover) {
@@ -375,6 +365,7 @@ async function start() {
     }
     const projects = visibleProjects(active)
       .slice().sort((a, b) => PROJECT_ORDER.indexOf(a.id) - PROJECT_ORDER.indexOf(b.id));
+    visibleIds = projects.map(project => project.id);
     const visibleCards = projects.map(prepareCard);
     for (const article of [...grid.children]) {
       if (!visibleCards.includes(article)) article.remove();
@@ -459,8 +450,6 @@ async function start() {
     const artifact = PROJECT_ARTIFACTS[id];
     statusTimer = setTimeout(() => {
       if (revision !== readerRevision) return;
-      // A direct /work/ link already shows the project's static introduction.
-      if (window.frameElement?.hasAttribute('data-awaiting-case')) return;
       openingStatus.textContent = 'Opening ' + project.title + '…';
       if (!waiting.open) waiting.showModal();
     }, 280);
@@ -477,7 +466,6 @@ async function start() {
       document.querySelector('#reader-project-label').textContent = project.title;
       caseTitles.show(project.title);
     }
-    let openReviewEvidence;
     let rendered = false;
     try {
       let timeout;
@@ -491,9 +479,7 @@ async function start() {
         if (stories.get(id) === loading) stories.delete(id);
         throw error;
       } finally { clearTimeout(timeout); }
-      const [renderer, {opening, story, process}, mountCardTurn] = result;
-      const {renderCaseStudy, prepareCaseOpening} = renderer;
-      openReviewEvidence = renderer.openReviewEvidence;
+      const [{renderCaseStudy, prepareCaseOpening}, {opening, story, process}, mountCardTurn] = result;
       if (!isCurrent()) return;
       // Chapter links should not wait for an offscreen hero to download.
       const hasChapter = new URL(location.href).searchParams.has('chapter');
@@ -502,7 +488,6 @@ async function start() {
       if (!isCurrent()) return;
       // Keep the old page visible during fetch and decode. Cover it only once
       // we can synchronously commit the next page under the same sheet.
-      // Never start a loader during the final 130 ms cover animation.
       clearTimeout(statusTimer);
       const launcher = reader.open ? document.activeElement : returnFocus;
       if (launcher || reader.open) await caseMotion.cover(launcher, hasChapter);
@@ -511,9 +496,9 @@ async function start() {
       disposeStory = renderCaseStudy({
         reader, content, project, context: contexts[id], opening, process,
         story, preparedImage, mountCardTurn, artifact, artifactUrl: artPath(artifact, id),
-        related: (RELATED_PROJECTS[id] || []).map(relatedId => {
+        related: followingProjects(id, visibleIds).map(relatedId => {
           const related = PROJECTS.find(item => item.id === relatedId);
-          return related ? {...related, cover: PROJECT_COVERS[relatedId], href: sharePath(relatedId)} : null;
+          return related ? {...related, status:projectCardOpening(relatedId).category, cover: PROJECT_COVERS[relatedId], href: sharePath(relatedId)} : null;
         }).filter(Boolean),
         onRelated: visitStudy,
       });
@@ -563,20 +548,6 @@ async function start() {
     if (visibleHeading) visibleHeading.tabIndex = -1;
     (related || visibleHeading || content.querySelector('#case-title'))?.focus({preventScroll: true});
     caseMotion.enter();
-    if (rendered) {
-      const chapter = new URL(location.href).searchParams.get('chapter');
-      if (chapter && /^[a-z0-9-]{1,100}$/.test(chapter)) {
-        const section = chapter.split('--')[0];
-        const target = reader.querySelector('[data-section-target="case-' + section + '"]');
-        requestAnimationFrame(() => {
-          if (!reader.open || readerRevision !== revision) return;
-          // Use the existing chapter controls and their native scroll correction.
-          if (!target) return;
-          target.reviewChoice = openReviewEvidence(content, chapter);
-          target.click();
-        });
-      }
-    }
     if (window.parent !== window) {
       window.parent.postMessage({type: 'lakshya:case-ready', id}, location.origin);
     }
@@ -585,6 +556,7 @@ async function start() {
 
   let returning = false;
   async function restorePage() {
+    document.documentElement.removeAttribute('data-study-entry');
     if (returning) return;
     const revision = ++readerRevision;
     clearPending();
@@ -798,6 +770,7 @@ async function start() {
 }
 
 start().catch(error => {
+    document.documentElement.removeAttribute('data-study-entry');
   console.error('Portfolio proposal could not load its project collection.', error);
   if (count) count.textContent = 'Project collection unavailable';
   const fallback = document.querySelector('#load-error');

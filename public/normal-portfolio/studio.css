@@ -7,9 +7,23 @@
 #top .sample :is(video,img){position:absolute;inset:4% 0 12%;width:100%;height:84%;object-fit:contain;filter:none;transform:none}
 .sample span{position:absolute;bottom:3%;font:600 14px system-ui;color:white}
 #top .hero-role{color:var(--studio);letter-spacing:.04em}
-#work .project-copy .demo-open,.studio-modal button,.studio-pause{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid currentColor;border-radius:99px;font:600 15px/1.3 'DM Sans',sans-serif;cursor:pointer;color:var(--studio);background:var(--sheet);transition:background .23s,color .23s,transform .12s;max-width:100%}
+#work .project-copy .demo-open,.studio-brief button,.studio-modal button,.studio-pause,#case-reader .story-hero-actions button:is(.quick,.demo-open){appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid currentColor;border-radius:99px;font:600 15px/1.3 'DM Sans',sans-serif;cursor:pointer;color:var(--studio);background:var(--sheet);transition:background .23s,color .23s,transform .12s;max-width:100%}
 #work .project-copy .demo-open{grid-column:1/-1;justify-self:start;align-self:flex-start;width:fit-content;position:relative;z-index:4;margin-top:10px}
-#work .project-copy .demo-open:hover,.studio-modal button:hover,.studio-modal button[aria-pressed=true]{background:var(--studio);color:var(--sheet)}
+#work .project-copy .demo-open:hover,.studio-modal button:hover,.studio-modal button[aria-pressed=true],.studio-brief button:hover,#case-reader .story-hero-actions button.quick{background:var(--studio);color:var(--sheet)}
+#case-reader .story-hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#case-reader .story-layout[hidden]{display:none!important}
+.studio-brief,.story-layout{scroll-margin-top:95px}
+.studio-brief{padding:clamp(20px,3vw,42px);background:var(--tint);border-radius:22px;margin:28px auto;max-width:1200px}
+.studio-brief h3{font-size:clamp(24px,3vw,40px);line-height:1.15;margin:0 0 24px;letter-spacing:-.035em}
+.studio-brief>div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,42px)}
+.studio-brief strong{color:var(--studio)}
+.studio-brief p{font:400 17px/1.5 'DM Sans',sans-serif;margin:6px 0 14px}
+.studio-brief button{margin:10px 10px 0 0}
+#case-reader .reader-portfolio-bar #portfolio-assistant{position:static!important;inset:auto;flex:none;width:auto;order:5;margin:0;justify-self:end}
+#case-reader .reader-portfolio-bar{display:flex!important;gap:10px;align-items:center;justify-content:space-between}
+#case-reader #reader-project-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#case-reader #portfolio-assistant>button.portfolio-assistant-launcher{height:44px!important;min-height:44px;padding:0 16px!important}
+#case-reader .reader-end-actions{padding-block-end:calc(32px + env(safe-area-inset-bottom))}
 .studio-modal{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(530px,94vw);max-height:92dvh;padding:clamp(16px,4vw,32px);border:0;border-radius:24px;background:var(--sheet);color:var(--ink,#172542);font:400 17px/1.45 'DM Sans',sans-serif;overflow:auto;overscroll-behavior:contain}
 .studio-modal[open]{animation:surface .5s var(--ease)}
 .studio-modal::backdrop{background:#09192dcc;backdrop-filter:blur(5px)}
@@ -40,24 +54,39 @@
 #work .project-card{padding-block:clamp(26px,4vw,60px)}
 #work .project-art{transition:transform .35s var(--ease)}
 @keyframes surface{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-width:850px){
+ .studio-brief>div{grid-template-columns:1fr;gap:6px}
+ #case-reader #reader-project-label{display:none}
+ #case-reader #portfolio-assistant>button.portfolio-assistant-launcher{width:44px!important;padding:0!important;gap:0}
+ #case-reader .assistant-action{display:none}
+ #case-reader .reader-portfolio-bar{gap:4px;padding-inline:10px}
+ #case-reader .chapter-launcher{min-width:0}
+ .studio-brief{border-radius:14px}
+}
 @media(max-width:680px){
  .sample span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @layer portfolio-control-geometry{
+ @media(max-width:850px){#case-reader .reader-portfolio-bar #portfolio-assistant>button.portfolio-assistant-launcher{padding:0!important;width:44px!important;height:44px!important}}
+}
+@layer portfolio-control-geometry{
  #hero-title button[data-sample]{font:inherit!important;line-height:inherit!important;min-height:0!important;padding:0!important;letter-spacing:inherit!important}
- .studio-modal button,.studio-pause,#work .demo-open{padding:9px 14px!important;font-size:15px!important;line-height:1.3!important;min-height:44px!important}
+ .studio-modal button,.studio-brief button,#case-reader .story-hero-actions button,.studio-pause,#work .demo-open{padding:9px 14px!important;font-size:15px!important;line-height:1.3!important;min-height:44px!important}
  .studio-modal .tile button{padding:0!important;min-height:0!important}
  .studio-modal .spot{padding:0!important;min-height:36px!important}
  .studio-modal .shape{font-size:32px!important;padding:6px!important}
+ #case-reader .reader-portfolio-bar button{padding:8px 12px!important;min-height:44px!important}
 }
 #work .project-copy .demo-open{order:6;margin-top:14px}
+#case-reader .reader-portfolio-bar #portfolio-assistant:not([hidden]){visibility:visible}
 body:has(.studio-modal[open]){overflow:hidden}
 @media(max-width:500px){.studio-modal .bench{padding-inline:8px}.studio-modal .bench.syringe,.studio-modal .bench.tear{padding:0}}
 @media(max-width:560px){
  .site-header.wrap nav[aria-label="Main navigation"]{display:flex;justify-content:space-between;gap:4px;flex-wrap:nowrap}
  .site-header.wrap nav[aria-label="Main navigation"] a{font-size:clamp(12px,3.7vw,15px)}
  .site-header.wrap .header-preferences{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ #case-reader .reader-portfolio-bar:has(.chapter-launcher) #reader-project-label{display:none}
 }
 @media(min-width:940px){
  #work #project-grid[data-filter=all]:where(:not([data-format=index],[data-format=notes])){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(35px,5vw,80px)}
@@ -67,11 +96,17 @@ body:has(.studio-modal[open]){overflow:hidden}
  #work #project-grid[data-filter=all]:where(:not([data-format=index],[data-format=notes])) .project-card:nth-child(n+4):nth-child(-n+7) h3{font-size:clamp(36px,3.35vw,52px)}
 }
 @media(prefers-reduced-motion:no-preference){
- .editorial-portfolio :is(.demo-open,.studio-pause):active{scale:.97;transition:scale .12s}
+ .studio-brief,.story-layout:not([hidden]){animation:surface .56s var(--ease)}
+ .editorial-portfolio :is(.demo-open,.quick,.studio-pause,.studio-brief button):active{scale:.97;transition:scale .12s}
 }
 #top .inline-sample{position:relative;width:100%;height:260px;margin-top:18px;border-radius:16px;background:#1c3145}
 #top .inline-sample img{object-fit:contain;width:100%;height:82%;margin:0}
+#case-reader .reader-portfolio-bar #portfolio-assistant .portfolio-assistant-launcher:focus-visible{outline-offset:0}
+@media(max-width:850px){
+ #case-reader #portfolio-assistant:focus-within .assistant-action{display:block;position:absolute;top:calc(100% + 6px);right:0;background:var(--fab-fill);color:var(--fab-ink);border-radius:12px;padding:8px 12px}
+}
 @font-face{font-family:Caveat;src:url(./caveat-latin-600-normal.woff2) format('woff2');font-display:swap;font-weight:600}
+#case-reader .studio-brief .pencil{font:600 clamp(24px,2.25vw,34px)/1.15 Caveat,cursive;color:var(--studio);margin:-10px 0 26px}
 .studio-art{display:block;width:100%;height:clamp(105px,21dvh,175px);object-fit:cover;border-radius:10px;background:white}
 .jan-aushadhi .studio-art,.giggles .studio-art{object-fit:contain}
 #top .hero-actions #portfolio-assistant{position:static;z-index:auto}
@@ -79,47 +114,4 @@ body:has(.studio-modal[open]){overflow:hidden}
 @media(max-width:680px){#top .hero-actions{gap:10px;flex-wrap:wrap}}
 @media(min-width:940px){
  #work #project-grid[data-filter=all]:where(:not([data-format=index],[data-format=notes])) .project-card:nth-child(n+4):nth-child(-n+7) .project-copy{width:100%;max-width:none;align-self:stretch;padding:0}
-}
-
-/* Fit the assistant in the existing toolbar gap. Nothing floats over study copy. */
-#case-reader .reader-portfolio-bar #portfolio-assistant {
-  position:static; inset:auto; flex:none; width:44px; height:44px; z-index:auto;
-}
-#case-reader .reader-portfolio-bar #portfolio-assistant > button.portfolio-assistant-launcher {
-  width:44px; height:44px; background:transparent; color:var(--studio); border:0; box-shadow:none;
-}
-@layer portfolio-control-geometry {
-  #case-reader .reader-portfolio-bar #portfolio-assistant > button.portfolio-assistant-launcher {
-    padding:0!important; min-width:44px!important; min-height:44px!important;
-  }
-}
-#case-reader .reader-portfolio-bar #portfolio-assistant .assistant-action {display:none}
-#case-reader .reader-portfolio-bar #portfolio-assistant > button:is(:hover,:focus-visible) {background:var(--tint)}
-#case-reader .reader-portfolio-bar #portfolio-assistant .assistant-mascot {
-  position:relative;
-  width:21px;
-  height:18px;
-  border-radius:7px;
-  border:1.7px solid currentColor;
-  border-bottom-left-radius:1px;
-  background:none;
-  transform:none;
-}
-#case-reader .reader-portfolio-bar #portfolio-assistant .assistant-mascot::before {
-  inset:calc(50% - 1.2px) auto auto calc(50% - 1.2px);
-  width:2.4px;
-  height:2.4px;
-  background:currentColor;
-  box-shadow:-4.4px 0 currentColor,4.4px 0 currentColor;
-}
-#case-reader .reader-portfolio-bar #portfolio-assistant :is(.assistant-smile,.assistant-glint) {display:none}
-/* Enlarged work has its own controls. Dismiss it to return to the assistant. */
-:is(.case-image-viewer,#giggles-board-inspector) > #portfolio-assistant {display:none}
-
-@media(max-width:419px) {
-  #case-reader .reader-portfolio-bar:has(.chapter-launcher) #reader-project-label {display:none}
-}
-@media(max-width:345px) {
-  #case-reader .reader-portfolio-bar:has(.chapter-launcher) {gap:2px}
-  #case-reader .chapter-launcher-count {display:none}
 }

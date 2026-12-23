@@ -1,0 +1,282 @@
+/* The opening carries the product and credit. The short read links each claim
+   directly to its supporting chapter, leaving the source material intact. */
+#case-reader .story-hero-actions{gap:10px;align-items:center}
+#case-reader #case-content .story-hero-actions .case-design-jump{background:transparent;color:var(--studio);border-color:transparent;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#case-reader #case-content .story-hero-actions .case-design-jump:is(:hover,:focus-visible){background:var(--tint);color:var(--studio);text-decoration-thickness:2px}
+#case-reader .studio-brief{scroll-margin-top:0;padding:clamp(32px,4vw,64px) 0 0;margin:0 auto 20px;background:none;border-radius:0}
+#case-reader .studio-brief:focus{outline:none}
+#case-reader .studio-brief .pencil{margin:0 0 14px;color:var(--studio);font-size:clamp(23px,2.2vw,30px)}
+#case-reader .studio-brief h3{font-weight:530;font-size:clamp(28px,3.2vw,44px);line-height:1.15;margin:0 0 clamp(28px,3vw,42px);max-width:33ch;letter-spacing:-.035em;text-wrap:balance}
+#case-reader .brief-chain{border-bottom:1px solid var(--line);gap:clamp(26px,3.4vw,48px);padding-bottom:24px}
+#case-reader .brief-chain>div{display:flex;flex-direction:column;min-width:0}
+#case-reader .brief-chain h4{font-size:17px;line-height:1.38;margin:0;letter-spacing:-.01em;font-weight:650}
+#case-reader .brief-chain p{line-height:1.62;font-size:16px;margin:10px 0 6px;color:var(--muted)}
+#case-reader .brief-source,#case-reader .study-resources a,#case-reader .study-resources button,#case-reader .chapter-quick{color:var(--studio);cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.35;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-align:left;background:transparent;border:0;white-space:normal}
+#case-reader .brief-source{align-self:start;margin-top:auto}
+/* In the pilot, the chart determines the row height. Keep the other
+   sources with their paragraphs instead of stranding them below the chart. */
+#case-reader .studio-brief .brief-chain:has(.pilot-pair){align-items:start}
+#case-reader .brief-chain p{text-wrap:pretty}
+#case-reader .brief-source:is(:hover,:focus-visible),#case-reader .study-resources :is(a,button):hover{text-decoration-thickness:2px}
+#case-reader .studio-brief button.read-depth{margin:22px 0 0}
+#case-reader .study-resources{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
+#case-reader .story-layout{margin-top:clamp(28px,4.5vw,62px);scroll-margin-top:78px}
+#case-reader .story-section{scroll-margin-top:78px}
+#case-reader .story-narrative>.story-section + .story-section{margin-top:clamp(56px,6vw,92px)}
+#case-reader .story-narrative>.story-section>h3:first-child{max-width:36ch;text-wrap:balance;line-height:1.14}
+#case-reader .case-chapters .chapter-quick{margin:0 0 10px}
+#case-reader .case-chapters a[aria-current=location]{background:var(--tint);color:var(--studio)}
+#case-reader .story-related{margin-top:clamp(38px,5vw,80px)}
+@layer portfolio-control-geometry{
+ #case-reader .story-hero-actions :is(.quick,.demo-open,.case-design-jump){font-size:15px!important;line-height:1.25!important;min-height:46px!important;padding:12px 16px!important}
+ #case-reader .study-resources button,#case-reader .chapter-quick{padding:0!important}
+}
+@media(max-width:850px){
+ #case-reader .studio-brief .brief-chain{grid-template-columns:1fr;gap:20px;padding-top:0}
+ #case-reader .brief-chain p{margin:5px 0 0;max-width:58ch}
+ #case-reader .studio-brief h3{margin-bottom:30px}
+ #case-reader .story-hero-actions{row-gap:6px}
+}
+@media(max-width:480px){
+ #case-reader .story-hero-actions{display:grid;grid-template-columns:1fr 1fr;column-gap:6px}
+ @layer portfolio-control-geometry{
+  #case-reader .story-hero-actions :is(.quick,.demo-open,.case-design-jump){font-size:14px!important;padding-inline:5px!important}
+ }
+}
+
+#case-reader .story-hero-actions .quick{min-width:0}
+#case-reader .study-resources{margin-bottom:18px}
+#case-reader .story-section :is(h3,h4){scroll-margin-top:78px}
+@media(max-width:480px){
+ #case-reader .story-hero-actions .case-design-jump{width:100%;box-sizing:border-box;white-space:normal}
+ #case-reader .story-hero-actions .quick{width:100%}
+}
+
+/* Keep the key trade-off attached to the decision that it explains. */
+#case-reader .brief-option{margin:0;padding:0;border-bottom:1px solid var(--line)}
+#case-reader .brief-option summary{cursor:pointer;font:550 1rem/1.45 var(--body);padding:18px 0;color:var(--ink)}
+#case-reader .brief-option p{margin:0;max-width:67ch}
+#case-reader .comparison-source{display:inline-flex;align-items:center;min-height:44px;color:var(--studio);text-underline-offset:4px}
+#case-reader .studio-brief .find-chapter{margin:16px 0 0 8px;background:none;border-color:transparent;color:var(--studio);text-decoration:underline;text-underline-offset:4px}
+#case-reader .chapter-controls{display:flex;flex-flow:row wrap;align-items:center;gap:6px 16px;padding:14px clamp(16px,3vw,32px) 4px}
+#case-reader .chapter-controls input{flex:1 1 260px;font:400 1rem/1.4 var(--body);padding:9px 12px;border:1px solid var(--muted);border-radius:9px;min-height:44px;min-width:0;color:var(--ink);background:var(--sheet)}
+#case-reader .chapter-controls input:focus-visible{outline:2px solid var(--studio);outline-offset:2px}
+#case-reader .chapter-controls span{font:500 .9375rem/1.4 var(--body);color:var(--muted)}
+#case-reader .chapter-controls span:empty{display:none}
+#case-reader .case-chapters .chapter-excerpt{display:block;grid-column:2;font-size:.9375rem;line-height:1.42;overflow-wrap:anywhere;color:var(--muted);font-weight:400}
+#case-reader .case-chapters ol a{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:6px;padding-inline:8px;overflow-wrap:anywhere}
+#case-reader .case-chapters nav :is(.chapter-mode,.chapter-quick,.story-top-link){display:inline-flex;align-items:center;font:550 .9375rem/1.3 var(--body);min-height:44px;margin:0 18px 8px 0;color:var(--studio);border:0;background:none;border-radius:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+#case-reader .case-chapters nav [hidden],#case-reader .story-section[hidden]{display:none!important}
+#case-reader .reading-lane{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px;padding-top:10px;color:var(--muted);border-top:1px solid var(--line);font:500 .875rem/1.35 var(--body);font-variant-numeric:tabular-nums}
+#case-reader .reading-cycle{font:550 .9375rem/1.4 var(--body);color:var(--muted);background:none;border:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;min-height:44px;cursor:pointer}
+#case-reader .story-section>.reading-lane+h3{margin:0 0 clamp(15px,2vw,26px);max-width:34ch;text-wrap:balance;line-height:1.13;color:var(--ink);font-weight:530}
+#case-reader .story-section>.story-body{max-width:65ch;font-size:clamp(17px,1.25vw,19px);line-height:1.65;margin-bottom:22px}
+#case-reader .story-section .reading-pager,
+#case-reader .reading-cycle span:last-child,
+#case-reader .one-at-a-time .reading-cycle span:first-child{display:none}
+#case-reader .one-at-a-time .reading-cycle span:last-child{display:block}
+#case-reader .one-at-a-time .reading-pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px solid var(--line);margin-top:24px}
+#case-reader .reading-pager button{flex:1 1 12rem;border:0;background:none;color:var(--studio);font:600 1rem/1.4 var(--body);text-align:left;cursor:pointer}
+#case-reader .reading-pager button:nth-child(2){text-align:right}
+#case-reader .reading-pager button span{display:block;color:var(--muted);font-size:.875rem;font-weight:450;margin-bottom:2px}
+#case-reader .reading-pager button:hover,#case-reader .reading-cycle:hover{background:var(--tint)}
+#case-reader .story-section :is(p,td,th,li,h4,figcaption)[tabindex="-1"]:focus{outline:2px solid var(--studio);outline-offset:3px;border-radius:3px;background:var(--tint);color:var(--ink)}
+#case-reader .story-comparison>div:last-child{background:var(--tint);color:var(--ink)}
+#case-reader .story-comparison>div:last-child p{color:inherit}
+#case-reader .story-data-table :is(th,td){font-size:1rem;line-height:1.52;overflow-wrap:anywhere}
+#case-reader .story-data-table tbody th{font-weight:630}
+#case-reader .story-table-numeric td{font-variant-numeric:tabular-nums}
+#case-reader .story-table-numeric td:last-child{font-weight:650}
+#case-reader .story-data-table tbody tr:hover{background:var(--tint)}
+@container case-evidence (max-width:649px){
+ #case-reader .story-data-table.story-table-records tbody tr{padding:14px 12px 16px}
+ #case-reader .story-table-records .story-cell-label{font-size:.875rem;font-weight:550;line-height:1.4;margin-bottom:4px;color:var(--studio)}
+ #case-reader .story-table-records tbody th{font-size:1.0625rem;font-weight:650;line-height:1.45}
+ #case-reader .story-table-records tbody td{margin-top:14px;line-height:1.48}
+ #case-reader .story-data-table.story-table-records tbody tr:nth-child(even){background:color-mix(in srgb,var(--tint) 60%,transparent)}
+}
+@layer portfolio-control-geometry{
+ #case-reader .chapter-mode,#case-reader .reading-cycle{padding:0!important;line-height:1.35!important;font-size:.9375rem!important;min-height:44px!important}
+ #case-reader .reading-pager button{padding:12px 0!important;flex-shrink:1!important}
+}
+@media(max-width:680px){
+ #case-reader .chapter-launcher-count{white-space:nowrap}
+ #case-reader .story-section .story-figure{margin-block:28px}
+ #case-reader .story-section :is(.story-photo-grid,.story-phone-spread,.story-component-grid) .story-figure{margin-block:0}
+ #case-reader .story-section figcaption{font-size:.9375rem;line-height:1.48}
+ #case-reader .story-section h4{font-size:1.25rem;line-height:1.25}
+ #case-reader .story-section .story-body{font-size:1.0625rem;line-height:1.57}
+ #case-reader .story-section>.reading-lane+h3{font-size:clamp(26px,7.5vw,32px)}
+ #case-reader .case-chapters nav :is(.chapter-mode,.chapter-quick,.story-top-link){margin-bottom:0}
+ #case-reader .studio-brief .find-chapter{margin:6px 0 0}
+}
+@media(max-height:500px){
+ #case-reader .case-chapters{max-height:96dvh}
+ #case-reader .case-chapters header{padding-block:4px}
+ #case-reader .chapter-controls{padding-block:5px}
+}
+#case-reader .story-personal-reflection .reading-lane,
+#case-reader .story-personal-reflection .reading-pager{grid-column:1/-1}
+#case-reader .story-personal-reflection>.story-media-group,
+#case-reader .story-personal-reflection>.story-reflection-copy{grid-row:3}
+
+#case-reader .chapter-excerpt mark{background:var(--studio);color:var(--sheet);border-radius:2px}
+@media(max-width:365px){
+ #case-reader .reading-lane{gap:0}
+ #case-reader .reading-cycle span{font-size:.875rem}
+}
+
+/* Separate the object's controls from the two reading choices. */
+#case-reader #case-content .story-hero{padding-block:clamp(44px,5vw,74px)}
+#case-reader .story-hero .story-status{
+ margin-bottom:12px;font-size:clamp(.9rem,1.13vw,.975rem);line-height:1.45;
+ font-weight:500;font-variant-numeric:tabular-nums;text-wrap:balance;color:var(--muted)
+}
+#case-reader .story-hero .story-intro{max-width:42ch;line-height:1.52;text-wrap:pretty}
+#case-reader .story-hero .story-hero-actions{margin-top:28px}
+@layer portfolio-control-geometry {
+ #case-reader .artifact-demo button{
+   min-height:44px!important;min-width:44px;padding:0!important;
+   font-size:clamp(.875rem,1.3vw,.9375rem)!important;line-height:1.35!important;
+   flex-shrink:1!important;max-width:100%
+ }
+}
+#case-reader .artifact-demo{display:flex;align-items:center;justify-content:space-between;gap:0 16px;flex-wrap:wrap;margin-top:8px}
+#case-reader .artifact-demo .opening-options{margin:0;gap:0 16px}
+#case-reader .artifact-demo :is(button.demo-open,.opening-options button){appearance:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);background:none;border:0;border-radius:0;font:500 .9375rem/1.35 var(--body);padding:0}
+#case-reader .artifact-demo .opening-options button::before{display:none}
+#case-reader .artifact-demo .opening-options [aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;color:var(--ink)}
+#case-reader .artifact-demo button.demo-open{color:var(--studio);font-weight:600}
+#case-reader .artifact-demo button.demo-open::after{content:"↗";margin-inline-start:6px;font-size:1.1em}
+#case-reader .artifact-demo button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:6px;color:var(--studio)}
+#case-reader .story-hero-art .artifact-demo+figcaption{margin-top:6px;max-width:56ch;color:var(--muted);min-height:0;font-size:.9375rem;line-height:1.5}
+#case-reader .story-facts{grid-template-columns:minmax(0,2.6fr) repeat(2,minmax(0,1fr));padding-block:clamp(26px,3vw,40px);margin:0;border-block:1px solid var(--line);border-radius:0;gap:24px clamp(28px,4vw,60px)}
+#case-reader .story-facts>div:only-child{grid-column:1/-1}
+#case-reader .story-facts>div:nth-child(2):last-child{grid-column:2/-1}
+#case-reader .story-facts>div.opening-ownership{margin:0;padding:0;border:0}
+#case-reader .story-facts dt{font-size:.9375rem;color:var(--ink);font-weight:600;margin-bottom:6px}
+#case-reader .story-facts dd{max-width:60ch;color:var(--muted);line-height:1.56;text-wrap:pretty}
+#case-reader .case-chapters nav .chapter-mode{border-top:1px solid var(--line);margin:0;width:100%;justify-content:start}
+#case-reader .case-chapters nav :is(.chapter-quick,.story-top-link){min-height:44px;margin:0 22px 4px 0}
+#case-reader .reading-lane .reading-cycle:hover{color:var(--studio)}
+#case-reader .story-section :is(.story-body,.story-note,figcaption){text-wrap:pretty}
+#case-reader .story-data-table.story-table-records tbody tr:nth-child(odd){background:transparent}
+@media(max-width:850px){
+ #case-reader .story-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ #case-reader .story-facts .opening-ownership{grid-column:1/-1}
+ #case-reader .story-facts dt{margin-bottom:4px}
+ #case-reader .story-facts>div:nth-child(2):last-child{grid-column:1/-1}
+ #case-reader .studio-brief .brief-chain{padding-bottom:14px}
+}
+@media(max-width:739px){
+ #case-reader #case-content .story-hero.story-evidence-hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:32px 0}
+ #case-reader .story-evidence-hero .story-hero-copy{display:contents}
+ #case-reader .story-evidence-hero .story-status{order:0}
+ #case-reader .story-evidence-hero h2{order:1}
+ #case-reader .story-evidence-hero .story-intro{order:2;margin:14px 0 26px}
+ #case-reader .story-evidence-hero .story-hero-art{order:3;margin:0}
+ #case-reader .story-evidence-hero .story-award{order:4}
+ #case-reader .story-evidence-hero .story-hero-actions{order:5}
+ #case-reader .artifact-demo{column-gap:12px}
+ #case-reader .artifact-demo .opening-options{column-gap:14px}
+ #case-reader .story-facts dd{line-height:1.5}
+ #case-reader .story-hero .story-hero-actions{margin-top:24px}
+ #case-reader .reading-lane{padding-top:2px}
+}
+
+/* A text route sits beside the chapter heading and opens the selected
+   diagram's reading alongside its original. Keep the body on a short measure. */
+#case-reader .chapter-evidence{max-width:64ch;margin:-8px 0 22px}
+#case-reader .chapter-evidence summary,
+#case-reader .board-reading summary,
+#case-reader .chapter-evidence a,
+#case-reader .board-reading a{
+ color:var(--studio);cursor:pointer;min-height:44px;
+ font:550 1rem/1.45 var(--body);padding-block:10px;text-wrap:pretty;
+ text-decoration-thickness:1px;text-underline-offset:4px
+}
+#case-reader .chapter-evidence a,
+#case-reader .board-reading a{display:inline-block;text-decoration:underline}
+#case-reader .chapter-evidence summary:hover,
+#case-reader .board-reading summary:hover{text-decoration:underline;text-underline-offset:4px}
+#case-reader .chapter-evidence ul{padding:0;list-style:none;margin:4px 0 0}
+#case-reader .chapter-evidence li{margin:0;border-top:1px solid var(--line)}
+#case-reader .story-figure.with-reading figcaption{max-width:67ch}
+#case-reader .board-reading{margin-top:12px;border-top:1px solid var(--line);text-align:start}
+#case-reader .board-reading[open]{border-bottom:1px solid var(--line);padding-bottom:10px}
+#case-reader .board-reading summary{padding-block:13px}
+#case-reader .board-reading ul{margin:2px 0 0;padding-inline-start:1.3em;list-style:disc}
+#case-reader .board-reading li{margin:0 0 12px;padding-inline-start:4px;font:400 1.02rem/1.58 var(--body);color:var(--ink);text-wrap:pretty}
+#case-reader .board-reading li::marker{color:var(--studio)}
+#case-reader .board-reading a{font-size:.9375rem}
+#case-reader :is(.board-reading,.chapter-evidence) :is(summary,a,li):focus-visible{outline:2px solid var(--studio);outline-offset:3px;border-radius:3px}
+#case-reader .opening-options .compact-label{display:none}
+#case-reader .artifact-demo{container:reader-art / inline-size}
+@container reader-art (max-width:440px){
+ #case-reader .opening-options .wide-label{display:none}
+ #case-reader .opening-options .compact-label{display:inline}
+ #case-reader .artifact-demo .opening-options{gap:8px}
+}
+@media(max-width:680px){
+ #case-reader .story-section>.reading-lane+h3:has(+.chapter-evidence){margin-bottom:12px}
+ #case-reader .chapter-evidence{margin:0 0 16px}
+ #case-reader .story-figure.with-reading:not(.teacher-scroll-figure)>a>img{max-height:clamp(210px,42dvh,350px);width:auto;object-fit:contain}
+ #case-reader .case-image-viewer .case-image-viewer-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #case-reader .case-image-viewer .case-image-viewer-actions{justify-content:space-between}
+ #case-reader .case-image-viewer .case-image-viewer-header{padding:10px 14px}
+ #case-reader .teacher-scroll-figure>.teacher-scroll-hint{margin-top:8px}
+ #case-reader .teacher-scroll-figure>a[data-scroll-original]{min-height:44px}
+ @layer portfolio-control-geometry{
+  #case-reader .case-image-viewer-actions button{font-size:.9375rem!important;line-height:1.35!important;padding:9px 12px!important;min-height:44px!important}
+ }
+}
+@media(max-width:360px){
+ #case-reader .artifact-demo{column-gap:8px}
+ #case-reader .artifact-demo button.demo-open::after{display:none}
+}
+/* The pilot explorer replaces the visual chart with a control. Keep the six
+   readings available underneath the link to its original source. */
+#case-reader #case-evaluation .handling-original.with-reading figcaption{display:block;margin-top:12px}
+
+/* The contact sheet remains intact in the image viewer. For phone-sized
+   previews frame a legible part of the actual sheet, using its native marks. */
+#case-reader .opening-evidence{container:study-art / inline-size}
+#case-reader .opening-evidence .opening-source[src*="session-board-reader.jpg"],
+#case-reader .story-figure img[src*="session-board-reader.jpg"]{filter:brightness(1.12) contrast(1.035)}
+#case-reader .opening-evidence .opening-evidence-frame .opening-source[src*="IMG-20261007-WA0008"]{
+ object-fit:cover;object-position:50% 63%
+}
+#case-reader .opening-evidence-frame:focus-visible{outline-offset:4px}
+#case-reader .story-figure figcaption,#case-reader .decision-exhibit figcaption{
+ text-wrap:pretty;font-variant-numeric:proportional-nums;line-height:1.54
+}
+#case-reader .decision-exhibit figcaption strong{
+ display:block;color:var(--ink);font-size:1.0625rem;line-height:1.35;font-weight:600;margin-bottom:5px
+}
+@container study-art (max-width:470px){
+ #case-reader .opening-evidence-frame .opening-source[src*="connectaid-home.webp"]{
+   transform:scale(1.56);transform-origin:50% 28%
+ }
+ /* Left sheet, second row, booking options and the team’s votes. */
+ #case-reader .opening-evidence-frame .opening-source[src*="sketch-crazy8s"]{
+   transform:scale(5.1);transform-origin:1.5% 44.7%
+ }
+ /* Two adjacent columns of field notes, attention and interaction errors. */
+ #case-reader .opening-evidence-frame .opening-source[src*="affinity-map-preview"]{
+   transform:scale(7.05);transform-origin:44.6% 4.4%
+ }
+ #case-reader .opening-evidence-frame:has(.opening-source:not(.artifact-wipe):is(
+  [src*="sketch-crazy8s"],[src*="affinity-map-preview"],[src*="connectaid-home.webp"]
+ ))~figcaption::before{content:'Detail · ';color:var(--ink);font-weight:600}
+}
+#case-reader .case-image-viewer-stage[data-view="fit"] img{cursor:zoom-in}
+#case-reader .case-image-viewer-stage[data-view="actual"] img{cursor:zoom-out;user-select:none}
+#case-reader .case-image-viewer .case-image-viewer-caption{
+ color:var(--ink);font-size:1rem;line-height:1.5;text-wrap:pretty;overscroll-behavior:contain
+}
+#case-reader .case-image-viewer .case-image-viewer-caption:focus-visible{outline:2px solid var(--studio);outline-offset:-3px}
+#case-reader .case-image-viewer .case-image-viewer-stage:focus-visible{outline-color:var(--studio);outline-offset:-3px}
+@media(max-width:680px){
+ #case-reader .case-image-viewer .case-image-viewer-stage{padding:4px}
+ #case-reader .case-image-viewer .case-image-viewer-caption{font-size:.9375rem;padding:12px 14px;max-height:min(23dvh,132px)}
+}

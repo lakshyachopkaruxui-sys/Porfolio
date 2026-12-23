@@ -4,47 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
-  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#f7f5ef">
   <script src="./normal-theme.js?v=20261110-hierarchy"></script>
+  <script>
+  // Shared study links can start the module graph and the requested
+  // evidence in parallel with the homepage, without fetching other studies.
+  (() => {
+    const routes = {"pixel-mania":["./reader-data/pixel-mania.json?v=823d67e948e5","assets/project-covers/evidence/pixel-mania-editorial.webp"],"syringe":["./reader-data/syringe.json?v=4545559112c1","assets/cases/syringe/evidence/syringe-studio-v2.webp"],"connectaid":["./reader-data/connectaid.json?v=c8bb0bd1c6a7","assets/android-mockup/connectaid-home.webp"],"giggles":["./reader-data/giggles.json?v=b770039535f6","assets/cases/giggles/field-visit/session-board-reader.jpg"],"workplace-mode":["./reader-data/workplace-mode.json?v=413da5f8fc07","assets/cases/workplace-mode/audio-refinement/playback-status.webp"],"jan-aushadhi":["./reader-data/jan-aushadhi.json?v=e9bd59458950","assets/cases/jan-aushadhi/patient-app/android/green-mockup.webp"],"tear":["./reader-data/tear.json?v=164ad2569e7a","assets/cases/tear/earlier-shadow-room-tear-preview.webp"],"dhan-drishti":["./reader-data/dhan-drishti.json?v=bb185193e858","assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp"]};
+    const key = location.hash.slice(9);
+    if (!location.hash.startsWith('#project-') || !Object.hasOwn(routes,key)) return;
+    const root=document.documentElement;
+    root.setAttribute('data-study-entry','');
+    setTimeout(()=>{if(!document.querySelector('#case-reader[open]')) root.removeAttribute('data-study-entry')},15000);
+    function hint(href,as){
+      const link=document.createElement('link');
+      link.rel=as?'preload':'modulepreload';
+      link.href=href;
+      if(as) link.as=as;
+      if(as==='fetch') link.crossOrigin='anonymous';
+      document.head.append(link);
+    }
+    import('./case-reader.js?v=8aa487b3bc3f').catch(()=>{});
+    hint(routes[key][0],'fetch');
+    if (!navigator.connection?.saveData && !new URLSearchParams(location.search).has('chapter')) hint(routes[key][1],'image');
+    for(const file of ['project-data','project-catalog','project-artifacts']) hint('../bicycle-world/src/'+file+'.js');
+  })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="./assets/identity/shared-curve/favicon.svg?v=07">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
   <title>Lakshya Chopkar | AI-Native Experience Designer</title>
-  <link rel="stylesheet" href="./portfolio-bundle.css?v=d12126b9a1bd3b65">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <link rel="stylesheet" href="./portfolio-bundle.css?v=ee3825265cba94b8">
 
   <script type="module" src="./welcome-entry.js?v=cef6d36b374d"></script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./portfolio.js?v=17bb8b91da50"></script>
+  <script type="module" src="./portfolio.js?v=ecd47fc2c4a0"></script>
 
-
-
-
-
-
-
-
-
-
-
-
-  <script type="module" src="./mode-entry.js?v=b29ac086393d"></script>
-
-
+  <script type="module" src="./mode-entry.js?v=20261122-soft"></script>
 
 <style>
   #about .campus-strip img.puppy-portrait {
@@ -95,8 +91,8 @@
     </div>
   </header>
 
-  <script type="module" src="./library-demo.js?v=b5a1bfb75eb1"></script>
-  <script type="module" src="./studio-motion.js?v=f1e417287a5d"></script>
+  <script type="module" src="./library-demo.js?v=tour51"></script>
+  <script type="module" src="./studio-motion.js?v=tour51"></script>
   <script type="module" src="./section-navigation.js?v=aa6f51e9cee2"></script>
   <main>
     <div class="portfolio-opening wrap">
@@ -152,25 +148,20 @@
   grid.dataset.filter = buttons.some(button => button.dataset.filter === selected) ? selected : 'all';
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === grid.dataset.filter));
   form.hidden = false;
+  document.currentScript.remove();
 })();</script>
-      <article class="project-card" data-project="connectaid" data-groups="all featured research interaction">
+      <article class="project-card" data-project="jan-aushadhi" data-groups="all featured research interaction">
         <div class="project-layout">
-          <figure class="project-art art-connectaid is-project-cover" style="aspect-ratio: 1600 / 838">
-            <img src="./assets/android-mockup/connectaid-home.webp" alt="The ConnectAid home screen on a Google Pixel 8, with options to book care, order medicines and book lab tests." width="1600" height="838" loading="lazy" decoding="async">
-            <span class="print-detail search-study" aria-hidden="true">
-              <span class="field-strip"><img src="./assets/cases/connectaid/evidence/testing-input-search-original.webp" width="2880" height="1620" loading="lazy" decoding="async" alt=""></span>
-              <span class="specialty-note">Search by specialty</span>
-              <svg viewBox="0 0 80 66" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M78 60C42 62 10 44 17 5M6 17Q13 9 18 3L25 21M13 33Q21 55 48 59"/></svg>
-            </span>
+          <figure class="project-art art-jan-aushadhi is-project-cover" style="aspect-ratio: 1280 / 670">
+            <img src="./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp" alt="Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies." width="1280" height="670" loading="lazy" decoding="async">
           </figure>
           <div class="project-copy">
-            <p class="project-meta"><span>Healthcare UX</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Five-person team</span></p>
-            <div class="project-heading"><h3 id="title-connectaid">ConnectAid</h3></div>
-            <p class="project-summary">I built the design system for a healthcare app. People tried to find doctors by typing a specialty, so we added that option.</p>
-
-            <p class="project-contribution">I built the core design system and coordinated remote usability testing.</p>
-            <p class="card-timeline">8 weeks</p>
-            <a class="project-link project-case-label" href="./work/connectaid/">Read case study<span class="visually-hidden"> for ConnectAid</span></a>
+            <p class="project-meta"><span>Service design</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Academic project</span></p>
+            <div class="project-heading"><h3 id="title-jan-aushadhi">Jan Aushadhi</h3></div>
+            <p class="project-summary">Would you travel 600 metres for one medicine or 1.2 kilometres for both? I designed a pickup comparison that shows what each trip would leave on the list.</p>
+            <p class="project-contribution">I proposed the app and kiosk, designed the bilingual card and built the prototype with AI assistance.</p>
+            <p class="card-timeline">2025 team study, December 2026 app</p>
+            <a class="project-link project-case-label" href="./#project-jan-aushadhi">Read case study<span class="visually-hidden"> for Jan Aushadhi</span></a>
           </div>
         </div>
 
@@ -186,11 +177,11 @@
           <div class="project-copy">
             <p class="project-meta"><span>Ergonomics · HWWE 2026</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Physical prototype</span></p>
             <div class="project-heading"><h3 id="title-syringe">20 cc Syringe</h3></div>
-            <p class="project-summary">I redesigned the grip for smaller hands. In a three-person pilot, the average rating rose for grip security and fell for dose-setting precision.</p>
-            <p class="paper-selection">My paper on this redesign was selected for publication. I presented the research at HWWE 2026 in Dehradun.</p>
-            <p class="project-contribution">Varun Panda modelled my design in Maya. We researched and 3D-printed the grip together.</p>
+            <p class="project-summary">I redesigned the grip of a 20 cc syringe. Three practitioners rated the hold more secure but felt less precise setting a dose.</p>
+            <p class="paper-selection">I presented our research at HWWE 2026 in Dehradun. Publication is pending.</p>
+            <p class="project-contribution">I designed the grip and markings. Varun Panda modelled the syringe in Maya and we printed it together.</p>
             <p class="card-timeline">4 weeks</p>
-            <a class="project-link project-case-label" href="./work/syringe/">Read case study<span class="visually-hidden"> for 20 cc Syringe</span></a>
+            <a class="project-link project-case-label" href="./#project-syringe">Read case study<span class="visually-hidden"> for Redesign 20 cc Syringe</span></a>
           </div>
         </div>
 
@@ -207,11 +198,31 @@
           <div class="project-copy">
             <p class="project-meta"><span>Physical computing</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Five-person team</span></p>
             <div class="project-heading"><h3 id="title-giggles">Giggles</h3></div>
-            <p class="project-summary">I built the electronics for a classroom game for autistic children. Field testing showed that a sensor could trigger before a child finished counting.</p>
-
-            <p class="project-contribution">I built the electronics and programmed the game rules.</p>
+            <p class="project-summary">I wired a board game for autistic children. Two players could earn the same point even when one needed a hint. What could a teacher learn from the score?</p>
+            <p class="project-contribution">I programmed the card reader, hints and turn rules. My teammates designed the screens.</p>
             <p class="card-timeline">6-week course project; later testing</p>
-            <a class="project-link project-case-label" href="./work/giggles/">Read case study<span class="visually-hidden"> for Giggles</span></a>
+            <a class="project-link project-case-label" href="./#project-giggles">Read case study<span class="visually-hidden"> for Giggles</span></a>
+          </div>
+        </div>
+
+      </article>
+      <article class="project-card" data-project="connectaid" data-groups="all research interaction">
+        <div class="project-layout">
+          <figure class="project-art art-connectaid is-project-cover" style="aspect-ratio: 1600 / 838">
+            <img src="./assets/android-mockup/connectaid-home.webp" alt="The ConnectAid home screen on a Google Pixel 8, with options to book care, order medicines and book lab tests." width="1600" height="838" loading="lazy" decoding="async">
+            <span class="print-detail search-study" aria-hidden="true">
+              <span class="field-strip"><img src="./assets/cases/connectaid/evidence/testing-input-search-original.webp" width="2880" height="1620" loading="lazy" decoding="async" alt=""></span>
+              <span class="specialty-note">Search by specialty</span>
+              <svg viewBox="0 0 80 66" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M78 60C42 62 10 44 17 5M6 17Q13 9 18 3L25 21M13 33Q21 55 48 59"/></svg>
+            </span>
+          </figure>
+          <div class="project-copy">
+            <p class="project-meta"><span>Healthcare UX</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Five-person team</span></p>
+            <div class="project-heading"><h3 id="title-connectaid">ConnectAid</h3></div>
+            <p class="project-summary">Our healthcare app mentioned specialties in search, yet booking started with category tiles. Six people tried the prototype and we added a route from search.</p>
+            <p class="project-contribution">I built the shared Figma library and coordinated testing with six people.</p>
+            <p class="card-timeline">8 weeks</p>
+            <a class="project-link project-case-label" href="./#project-connectaid">Read case study<span class="visually-hidden"> for ConnectAid</span></a>
           </div>
         </div>
 
@@ -234,11 +245,10 @@
           <div class="project-copy">
             <p class="project-meta"><span>Interaction design</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Playable drawing game</span></p>
             <div class="project-heading"><h3 id="title-pixel-mania">Pixel Mania</h3></div>
-            <p class="project-summary">I designed a drawing game where each tap changes a square’s colour. One gesture is easy to learn, but slow for filling large areas.</p>
-
-            <p class="project-contribution">I designed the visual system, assets and Figma prototype.</p>
+            <p class="project-summary">I made every square a colour picker. A visitor drew a name in blue. On a blank board those letters would take four times as many taps in magenta.</p>
+            <p class="project-contribution">I drew the assets, designed five Figma scenes and built the game with AI assistance.</p>
             <p class="card-timeline">4 weeks</p>
-            <a class="project-link project-case-label" href="./work/pixel-mania/">Read case study<span class="visually-hidden"> for Pixel Mania</span></a>
+            <a class="project-link project-case-label" href="./#project-pixel-mania">Read case study<span class="visually-hidden"> for Pixel Mania</span></a>
           </div>
         </div>
 
@@ -256,29 +266,10 @@
           <div class="project-copy">
             <p class="project-meta"><span>Automotive HMI</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Driver research and prototyping</span></p>
             <div class="project-heading"><h3 id="title-workplace-mode">Workplace Mode</h3></div>
-            <p class="project-summary">After interviewing 13 drivers, I built two ways to show a delayed song change while directions stay in view.</p>
-
-            <p class="project-contribution">I ran the interviews, analysed the findings and built the playback prototype.</p>
+            <p class="project-summary">One driver recalled checking the screen repeatedly when a song was slow to change. I built two dashboard versions to explore what a driver could tell from the display.</p>
+            <p class="project-contribution">I recruited and interviewed drivers with my team, then built the desktop comparison independently.</p>
             <p class="card-timeline">Team study · Independent follow-up in November 2026</p>
-            <a class="project-link project-case-label" href="./work/workplace-mode/">Read case study<span class="visually-hidden"> for Workplace Mode</span></a>
-          </div>
-        </div>
-
-      </article>
-      <article class="project-card" data-project="jan-aushadhi" data-groups="all research interaction">
-        <div class="project-layout">
-          <figure class="project-art art-jan-aushadhi is-project-cover" style="aspect-ratio: 1280 / 670">
-            <img src="./assets/project-covers/evidence/jan-aushadhi-work.webp" alt="Outdoor field-visit photograph of the Jan Aushadhi researcher and participants." width="1280" height="670" loading="lazy" decoding="async">
-            <span class="print-detail pickup-study"><img src="./assets/cases/jan-aushadhi/evidence/stock-confirmation-detail.webp" alt="A pharmacist confirms that the medicines are ready for pickup." width="844" height="443" loading="lazy" decoding="async"><span>One less trip?</span></span>
-          </figure>
-          <div class="project-copy">
-            <p class="project-meta"><span>Service design</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Four-person team</span></p>
-            <div class="project-heading"><h3 id="title-jan-aushadhi">Jan Aushadhi</h3></div>
-            <p class="project-summary">Our team explored how to spare families a wasted pharmacy trip. I prototyped a pickup request that staff could confirm before anyone travels.</p>
-
-            <p class="project-contribution">I shared the fieldwork and health-card concept development, then built a collection walkthrough.</p>
-            <p class="card-timeline">2025 team project · November 2026 interface explorations</p>
-            <a class="project-link project-case-label" href="./work/jan-aushadhi/">Read case study<span class="visually-hidden"> for Jan Aushadhi</span></a>
+            <a class="project-link project-case-label" href="./#project-workplace-mode">Read case study<span class="visually-hidden"> for Workplace Mode</span></a>
           </div>
         </div>
 
@@ -292,11 +283,10 @@
           <div class="project-copy">
             <p class="project-meta"><span>Immersive interaction</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Independent course project</span></p>
             <div class="project-heading"><h3 id="title-tear">TEAR</h3></div>
-            <p class="project-summary">I designed a gesture that opens a seam between dream worlds. The first visitor needed one prompt, then repeated it without help.</p>
+            <p class="project-summary">I designed a seam between worlds that visitors can open with both hands. One visitor needed a spoken cue to start on desktop, then repeated the gesture.</p>
+            <p class="project-contribution">I wrote the story, designed the environments and directed the build with AI assistance.</p>
 
-            <p class="project-contribution">I designed the gesture, worlds and emotional arc.</p>
-
-            <a class="project-link project-case-label" href="./work/tear/">Read case study<span class="visually-hidden"> for TEAR</span></a>
+            <a class="project-link project-case-label" href="./#project-tear">Read case study<span class="visually-hidden"> for TEAR</span></a>
           </div>
         </div>
 
@@ -310,11 +300,10 @@
           <div class="project-copy">
             <p class="project-meta"><span>Design futures</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Independent study</span></p>
             <div class="project-heading"><h3 id="title-dhan-drishti">Dhan Drishti</h3></div>
-            <p class="project-summary">I mapped four possible futures for rice farming. In each one, I asked who could turn on the pump when a crop needed water.</p>
-
-            <p class="project-contribution">I conducted the research and developed the scenarios and concepts independently.</p>
+            <p class="project-summary">I compared four ways to grow rice. In one imagined season, the pump fails at night. Could a technician get there before the backup runs out?</p>
+            <p class="project-contribution">I studied water and labour pressures and wrote four scenarios about who makes decisions on the farm.</p>
             <p class="card-timeline">3 weeks</p>
-            <a class="project-link project-case-label" href="./work/dhan-drishti/">Read case study<span class="visually-hidden"> for Dhan Drishti</span></a>
+            <a class="project-link project-case-label" href="./#project-dhan-drishti">Read case study<span class="visually-hidden"> for Dhan Drishti</span></a>
           </div>
         </div>
 
@@ -336,7 +325,7 @@
     <div class="personal-about-copy">
       <header class="personal-section-heading"><h2 id="about-title" tabindex="-1">About</h2></header>
       <div class="personal-bio">
-
+        
         <p>I came to experience design through Electronics &amp; Telecommunication. I’m now pursuing my M.Des in User Experience at MIT ADT University, Pune. I’m especially interested in what happens when an interaction moves between a screen and the physical world.</p>
         <p>At Baragaun (U.S.-based company), I took a responsive website from research to developer handoff. At Novae Avenue (Delhi-based startup), I redesigned screens for a dashcam app.</p>
         <p>Away from projects, I sing, dance Garba and photograph clouds. I performed at Junoon during my M.Des, and I still make time for Pokémon GO.</p>
@@ -438,8 +427,6 @@
   </dl>
 
 </section>
-
-
 
   </main>
 

@@ -1,0 +1,102 @@
+/* The same drawing reads vertically in a narrow column. Only the connectors
+   change orientation. No image detail or interaction is needed to read it. */
+#case-reader #case-content .jan-map {
+  container: janmap / inline-size;
+  display:block; width:100%; max-width:55rem;
+  margin:2.25rem 0 2rem; padding:0; color:var(--ink);
+  font:400 1.04rem/1.55 var(--body); text-align:left;
+  letter-spacing:normal; overflow-wrap:anywhere;
+}
+#case-reader #case-content .jan-map h4 {
+  margin:0 0 1.6rem; font:560 clamp(1.34rem,2vw,1.8rem)/1.22 var(--display);
+  letter-spacing:-.034em; text-wrap:balance; color:var(--ink);
+}
+#case-reader #case-content .jan-map p,
+#case-reader #case-content .jan-map figcaption {
+  display:block; margin:0; padding:0; max-width:66ch; font:400 1.03rem/1.55 var(--body);
+  text-wrap:pretty; color:var(--study-secondary); text-align:left; letter-spacing:normal;
+}
+#case-reader #case-content .jan-map figcaption {
+  margin-top:1.4rem; font-size:.96rem; border:0;
+}
+#case-reader #case-content .jan-map svg {
+  display:block; margin:0; padding:0; fill:none; stroke:currentColor; stroke-width:1.85;
+  stroke-linecap:round; stroke-linejoin:round; color:var(--studio); overflow:visible;
+}
+#case-reader #case-content .jan-map .jm-ink {width:3.3rem; height:auto}
+#case-reader #case-content .jan-map strong {
+  display:block; color:var(--ink); font:580 1.1rem/1.3 var(--body);
+  letter-spacing:-.022em; margin:0 0 .36rem; text-wrap:balance;
+}
+#case-reader #case-content .jan-map :is(ol,ul) {
+  display:grid; list-style:none; margin:0; padding:0; gap:1.65rem; grid-template-columns:1fr;
+}
+#case-reader #case-content .jan-map li {
+  position:relative; padding:0; margin:0; min-width:0; border:0;
+}
+#case-reader #case-content .jan-map .jm-triplet li {
+  display:grid; grid-template-columns:3.3rem minmax(0,1fr); gap:.85rem;
+}
+#case-reader #case-content .jan-map .jm-turn {
+  position:absolute; width:2rem; height:.9rem; left:.65rem; bottom:-1.05rem; transform:rotate(90deg);
+}
+#case-reader #case-content .jan-map .jm-prompt,
+#case-reader #case-content .jan-map .jm-end {
+  color:var(--studio); font:570 1.6rem/1.14 Caveat,cursive; text-wrap:balance;
+}
+#case-reader #case-content .jan-map .jm-prompt {margin:1.8rem 0 1.25rem}
+#case-reader #case-content .jan-map .jm-end {margin-top:1.3rem}
+#case-reader #case-content .jan-map .jm-fork {display:none}
+#case-reader #case-content .jan-map .jm-branches {
+  margin-left:.55rem; border-left:1px solid color-mix(in srgb,var(--studio) 48%,transparent);
+}
+#case-reader #case-content .jan-map .jm-branches li {padding-left:1.4rem}
+#case-reader #case-content .jan-map .jm-branches li::before {
+  content:""; position:absolute; left:-.3rem; top:.42rem; width:.55rem; height:.55rem;
+  background:var(--paper); border:1.6px solid var(--studio); border-radius:53% 48% 56% 46%;
+}
+#case-reader #case-content .jan-map .jm-relation {
+  border-top:1px solid var(--rule); padding:1.65rem 0;
+}
+#case-reader #case-content .jan-map .jm-relation:last-child {padding-bottom:0}
+#case-reader #case-content .jan-map .jm-chain {display:grid; align-items:center; margin:0 0 1.1rem}
+#case-reader #case-content .jan-map .jm-chain strong {
+  display:flex; align-items:center; margin:0; gap:.85rem; min-width:0;
+}
+#case-reader #case-content .jan-map .jm-chain .jm-ink {flex:none}
+#case-reader #case-content .jan-map .jm-link {
+  display:block; position:relative; padding:.45rem 0 .45rem 4.15rem; color:var(--studio);
+  font:570 1.35rem/1.15 Caveat,cursive; text-wrap:balance;
+}
+#case-reader #case-content .jan-map .jm-link .jm-turn {bottom:calc(50% - .45rem)}
+#case-reader #case-content .board-reading .jm-matrix {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); column-gap:2rem;
+  margin-top:1.45rem;
+}
+#case-reader #case-content .board-reading .jm-matrix > li {border-top:1px solid var(--rule)}
+@container janmap (min-width:37rem) {
+  #case-reader #case-content .jan-map :is(.jm-triplet,.jm-branches) {
+    grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:0; border:none;
+  }
+  #case-reader #case-content .jan-map .jm-triplet li,
+  #case-reader #case-content .jan-map .jm-branches li {display:block; padding:0 1.65cqi}
+  #case-reader #case-content .jan-map .jm-branches li::before {display:none}
+  #case-reader #case-content .jan-map .jm-triplet .jm-ink {width:4.7rem; margin:0 auto 1rem}
+  #case-reader #case-content .jan-map .jm-triplet .jm-turn {
+    width:36%; height:1.1rem; transform:none; left:82%; top:1.3rem; bottom:auto;
+  }
+  #case-reader #case-content .jan-map .jm-fork {display:block; width:100%; height:3.15rem; margin:.65rem 0}
+  #case-reader #case-content .jan-map .jm-prompt {text-align:center; margin:1.85rem 0 0}
+  #case-reader #case-content .jan-map .jm-end {text-align:center; margin:0}
+  #case-reader #case-content .jan-map figcaption {margin:1.45rem auto 0; text-align:center; text-wrap:balance}
+  #case-reader #case-content .jan-map .jm-chain {grid-template-columns:1.25fr 1fr 1.25fr 1fr 1.25fr}
+  #case-reader #case-content .jan-map .jm-chain strong {
+    flex-direction:column; gap:.5rem; text-align:center; align-self:start;
+  }
+  #case-reader #case-content .jan-map .jm-chain .jm-ink {width:4rem}
+  #case-reader #case-content .jan-map .jm-link {padding:0 .3rem; text-align:center; align-self:start; margin-top:.5rem}
+  #case-reader #case-content .jan-map .jm-link .jm-turn {
+    position:static; transform:none; margin:.22rem auto 0; width:85%; height:1.05rem;
+  }
+  #case-reader #case-content .jan-map .jm-relation p {margin:auto; text-align:center; text-wrap:balance}
+}

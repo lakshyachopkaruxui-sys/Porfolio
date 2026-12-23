@@ -1,9 +1,9 @@
-import {mountNote} from './notes.js?v=b1ffe767e18d';
-import {demo} from './demos.js?v=97313fe0307e';
+import {mountNote} from './notes.js?v=f2a034b60c00';
+import {demo} from './demos.js?v=029f268e2233';
 const labels = {
   connectaid:'Try booking', syringe:'Rotate the grip', giggles:'Play one turn',
   'pixel-mania':'Draw a tile', 'workplace-mode':'Try the dashboard',
-  'jan-aushadhi':'Follow a prescription', tear:'Open the seam', 'dhan-drishti':'Control the pump'
+  'jan-aushadhi':'Follow a prescription', tear:'Open the seam', 'dhan-drishti':'Who decides when to water the field?'
 };
 // Keep distinct studies separate. The same person may have contributed to more than one method.
 const results = {
@@ -12,7 +12,7 @@ const results = {
   giggles:['Electronics and game logic','1 adult and 3 children · 1 visit','The early sensor trigger','findings'],
   'pixel-mania':['Game design and prototype','Informal exhibition feedback','What visitors drew','exhibition'],
   'workplace-mode':['Driver research and prototypes','34 survey responses · 13 interviews','2 dashboard versions','states'],
-  'jan-aushadhi':['Service walkthrough','A caregiver’s collection journey','Why one caregiver called','context'],
+  'jan-aushadhi':['App and card design','Team fieldwork · 60 survey responses','A caregiver’s medicine list','context'],
   tear:['Environments and gestures','1 recorded playtest · VR feedback','Where a visitor got stuck','first-feedback'],
   'dhan-drishti':['Independent futures study','Secondary research · 4 scenarios','Compare futures','futures']
 };
@@ -226,8 +226,12 @@ export function installDemo(copy,id){
       else link.click();
     });
   }
-  const action={'workplace-mode':'Try dashboard','jan-aushadhi':'Trace pickup','dhan-drishti':'Run the pump'}[id] || labels[id];
-  const opener=button(controls,action,()=>showDemo(id,opener),'demo-open');
+  const action={'workplace-mode':'Try dashboard','jan-aushadhi':'Explore app','dhan-drishti':'Try irrigation'}[id] || labels[id];
+  const opener=button(controls,action,()=>{
+    if(id==='jan-aushadhi'){
+      document.dispatchEvent(new CustomEvent('portfolio:open-study',{detail:{id,chapter:'patient-app',launcher:opener}}));
+    }else showDemo(id,opener);
+  },'demo-open');
   opener.setAttribute('aria-haspopup','dialog');
   if(card){
     const name=copy.querySelector('h3').textContent;

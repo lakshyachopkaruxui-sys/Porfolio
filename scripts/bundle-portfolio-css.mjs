@@ -2,19 +2,29 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 
-// Source order is the approved 31-link Normal cascade, not alphabetical order.
-// Keep authoring stylesheets: repeat builds must read current source bytes.
+// Keep the approved cascade in one same-origin request, including the reader.
 export const PORTFOLIO_CSS_SOURCES = Object.freeze([
-  'styles.css', 'personal-sections.css', 'sections.css', 'toolkit.css',
-  'resume-ui.css', 'photo-carousel.css', 'portfolio-extras.css', 'case-reader.css',
-  'refinements.css', 'editorial.css', 'editorial-toolkit.css', 'editorial-case.css',
-  'portfolio-motion.css', 'toolkit-motion.css', 'case-motion.css', 'welcome-intro.css',
-  'identity.css', 'typography.css', 'footer-ui.css', 'assistant-ui.css',
-  'project-cover-ui.css', 'cover-artwork.css', 'case-presentation.css',
-  'pixel-mania-presentation.css', 'case-hero-art.css', 'case-image-viewer.css',
-  'mode-selector.css', 'normal-actions.css', 'normal-reading.css',
-  'approved-opening.css', 'resources-section.css', 'dhan-drishti.css', 'homepage-release.css', 'studio-motion.css', 'android-presentation.css',
-  'assistant-fab.css', 'studio.css', 'motion-fixes.css', 'demos.css', 'design.css', 'lower.css', 'space.css', 'prints.css', 'workbench.css', 'exhibit.css', 'home-review.css', 'review-evidence.css',
+  'studio-foundation.css',
+  'assistant-fab.css',
+  'studio.css',
+  'motion-fixes.css',
+  'reading.css',
+  'demos.css',
+  'design.css',
+  'lower.css',
+  'space.css',
+  'prints.css',
+  'workbench.css',
+  'reader-controls.css',
+  'exhibit.css',
+  'syringe-rating-study.css',
+  'review.css',
+  'welcome-intro.css',
+  'study.css',
+  'jan-maps.css',
+  'jan-showcase.css',
+  'decision-sketch.css',
+  'chapter-art.css',
 ]);
 
 const ORIGIN = 'https://portfolio.invalid';

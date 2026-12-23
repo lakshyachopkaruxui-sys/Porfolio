@@ -17,7 +17,7 @@ export function mountGigglesCardTurn(parent, questions) {
     return el;
   }
   const activity = element('section', 'giggles-turn', parent);
-  const heading = element('h4', 'giggles-turn-title', activity, 'Try a communication turn');
+  const heading = element('h4', 'giggles-turn-title', activity, 'Try a turn from the question bank');
   heading.id = 'giggles-turn-title';
   activity.setAttribute('aria-labelledby', heading.id);
   const question = element('p', 'giggles-turn-question', activity);
@@ -50,15 +50,19 @@ export function mountGigglesCardTurn(parent, questions) {
         choice.button.setAttribute('aria-disabled', 'true');
         choice.button.tabIndex = choice.card === card ? 0 : -1;
       }
-      feedback.textContent = mistakes >= 3
-        ? 'Turn complete. After a reveal, the board passes the turn without adding a point.'
-        : 'Correct. The board adds one point and passes the turn.';
+      // Mirror the board rules. Explain what the final score leaves out.
+      feedback.textContent = [
+        '1 point on the first try. An answer after a hint would earn the same point.',
+        '1 point on the second try. The score doesn’t show the first card you chose.',
+        '1 point after a hint. The score looks the same as a first try.',
+        '0 points after the reveal. You could still practise the reply and finish the turn.'
+      ][Math.min(mistakes, 3)];
       next.hidden = false;
       return;
     }
     mistakes++;
     if (mistakes === 1) feedback.textContent = 'Try again. The question stays on the phone.';
-    else if (mistakes === 2) feedback.textContent = 'Hint: ' + hint;
+    else if (mistakes === 2) feedback.textContent = 'Hint · ' + hint;
     else feedback.textContent = 'The answer is “' + cards.find(item => item.answer === answer).label + '”. Tap that card to finish the turn.';
   }
 

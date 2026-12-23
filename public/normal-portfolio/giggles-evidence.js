@@ -94,7 +94,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         caption: 'A player moves their piece, reads the prompt on the phone and presses a blue shape on the board. Watch the phone respond before the next player takes a turn. · 35 seconds',
       },
     ],
-    intro: 'When does a turn really start? A question could begin mid-count. When three children shared one phone, the board had to turn so each player could see. My teammates designed the screens. I programmed retries, hints and a rule that waits for the correct card or button press. Teachers guided one adult individually and three children together during a single visit. Eight issues surfaced. The proposed sensor change remains untested.',
+    intro: 'Suppose a child sees a picture of a lunch box they cannot open. They choose the “Can you help me?” card and tap it on the reader. We designed the board around moments like this: the situation changes, but the way to answer stays familiar.',
     // Start with a different prompt from the worked lunch-box example above.
     communicationTurn: [2, 0, 1, 3, 4, 5].map(index => GIGGLES_QUESTION_BANK.communication[index]),
     methodsInChapters: true,
@@ -248,8 +248,8 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         heading('Review a child and their sessions'),
         gallery([
           teacherScreen('children', 'Child-profile list with search, profile cards and Add Child.', 'Choose a child’s profile'),
-          teacherScreen('profile', 'Designed individual profile with sample session, accuracy, response-time and category metrics.', 'Mock profile. The design separates first attempts from overall accuracy and compares emotions, situations and shapes. The figures are examples.'),
-          teacherScreen('session', 'Designed session detail with sample task results, response times, hints and support breakdown.', 'Session mockup. The first-try card shows 72%, while the breakdown shows 4 of 10. These inconsistent sample figures cannot establish learning outcomes.'),
+          teacherScreen('profile', 'Designed individual profile with sample session, accuracy, response-time and category metrics.', 'Individual profile'),
+          teacherScreen('session', 'Designed session detail with sample task results, response times, hints and support breakdown.', 'Review a session'),
           teacherScreen('history', 'Designed session history showing sample dates, accuracy, first-attempt results, time and hints.', 'Return to earlier sessions'),
           teacherScreen('progress', 'Designed progress screen with sample accuracy, response-time and attempt-support charts.', 'Look across sessions'),
         ]),
@@ -266,7 +266,7 @@ export function enrichGigglesStory(story, {fieldVisit, buildPhotos = [], compone
         heading('Summarise and share'),
         gallery([
           teacherScreen('settings', 'Designed settings screen with app preferences, notifications, game settings and support.', 'Teacher settings'),
-          teacherScreen('ai', 'Concept screen with illustrative trends, suggestions and controls for sharing a progress summary.', 'Proposed AI summary. The screen compares two months and suggests activities for parents. Its sample percentages do not describe the classroom participants.'),
+          teacherScreen('ai', 'Concept screen with illustrative trends, suggestions and controls for sharing a progress summary.', 'Proposed summary and report'),
         ]),
         paragraph('The proposed AI layer would turn recorded gameplay into a plain-language, non-clinical summary for educators, parents or therapists. It depends on saving real session records first. The current screens use sample data; the prototype does not generate these reports.'),
         table('Working prototype and wider design', ['Area', 'Working electronics', 'Further development'], [

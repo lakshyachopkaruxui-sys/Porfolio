@@ -24,7 +24,7 @@ export async function portfolioExcerpt(question, activeId, signal) {
   const matched = projects.find(([, , term]) => term.test(question));
   const recommend = /which project (?:should|first)|where (?:do|should|can) I start|recommend.{0,15}project|project.{0,15}(?:start with|look at first)/i.test(question);
   const current = projects.find(([id]) => id === activeId);
-  const project = matched || (recommend ? projects[1] : current);
+  const project = matched || (recommend ? projects.find(([id]) => id === 'jan-aushadhi') : current);
   const ownership = /contribut|\brole\b|ownership|responsibilit|personally|what (?:did|part)|who (?:made|built|designed)/i.test(question);
   const turn = /one turn|a turn|how (?:do|does).{0,20}(?:turn|game|giggles|board) work|how to play/i.test(question);
   const parts = /physical|materials?|components?|parts|made of|built (?:with|from)|3d.print|card reader|shape buttons?|phone holder/i.test(question);
@@ -32,6 +32,17 @@ export async function portfolioExcerpt(question, activeId, signal) {
   if (project) {
     const [id, name] = project;
     const source = {label: 'Read ' + name, url: '#project-' + id};
+    const topic=/outcome|test|learn|success|result|validat|finding|evidence|impact|chang.*after/i.test(question)?'result':
+       /design decision|why|solution|approach|design choice/i.test(question)?'choice':
+       /problem|challenge|difficult/i.test(question)?'problem':null;
+    if (topic && !ownership) {
+      const {openings} = await import('./field-notes.js?v=b815ef4088b2');
+      const entry = openings[id];
+      const text = topic === 'problem' ? entry.why
+        : topic === 'choice' ? entry.decision || entry.how
+        : entry.result || entry.how;
+      return {text, sources:[source]};
+    }
     const shortName = matched && question.replace(matched[2], '').trim().replace(/[?!.]/g, '') === '';
     if (ownership || recommend || (id === 'giggles' && (turn || parts)) || (matched && (overview || shortName))) {
       const {opening, story} = await read('./reader-data/' + id + '.json', signal);

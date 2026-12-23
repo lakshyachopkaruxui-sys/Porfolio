@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {loadPortfolioCards} from './prerender-portfolio.mjs';
+import {studioCards} from './verify-studio.mjs';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -12,11 +12,11 @@ export async function buildCaseEntries(publicRoot) {
   const entries = new Map();
   const entryCSS = await fs.readFile(path.join(publicRoot, 'normal-portfolio', 'case-entry.css'));
   const cssVersion = createHash('sha256').update(entryCSS).digest('hex').slice(0, 12);
-  for (const card of await loadPortfolioCards(publicRoot)) {
-    const {id, title, summary, cover} = card;
+  for (const card of studioCards) {
+    const {id, title, summary, cover, brief} = card;
     const readerPath = path.join(publicRoot, 'normal-portfolio', 'reader-data', id + '.json');
     const {opening, process} = JSON.parse(await fs.readFile(readerPath, 'utf8'));
-    const steps = process.steps.map(([label, description, planned]) =>
+    const steps = (process.steps.length ? process.steps : [['Field research',brief.why],['Design response',brief.how]]).map(([label, description, planned]) =>
       `<li><strong>${planned ? 'Planned · ' : ''}${escape(label)}</strong> ${escape(description)}</li>`).join('');
     const file = `normal-portfolio/work/${id}/index.html`;
     const dir = path.join(publicRoot, 'normal-portfolio', 'work', id);

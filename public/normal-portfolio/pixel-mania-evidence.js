@@ -31,7 +31,7 @@ const buttonGroups = [['small', 'light'], ['small', 'dark'], ['large', 'light'],
 export const PIXEL_MANIA_STORY = {
   playable: {label: 'Play the game', url: 'https://pixel-mania-game.vercel.app/'},
   overviewTitle: 'The brief and the drawing rule',
-  intro: 'How many taps does a drawing take? I wanted visitors to draw immediately and choose their own subject, without having to learn a set of tools. I gave all 504 squares the same five-colour cycle. Each tap chooses a colour and paints the square. One visitor spelled “Payal” with the first colour. Written feedback described the game as time-consuming. I didn’t time the drawings.',
+  intro: 'How little instruction would someone need to start drawing on a blank grid? I set myself one constraint: the same square had to be both the colour picker and the place where the mark appeared.',
   readingTime: 11,
   sections: [
     {

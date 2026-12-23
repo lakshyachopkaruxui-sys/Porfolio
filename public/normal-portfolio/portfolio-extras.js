@@ -134,7 +134,7 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   sendButton.type = 'submit';
   const resetButton = button('assistant-reset', 'Clear conversation', shell);
   resetButton.hidden = true;
-  element('p', 'assistant-privacy', 'AI answers can be imperfect. Questions go to Google Gemini; keep private information out.', shell);
+  element('p', 'assistant-privacy', 'AI answers can be imperfect. Questions go to Google Gemini. Please leave out private information.', shell);
 
   let history = [];
   let currentTurn = null;
@@ -207,11 +207,11 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   const reader = document.getElementById('case-reader');
   function placeLauncher() {
     const readingOverlay = document.querySelector('.case-image-viewer[open], #giggles-board-inspector[open]');
-    const toolbar = reader?.open && reader.querySelector('.reader-portfolio-bar');
-    const target = readingOverlay || toolbar || document.querySelector('.studio-help') || document.body;
+    const home = document.querySelector('.studio-help');
+    const target = readingOverlay || (reader?.open && reader.querySelector('.reader-portfolio-bar')) || home || document.body;
     if (host.parentElement !== target) {
       if (dialog.open) closeAssistant();
-      target.insertBefore(host, target === toolbar ? toolbar.querySelector('.chapter-launcher') : null);
+      target.append(host);
     }
     host.hidden = [...document.querySelectorAll('dialog[open]')]
       .some(modal => modal !== reader && modal !== readingOverlay && modal !== dialog);
@@ -219,6 +219,7 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
   const layers = new MutationObserver(records => {
     if (!host.isConnected || records.some(item => item.type === 'attributes')) placeLauncher();
   });
+  listen(matchMedia('(max-width:680px)'), 'change', placeLauncher);
   layers.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['open']});
   placeLauncher();
 
@@ -240,7 +241,9 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
         if (match && PROJECT_IDS.has(match[1]) && typeof onOpenProject === 'function') {
           event.preventDefault();
           closeAssistant();
-          onOpenProject(match[1], returnTrigger);
+          if(reader?.open && reader.dataset.project===match[1]) {
+            reader.querySelector('.case-design-jump')?.click();
+          } else onOpenProject(match[1], returnTrigger);
         } else if (url.hash && url.pathname === window.location.pathname) {
           closeAssistant();
         }
@@ -326,7 +329,7 @@ export function mountPortfolioAssistant(host, {onOpenProject} = {}) {
       const fromPortfolio = response.status === 503 && payload?.configured === false;
       let answer = payload;
       if (fromPortfolio) {
-        const {portfolioExcerpt} = await import('./assistant-source-excerpt.js?v=a4cceb56ea8a');
+        const {portfolioExcerpt} = await import('./assistant-source-excerpt.js?v=3f00d9236f3d');
         answer = await portfolioExcerpt(question, location.hash.replace(/^#project-/, ''), controller.signal);
         if (destroyed || version !== requestVersion) return;
       } else {

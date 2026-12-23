@@ -1,5 +1,5 @@
 /* A shared baseline for the short pilot comparison and the rotatable model. */
-.studio-modal .trial-note .pilot-pair{
+#case-reader .studio-brief .brief-chain table.pilot-pair,.studio-modal .trial-note .pilot-pair{
  display:table;width:100%;background:none;border:0;margin:12px 0;table-layout:fixed;border-collapse:collapse;
  font:normal 14px/1.35 'DM Sans',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums
 }
@@ -47,6 +47,8 @@
  #top.hero .hero-copy .hero-description,#top.hero:has(.proof-frame:not([data-show=portrait])) .hero-copy .hero-description{align-self:start;margin-top:8px}
  #top.hero .hero-copy .hero-actions{align-self:start}
 }
+/* Keep each citation by its paragraph even when a neighbouring column has data. */
+#case-reader .brief-chain:has(.pilot-pair) .brief-source{margin:5px 0 0}
 #work #project-grid[data-format=index] .card-proof .quick-evidence{position:relative;line-height:1.36;padding-left:.82em}
 #work #project-grid[data-format=index] .card-proof .quick-evidence::before{content:'';position:absolute;inset-inline-start:0;top:calc(50% - .4em);height:.8em;border-left:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 @media(max-width:420px){
@@ -54,3 +56,9 @@
  #work #project-grid[data-format=index] .card-proof .quick-evidence{padding-left:0;min-height:36px}
  #work #project-grid[data-format=index] .card-proof .quick-evidence::before{display:none}
 }
+#case-reader .pilot-breakdown{max-width:66ch;margin:0 0 24px}
+#case-reader .pilot-breakdown p{font-size:clamp(16px,1.24vw,19px);line-height:1.55;margin:0 0 12px}
+#case-reader .pilot-breakdown p+p{color:var(--muted)}
+#case-reader .pilot-breakdown label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-weight:500;font-size:16px;margin-top:20px}
+#case-reader .pilot-breakdown select{padding:8px 14px;min-height:44px;font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+#case-reader #pilot-source-table tbody tr[hidden]{display:none!important}

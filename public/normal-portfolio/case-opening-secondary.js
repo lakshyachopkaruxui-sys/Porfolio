@@ -1,8 +1,8 @@
 // Each opening points to the section containing the underlying project evidence.
 export const SECONDARY_CASE_OPENINGS = {
   'pixel-mania': {
-    intro: 'I made each square on my drawing board its own colour picker. One tap paints it blue. Getting to magenta takes four.',
-    ownership: 'I drew the assets, built five scenes in Figma and used AI-assisted coding for the browser game. Exhibition visitors tried the board on an iPad and left written feedback.',
+    intro: 'Pixel Mania is a drawing game for anyone who wants to make something with pixels. Players tap squares on a blank board to change their colour. They choose what to draw and when it is finished.',
+    ownership: 'I designed the game, drew its assets and built the five-scene prototype in Figma. I then used AI-assisted coding to bring the drawing board to the browser.',
     action: 'Follow the design process',
     views: [
       {
@@ -22,8 +22,8 @@ export const SECONDARY_CASE_OPENINGS = {
     ],
   },
   'workplace-mode': {
-    intro: 'I interviewed drivers with my team, then built two desktop prototypes for changing music while following a route. Both still need driver testing.',
-    ownership: 'I recruited drivers, conducted interviews and analysed responses with three teammates. We collected 34 survey responses and interviewed 13 drivers. The groups may overlap.',
+    intro: 'Workplace Mode explores how private and commercial drivers in India use the dashboard. The desktop prototype lets someone change the music while keeping the route in view.',
+    ownership: 'I co-authored the driver study with three teammates, recruited drivers, conducted interviews and analysed the responses. I later designed and built the playback prototype.',
     action: 'Follow the research and design',
     views: [
       {
@@ -44,8 +44,8 @@ export const SECONDARY_CASE_OPENINGS = {
     ],
   },
   'jan-aushadhi': {
-    intro: 'I mapped medicine purchases with three teammates, then built a simulation showing when a pharmacy can confirm an order is ready.',
-    ownership: 'I interviewed people at pharmacies and helped develop our health card and app concept. My later walkthrough uses fictional prescriptions and simulated stock.',
+    intro: 'Jan Aushadhi pharmacies sell lower-cost generic medicines in India. We studied how patients and caregivers find the medicines on a prescription and plan a visit to collect them.',
+    ownership: 'I interviewed people and mapped the purchase journey with three teammates. We developed a health-card concept together. I later built a walkthrough of the collection steps.',
     action: 'Follow the fieldwork',
     views: [
       {
@@ -66,8 +66,8 @@ export const SECONDARY_CASE_OPENINGS = {
     ],
   },
   tear: {
-    intro: 'I designed a two-handed pull to open a passage between worlds. One visitor needed a spoken cue, then repeated the gesture in later worlds.',
-    ownership: 'I designed the gesture, environments and story for my Immersive Media Design final. I directed the subsequent AI-assisted build and checked the revised route on desktop.',
+    intro: 'TEAR is an interactive dream for desktop and VR. Visitors pull open a seam in an ordinary room and cross into Ocean, Shadow and Forest.',
+    ownership: 'I designed the two-hand gesture, the worlds and the story for my Immersive Media Design final. I continued the project independently, directing the AI-assisted build and reviewing each revision.',
     action: 'Follow the design process',
     views: [
       {
@@ -88,8 +88,8 @@ export const SECONDARY_CASE_OPENINGS = {
     ],
   },
   'dhan-drishti': {
-    intro: 'I explored four ways to grow rice. In my aeroponic concept, one clogged nozzle could interrupt the supply of nutrient mist to the roots.',
-    ownership: 'I independently reviewed the literature, mapped trends and wrote four future scenarios. I illustrated four speculative cultivation systems. Their cost and performance remain untested.',
+    intro: 'Dhan Drishti is a design-futures study of rice farming. I explored how changes in water supply, labour and growing technology might affect the work farmers do and the choices they keep.',
+    ownership: 'I carried out the study independently, from reviewing the literature and mapping trends to writing four scenarios and illustrating four possible ways to grow rice.',
     action: 'Follow the research process',
   },
 };

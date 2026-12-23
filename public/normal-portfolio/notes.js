@@ -10,13 +10,13 @@ const notebook = {
   ],
   syringe: [
     'syringe/evidence/prototype-in-hand.webp','A hand reaching across the printed syringe grip','Testing the reach',
-    'A stronger grip has a cost.',
+    'A steadier grip, less precise control?',
     'The average grip rating rose, while perceived dose precision fell. A follow-up test would need to measure the liquid delivered.',
     'evaluation','Compare the grip ratings'
   ],
   giggles: [
     'giggles/field-visit/session-board-reader.jpg','A player reaching across the board during a field visit','A turn in the classroom',
-    'The sensor can move too fast.',
+    'A counting finger could start a turn.',
     'A child counting spaces could trigger the next question early. Watching a hand travel across the board told us something a diagram of the rules couldn’t.',
     'findings','See the eight findings'
   ],
@@ -29,13 +29,13 @@ const notebook = {
   'workplace-mode': [
     'workplace-mode/evidence/affinity-map-preview.webp','Colour-coded notes grouped from driver research','Sorting driver interviews',
     'Did the track actually change?',
-    'Thirteen interviews informed the dashboard. I built two versions of a delayed music control to separate a command being received from the next song playing.',
+    'One of 13 drivers described checking the screen repeatedly while waiting for a song to change. I compared two ways to show a pending request.',
     'states','Compare the two responses'
   ],
   'jan-aushadhi': [
     'jan-aushadhi/fieldwork/team-interview-preview.webp','The project team on a field visit','A pharmacy field visit',
     'The journey starts before the trip.',
-    'A caregiver checked with the pharmacy before travelling. In our proposed service the pharmacy confirms the collection request, so the family knows when to leave.',
+    'Our caregiver persona saves medicine names and pack photos. In my prototype, a family can compare what two shops can supply before leaving home.',
     'context','Read the field research'
   ],
   tear: [
@@ -76,7 +76,7 @@ export function mountNote(article){
     if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     link.focus({preventScroll:true});
-    document.dispatchEvent(new CustomEvent('portfolio:open-study', {detail:{id,chapter,launcher:document.activeElement}}));
+    import('./reading.js').then(({openSource})=>openSource(id,chapter)).catch(()=>location.assign(link.href));
   });
   copy.append(title,lead,body,link);
   // The assembly photograph belongs with the observation made on this board.
@@ -91,7 +91,7 @@ const details = {
     ['Language',.112,.708,.165,'The lower left group explores changing languages. We kept that setting within reach after setup.']
   ],
   'workplace-mode':[
-    ['Mistake',.48,.145,.157,'Interaction errors · Drivers pressed the wrong button while looking at the road.'],
+    ['Mistake',.48,.145,.157,'Interaction errors · Drivers described pressing the wrong button while watching the road.'],
     ['Recovery',.611,.145,.157,'Recovery · Pressing Home offered a way back to a familiar screen after a mistake.']
   ],
   'dhan-drishti':[

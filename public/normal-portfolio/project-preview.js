@@ -200,7 +200,7 @@ export function mountProjectPreview(link, figure, projectId) {
 // interest in the image and only then request the original project artwork.
 const STUDIES = {
   'workplace-mode':['workplace-mode/audio-refinement/playback-status.webp','Playback pending'],
-  'jan-aushadhi':['jan-aushadhi/presentation-20261108/card-app-original-v2.webp','Pickup concept'],
+  'jan-aushadhi':['jan-aushadhi/patient-app/card-front.png','Bilingual card'],
   tear:['tear/earlier-shadow-room-tear-preview.webp','Early environment'],
   'dhan-drishti':['dhan-drishti/visuals/concept-aeroponic-rice-640.webp','Aeroponic concept']
 };

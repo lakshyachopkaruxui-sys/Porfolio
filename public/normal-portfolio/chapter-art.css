@@ -1,0 +1,734 @@
+/* In-chapter plates follow the width of the reading column. */
+#case-reader #case-content .ink-plate {
+  container:art / inline-size;display:block;width:100%;min-width:0;max-width:none;
+  margin:clamp(1.8rem,3.5vw,3rem) 0;color:var(--ink);font:400 1rem/1.5 var(--body);
+}
+#case-reader #case-content .ink-plate * {box-sizing:border-box}
+#case-reader #case-content .ink-plate svg {max-width:100%;display:block;width:100%;height:auto}
+#case-reader #case-content .ink-plate .ink-note {
+  font:570 1.4rem/1.1 Caveat,cursive;text-align:center;color:var(--studio);
+}
+#case-reader #case-content .ink-plate .ink-subject {font:580 clamp(1.44rem,3.9cqi,1.9rem)/1.15 Caveat,cursive;color:var(--studio);margin-bottom:1.15rem;text-wrap:balance}
+#case-reader #case-content .ink-plate .ink-caption {
+  font:410 clamp(1.02rem,2.35cqi,1.2rem)/1.56 var(--body);color:var(--study-secondary);max-width:58ch;margin:1.3rem 0 0;
+}
+#case-reader #case-content .ink-plate .ink-caption strong {color:var(--ink);font:600 1.1em/1.32 var(--body);margin:0 0 .45rem;display:block;letter-spacing:-.024em}
+#case-reader #case-content .ink-print {overflow:hidden;isolation:isolate;border-radius:1.15rem}
+#case-reader #case-content .ink-choice {display:flex;flex-wrap:wrap;gap:.42rem}
+#case-reader #case-content .ink-plate button {
+  display:flex;align-items:center;justify-content:center;font:550 clamp(.92rem,2.05cqi,1.04rem)/1.2 var(--body);
+  border:1px solid var(--rule);border-radius:2em;background:none;color:inherit;cursor:pointer;min-height:46px;
+  padding:.62em 1.05em;letter-spacing:-.015em;box-shadow:none;text-decoration:none;
+}
+#case-reader #case-content .ink-plate button:focus-visible,#case-reader #case-content .ink-plate input:focus-visible {
+  outline:3px solid var(--studio);outline-offset:3px
+}
+#case-reader #case-content .ink-plate button[aria-pressed=true] {background:var(--ink);color:var(--paper);border-color:transparent}
+#case-reader #case-content .ink-plate button:hover {border-color:currentColor}
+#case-reader #case-content .ink-console {background:#10202e;color:#f4fbfd;border-radius:1.25rem;overflow:hidden;isolation:isolate}
+#case-reader #case-content .ink-console .ink-print {border-radius:0}
+#case-reader #case-content .ink-cockpit {
+  padding:1rem 4cqi;display:grid;grid-template-columns:24% 1fr;align-items:center;gap:4cqi;
+}
+#case-reader #case-content .ink-player {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;min-height:6.25rem}
+#case-reader #case-content .ink-music b {display:block;color:inherit;font:550 clamp(1.32rem,3.75cqi,2rem)/1.15 var(--display);letter-spacing:-.045em;margin:.24em 0}
+#case-reader #case-content .ink-console small {display:block;color:#b4c8d3;font:470 clamp(.88rem,2cqi,1rem)/1.4 var(--body)}
+#case-reader #case-content .ink-music span {display:block;color:#9ee9d6;font-size:clamp(.9rem,2.1cqi,1rem)}
+#case-reader #case-content .ink-slip {padding:.95em .85em;background:#243949;border-radius:.8rem;font:560 clamp(.98rem,2.32cqi,1.22rem)/1.36 var(--body);color:#f7cc9c}
+#case-reader #case-content .ink-slip small {margin-bottom:.5em}
+#case-reader #case-content .ink-slip:empty {visibility:hidden}
+#case-reader #case-content .ink-tools {padding:1rem 4cqi 1.65rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#case-reader #case-content .ink-console button {color:#f5fbff;border:1px solid #788f9e}
+#case-reader #case-content .ink-console button[aria-pressed=true] {color:#142632;background:#eef6f8}
+#case-reader #case-content .ink-console button.ink-go {background:#ffcb91;color:#10202e;min-width:9rem;border-color:transparent;font-weight:650}
+#case-reader #case-content .ink-console button:focus-visible {outline-color:#f3c27e}
+#case-reader #case-content .ink-console button:hover {border-color:#ffcb91;box-shadow:0 0 0 1px #ffcb91}
+#case-reader #case-content .ink-cars h4 {margin:0 0 1rem;font:600 1.14rem/1.28 var(--body)}
+#case-reader #case-content .ink-cars>div {display:grid;grid-template-columns:1fr auto;row-gap:.35rem}
+#case-reader #case-content .ink-cars>div+div {margin-top:1.2rem}
+#case-reader #case-content .ink-cars>div svg {grid-column:1/-1;max-width:100%;width:100%;color:var(--studio);margin:0}
+#case-reader #case-content .ink-season .ink-choice {margin-top:1.45rem}
+#case-reader #case-content .ink-season:not([data-stage="2"]) .ink-backup,
+#case-reader #case-content .ink-season:not([data-stage="1"]) .ink-fault,
+#case-reader #case-content .ink-season[data-stage="1"] .ink-mist {opacity:0}
+#case-reader #case-content .ink-season:not([data-stage="0"]) .ink-lamp {fill:#ff9662}
+#case-reader #case-content .ink-season:not([data-stage="0"]) .ink-pipe {stroke:#778e91}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.reduce-motion) #case-reader .ink-plate :is(.ink-mist,.ink-backup,.ink-lamp,.ink-slip,button){transition:opacity .28s,fill .28s,color .2s,background-color .2s,box-shadow .2s}
+}
+@container art (max-width:602px) {
+  #case-reader #case-content .ink-cockpit {grid-template-columns:1fr;gap:1rem;padding-top:.25rem}
+  #case-reader #case-content .ink-console .ink-gps {position:absolute;width:23%;top:4.7%;right:5%;border:2px solid #77949e;border-radius:.55rem;overflow:hidden}
+  #case-reader #case-content .ink-console {position:relative}
+  #case-reader #case-content .ink-console .ink-print svg {width:124%;max-width:none;margin-left:-16%}
+  #case-reader #case-content .ink-console .ink-player {gap:.45rem;grid-template-columns:1.1fr 1fr;min-height:6.5rem}
+  #case-reader #case-content .ink-console .ink-slip {padding:.75rem .6rem}
+  #case-reader #case-content .ink-console .ink-tools {display:grid;padding-top:0;gap:.75rem;grid-template-columns:1fr}
+  #case-reader #case-content .ink-console .ink-choice button {flex:1 0 auto;padding-inline:.5em}
+  #case-reader #case-content .ink-season .ink-choice {gap:.28rem}
+  #case-reader #case-content .ink-season .ink-choice button {flex:1 0 auto;padding-inline:.56em}
+  #case-reader #case-content .ink-season .ink-print svg {width:110%;max-width:none;margin-left:-9%}
+}
+
+
+#case-reader #case-content .ink-plate .ink-spread {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:6cqi;align-items:center;
+}
+#case-reader #case-content .ink-spread .ink-caption {margin-top:0}
+#case-reader #case-content .ink-board .ink-note {transform:rotate(-3deg)}
+#case-reader #case-content .ink-ocean {position:relative;aspect-ratio:16/9;border-radius:.88rem;overflow:hidden;background:#16262e}
+#case-reader #case-content .ink-ocean :is(img,svg){position:absolute;inset:0;display:block;border:0;border-radius:0;padding:0;margin:0;width:100%;height:100%;object-fit:cover}
+#case-reader #case-content .ink-seam[data-stage="0"] img+img {clip-path:polygon(48.5% 0,50.25% 12.2%,57.12% 24.2%,56.38% 27.1%,63.12% 48.44%,57.25% 71.1%,57.88% 72.67%,50.25% 92.67%,49.12% 100%,50.25% 92.67%,42.5% 70.44%,43.25% 68.67%,38.75% 53.33%,46.875% 27.11%,46.25% 25.11%,50.25% 12.22%)}
+#case-reader #case-content .ink-seam[data-stage="1"] img+img {clip-path:inset(0 50%)}
+#case-reader #case-content .ink-seam[data-stage="2"] img+img {clip-path:polygon(6% 0,89% 0,94% 14%,91% 31%,100% 69%,88% 100%,8% 100%,0 62%,7% 23%,5% 19%)}
+#case-reader #case-content .ink-seam:not([data-stage="0"]) svg {visibility:hidden}
+#case-reader #case-content .story-states:has(.ink-seam) {padding:0;border:none;background:none;margin-top:2.6rem;display:block}
+#case-reader #case-content .story-states .ink-seam {margin:0 0 1rem}
+#case-reader #case-content .story-states .ink-seam .ink-note {margin-block:.84rem 1.5rem}
+#case-reader #case-content .story-states:has(.ink-seam) .story-state-view {min-height:8rem;margin:1.25rem 0}
+#case-reader #case-content .story-states:has(.ink-seam) .story-state-view p {margin:.32em 0}
+#case-reader #case-content .ink-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:.26rem}
+#case-reader #case-content .ink-grid i {display:block;aspect-ratio:1;background:#fffaee;border:1px solid #9d927d}
+#case-reader #case-content .ink-grid i.ink-painted {background:#ff00f5;border-color:transparent;box-shadow:inset 0 -.28rem 0 #c708bb,inset 0 .28rem 0 #fc62ee}
+#case-reader #case-content .ink-math label {display:block;font:500 1.1rem/1.5 var(--body)}
+#case-reader #case-content .ink-math input {width:100%;margin:.4rem 0;min-height:44px;accent-color:var(--studio);cursor:pointer}
+#case-reader #case-content .ink-totals {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#case-reader #case-content .ink-totals strong {display:block;font:560 clamp(1.4rem,3.9cqi,2rem)/1.3 var(--display);letter-spacing:-.04em}
+#case-reader #case-content .ink-bill {padding:1.2rem 0}
+#case-reader #case-content .ink-paper {position:relative;isolation:isolate;justify-self:center;width:min(18.5rem,95%);padding:2rem 1.6rem;transform:rotate(-3deg);font:500 1rem/1.5 ui-monospace,monospace;color:#183631;background:#fffef7;box-shadow:0 8px 30px #31280e15}
+#case-reader #case-content .ink-paper:before,#case-reader #case-content .ink-paper:after {content:"";position:absolute;inset:-6px 0 auto;height:7px;background:linear-gradient(135deg,transparent 4px,#fffef7 0) 0 0/12px 100%,linear-gradient(225deg,transparent 4px,#fffef7 0) 0 0/12px 100%}
+#case-reader #case-content .ink-paper:after {inset:auto 0 -6px;transform:rotate(180deg)}
+#case-reader #case-content .ink-paper b {font:650 1.35rem/1.2 var(--body);color:inherit}
+#case-reader #case-content .ink-paper small {display:block;font-size:.92rem;margin:0 0 1.5rem;color:inherit}
+#case-reader #case-content .ink-detail .ink-spread {grid-template-columns:.78fr 1.22fr}
+#case-reader #case-content .ink-spread .story-media-group {display:block;min-width:0;max-width:100%;margin:0;padding:0}
+#case-reader #case-content .ink-grip .ink-spread .story-media-group :is(figure,a,img) {max-width:100%;min-width:0;height:auto;margin:auto}
+#case-reader #case-content .ink-crop {aspect-ratio:360/74;overflow:hidden;position:relative;border-radius:.55rem;box-shadow:0 5px 19px #31280e11;margin-top:1.3rem}
+#case-reader #case-content .ink-crop img {position:absolute;width:122.222%;left:-11.111%;height:auto;max-width:none;max-height:none;bottom:-67.567%;border:0;border-radius:0;display:block}
+#case-reader #case-content .ink-aside {min-width:0;color:var(--studio)}
+#case-reader #case-content .ink-aside .ds-turn {width:100%;max-width:none;margin:0;color:var(--ink);padding:.7rem 0 0;border:none;display:block}
+#case-reader #case-content .ink-aside .ds-turn strong {color:var(--ink)}
+#case-reader #case-content .ink-grip .ink-spread {display:flex;flex-direction:column;gap:2.2rem}
+#case-reader #case-content .ink-lenses {display:grid;grid-template-columns:repeat(3,1fr);gap:4cqi}
+#case-reader #case-content .ink-lenses svg {color:var(--studio);max-width:7.3rem;margin-bottom:1.2rem}
+#case-reader #case-content .ink-lenses h4 {font:590 1.22rem/1.22 var(--body);color:var(--ink);letter-spacing:-.03em;margin:0 0 .65rem}
+#case-reader #case-content .ink-lenses p {font:410 1.05rem/1.55 var(--body);margin:0;color:var(--study-secondary)}
+@container art (max-width:615px){
+  #case-reader #case-content .ink-plate .ink-spread {display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem}
+  #case-reader #case-content .ink-plate .ink-grid {width:min(100%,19rem);margin:auto}
+  #case-reader #case-content .ink-plate .ink-board {width:min(100%,20rem);margin:auto}
+  #case-reader #case-content .ink-plate .ink-paper {margin:.8rem auto 1.4rem}
+  #case-reader #case-content .ink-detail .story-media-group {width:min(100%,19rem);margin:auto}
+  #case-reader #case-content .ink-plate .ink-lenses {grid-template-columns:1fr;gap:1.9rem}
+  #case-reader #case-content .ink-plate .ink-lenses>div {display:grid;grid-template-columns:21% 1fr;gap:4cqi}
+}
+#case-reader #case-content .ink-plate .ink-caption-row {display:grid;align-items:start;grid-template-columns:clamp(2.8rem,8.6cqi,4.6rem) minmax(0,1fr);gap:clamp(.9rem,3cqi,1.6rem);margin-top:1.6rem}
+#case-reader #case-content .ink-caption-row svg {color:var(--studio);overflow:hidden}
+#case-reader #case-content .ink-caption-row .ink-caption {margin:0;max-width:52ch}
+#case-reader #case-content .ink-turn .ink-key {width:100%;max-width:17rem;margin-top:1.35rem}
+#case-reader #case-content .ink-turn .ink-key span {font-size:1.22rem}
+
+@container art (max-width:355px){
+  #case-reader #case-content .ink-player .ink-music b {font-size:1.17rem}
+  #case-reader #case-content .ink-console .ink-player {min-height:7rem}
+}
+/* Jan Aushadhi. The note owns a line in the receipt and follows its item. */
+#case-reader #case-content .ink-bill .ink-paper {padding:1.75rem clamp(1rem,5cqi,1.6rem);width:min(18.5rem,94%)}
+#case-reader #case-content .ink-paper div:not(.ink-scribble) {display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;margin-block:.55rem}
+#case-reader #case-content .ink-missing {position:relative}
+#case-reader #case-content .ink-missing::before {
+  content:"";position:absolute;inset:-.1em -.45em;border:1.8px solid #154acc;
+  border-radius:45% 55% 52% 48% / 67% 44% 56% 33%;transform:rotate(-2deg);pointer-events:none;
+}
+#case-reader #case-content .ink-paper .ink-scribble {
+  display:flex;gap:.42rem;align-items:flex-start;margin:.65rem 0 1.1rem;
+  font:580 clamp(1.22rem,6.8cqi,1.44rem)/1.17 Caveat,cursive;color:#154acc;
+}
+#case-reader #case-content .ink-scribble svg {flex:none;width:20%;max-width:3.1rem}
+#case-reader #case-content .ink-paper div.ink-paid {border-top:1px dashed #6c776e;padding-top:.8rem;margin-bottom:0;font-weight:700}
+
+/* TEAR. Keep the four positions aligned with the same illustration. */
+#case-reader #case-content .story-states:has(.ink-seam) {container:doorway / inline-size}
+#case-reader #case-content .story-states:has(.ink-seam) .story-state-controls {
+  --compact-inset:2px;--compact-height:48px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1.2cqi,10px);
+  margin:1.3rem 0 1.6rem;
+}
+#case-reader #case-content .story-states:has(.ink-seam) .story-state-controls button {
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;
+  width:100%;min-width:0;padding:.63rem .1rem;letter-spacing:-.02em;
+  font:560 clamp(.875rem,4.3cqi,1rem)/1.2 var(--body);text-align:center;border-radius:.6rem;
+  background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 45%,var(--paper))
+}
+#case-reader #case-content .story-states:has(.ink-seam) .story-state-controls button[aria-pressed="true"] {background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#case-reader #case-content .story-states:has(.ink-seam) .story-state-controls button:focus-visible{outline:3px solid var(--studio);outline-offset:2px}
+#case-reader #case-content .story-state-controls .tear-short{display:none}
+@container doorway (max-width:31rem){
+  #case-reader #case-content .story-state-controls .tear-label {display:none}
+  #case-reader #case-content .story-state-controls .tear-short {display:block}
+}
+@container doorway (max-width:15.75rem){
+  #case-reader #case-content .story-states:has(.ink-seam) .story-state-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ConnectAid. Fit the native screen aperture independently of the tab detail. */
+#case-reader #case-content .ink-detail .story-figure-phone {margin:0 auto;max-width:100%;min-width:0}
+#case-reader #case-content .ink-detail .story-figure-phone a.ink-device {
+  position:relative;display:block;box-sizing:border-box;width:min(100%,17rem);aspect-ratio:1271/2671;
+  margin:0 auto;height:auto;max-height:none;border:0;background:none;overflow:visible;padding:0
+}
+#case-reader #case-content .ink-detail .ink-device::after {
+  content:"";position:absolute;inset:0;background:center / 100% 100% no-repeat url("./assets/android-mockup/pixel-8-hazel.webp");
+  pointer-events:none
+}
+#case-reader #case-content .ink-detail .ink-glass {
+  position:absolute;display:block;inset:2.21% 5.27% 2.36% 4.64%;overflow:hidden;
+  border-radius:9% / 4.1%;background:white;isolation:isolate;overflow:clip;
+}
+#case-reader #case-content .ink-detail .ink-device .ink-glass img {
+  display:block;position:static;width:100%;height:100%;max-height:none;margin:0;padding:0;
+  border-radius:0;border:0;background:none;box-shadow:none;object-fit:cover;object-position:center top;
+  transform:scale(1.0625);transform-origin:center top
+}
+
+
+/* Literature. Keep drawings and citations together at any column width. */
+#case-reader #case-content #case-literature .ink-plate {margin:0;max-width:none;letter-spacing:-.01em}
+#case-reader #case-content #case-literature .ink-draft {margin-top:2.4rem}
+#case-reader #case-content #case-literature :is(.dd-inner,.dhan-content,#dd-literature-update,#dd-verified-evidence) {margin:0;padding:0;display:block;max-width:none;width:100%;border:0;background:none}
+#case-reader #case-content #case-literature :is(.ink-water,.ink-harvest) {
+  margin-top:clamp(3.5rem,6vw,5rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--rule)
+}
+#case-reader #case-content #case-literature .ink-plate h4 {
+  color:var(--ink);font:575 clamp(1.55rem,4.55cqi,2.1rem)/1.15 var(--display);
+  margin:0 0 1.4rem;max-width:30ch;letter-spacing:-.044em;text-wrap:balance
+}
+#case-reader #case-content #case-literature .ink-plate h5 {
+  font:590 clamp(1.2rem,2.8cqi,1.4rem)/1.26 var(--body);margin:0 0 .55rem;
+  letter-spacing:-.026em;color:var(--ink);text-wrap:balance
+}
+#case-reader #case-content #case-literature .ink-plate :is(p,.dd-revision span) {
+  font:410 clamp(1.03rem,2.24cqi,1.15rem)/1.55 var(--body);margin:0;max-width:60ch;
+  letter-spacing:-.011em;color:var(--study-secondary);text-wrap:pretty
+}
+#case-reader #case-content #case-literature .ink-plate .dd-ref a {
+  font:560 1rem/1.5 var(--body);color:var(--studio);display:inline-block;overflow-wrap:anywhere;
+  text-decoration:none;margin-top:.56rem;max-width:100%;padding:.24rem 0
+}
+#case-reader #case-content #case-literature .ink-plate .dd-ref a:hover {text-decoration:underline;text-underline-offset:.25em}
+#case-reader #case-content #case-literature .ink-plate .dd-ref {display:block}
+#case-reader #case-content #case-literature .dd-revision {display:grid;grid-template-columns:.75fr 2fr;gap:5cqi;align-items:start}
+#case-reader #case-content #case-literature .dd-revision del {
+  font:580 clamp(1.5rem,4.4cqi,2.25rem)/1.1 Caveat,cursive;transform:rotate(-5deg);
+  color:var(--studio);text-decoration-thickness:2px;justify-self:start;padding-block:.2rem
+}
+#case-reader #case-content .ink-plate :is(.dd-endpoint,.dd-tests) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7cqi;align-items:start;margin:1.9rem 0
+}
+#case-reader #case-content .ink-plate :is(.dd-endpoint,.dd-tests) svg {color:var(--studio);max-width:12rem;margin:0 0 1.45rem}
+#case-reader #case-content .ink-plate .dd-endpoint svg {max-width:10rem}
+#case-reader #case-content .ink-water .dd-rain {
+  display:grid;grid-template-columns:.86fr 1.7fr;gap:5cqi;margin:2rem 0 3rem;align-items:start
+}
+#case-reader #case-content .ink-plate .dd-rain strong {
+  font:550 clamp(2.55rem,7.2cqi,4.3rem)/1.06 var(--display);letter-spacing:-.065em;color:var(--ink);display:block
+}
+#case-reader #case-content .ink-plate .dd-rain>div>span {
+  display:block;font:560 clamp(1.32rem,3.36cqi,1.76rem)/1.06 Caveat,cursive;margin:.55rem 0 0;color:var(--studio)
+}
+#case-reader #case-content .ink-plate .dd-bars {margin:1.6rem 0 1.6rem;max-width:39rem}
+#case-reader #case-content .ink-plate .ink-irrigation {margin-top:1rem;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;row-gap:.45rem}
+#case-reader #case-content .ink-irrigation b {font-weight:600;color:var(--ink)}
+#case-reader #case-content .ink-irrigation svg {grid-column:1/-1;color:var(--studio)}
+#case-reader #case-content #case-literature .ink-harvest .dd-close {border-left:2px solid var(--studio);padding-left:1.25rem;margin-top:2.8rem}
+@container art (max-width:36rem){
+  #case-reader #case-content #case-literature .ink-plate :is(.dd-revision,.dd-rain,.dd-tests,.dd-endpoint) {grid-template-columns:minmax(0,1fr);gap:1.3rem}
+  #case-reader #case-content #case-literature .ink-plate :is(.dd-tests,.dd-endpoint){gap:2.35rem}
+  #case-reader #case-content #case-literature .ink-plate :is(.dd-tests,.dd-endpoint)>div {
+    display:grid;grid-template-columns:24% minmax(0,1fr);gap:.45rem 5cqi;align-items:start;
+  }
+  #case-reader #case-content #case-literature .ink-plate .dd-endpoint svg {grid-row:1 / span 2}
+  #case-reader #case-content #case-literature .ink-plate .dd-endpoint h5 {margin:0}
+  #case-reader #case-content #case-literature .ink-plate .dd-rain {margin:1.35rem 0 2.6rem}
+  #case-reader #case-content #case-literature .ink-water .ink-print svg {width:125%;max-width:none;margin-left:-13%}
+  #case-reader #case-content #case-literature .ink-irrigation {column-gap:.5rem;font-size:.95rem}
+}
+@container art (max-width:20rem){
+  #case-reader #case-content #case-literature .ink-plate :is(.dd-tests,.dd-endpoint)>div {display:block}
+  #case-reader #case-content #case-literature .ink-plate :is(.dd-tests,.dd-endpoint) svg {width:7.6rem;margin-bottom:1rem}
+  #case-reader #case-content #case-literature .ink-plate .dd-endpoint h5 {margin-bottom:.5rem}
+}
+
+/* The field notes use the reading column as their breakpoint. */
+#case-reader #case-content .field-sheet {
+  container:notes / inline-size;
+  display:block;width:100%;min-width:0;max-width:none;
+  margin:clamp(1.75rem,3.5vw,3rem) 0;color:var(--ink);
+  font:400 1rem/1.5 var(--body);
+}
+#case-reader #case-content .field-sheet * {box-sizing:border-box}
+#case-reader #case-content .field-sheet strong {
+  display:block;color:var(--ink);font:570 clamp(1.17rem,2.9cqi,1.42rem)/1.22 var(--display);
+  letter-spacing:-.028em;text-wrap:balance
+}
+#case-reader #case-content .field-sheet p {
+  font:400 1rem/1.56 var(--body);max-width:60ch;text-wrap:pretty;
+  margin:.55rem 0 0;color:var(--study-secondary)
+}
+#case-reader #case-content .field-label {
+  font:560 clamp(1.5rem,4.1cqi,2rem)/1.1 Caveat,cursive;color:var(--studio);text-wrap:balance
+}
+#case-reader #case-content .field-art {color:var(--studio)}
+#case-reader #case-content .field-art svg {margin:auto;display:block;width:100%;max-width:19rem;height:auto}
+#case-reader #case-content .field-pair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7cqi;margin:1.1rem 0 2rem
+}
+#case-reader #case-content .field-pair .field-art {margin:0 auto 1.1rem}
+#case-reader #case-content .field-pivot {padding-top:1.8rem;border-top:1px solid var(--rule)}
+#case-reader #case-content .field-pivot p {max-width:69ch}
+#case-reader #case-content .field-end {
+  display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:5cqi;margin:2.25rem auto 0
+}
+#case-reader #case-content .pilot-key {font-variant-numeric:tabular-nums}
+#case-reader #case-content .pilot-line {
+  display:grid;grid-template-columns:1.42fr 2.3fr 5.65rem 3.6rem;align-items:center;
+  gap:2cqi;min-height:3.3rem;border-bottom:1px solid var(--rule);font-weight:510
+}
+#case-reader #case-content .pilot-line:first-child {
+  min-height:2.6rem;color:var(--study-secondary);font-size:.94rem
+}
+#case-reader #case-content .pilot-line [role="columnheader"]:nth-last-child(-n+2)::before {
+  display:inline-block;content:"";margin-right:.3rem;width:.48rem;height:.48rem;
+  vertical-align:.06em;border-radius:50%;border:1.5px solid currentColor
+}
+#case-reader #case-content .pilot-line [role="columnheader"]:last-child::before {background:currentColor}
+#case-reader #case-content .pilot-axis {display:flex;justify-content:space-between;font-size:.875rem}
+#case-reader #case-content .pilot-line>span:nth-last-child(-n+2) {text-align:right}
+#case-reader #case-content .pilot-line>span:last-child {color:var(--studio);font-weight:640}
+#case-reader #case-content .pilot-rule {
+  display:block;position:relative;height:1.2rem;
+  background:linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 10%) center/100% .55rem no-repeat;
+  border-inline:1px solid var(--rule)
+}
+#case-reader #case-content .pilot-rule i {
+  position:absolute;left:min(var(--start),var(--end));top:50%;width:var(--length);height:3px;
+  background:var(--studio);transform:translateY(-50%)
+}
+#case-reader #case-content .pilot-rule::before,#case-reader #case-content .pilot-rule::after {
+  content:"";box-sizing:border-box;position:absolute;top:50%;left:var(--start);z-index:1;
+  width:.93rem;height:.93rem;border:2px solid var(--ink);border-radius:50%;
+  transform:translate(-50%,-50%);background:var(--paper)
+}
+#case-reader #case-content .pilot-rule::after {
+  left:var(--end);width:.59rem;height:.59rem;border:0;background:var(--studio)
+}
+#case-reader #case-content .field-play .field-label {margin-bottom:1rem}
+#case-reader #case-content .play-path {
+  display:grid;grid-template-columns:1.45fr minmax(11rem,1fr) 5.7rem;
+  gap:4cqi;align-items:center;padding:1.35rem 0;border-top:1px solid var(--rule)
+}
+#case-reader #case-content .play-score {
+  font:560 1.45rem/1.25 var(--display);letter-spacing:-.03em;text-align:right;white-space:nowrap;color:var(--studio)
+}
+#case-reader #case-content .play-words p {font-size:1rem;margin-top:.35rem}
+#case-reader #case-content .play-track {display:flex;padding-inline:4px;justify-content:flex-end;gap:6%;align-items:center}
+#case-reader #case-content .play-chip {
+  display:block;flex:none;width:20%;max-width:2.9rem;aspect-ratio:1;
+  border-radius:27%;box-shadow:inset 0 -3px #10192621,inset 0 0 0 1px #10192611;
+  transform:rotate(-6deg)
+}
+#case-reader #case-content .play-chip:nth-child(2n) {transform:rotate(5deg)}
+#case-reader #case-content .play-chip svg {display:block;width:100%;height:auto}
+#case-reader #case-content .play-chip.retry {background:#fac5bc;color:#882820}
+#case-reader #case-content .play-chip.hint {background:#fbdf8b;color:#624207}
+#case-reader #case-content .play-chip.reveal {background:#c8dcff;color:#2e4685}
+#case-reader #case-content .play-chip.right {background:#9ce1bc;color:#163c37}
+#case-reader #case-content .field-caption {
+  font:400 .98rem/1.5 var(--body);color:var(--study-secondary);text-wrap:pretty;
+  border-top:1px solid var(--rule);padding-top:1.12rem
+}
+#case-reader #case-content .field-swatches {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin:0 0 1.6rem
+}
+#case-reader #case-content .field-swatches button {
+  display:flex;flex-direction:column;gap:.4rem;align-items:center;justify-content:center;
+  border:2px solid transparent;border-radius:.6rem;color:var(--ink);
+  font:530 clamp(.875rem,2.15cqi,.98rem)/1.3 var(--body);min-height:4.3rem;
+  padding:.5rem 0;background:transparent;cursor:pointer
+}
+#case-reader #case-content .field-swatches button::before {
+  content:"";display:block;width:1.35rem;height:1.35rem;background:var(--chip);box-shadow:inset 0 -3px #10192622
+}
+#case-reader #case-content .field-swatches button:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--studio) 6%,transparent)}
+#case-reader #case-content .field-swatches button[aria-pressed=true] {border-color:var(--studio);color:var(--studio)}
+#case-reader #case-content .field-swatches button:focus-visible {outline:3px solid var(--ink);outline-offset:1px}
+#case-reader #case-content .ink-grid i.ink-painted {background:var(--paint);box-shadow:inset 0 -.28rem #07121e25,inset 0 .28rem #ffffff42}
+#case-reader #case-content .field-formula {
+  color:var(--study-secondary);font:400 1rem/1.48 var(--body);margin-top:1rem;min-height:4.5em;text-wrap:pretty
+}
+@container notes (max-width:36rem) {
+  #case-reader #case-content .field-pair,#case-reader #case-content .field-end {grid-template-columns:1fr;gap:1.5rem}
+  #case-reader #case-content .field-art svg {max-width:15rem}
+  #case-reader #case-content .field-end {gap:.95rem;margin-top:1.75rem}
+  #case-reader #case-content .pilot-line {grid-template-columns:1fr 5rem 3rem;gap:0 .55rem;font-size:.98rem;padding:.8rem 0}
+  #case-reader #case-content .pilot-rule {grid-column:1/-1;grid-row:2;margin-top:.5rem}
+  #case-reader #case-content .pilot-axis {display:none}
+  #case-reader #case-content .play-path {grid-template-columns:minmax(0,1fr) auto;gap:1rem}
+  #case-reader #case-content .play-words {grid-column:1/-1}
+  #case-reader #case-content .play-track {justify-content:flex-start;max-width:12rem}
+  #case-reader #case-content .play-score {font-size:1.24rem}
+}
+@container art (max-width:19rem) {
+  #case-reader #case-content .field-swatches {grid-template-columns:1fr 1fr}
+  #case-reader #case-content .field-swatches button {min-height:3.15rem;flex-direction:row;font-size:.91rem}
+}
+
+/* Chapter-specific evidence. Each layout follows its reading column. */
+#case-reader #case-content .ca-sheet,
+#case-reader #case-content .rice-pair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6cqi;
+  margin:1.25rem 0 1.8rem
+}
+#case-reader #case-content .ca-window {
+  position:relative;overflow:hidden;overflow:clip;aspect-ratio:236/351;
+  width:min(100%,17.75rem);margin:1.25rem auto 1.65rem;border-radius:.6rem;
+  box-shadow:0 0 0 1px var(--rule),0 .7rem 2rem #1026310b;background:#fff
+}
+#case-reader #case-content .ca-window img {
+  display:block;position:absolute;left:var(--origin);top:-274.9288%;
+  width:1220.338983%;max-width:none;min-width:0;height:auto;max-height:none;
+  margin:0;padding:0;border-radius:0;aspect-ratio:2880/1620
+}
+#case-reader #case-content .ca-sheet .field-label {text-align:center}
+#case-reader #case-content .ca-board-link {
+  display:inline-block;padding:.65rem 0;line-height:1.5;min-height:46px;
+  color:var(--studio);font-weight:560;text-decoration:none
+}
+#case-reader #case-content .ca-board-link:hover {color:var(--ink)}
+#case-reader #case-content .ca-board-link:focus-visible,
+#case-reader #case-content .dream-key button:focus-visible {outline:3px solid var(--studio);outline-offset:4px}
+#case-reader #case-content .ca-retest {
+  display:grid;grid-template-columns:19% 1fr;gap:3cqi;align-items:start;
+  border-top:1px solid var(--rule);padding-top:1.8rem;margin-top:1.1rem
+}
+#case-reader #case-content .ca-retest .field-art {transform:scaleY(-1)}
+#case-reader #case-content .ca-retest p {max-width:63ch}
+#case-reader #case-content .dream-caption {margin-bottom:1.65rem}
+#case-reader #case-content .dream-caption p {max-width:66ch}
+#case-reader #case-content .dream-desk {
+  display:block;border-radius:1rem;overflow:hidden;background:#102f39;color:#f6fbfb
+}
+#case-reader #case-content .dream-image {margin:0;aspect-ratio:16/9;position:relative;overflow:hidden;overflow:clip}
+#case-reader #case-content .dream-image img {
+  display:block;width:100%;height:auto;max-height:none;border-radius:0;
+  max-width:none;margin:0;aspect-ratio:16/9
+}
+#case-reader #case-content .dream-proof [hidden] {display:none}
+#case-reader #case-content .dream-key {
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.95rem clamp(1rem,3.2cqi,1.65rem);font-size:.97rem
+}
+#case-reader #case-content .dream-key>span {color:#c9e8ed}
+#case-reader #case-content .dream-key button {
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.62rem;
+  color:#103440;background:#e1f4f5;min-height:48px;border-radius:2rem;
+  border:1px solid transparent;font:540 1rem/1.24 var(--body);
+  padding:.55rem 1.1rem .55rem .8rem
+}
+#case-reader #case-content .dream-key button:hover {background:#fff}
+#case-reader #case-content .dream-key button:focus-visible {outline-color:#fff}
+#case-reader #case-content .dream-key b {font-weight:580;color:inherit}
+#case-reader #case-content .dream-key button span,
+#case-reader #case-content .dream-steps kbd {
+  display:inline-grid;place-items:center;
+  width:1.6rem;height:1.6rem;color:inherit;border:1px solid currentColor;
+  border-bottom-width:3px;border-radius:5px;font:550 1rem/1 var(--body)
+}
+#case-reader #case-content .dream-guide {margin:1.25rem 0}
+#case-reader #case-content .dream-steps {display:flex;gap:1.2rem 5cqi;flex-wrap:wrap;margin-bottom:1.2rem}
+#case-reader #case-content .dream-steps>div {display:flex;align-items:center;gap:.5rem}
+#case-reader #case-content .dream-steps kbd {color:var(--studio)}
+#case-reader #case-content .ja-proof .ja-order-head,
+#case-reader #case-content .ja-proof .ja-order-row {
+  display:grid;grid-template-columns:16% minmax(0,1fr) auto;align-items:center;
+  gap:3.25cqi;border-bottom:1px solid var(--rule);padding:1.35rem 0
+}
+#case-reader #case-content .ja-proof .ja-order-head {
+  display:flex;justify-content:space-between;padding:.5rem 0 1.2rem;flex-wrap:wrap;gap:.5rem
+}
+#case-reader #case-content .ja-order-head strong {font-size:clamp(1.32rem,3.8cqi,1.85rem)}
+#case-reader #case-content .ja-proof span {font:430 1rem/1.4 var(--body);color:var(--study-secondary)}
+#case-reader #case-content .ja-order-row span {margin-top:.36rem;display:block}
+#case-reader #case-content .ja-outcome {text-align:right}
+#case-reader #case-content .ja-outcome b {font:590 clamp(1.1rem,2.8cqi,1.35rem)/1.25 var(--body);font-variant-numeric:tabular-nums}
+#case-reader #case-content .ja-order-row:has(+.field-label) .ja-outcome b {color:var(--studio)}
+#case-reader #case-content .ja-proof .field-label {text-align:right;margin-top:1.15rem}
+#case-reader #case-content .rice-proof .rice-intro {
+  border:none;padding:0;font:420 clamp(1.06rem,2.45cqi,1.21rem)/1.6 var(--body);max-width:65ch
+}
+#case-reader #case-content .rice-proof .rice-pair {gap:4.6cqi;margin:2rem 0}
+#case-reader #case-content .rice-picture svg {display:block;width:100%;height:auto;border-radius:.85rem}
+#case-reader #case-content .rice-proof .field-label {margin:1.3rem 0 .8rem}
+@container notes (max-width:35rem) {
+  #case-reader #case-content .ca-sheet,#case-reader #case-content .rice-proof .rice-pair {
+    grid-template-columns:minmax(0,1fr);gap:2.25rem
+  }
+  #case-reader #case-content .ca-retest {grid-template-columns:1fr}
+  #case-reader #case-content .ca-retest .field-art {display:none}
+  #case-reader #case-content .ja-proof .ja-order-row {
+    grid-template-columns:4.55rem 1fr;gap:.9rem .7rem;
+  }
+  #case-reader #case-content .ja-proof .ja-outcome {
+    grid-column:2;display:flex;gap:.3rem .65rem;align-items:baseline;flex-wrap:wrap;text-align:left
+  }
+  #case-reader #case-content .ja-proof .ja-outcome span {margin:0}
+  #case-reader #case-content .ja-proof .field-label {text-align:left}
+}
+@container notes (max-width:28rem) {
+  #case-reader #case-content .dream-key {display:grid;grid-template-columns:1fr;gap:.75rem;text-align:center}
+  #case-reader #case-content .dream-steps {display:grid;gap:.75rem}
+}
+/* Keep the trigger anchored while zooming into the original help panel. */
+#case-reader #case-content .dream-image img:nth-child(2) {transform:scale(1.85);transform-origin:50% 51%}
+@container notes (max-width:38rem) {
+  #case-reader #case-content .dream-image img:nth-child(2) {transform:scale(2.85)}
+}
+
+/* Reading landmarks stay attached to the chapter they introduce. */
+#case-reader #case-content .story-narrative>.story-section[data-part-title]::before {
+  content:attr(data-part-title);display:block;margin:0 0 .88rem;
+  color:var(--studio);font:580 1rem/1.35 var(--body);letter-spacing:-.012em;
+}
+#case-reader .case-chapters #chapter-results>li.part-heading {
+  display:flex;align-items:baseline;gap:.6rem;grid-column:1/-1;
+  padding:1.45rem .6rem .6rem;border:0;color:var(--studio);
+  font:580 1rem/1.4 var(--body);letter-spacing:-.01em
+}
+#case-reader .case-chapters #chapter-results>li.part-heading:first-child {padding-top:.4rem}
+#case-reader .case-chapters nav[data-search] #chapter-results>li.part-heading {display:none}
+#case-reader .case-chapters #chapter-results>.part-heading + li {border-color:var(--rule)}
+
+/* A trace of the exhibition drawing, with the same grid and palette as the game. */
+#case-reader #case-content .ds-plate .ds-drawing .ds-pixels {gap:clamp(1.1rem,4cqi,2rem)}
+#case-reader #case-content .letter-trace {min-width:0;align-self:center}
+#case-reader #case-content .ds-drawing .letter-trace svg path {fill:#ff00f5}
+#case-reader #case-content .ds-plate.ds-blue .letter-trace svg path {fill:#3300ff}
+#case-reader #case-content .ds-drawing .letter-trace svg {
+  display:block;width:97%;height:auto;max-width:23rem;aspect-ratio:28/18;
+  margin:0 auto;stroke:none;fill:initial;border-radius:.35rem;
+  box-shadow:0 0 0 1px var(--rule),0 6px 13px #2c211309;transform:rotate(-1.5deg);
+}
+#case-reader #case-content .letter-trace span {
+  display:block;color:var(--studio);font:560 1.42rem/1.12 Caveat,cursive;
+  margin:.85rem auto 0;text-align:center;letter-spacing:0
+}
+#case-reader #case-content .ds-count button {min-height:46px}
+#case-reader #case-content .ds-plate .ds-count p {font-variant-numeric:tabular-nums}
+#case-reader #case-content #project-summary .ds-plate .ds-drawing .ds-count p {min-height:7.7em}
+#case-reader #case-content #project-summary .ds-plate .ds-drawing .ds-count strong {margin-top:.6rem}
+#case-reader #case-content #project-summary .ds-plate .ds-drawing .ds-count strong:first-child {margin-top:0}
+@media (max-width:680px){
+  #case-reader #case-content .ds-plate .ds-drawing .letter-trace svg {max-width:16rem}
+  #case-reader #case-content #project-summary .ds-plate .ds-drawing .ds-count p {min-height:6.35em}
+}
+
+/* One survey item at a time. The legend, denominator and next question
+   stay with each view. The encoded values are also given in text. */
+#case-reader #case-content .story-narrative .field-sheet.patient-sample {display:block;gap:0}
+#case-reader #case-content .patient-choices {
+  display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2rem
+}
+#case-reader #case-content .patient-choices button {
+  display:flex;justify-content:center;align-items:center;min-height:46px;
+  padding:.7rem 1.05rem;color:var(--ink);background:transparent;border-radius:2rem;
+  font:540 1rem/1.2 var(--body);letter-spacing:-.015em;
+  border:1px solid var(--rule);cursor:pointer
+}
+#case-reader #case-content .patient-choices button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+#case-reader #case-content .patient-choices button:hover {border-color:currentColor}
+#case-reader #case-content :is(.patient-choices,.scene-tabs) button:focus-visible {
+  outline:3px solid var(--studio);outline-offset:3px
+}
+#case-reader #case-content .patient-row {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:5cqi
+}
+#case-reader #case-content .patient-row .ds-data.patient-data {
+  display:block;max-width:none;padding:0;margin:0;background:transparent
+}
+#case-reader #case-content .patient-data.ds-data .survey-points {display:block;margin:0;padding:0}
+#case-reader #case-content .survey-points svg {display:block;width:100%;height:auto;color:var(--studio)}
+#case-reader #case-content .survey-points circle {fill:transparent;stroke:var(--muted);stroke-width:.55}
+#case-reader #case-content .survey-points circle.chosen {fill:currentColor;stroke:currentColor;stroke-width:0}
+#case-reader #case-content .patient-data small {display:block;font:470 .93rem/1.4 var(--body);margin-top:1.05rem;color:var(--study-secondary)}
+#case-reader #case-content .patient-note .patient-n {
+  display:block;letter-spacing:-.055em;font:530 clamp(2.4rem,6.6cqi,3.7rem)/1.08 var(--display);color:var(--ink)
+}
+#case-reader #case-content .patient-note .patient-label {
+  display:block;margin:.42rem 0 1.4rem;letter-spacing:0;font:480 1.04rem/1.45 var(--body);color:var(--study-secondary)
+}
+#case-reader #case-content .patient-note strong {color:var(--ink);font:580 1.26rem/1.24 var(--display);letter-spacing:-.025em}
+#case-reader #case-content .patient-read {margin:1.8rem 0 0;padding-top:1.35rem;border-top:1px solid var(--rule)}
+#case-reader #case-content .patient-read p {max-width:68ch}
+#case-reader #case-content .patient-read .field-label {color:var(--studio);font:560 1.55rem/1.2 Caveat,cursive}
+@container notes (max-width:37rem){
+  #case-reader #case-content .patient-row {grid-template-columns:1fr;gap:1.2rem}
+  #case-reader #case-content .patient-choices {display:grid;grid-template-columns:1.15fr 1.25fr .78fr;gap:.28rem;max-width:26rem;margin:0 0 1.25rem}
+  #case-reader #case-content .patient-choices button {width:100%;min-width:0;box-sizing:border-box}
+  #case-reader #case-content .patient-data small {margin-top:.55rem}
+}
+
+/* A sequence of actual stills. The filmstrip doubles as the scene control. */
+#case-reader #case-content .story-narrative .story-section .story-media-group.sequence-frames {
+  display:block;position:relative;width:100%;max-width:none;margin:1.7rem 0 0
+}
+#case-reader #case-content .sequence-frames .story-figure {margin:0;max-width:none;width:100%}
+#case-reader #case-content .sequence-frames .story-figure[hidden],
+#case-reader #case-content .sequence-frames figcaption {display:none}
+#case-reader #case-content .sequence-frames .story-figure a,
+#case-reader #case-content .sequence-frames .story-figure img {
+  display:block;width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover;height:auto;
+  border-radius:.8rem;margin:0;padding:0
+}
+#case-reader #case-content .story-narrative .field-sheet.scene-strip {margin:1rem 0 0}
+#case-reader #case-content .scene-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqi}
+#case-reader #case-content .scene-tabs button {
+  display:grid;align-content:start;gap:.56rem;margin:0;padding:0;
+  background:none;border:none;cursor:pointer;color:var(--study-secondary);
+  text-align:center;min-height:48px;min-width:0;font:520 1rem/1.3 var(--body)
+}
+#case-reader #case-content .scene-tabs img {
+  display:block;width:100%;max-width:100%;min-width:0;aspect-ratio:16/9;object-fit:cover;
+  height:auto;border:2px solid transparent;margin:0;border-radius:.48rem;opacity:.77
+}
+#case-reader #case-content .scene-tabs button:is(:hover,[aria-pressed=true]) img {opacity:1}
+#case-reader #case-content .scene-tabs button[aria-pressed=true] {color:var(--studio);font-weight:640}
+#case-reader #case-content .scene-tabs button[aria-pressed=true] img {border-color:var(--studio)}
+#case-reader #case-content .scene-text {margin:1.7rem 0 0}
+#case-reader #case-content .scene-text p {max-width:64ch}
+#case-reader #case-content .revision-title {
+  display:block;color:var(--ink);font:560 1.23rem/1.28 var(--display);
+  letter-spacing:-.018em;margin:0 0 .45rem
+}
+@container notes (max-width:28rem){
+  #case-reader #case-content .scene-tabs {gap:.6cqi}
+  #case-reader #case-content .scene-tabs button {font:540 .875rem/1.3 var(--body);letter-spacing:-.03em}
+  #case-reader #case-content .scene-tabs img {aspect-ratio:1.12;gap:0}
+}
+
+/* Keep the global 48px tap target with compact insets in the survey and palette. */
+@layer portfolio-control-geometry {
+  #case-reader #case-content .patient-choices button,
+  #case-reader #case-content .ds-pixels .ds-count button {
+    padding:10px 1.05rem!important;flex-shrink:1!important;
+  }
+  @container notes (max-width:37rem){
+    #case-reader #case-content .patient-choices button {
+      padding-inline:.28rem!important;font-size:.95rem!important
+    }
+  }
+  @container plate (max-width:24rem){
+    #case-reader #case-content .ds-pixels .ds-count button {padding-inline:.86rem!important}
+  }
+}
+
+/* The evidence links live at the point where each decision is explained. */
+#case-reader #case-content .story-narrative #case-overview .study-methods{
+  container:process-list / inline-size;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:clamp(1.85rem,3.3vw,2.8rem);padding:0;margin:clamp(2rem,4vw,3.3rem) 0;
+  list-style:none;max-width:none;width:100%;text-align:left
+}
+#case-reader #case-content .story-narrative #case-overview .study-methods li{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.04fr);
+  gap:clamp(1.4rem,4cqi,3rem);align-items:start;padding:0;margin:0;border:0;
+  list-style:none;min-width:0;max-width:none
+}
+#case-reader #case-content .study-methods li::before {content:none}
+#case-reader #case-content #case-overview .study-methods p,
+#case-reader #case-content .story-narrative .method-outcome {
+  font:410 clamp(1.02rem,1.25vw,1.16rem)/1.56 var(--body);color:var(--study-secondary);
+  padding:0;margin:0;letter-spacing:-.012em;max-width:60ch;text-wrap:pretty
+}
+#case-reader #case-content .story-narrative #case-research p.story-body.method-outcome {
+  display:block;margin-block:clamp(1.8rem,4vw,3rem) 0;padding-block-start:0
+}
+#case-reader #case-content #case-overview .study-methods a.method-link {
+  display:flex;align-items:baseline;gap:.65rem;justify-content:start;
+  margin:-.65rem 0 0;padding:.65rem 0;min-height:48px;
+  font:560 clamp(1.03rem,1.3vw,1.16rem)/1.35 var(--body);letter-spacing:-.017em;
+  text-decoration:none;text-align:left;color:var(--studio);overflow-wrap:anywhere;border:0;background:none;
+  max-width:100%;border-radius:.35rem;cursor:pointer
+}
+#case-reader #case-content .method-link svg {
+  display:block;flex:0 0 1.35rem;width:1.35rem;height:auto;margin:0;align-self:flex-start;
+  transform:rotate(-4deg);transition:transform 230ms ease
+}
+#case-reader #case-content #case-overview .study-methods a.method-link:hover {color:var(--ink)}
+#case-reader #case-content .method-link:hover svg {transform:rotate(5deg)}
+#case-reader #case-content .method-link:focus-visible,
+#case-reader #case-content .project-visit:focus-visible {outline:3px solid var(--studio);outline-offset:4px}
+#case-reader #case-content #case-top .story-hero-actions a.project-visit,
+#case-reader #case-content .project-finish a.project-visit {
+  display:inline-flex;align-items:center;justify-content:center;gap:.56rem;
+  font:540 1rem/1.35 var(--body);letter-spacing:-.017em;cursor:pointer;
+  min-height:48px;min-width:0;padding:.65rem 0;border-radius:2.5rem;
+  text-decoration:none;border:0;background:none;color:var(--studio);
+  transition:color .22s ease,background-color .22s ease
+}
+#case-reader #case-content .project-visit svg {
+  width:1.27rem;height:1.27rem;flex-shrink:0;display:block;margin:0;
+  fill:none;stroke:currentColor;stroke-width:1.7
+}
+#case-reader #case-content #case-top .story-hero-actions a.project-visit:hover {color:var(--ink)}
+#case-reader #case-content .story-narrative .project-finish {
+  display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.55rem;margin:clamp(2.2rem,5vw,4rem) 0 0;padding:0
+}
+#case-reader #case-content .project-finish a.project-visit {
+  padding:.88rem 1.35rem;background:var(--studio);color:var(--paper)
+}
+#case-reader #case-content .project-finish a.project-visit:hover {background:var(--ink);color:var(--paper)}
+#case-reader #case-content #case-top .project-device,
+#case-reader #case-content .project-finish .project-device {
+  font:420 .96rem/1.5 var(--body);letter-spacing:-.008em;
+  color:var(--study-secondary);max-width:41ch;padding:0;margin:0
+}
+#case-reader #case-content #case-top .project-device {flex:0 0 100%;max-width:100%;margin:0;font-size:.94rem;line-height:1.45;text-align:left}
+@container process-list (max-width:39rem) {
+  #case-reader #case-content .story-narrative #case-overview .study-methods li {
+    grid-template-columns:minmax(0,1fr);gap:.16rem
+  }
+  #case-reader #case-content #case-overview .study-methods a.method-link {
+    padding-block:.4rem;align-items:center;justify-self:start;margin-top:-.45rem
+  }
+  #case-reader #case-content .method-link svg {align-self:center}
+}
+@media(max-width:420px){
+  #case-reader #case-content #case-top .story-hero-actions:has(a.project-visit){column-gap:1rem}
+  #case-reader #case-content #case-top .story-hero-actions a.project-visit {font-size:.95rem}
+}
+@media(max-width:346px){
+  #case-reader #case-content #case-top .story-hero-actions a.project-visit {gap:.3rem;font-size:.9rem}
+  #case-reader #case-content #case-top a.project-visit svg {width:1rem;height:1rem}
+  #case-reader #case-content #case-top .story-hero-actions:has(a.project-visit){column-gap:.75rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #case-reader #case-content .method-link svg,
+  #case-reader #case-content .method-link:hover svg {transition:none;transform:none}
+}
+
+/* The small symbol comes from the same exercise as the block above it. */
+#case-reader #case-content #case-iteration .tile-example {
+ display:grid;grid-template-columns:clamp(4.3rem,12%,6.4rem) minmax(0,1fr);
+ gap:clamp(1.25rem,4%,2.6rem);align-items:start;
+ padding:0;margin:clamp(2.1rem,5vw,3.5rem) 0;max-width:49rem;
+}
+#case-reader #case-content #case-iteration .tile-example svg{width:100%;height:auto;margin:.3rem 0}
+#case-reader #case-content #case-iteration .tile-example figcaption{
+ display:block;color:var(--study-secondary);font:410 1.04rem/1.56 var(--body);text-align:left;padding:0;margin:0
+}
+#case-reader #case-content #case-iteration .tile-example strong{font-weight:575;color:var(--ink)}
+#case-reader #case-content #case-iteration .tile-example p{font:inherit;color:inherit;max-width:55ch;margin:.45rem 0 0}
+@media(max-width:34rem){
+ #case-reader #case-content #case-iteration .tile-example {grid-template-columns:minmax(0,1fr);gap:.8rem}
+ #case-reader #case-content #case-iteration .tile-example svg{width:4.75rem}
+}

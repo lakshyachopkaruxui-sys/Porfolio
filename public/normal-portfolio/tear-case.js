@@ -93,7 +93,7 @@ export const TEAR_STORY = {
     "url": "https://imd-tear-webxr.vercel.app/",
     "label": "Explore Tear on desktop or Quest"
   },
-  "intro": "How do you invite someone through a wall? One visitor needed a spoken prompt on desktop. After the first crossing, they repeated the pull in the next worlds. I placed the seam below eye level to reduce reach. Releasing it early closes the opening so visitors can stay. I checked the revised route and captions on desktop. Headset comfort, sustained performance and tracking recovery still need testing.",
+  "intro": "For my Immersive Media Design final, I asked what would make someone step out of a familiar room and into the unknown. I wanted them to see the next world through a small opening while they could still let go and stay.",
   "readingTime": 12,
   "sections": [
     {

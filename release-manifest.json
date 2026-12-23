@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T06:07:50.220Z",
+  "generatedAt": "2026-12-23T05:59:07.219Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "_headers",
-      "size": 800,
-      "sha256": "17a4e3bb4e7122023f8f3ed336354bd1b28586dd563ec40908edc788405ea0be"
+      "size": 908,
+      "sha256": "6a119231a1887432e52ec6d999c7bc164f95673fc056adfd7c54de5a5edb5acb"
     },
     {
       "path": "_redirects",
@@ -3214,8 +3214,8 @@
     },
     {
       "path": "bicycle-world/dist/exhibition.html",
-      "size": 21864,
-      "sha256": "702980486ed9e76284c0be57019014f2460f2e696d58480ab3842a39a8b1c6f6"
+      "size": 21879,
+      "sha256": "90729c2d3ed1e8689bac3957bc038b77f84ab8402591a916396eb569534f6053"
     },
     {
       "path": "bicycle-world/dist/exhibition.js",
@@ -3224,13 +3224,13 @@
     },
     {
       "path": "bicycle-world/dist/index.html",
-      "size": 51184,
-      "sha256": "234422758fe67026cd6dca1b9b807f9421d525ed5579fb46f35d1162c9e3ef77"
+      "size": 51199,
+      "sha256": "f8dcec2d8c9be923bc659358fdd2b764e22bc4f2458ee317e70043d7d0872a14"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
       "size": 1756,
-      "sha256": "e8180233c909eedfd1e545cd02e8ed6d0d5e83fc687efce4f49938f91e2d97eb"
+      "sha256": "2020593b234d3b37429691525e2a7f9964d252be3a5779127d78aa75f9474471"
     },
     {
       "path": "bicycle-world/dist/notebook/reader.js",
@@ -3244,23 +3244,23 @@
     },
     {
       "path": "bicycle-world/dist/play-bundle.css",
-      "size": 411035,
-      "sha256": "45abcf1ff938abeceb1bfc04c48d727168a56c9454a89fb8292dcdb0df859bbc"
+      "size": 409084,
+      "sha256": "b509164ec34d449ce0cef55a5afbdf9222c0f847c9ce0b49ec7f74ae2bf0c2ff"
     },
     {
       "path": "bicycle-world/dist/pokemon-credits.html",
-      "size": 8992,
-      "sha256": "afb187234d9ef53e2ba4d6647d45a42974a645d3fd5d4a8b5ad5170c0bc03b54"
+      "size": 9007,
+      "sha256": "e1b1a2f06e8223c69858f787e0c8a4a69ae8c5c0f1c271b6256d20e5a06e42cd"
     },
     {
       "path": "bicycle-world/dist/projects.html",
-      "size": 31455,
-      "sha256": "ec8f29b9e574113f3c72b555062d0eec7e47ad0b2382664abb8e2a483835b050"
+      "size": 31541,
+      "sha256": "37ed2c9355462c51eb217d8afef7a0c31e6b51b9aa78f50a0a18abf802c7c68e"
     },
     {
       "path": "bicycle-world/dist/sections.html",
-      "size": 21981,
-      "sha256": "7a8c46de4c74a49fb58b85fb5054edf19a693e4ba2cce8ac2ed0a28421667b7b"
+      "size": 21996,
+      "sha256": "ca3df68c61acd435f6637d658dbc833f97c42f50d4b3822ccf01a273187251e4"
     },
     {
       "path": "bicycle-world/dist/sections.js",
@@ -3553,9 +3553,9 @@
       "sha256": "dc30ab88c472059a6b20dfed7b472ac466372e9ff5f5773328d8eccc09bce361"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-O47MH3CG.js",
-      "size": 1285554,
-      "sha256": "2bb68eb632f118d48e46bd4d9614de1226d00fa6f320f838d6ec41e463716c4b"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-XY2U7F2S.js",
+      "size": 1278241,
+      "sha256": "db29787349d7ba112ee83650ee6bb19ae7f3f2f5f8d594e413bd74f5749d447b"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3744,13 +3744,13 @@
     },
     {
       "path": "bicycle-world/dist/src/mode-selector.css",
-      "size": 9802,
-      "sha256": "ddc4d728372a43e5ea15950d1854efbb692d42ae1cfb4a7e502d578a6cf8e93c"
+      "size": 7851,
+      "sha256": "f4f9d7f3872121adf69142a21398d4ef133c7484d536deb0992c8efc96fec6f9"
     },
     {
       "path": "bicycle-world/dist/src/mode-selector.js",
-      "size": 14860,
-      "sha256": "9916a923d1676653080116623d86195a64710876669cf5274d5f037fe25cf130"
+      "size": 5847,
+      "sha256": "10ee0065387ec87a09794157d2000ea1cf3312940740abe9e8cddcfe897d186f"
     },
     {
       "path": "bicycle-world/dist/src/model-files.js",
@@ -3774,8 +3774,8 @@
     },
     {
       "path": "bicycle-world/dist/src/normal-work-source.js",
-      "size": 12144,
-      "sha256": "d53a4d7e7ad66b1c074a0d2392e24bd70aee81f28b2f8f99062789076a6a68ce"
+      "size": 11860,
+      "sha256": "1acd5c7646deceb6bf7693c1f9089369061e97b2b855d61e225dde41bdd0e61b"
     },
     {
       "path": "bicycle-world/dist/src/oak-articulation.js",
@@ -4359,8 +4359,8 @@
     },
     {
       "path": "bicycle-world/dist/story.html",
-      "size": 7214,
-      "sha256": "9b2c342895954c0f435164b469267374a55cf2320a753f125e5e77cecdda2ae6"
+      "size": 7229,
+      "sha256": "1b7c955d2e873b21252ab30724523c2f1d9a0ccf4697ab8b304fe1b073a01d37"
     },
     {
       "path": "bicycle-world/dist/vendor/THREE-LICENSE.txt",
@@ -4539,8 +4539,8 @@
     },
     {
       "path": "entrance/app-route.js",
-      "size": 4244,
-      "sha256": "9a7c852afad6c35992c2c4efdf6e61f7b65773276af02fcfd572c2878daf5fdf"
+      "size": 4422,
+      "sha256": "3c13eed888344ea55316e97f57e0fdb945e4f18de8447f189eaed1e165a0cbc5"
     },
     {
       "path": "entrance/b0ae3e89a7d3ef2b.woff2",
@@ -4588,19 +4588,24 @@
       "sha256": "ad7e5b58f8ce6250117dff3b10ea0c26451de68ea400d7cd87059c63f57869b8"
     },
     {
+      "path": "entrance/portfolio-wait.css",
+      "size": 2848,
+      "sha256": "4c9b009fe73fb52c46f42c33d6ad9dc920b126e9296e60ee90edfb484f8ed5a8"
+    },
+    {
       "path": "entrance/simple-analytics.js",
       "size": 3468,
       "sha256": "1b4dd084e784bebd6ec4989609806d79ab93a7d599494f3eae24cba64d2500f3"
     },
     {
       "path": "entrance/site-shell.css",
-      "size": 390,
-      "sha256": "794396ffa424ece1226bbdeea67d3ea330afb1ed8808f3ad56397b42c0d6e167"
+      "size": 630,
+      "sha256": "7fa872a7fb86b41a06629047f12ca806b63f9cbe81663fc1199594920f5b2bd9"
     },
     {
       "path": "entrance/site-shell.js",
-      "size": 9220,
-      "sha256": "987ebc017975f7cf95807bbf44661de03aa779105e97c55b0410829cccd6aa95"
+      "size": 15969,
+      "sha256": "18ddcb8db419fdb349d37c3c03a8f442f416c62fc49aeea2f8387914f71a7f24"
     },
     {
       "path": "entrance/tickets-262fcf5bd2.css",
@@ -4654,13 +4659,18 @@
     },
     {
       "path": "index.html",
-      "size": 5319,
-      "sha256": "0cbd2516a1de76f54be09d314a83cdcb1e2905396d7f6958c6a4602b7aff7d5e"
+      "size": 5328,
+      "sha256": "295aeb98ea52ddfe48a3e429488d09c6e6e9cc6e8225d84dd3b5b87a1a76d628"
     },
     {
       "path": "interface-controls.css",
       "size": 6405,
       "sha256": "2e21f6c6276833a3aec4d66314641246b5f92fdddafa55253c64f6990daa8233"
+    },
+    {
+      "path": "normal-portfolio/android-presentation.css",
+      "size": 4252,
+      "sha256": "179d4556db3d69d462df08e0a3f40f4986884a345a063e172476eb0ed718bd0b"
     },
     {
       "path": "normal-portfolio/approved-opening.css",
@@ -4669,13 +4679,28 @@
     },
     {
       "path": "normal-portfolio/assets/Lakshya-Chopkar-Product-Designer-Resume.pdf",
-      "size": 319568,
-      "sha256": "83b67cae77eec04eabd7f1c13facc4577a18bf23726485be1e10c42509d202ce"
+      "size": 313634,
+      "sha256": "481d772d8c8d19963ac25c629e8ce4f6dd77b9fb8fa39c57c627cf503f388b44"
     },
     {
       "path": "normal-portfolio/assets/Lakshya-Chopkar-UX-Designer-Resume.pdf",
       "size": 150165,
       "sha256": "3ce68e01829389b26b5c8534c9484c4268a550554cf5b6b99f9a9f1ee7c03dce"
+    },
+    {
+      "path": "normal-portfolio/assets/android-mockup/connectaid-home.webp",
+      "size": 75230,
+      "sha256": "dc8c7c510e8b3561e504cdb9b297a4d03656322e012d72a13312e33a94753512"
+    },
+    {
+      "path": "normal-portfolio/assets/android-mockup/giggles-landscape.webp",
+      "size": 301496,
+      "sha256": "adc31c1360fcb92ba5d691567e23c11d7c5ee0135256819d4ec1d3c957eec218"
+    },
+    {
+      "path": "normal-portfolio/assets/android-mockup/pixel-8-hazel.webp",
+      "size": 31774,
+      "sha256": "7efc49bd9d4314a0396b2a1a8d4decfe10ef5a1996376ecdfc7f7a51a1795972"
     },
     {
       "path": "normal-portfolio/assets/cases/connectaid/design-system/button-states-source.webp",
@@ -4711,6 +4736,16 @@
       "path": "normal-portfolio/assets/cases/connectaid/evidence/affinity-map-original.webp",
       "size": 1168906,
       "sha256": "4fca6a06d429d085d07996abfb7e7e7b0e39fa641ea497d0dd1fa9ae84ea1bac"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/connectaid/evidence/birth-date-calendar.webp",
+      "size": 9412,
+      "sha256": "b7dd342c5cee5f88bd4afc724d20badaa9d5b0a51ae26651d8bc76b4703063a6"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/connectaid/evidence/birth-date-wheels.webp",
+      "size": 5574,
+      "sha256": "8e5eeaf0272ee1ac5c9ee1c6a68020289e218420d6b1be595ba65490a2ae7a1a"
     },
     {
       "path": "normal-portfolio/assets/cases/connectaid/evidence/competitive-analysis-original.preview.webp",
@@ -4949,13 +4984,13 @@
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/references.html",
-      "size": 6744,
-      "sha256": "427d130c40c44d1b87ff7e49747b294d93b32b55a2eef462aea7446cd5d11cc1"
+      "size": 7150,
+      "sha256": "55e0cac5965243538130830a20393ae010353c0f680f83e83416f4bea8a708e4"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/research-appendix.html",
-      "size": 8819,
-      "sha256": "5e97002a6e5173067667cb2e20668fd427532bf53e53e1444afedeafc9050567"
+      "size": 8398,
+      "sha256": "aa7f4cd9779dc39a3a1168544a37e2f9b8148f6583c0b925cbab11e6f3e3327c"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/research/figures/image1.png",
@@ -5246,6 +5281,11 @@
       "path": "normal-portfolio/assets/cases/dhan-drishti/visuals/future-probable-v2.webp",
       "size": 575726,
       "sha256": "bba592a0a9402bd03f5eb5256de73523c418ec3cb5ec5ca5cf726d6276a5049e"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/dhan-drishti/visuals/night-alert-study-detail.webp",
+      "size": 94512,
+      "sha256": "b975df3f3ad26fb0c4d5fe64fd2f67b130f8191884e3a697c7581ae432518598"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/visuals/roots-in-mist.webp",
@@ -5573,6 +5613,36 @@
       "sha256": "ce65390a25e2161a97c7e3a9b52608861faa25898521fbe8d11fe2ecb88c0b25"
     },
     {
+      "path": "normal-portfolio/assets/cases/giggles/tutorial/board.jpg",
+      "size": 61483,
+      "sha256": "f4fcb4c740ea7054525e9f95861efcfc4a2fce7269051b1959d77aa62a3bfdd1"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/giggles/tutorial/how-to-play.mp4",
+      "size": 4161953,
+      "sha256": "2e16c084815ed3dafebcb7945ced6b8a918c42bf978d1e14706d970a9a60baca"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/giggles/tutorial/shape-turn.mp4",
+      "size": 988639,
+      "sha256": "034419a9125861ec20d0ad3aa08f42133b155c5aa36dc7e6637dedc3f7507809"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/artifacts/prescription.svg",
+      "size": 2376,
+      "sha256": "55bd499c2305ba8f0803ffbd383175a43dedd70731632d34443d5cab19aac150"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/artifacts/receipt.svg",
+      "size": 2306,
+      "sha256": "ab910ce69e7cc705d4f5113ba0c63f9617cd7d6aa77c5aa44f75581a80a36fbd"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/artifacts/strip.svg",
+      "size": 3151,
+      "sha256": "ede61acb75f33dbd79fb6b96eae9b05297f74b7b1ca6f98bbe0471cdf1de9780"
+    },
+    {
       "path": "normal-portfolio/assets/cases/jan-aushadhi/concepts-20261108/doctor-flow-source.png",
       "size": 73761,
       "sha256": "e7f46e11bbfc519a79a2f0b1524675b60c137111ae0601de3bff370d038da397"
@@ -5623,6 +5693,11 @@
       "sha256": "aa269495d41ef9f6525b63de728d8ed7a92b5e7a02d58be513136a97084f4f0b"
     },
     {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/evidence/collection-request-detail.webp",
+      "size": 93318,
+      "sha256": "c8615d5ebfbdbe4d8f5903c9b31a851d59298358cb356bc2bb4da46d68339cc0"
+    },
+    {
       "path": "normal-portfolio/assets/cases/jan-aushadhi/evidence/kiosk-alternative-flow-preview.webp",
       "size": 64060,
       "sha256": "ea7483916962a1aefb545b6c1ea474b619091d1a9d89f4e26cf01e0435045bbc"
@@ -5651,6 +5726,11 @@
       "path": "normal-portfolio/assets/cases/jan-aushadhi/evidence/stakeholder-map.webp",
       "size": 37506,
       "sha256": "ba8813ad1e081af0d4fe4a258a64f2ec1ed5028c0394829cfa5960cb92c139b9"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/evidence/stock-confirmation-detail.webp",
+      "size": 80734,
+      "sha256": "6c89189f6890541daf34e3789d87794f5a33997b7049fe54d5c20fdf68a2acd4"
     },
     {
       "path": "normal-portfolio/assets/cases/jan-aushadhi/extended-evidence/brainstorming-map-preview.webp",
@@ -5741,6 +5821,316 @@
       "path": "normal-portfolio/assets/cases/jan-aushadhi/fieldwork/team-interview.webp",
       "size": 287536,
       "sha256": "d5e3fe3054e65950e8dbc19d272302dcfc453f35bc3b61cf3f65c45adff613e3"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/Deva.woff2",
+      "size": 120056,
+      "sha256": "6c354352c14e6c5507f8c0fc8985134407d09f12c1577f5706ca58e62fb4cd2f"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/Noto.woff2",
+      "size": 35820,
+      "sha256": "51ca196f49a33e79e7870ff88ebd2829a3f627a51e7d690986618f0e7ad2b52d"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/OFL.txt",
+      "size": 5208,
+      "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/NOTICE.txt",
+      "size": 11786,
+      "sha256": "20baaf612b964a63a535981ec17c963de4a89cc178a3509c9d3c26896c31de32"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/cart.png",
+      "size": 43292,
+      "sha256": "8449c0b58c1b1052864bec4c18b14b53dd019d12efe285b9e5490ec701131e31"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/compare.png",
+      "size": 37766,
+      "sha256": "cbb9f2a2c732dcd3d97a237b337d4f050a808c1f3b318fda929d8a79499dcefb"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/consent.png",
+      "size": 53865,
+      "sha256": "755cfae9bde7f3693a129e98c43f1d7bc806bcb048f4ae87f0cfa31c7545231e"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/denied.png",
+      "size": 42532,
+      "sha256": "171f7b75471f798f6dcaa208fc80c9d0f10e539dfe4a49b15b62a7ba7873bd5c"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/drug.png",
+      "size": 47452,
+      "sha256": "d75529453d6d1e56b2cd9a1b3ed1f3d598849d9958b140e9841d6f3efbbbc03a"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/green-mockup.webp",
+      "size": 196558,
+      "sha256": "86699f4591b97c96302e13d57be2a89a579eb911f487345f1dd4d05727f1c902"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/green-tile.webp",
+      "size": 139558,
+      "sha256": "1dea380e063fb74edf2a390ac8cc30aafc0e31c81aba1363b0849c95bfc6ae7d"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/hi.png",
+      "size": 49870,
+      "sha256": "33fe1065d70c44c919770f76e89244543d4e635bb145ef0c580028c762152e36"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/home.png",
+      "size": 64824,
+      "sha256": "7f8b8b391b86691ee904516151efb1cf041f1980f2ca4a42871b014efb105d5f"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/kiosk-green.webp",
+      "size": 157510,
+      "sha256": "e1d2153d39d6ac8c4be92ca96fb70fff5ca8254c1906de65961217455bd4b8ca"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/match.png",
+      "size": 27879,
+      "sha256": "5232f34da92407f269bcc8b66765aae301962de5dbaa94fdd9b0e4b7f833df19"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/mr.png",
+      "size": 39449,
+      "sha256": "4c23b2fb4f484be8a601e2d3dfe39ba16d8ec42e383e696c54e046feead686bf"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/old.png",
+      "size": 70059,
+      "sha256": "7ed6c260622845f979611a6dd050f814f0391c8adfb0eaae1a1c881e84b55b45"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/partial.png",
+      "size": 61641,
+      "sha256": "37dc3529a45458b7a39c8a682b1af68a31c48f460c111e87aa144250fa729653"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/partialConfirm.png",
+      "size": 61927,
+      "sha256": "5084c0cba80d9e4c496f7ad0f26a1cc3db778854f396c82a8a26b2088894696f"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/ready.png",
+      "size": 56404,
+      "sha256": "674941cf5578b86a9928358533d3df80cc85234d29b8b6d45715146f20100320"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/receipt.png",
+      "size": 51574,
+      "sha256": "c84e85f60b80ab7585e3447295e32d1a09ac8d815466c6524da82044f87f2da6"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/review.png",
+      "size": 49526,
+      "sha256": "b0c870f7dc50403e57dcc8efd6676856383f76d84a4c52f0d487dccd6bf6ffad"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/rx.png",
+      "size": 51915,
+      "sha256": "855253b9148d7d8ab44aff296518b29948570bf973565e044c050673f805704d"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/scan.png",
+      "size": 56054,
+      "sha256": "fa14d1f27c268743769e969f7bf672b55575ba026bc61c974b9823a3d257f844"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/share.png",
+      "size": 56036,
+      "sha256": "b3d64659ef29cb966327051a2ae240637d4c164725dad713495df6e16062c100"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/shared.png",
+      "size": 50092,
+      "sha256": "6a74b7cae7afb22366e40d1957bbc0580426de11283b891a92e43297eabcd6d1"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/showcode.png",
+      "size": 38662,
+      "sha256": "e58855ea911260c3d8330055ee003861e3b7de8046b2536be5db0f0f2ee76f12"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/staffAsk.png",
+      "size": 43468,
+      "sha256": "adfe1f51762119c19e4e023a4129865493e2a8f52f476a0e75fca2618052da45"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/store.png",
+      "size": 43447,
+      "sha256": "d50933c89a4536454021e5cfb76cf91fe34df57875d68dcbed2fbf5a58472d08"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/stores.png",
+      "size": 49586,
+      "sha256": "5b6c1337d2d312ceac1dd7239345a85c11e51b9446c25e6e45bf4653020f7d31"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/waiting.png",
+      "size": 57541,
+      "sha256": "d82c65a468cc02d86137ef9478e52a450a1064892781e8fa62effe1adbce9bd6"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/android/wallet.png",
+      "size": 66429,
+      "sha256": "a881b794c746fbfd46fdba21683ff742c82abe8e247520280379b917ad02c8f9"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/card-back.png",
+      "size": 277685,
+      "sha256": "ecf5be0cad47d228c15d48a0949569a207a55cf1ca1dd3498f8e54ccd9a998c3"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/card-front.png",
+      "size": 533190,
+      "sha256": "24bf6f65342780143271558a338550a842ebc2003478e63ba9c0fabe7846043f"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/cart.png",
+      "size": 39303,
+      "sha256": "fdd0ba3ed4de442aab920ab83c7f35e0d37d24a3ac307e67920c3c2e56373ed8"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/compare.png",
+      "size": 33778,
+      "sha256": "d51eb28d20be17ac8102bb18f9f1e694a27511a8d9b0c8add43faa220f5d876c"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/consent.png",
+      "size": 49839,
+      "sha256": "e536fe65cdbe7e80ab2b76bb5e2a32f6a799df7be23417b5be2793c04aef77c7"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/denied.png",
+      "size": 38544,
+      "sha256": "3f9bb9955f352d4451202fdbdf8348ed7c174393709d216000410ecedbfca4d1"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/drug.png",
+      "size": 43456,
+      "sha256": "7574a1d6a62a5de48f8b98351f8b8327eaca6a047034339806c3003685ff7192"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/green-mockup.webp",
+      "size": 199802,
+      "sha256": "19c501738a3635903ad025a18d0907853f1e00e44fd0cca06fdbb97bf6ed2f62"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/green-tile.webp",
+      "size": 141926,
+      "sha256": "4493b0ea62703723ed6269a802c5690acc7f2d26b5c87b03fb2e5610499c7a7f"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/hi.png",
+      "size": 45910,
+      "sha256": "7d5f1fbc95bff01ff5a5c1c3ccd19dc461a48266e52fdb9f7eb78c5d327217b6"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/home.png",
+      "size": 60874,
+      "sha256": "8151edd9641eddee9a9370558c4b5df8edaac481f1fb4cb682dc4f0ad0569cad"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/match.png",
+      "size": 23891,
+      "sha256": "0877ba33e1020575c53def82cb8fcc5320ec18d489d7a4a5476465ed9053048f"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/mr.png",
+      "size": 35546,
+      "sha256": "7865b84d1e91eeb61108b1e194207eceea18a1500ce635d00ad9ab7c2a0f11e4"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/old.png",
+      "size": 66051,
+      "sha256": "3752082d42732895272ad2de94cff0aa6ecb03b47e2022ad4a8af6365011e213"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/partial.png",
+      "size": 57457,
+      "sha256": "b5962c143ee5e1d3406dee8d710683bf24bc58ea4b0f99e72eac09106b5b8797"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/partialConfirm.png",
+      "size": 57939,
+      "sha256": "e8575de7a948ee0d0ca335a8ca84d46dc7fa775642366c961f9804a6e3f261db"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/pmbjp.svg",
+      "size": 22300,
+      "sha256": "9e3990641e35e46dbd54831f9621512fcbca9f7108fe9f707e2d9c1486f3cc46"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/ready.png",
+      "size": 52491,
+      "sha256": "e01a1b8a01537688e130c24fdb90cb97e6bba521806832a4d81befe386a46401"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/receipt.png",
+      "size": 47621,
+      "sha256": "d0b96ee2e99932bf9964ecf366f9d2cfbf38087c028d53ef63b21e3252923239"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/review.png",
+      "size": 45524,
+      "sha256": "e9787c2d37d1014cceaeddfb658225def7d16a71ab0710e348e2bf62a62000af"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/rx.png",
+      "size": 47923,
+      "sha256": "980929f196e194f85a1f1a036e1fe1f2013d6d8ec5c365e76a2fe54432e6d4bf"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/scan.png",
+      "size": 52126,
+      "sha256": "b61a59de7cb7a2671c2ce40a0912462547cad57c4c0aef402c51cd5334de8496"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/share.png",
+      "size": 52064,
+      "sha256": "6b7dea9d8db6cfbae15fec1e0c506d9046c598bd18e87749d37a1cd659bdc52e"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/shared.png",
+      "size": 46098,
+      "sha256": "ff1595e17d2b2218b2b640db6f14af5cdbff9d32efb39c1c25bc2809c3488cd9"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/showcode.png",
+      "size": 34660,
+      "sha256": "9ab77197fcdec2875a2f66b0bcf1a38f05e2f36e18ab3970bd70628ea4aef5ef"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/staffAsk.png",
+      "size": 39477,
+      "sha256": "0623796722c121bb6679a708547848470262ea851517e4f3b1bc8a6e1d3dcaa6"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/store.png",
+      "size": 39457,
+      "sha256": "4ab7daaba3daf0d0af7c7b27dc49df4d880526dfec525e22feeb125467efa673"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/stores.png",
+      "size": 45592,
+      "sha256": "73d1b55e53181e24150c92436dc6083d4fbddc68813b899d983b3ff66a523fe2"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/waiting.png",
+      "size": 53594,
+      "sha256": "bbfc66bec58d7b390318acd9430b5b49f259b2841393cee998b06e9dc97baa42"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/jan-aushadhi/patient-app/wallet.png",
+      "size": 62425,
+      "sha256": "5e3be4b2347f64b10608791044fe3168e8e5bbe1ddbff6ce4abe58b74c40978a"
     },
     {
       "path": "normal-portfolio/assets/cases/jan-aushadhi/presentation-20261108/card-app-original-v2.webp",
@@ -6368,6 +6758,26 @@
       "sha256": "9d3b1f4ac02e81c8ca22b4316d2b0d926f60714689b22c35567ad7d26bdea397"
     },
     {
+      "path": "normal-portfolio/assets/cases/syringe/evidence/hwwe-at-upes.webp",
+      "size": 211594,
+      "sha256": "033f44d5824e0fafcad29b3dee89d74190dc50b734aa40cb3bbe8fdfebb68548"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/syringe/evidence/hwwe-badge.webp",
+      "size": 221234,
+      "sha256": "7fb2ee7d08036ff90bac866a2f630b3f3ed556089b45341e72cb2ba319880cb8"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/syringe/evidence/hwwe-campus.webp",
+      "size": 155250,
+      "sha256": "3e877fa0b31eb780fd1f632f6ad69400324d7cff7fa3014c399da838cfc06380"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/syringe/evidence/hwwe-presentation.webp",
+      "size": 42424,
+      "sha256": "cda5fbad01521997249d9f90b253caa9201fdcd6d8d0a86d3b7b37e04e17821e"
+    },
+    {
       "path": "normal-portfolio/assets/cases/syringe/evidence/lakshya-sketches-1600.webp",
       "size": 64830,
       "sha256": "5ee0e98de59ac7e343fe7149c68ccad117003cefaafb5cf62f92b6e3b243d88d"
@@ -6399,8 +6809,8 @@
     },
     {
       "path": "normal-portfolio/assets/cases/syringe/evidence/pilot-rating-comparison.svg",
-      "size": 3917,
-      "sha256": "5c09137936d30c71c023ce4e54d6a30fa5a07bf90affbc8fc8dcca3cc73f3004"
+      "size": 3912,
+      "sha256": "b78acb1194e91703eb60cc9e246ecad4e866e044cf9f70fc751d7c9f1126d0ef"
     },
     {
       "path": "normal-portfolio/assets/cases/syringe/evidence/printed-prototype-alternate.webp",
@@ -6448,6 +6858,16 @@
       "sha256": "dfd638ae348c90947eb841a07f382a583e04dab6916d1fa292162a011469540a"
     },
     {
+      "path": "normal-portfolio/assets/cases/syringe/evidence/syringe-studio-v2.mp4",
+      "size": 7246550,
+      "sha256": "931d8c3139435de71e8da3863c367f64d485de20813e7b961f23c99f0b178abb"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/syringe/evidence/syringe-studio-v2.webp",
+      "size": 67394,
+      "sha256": "f0fcf2af3cbdd47a7cf52a4df1347eceeb2da466d060cd1636668b70743d44f3"
+    },
+    {
       "path": "normal-portfolio/assets/cases/syringe/evidence/syringe-video-poster.jpg",
       "size": 71125,
       "sha256": "4813e08aba5e441f0955cc498217cb3e088a649882baa9fc9b93eb022c44c650"
@@ -6471,6 +6891,11 @@
       "path": "normal-portfolio/assets/cases/tear/dream-forest.png",
       "size": 258993,
       "sha256": "9b3805d3a8a6492d38dd57312756fd83bb2758f40351a352545a0eb91740daea"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/tear/earlier-shadow-room-tear-preview.webp",
+      "size": 104068,
+      "sha256": "4db2d01d279f297f7e1f9a33b4f7e1357ff7ce11cc2f2d32a942778b400a910b"
     },
     {
       "path": "normal-portfolio/assets/cases/tear/earlier-shadow-room-tear.png",
@@ -6518,6 +6943,21 @@
       "sha256": "817583ce8917a3333d74a74094bc6ca9849049ea3f392c99f63d9cd0be68a8c1"
     },
     {
+      "path": "normal-portfolio/assets/cases/tear/forest-ground-early.jpg",
+      "size": 400809,
+      "sha256": "b53a3144c062e603c79b6a3cdbff3e2229db3ef6357a7637b3e8cf1ae108bdfc"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/tear/forest-ground-revised.jpg",
+      "size": 542723,
+      "sha256": "189b26c9e708ca5238f6cffdedef618acb4dff08d6353cc92129e18e817193b0"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/tear/forest-narration-detail.webp",
+      "size": 506886,
+      "sha256": "7ab6c96efc7a6696bed531468aafab0df2a486ed003f03cc2c3903a8b58182df"
+    },
+    {
       "path": "normal-portfolio/assets/cases/tear/sample-review-marker.png",
       "size": 21203,
       "sha256": "191589974ba2bf2657f25b48751dd53db38d2bb0c960d91b765647a3a9c744cc"
@@ -6539,18 +6979,48 @@
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/audio-comparison.svg",
-      "size": 3070,
-      "sha256": "ac91bc7a0da28efc0ec8836105fab631b1c92b459543648da1f15bd2f8829ea7"
+      "size": 2934,
+      "sha256": "a321d5f9d4e862ebddf9d7e404a0ab83ddcdae72cd9f1310737df6af99ba6cf1"
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/audio-state-contract.svg",
-      "size": 3361,
-      "sha256": "23a08a62b8501f5cd833de7b25e0ff7d8800dbbe31211a899787f27cef3d017f"
+      "size": 3232,
+      "sha256": "1d691d2e0792a88494e5937fc08faca03310baff7669323d3e3f3a90ef6f2be2"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/playback-receipt.webp",
+      "size": 83252,
+      "sha256": "8637e0734abfdaa50e023a74fb831321d81a512c143c5b1edf3db3d2ca90d384"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/playback-status.webp",
+      "size": 61452,
+      "sha256": "a6ae996c131dce5de82df9748e63739291f207c4e23a69f2c0b9d8ab5b4d4e62"
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/task-evidence.svg",
-      "size": 2799,
-      "sha256": "c8c4ede7faa78e2bb7762154c208d4c513872eab97fbcefb219b2e366da7a3b5"
+      "size": 2656,
+      "sha256": "28311b0cb91e56568ce3cc57896648fae76d7c86210ecf16cc88dc1fc78c6705"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/unconfirmed-track-detail.webp",
+      "size": 13428,
+      "sha256": "448cb0d3f811c33fd2935e346fcd112ca442e134d5b13c7d1d208b95e8d7501d"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/unconfirmed-track.webp",
+      "size": 30846,
+      "sha256": "525f83eec8607ddcb448e469a2a1dfaea120a7e4aad6479b144d70765fbda6fc"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/verified-track-detail.webp",
+      "size": 9798,
+      "sha256": "649bcb8c7233ebb457a0987cc1710a5cb6bb147182d3347280b291fd96c7efd7"
+    },
+    {
+      "path": "normal-portfolio/assets/cases/workplace-mode/audio-refinement/verified-track.webp",
+      "size": 29884,
+      "sha256": "419a2ea4600e7ff502201294882be32b191b91a3b578dc4ba78a3de41555ada1"
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/evidence/affinity-map-original.jpg",
@@ -6564,23 +7034,23 @@
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/refinement/causal-branches.svg",
-      "size": 3136,
-      "sha256": "718ad2d1a3c2f07d1175f9c78f7af04490c5ee1c5f92ef229e9ea08358d18de6"
+      "size": 3011,
+      "sha256": "c940ab0bbb020ba638db60389df06a537283e30ae03107c741deec3b0663924e"
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/refinement/evidence-to-requirements.svg",
-      "size": 3140,
-      "sha256": "4248ff60ec8ef484804754cc6cbb92bacd32e95eefdfe0940e0f705187a8d61b"
+      "size": 2927,
+      "sha256": "0bfc3a11e85d7d354fd1c12d2337dab881fe4fb134907ce3b5d84a832d9c0413"
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/refinement/opportunity-map.svg",
-      "size": 2884,
-      "sha256": "36d386d478fa43828664bcaac9e5a1762cf64ea6b8c33736990a46e6471e212d"
+      "size": 2759,
+      "sha256": "e464bc6fb8da54230db90604f54361074c7d50c6eea0aa1e16739dedb3721399"
     },
     {
       "path": "normal-portfolio/assets/cases/workplace-mode/refinement/study-scope.svg",
-      "size": 2455,
-      "sha256": "343dbe4ffb9093cf10ba4de8a23e3a31e0ab2ab606c3ec85e8ac57bc9cda9afb"
+      "size": 2219,
+      "sha256": "2be56cb332c84ce0bbbfb0aca05166e322db989bf6dfcadc7889c6c99ffa4030"
     },
     {
       "path": "normal-portfolio/assets/identity/shared-curve/apple-touch-icon.png",
@@ -6706,6 +7176,31 @@
       "path": "normal-portfolio/assets/personal/meraki-syringe.webp",
       "size": 92272,
       "sha256": "814f7e4d1dd6c7ca99bffcfad26187f1724fb03681e24d6f41a4b154bb55b379"
+    },
+    {
+      "path": "normal-portfolio/assets/personal/preview/design-library.mp4",
+      "size": 614909,
+      "sha256": "6addc15fcc133e4e57bb299f21db6a5aad2947ca12764f0a2757f47a4ab12b75"
+    },
+    {
+      "path": "normal-portfolio/assets/personal/preview/design-library.webp",
+      "size": 113204,
+      "sha256": "5013c134ad71d6ee8ebfb347b72e8d9167e79b43b431055d119878473bb60dd6"
+    },
+    {
+      "path": "normal-portfolio/assets/personal/preview/lakshya-avatar-large.webp",
+      "size": 108274,
+      "sha256": "73df8dc705d7ccd40289e2ad02e0ab907f0dce0b1cea4f35bdd260c51fd93f51"
+    },
+    {
+      "path": "normal-portfolio/assets/personal/preview/lakshya-avatar.webp",
+      "size": 9248,
+      "sha256": "ba273627cbbea820d69837e145def2cab783352f21802428ba42dc68710d5418"
+    },
+    {
+      "path": "normal-portfolio/assets/personal/preview/studio-views.webp",
+      "size": 119988,
+      "sha256": "627f41bdf5b11261e6dbb66bbc8a013c825400017eb0360f0fb0184d2a61f5cf"
     },
     {
       "path": "normal-portfolio/assets/personal/research-board-restored.webp",
@@ -6898,6 +7393,146 @@
       "sha256": "8c24c1c78e4abeb131081ebaeff2c3c4f4e17e5c4707c35a194ffbd55d84a8e0"
     },
     {
+      "path": "normal-portfolio/assets/project-covers/evidence/connectaid-phone-editorial.webp",
+      "size": 76084,
+      "sha256": "b0c5d444f5e0727fd0a86e3df791f58f6c63e1b7d2ab979d9a220f17d37b61dd"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/connectaid.webp",
+      "size": 50704,
+      "sha256": "75c24cac6ff2b411586c29809cb8456c46be6054b4bd3d4a518324e1c193d3fe"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/dhan-drishti-editorial.webp",
+      "size": 108862,
+      "sha256": "8645f217a6f17fc2f6a06563b7bc7009bf54351947e241568d0ab13672a603f9"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp",
+      "size": 165082,
+      "sha256": "031cbb3842a4cc68cc390f3d9df7d7e2d1f2e8912340a9788a0b4cf2296e367c"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/dhan-drishti-work.webp",
+      "size": 28054,
+      "sha256": "9e3c63e1356c2ac0c1892c01ce452d2b6db116d1a5e7dfd761a7f676d7f52f07"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/giggles-editorial.webp",
+      "size": 79136,
+      "sha256": "ac00acea477de1e7e95636147a1fc9c79cb63c6407232fa3101351d5dfef1095"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/giggles.webp",
+      "size": 66038,
+      "sha256": "f4bc46a71918ae4c3f26b46ab2c2cbe802df2e8de3f55247c81ea4fc54c103c5"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/jan-aushadhi-work.webp",
+      "size": 153634,
+      "sha256": "5a96e4a6dd26a8a1790b3aff379ccb1bf71a9e79b48d647fd436f23783efd8b8"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/jan-aushadhi.webp",
+      "size": 50860,
+      "sha256": "925afd1d08f0b0653587d0967945f982353ebad675d2ca6b88f66446064ab324"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/pixel-mania-editorial.webp",
+      "size": 110512,
+      "sha256": "c2255ae7f3e1b258e10ca081b19090e5c2666bdf7118ebded98827a829231bd3"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/pixel-mania.webp",
+      "size": 78444,
+      "sha256": "8416ca0a41c349f4d4db34576991b85c5f51254739316a6a12d3f68f5a8dc876"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/syringe-editorial.webp",
+      "size": 68208,
+      "sha256": "971de4799620e519852b1c4cd7ec13dc687d0ea79b77a34cc2a1307d877e1941"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/syringe-studio-v2-editorial.webp",
+      "size": 56666,
+      "sha256": "63205d974f997716487836ff02423be9be8ca2cd36008889f4422cc840967488"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/syringe.webp",
+      "size": 49094,
+      "sha256": "736b94e2d4e4a0c09dfd1c8cd97d1846d05503d2264d71c5d49914b83e45c615"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/tear-editorial.webp",
+      "size": 35822,
+      "sha256": "2aed5b16b27bdffe7ff4e626e05e2740dff1e2167bd4c9f6ab010333376bedb4"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/tear-hands-editorial.webp",
+      "size": 178670,
+      "sha256": "01d1e5f243fa875fe9ad11dbb283d7fab39497829fe5e27e54f2588f20aa2523"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/tear-work.webp",
+      "size": 300490,
+      "sha256": "05d7a9afb1ff80f915c5d790a8efc9be0f6aaed0c0ca916a1f8c2ddb940e4c00"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/workplace-drive-editorial.webp",
+      "size": 91002,
+      "sha256": "da1a6c7bc100ba699dd8438d3fccdac116e7a9b9d79047eb1b079560fc7d25d8"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/workplace-mode-editorial.webp",
+      "size": 36382,
+      "sha256": "1fbab21d85c3ff424febfcb3a85392a68a062700f190e9e9f71030d50b51c1c2"
+    },
+    {
+      "path": "normal-portfolio/assets/project-covers/evidence/workplace-mode-work.webp",
+      "size": 37192,
+      "sha256": "a30142fbf94f76d12baa06e19f0a685793b4203b5f7429b60a0552dbfacd9778"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/connectaid.jpg",
+      "size": 66315,
+      "sha256": "df44217b3c4933dc60df62f82802ef6d784ef50dd98448a8d8777ca9fb1f8a4a"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/dhan-drishti.jpg",
+      "size": 163343,
+      "sha256": "8895f1b11e9c8781be420c47cb911eb09f6771c7c5ddb343582851753ad362f0"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/giggles.jpg",
+      "size": 87418,
+      "sha256": "9fb4e56c5f496b5765e68eed6eed6d3f15105cbcd82f9cd0edc735e720685780"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/jan-aushadhi.jpg",
+      "size": 163375,
+      "sha256": "416b3602928a15055fdb0eae487e8b63f729691438ba7a255f417738f81edd5a"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/pixel-mania.jpg",
+      "size": 97353,
+      "sha256": "91247f77f5b51c180ed1a07f0a62d69dfebd47db15ca9a79739103291e487508"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/syringe.jpg",
+      "size": 81337,
+      "sha256": "edda969a75b1b9b75ef685a008578db83d64b39a0f768e3a36422be58ce5f2ff"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/tear.jpg",
+      "size": 179068,
+      "sha256": "3db174a1bdddb66bf98bd7e6b41bafb822a0ff9ed6082e200e0853b05ba1e0d2"
+    },
+    {
+      "path": "normal-portfolio/assets/social/cases/workplace-mode.jpg",
+      "size": 88029,
+      "sha256": "c4a8e090380262b2dc25007c06da18533618309d9f640b7752f54d5059739ad7"
+    },
+    {
       "path": "normal-portfolio/assets/social/pick-your-ticket-v2.jpg",
       "size": 146089,
       "sha256": "c4a2e5a00c509ca5ed03bea770b0b39c0bac48b4db608c92cec8f5f8ac7dca4a"
@@ -7083,14 +7718,49 @@
       "sha256": "a34a44f99705558787b6378e13289771604ee1bd43b8e5f034db1afdbe928845"
     },
     {
+      "path": "normal-portfolio/assistant-fab.css",
+      "size": 6399,
+      "sha256": "30020841420202e742a337857ae76efcb2fcdfdc8f5c4197f1f434d9a38a11db"
+    },
+    {
+      "path": "normal-portfolio/assistant-source-excerpt.js",
+      "size": 5243,
+      "sha256": "3f00d9236f3dd16435038bb37a20a13c1f164679e01ca57ecd8d9cf1a9dc6dc7"
+    },
+    {
+      "path": "normal-portfolio/assistant-standalone.js",
+      "size": 629,
+      "sha256": "1b0151b758a97b0dfd9e34a5574d30d198feb80e8fc04856d58550d6af02b9ae"
+    },
+    {
       "path": "normal-portfolio/assistant-ui.css",
       "size": 8122,
       "sha256": "0c1053b9b3ca02461dc6e0d58f553b03796d8fff48dfc3895260d2f4abd1e0b0"
     },
     {
+      "path": "normal-portfolio/board-inspector.css",
+      "size": 6425,
+      "sha256": "53eed9c73b4f412abec3a058a7aed323e5a2a1befe4600e2ddddca37518b95ce"
+    },
+    {
+      "path": "normal-portfolio/board-inspector.js",
+      "size": 5158,
+      "sha256": "06857cdbd0450ab031150ccc481fac44a02b8bd90c374659d200db31f5fbf38c"
+    },
+    {
+      "path": "normal-portfolio/campus-gallery.js",
+      "size": 14848,
+      "sha256": "8b801370b24c610fd08a433345b72671f26908e2be83dcf714e5d2fac0ea4cfa"
+    },
+    {
       "path": "normal-portfolio/case-context.js",
-      "size": 7379,
-      "sha256": "97458452f5d600de15f2127a7a9acc89756f95ae18d899ba76f984bb7496c9a7"
+      "size": 7254,
+      "sha256": "a6790b593f788f0d1f086661d85ea16dc6592b78da72fceb1482c918b5fcba27"
+    },
+    {
+      "path": "normal-portfolio/case-entry.css",
+      "size": 2266,
+      "sha256": "28feb219fb182c862e8aa0007b62f29754b51c21801eee7e2001d90e2cd0c2ec"
     },
     {
       "path": "normal-portfolio/case-hero-art.css",
@@ -7099,53 +7769,63 @@
     },
     {
       "path": "normal-portfolio/case-hero-art.js",
-      "size": 3806,
-      "sha256": "1b36a7f1065b5bf6329c47aa35eeeadee7a97870aaaae2f00cf9e213f87d405a"
+      "size": 4406,
+      "sha256": "e03566a2b5602d6466cf1db9d3c2f371c9ee78963cf2d4c9404b777f956ca03b"
     },
     {
       "path": "normal-portfolio/case-image-viewer.css",
-      "size": 3188,
-      "sha256": "a63df2809ab1f8755332a3d43f88db15100bb7e1e521971f1dc3e6486e46f4cf"
+      "size": 3928,
+      "sha256": "a3a52824a9a7fd6befc733723b07f6148a93c7e04e3a8b1a4a9f098e1cd4bb77"
     },
     {
       "path": "normal-portfolio/case-image-viewer.js",
-      "size": 6436,
-      "sha256": "d6aef6f0b6eb2d726d4f652133b13424e143745e532f231a9d6fe3ed9e5b9cf8"
+      "size": 13769,
+      "sha256": "c4d5fd9a6db7ecb7c0332fe25393138fed5c7279df0a98b5efe184f15692edb7"
     },
     {
       "path": "normal-portfolio/case-motion.css",
-      "size": 566,
-      "sha256": "696304f567ba503f7e3b29255500da681bd4f61416082eba35d99a9395fffd1c"
+      "size": 122,
+      "sha256": "b44e2a5cce5525e82fece0b33904a680d486abd80ceed3bcde98f16bac28160e"
     },
     {
       "path": "normal-portfolio/case-motion.js",
-      "size": 5358,
-      "sha256": "f3a14231d23bfc531b71c9aca7361bc90d3bd661362d86bea58a5fb8bc508b19"
+      "size": 8019,
+      "sha256": "9e21891c3ba092cac16b45983c8ab32edee4eae611f29c699b26cb36abf17c0a"
+    },
+    {
+      "path": "normal-portfolio/case-opening-primary.js",
+      "size": 3706,
+      "sha256": "2a84214c27b3f2589b0d1af5c72e37d38abf7349b21c2522c8eef8ebbf64ef33"
+    },
+    {
+      "path": "normal-portfolio/case-opening-secondary.js",
+      "size": 5674,
+      "sha256": "b484071242baf7cb03ab7b588858ff727a7b76b8a3830396bde0024fdea41a21"
     },
     {
       "path": "normal-portfolio/case-presentation.css",
-      "size": 19043,
-      "sha256": "aeb666583ed06ba331edb8acbe61812f0b6c17cb97ba0bef153c634c2878e46d"
+      "size": 21439,
+      "sha256": "628deb33d9e70a01f788000cd4409edd4f5c8f59049d6699decbbd1044e49be5"
     },
     {
       "path": "normal-portfolio/case-reader.css",
-      "size": 10327,
-      "sha256": "bb8d50940202e822ee6fb37ea72c65216c16ece838a378b8eea9daf6c6aed2af"
+      "size": 18116,
+      "sha256": "a76f5c06b025849e1e9a23f94788330e74147ca5ad775c51d4847657ac65ecfa"
     },
     {
       "path": "normal-portfolio/case-reader.js",
-      "size": 24076,
-      "sha256": "29b4f48e98a32b045974b7b50f01ff7267e48f2cf63fbb494aebd936a93ae45a"
+      "size": 41632,
+      "sha256": "8aa487b3bc3fddd7d2961b581dce941d3cd3d83a6359b915b2f2f33b53fb6dca"
     },
     {
       "path": "normal-portfolio/case-section-nav.js",
-      "size": 6105,
-      "sha256": "7b6e86436e6f4368b53b3ecbe9fb660423f12b37f2dbf66f26eb2c8c51315217"
+      "size": 41065,
+      "sha256": "cb21b2952012ab07da308fc9073d0bb5088d63beaa7c61921c98449dab4002d3"
     },
     {
       "path": "normal-portfolio/case-stories.js",
-      "size": 20902,
-      "sha256": "9ea281fc0db1a3c5674643e4faf7f13fe8ec8f6df717572aa7890f87c2891f9a"
+      "size": 20880,
+      "sha256": "0a57e088fa02fdde6f83ec01f83bb10661052d45a8a9113c7599a177a9859260"
     },
     {
       "path": "normal-portfolio/case-video.js",
@@ -7153,14 +7833,44 @@
       "sha256": "077cefe001bbc601499c58465d6173fb3149b9d058dd8f0c5e297f45edad585e"
     },
     {
+      "path": "normal-portfolio/caveat-latin-600-normal.woff2",
+      "size": 51220,
+      "sha256": "d51e2283010e661d9f3dafdc9ff4b82b2ebcb2f7aa43ca48a105f5f68d46cc32"
+    },
+    {
+      "path": "normal-portfolio/caveat-license.txt",
+      "size": 4384,
+      "sha256": "163a2b400e16916ad3196296c946c526d0efce6baf22a2164269ffc62fb9f671"
+    },
+    {
+      "path": "normal-portfolio/chapter-art.css",
+      "size": 48953,
+      "sha256": "57f30cb08c7137c7295d6005d0f2c3167cc2d4aa36c7431ea3b3c61cab14d060"
+    },
+    {
+      "path": "normal-portfolio/chapter-art.js",
+      "size": 63180,
+      "sha256": "2c991a8a0c3493bc3e76b9305665451dea112b1dd7b9b5105bdaf0f3b1b18175"
+    },
+    {
       "path": "normal-portfolio/clipboard-copy.js",
       "size": 2711,
       "sha256": "3d571b832ef617fea435aaf3a376dbe4d16de237f81dca4bc8e17408b8dfad64"
     },
     {
+      "path": "normal-portfolio/comparison.js",
+      "size": 10430,
+      "sha256": "09886965e045b92d2c1a8e074a57e5f02316d680e678b4a96ff4f18d1647c099"
+    },
+    {
       "path": "normal-portfolio/connectaid-evidence.js",
-      "size": 21061,
-      "sha256": "d533d68699760b0d8b1176398306cbaaed424ee2fecf3eaa43ce8be887e19bcd"
+      "size": 21569,
+      "sha256": "4687ee48a4ff00caf27ec0648399d4ee8c300a7a8bf6e70207fbc48b6c306a2a"
+    },
+    {
+      "path": "normal-portfolio/connectaid-finding.js",
+      "size": 5071,
+      "sha256": "7d9f78ae2452c16ccec900b884d2117079c5493b5236e45e6be0120f05757d1e"
     },
     {
       "path": "normal-portfolio/cover-artwork.css",
@@ -7173,19 +7883,44 @@
       "sha256": "9eb5da6d605ac0a06e99c539f701c9e0e76f15b7d1df9cfa9a97ee7138ddae7e"
     },
     {
+      "path": "normal-portfolio/decision-sketch.css",
+      "size": 12539,
+      "sha256": "c6033106917e8a9a89c14eb9f0defec3c5118a8e4b54da30238eec74c6e66e18"
+    },
+    {
+      "path": "normal-portfolio/decision-sketch.js",
+      "size": 15574,
+      "sha256": "3a3463cd224f158bf924f23080969b7cf6300a6387fce705b3b0c854f3753513"
+    },
+    {
+      "path": "normal-portfolio/demos.css",
+      "size": 33961,
+      "sha256": "65074fe8ff865a21c587b463930c95a70acae330dae01d7a20988a4c12085e29"
+    },
+    {
+      "path": "normal-portfolio/demos.js",
+      "size": 40743,
+      "sha256": "029f268e2233e183c88c8c980ad897727737b9bc582b91ce9ab774bee19ceb5f"
+    },
+    {
+      "path": "normal-portfolio/design.css",
+      "size": 24456,
+      "sha256": "b02be667428c0ca2fec7c515450ba5193afa1648ac4d0deeb29b65ebb4c13137"
+    },
+    {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app-engine.mjs",
       "size": 5961,
       "sha256": "c9fd962c27616aebe13f6d23c627492cc555dab5bd58cebd68b0b7786ec17b58"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.html",
-      "size": 4850,
-      "sha256": "719f031b89944abda7fa87c18548516ae6902cf7ff62f331eeaafc795789ba49"
+      "size": 5254,
+      "sha256": "b4df684fa20ea3b51542cad7d2ac598b096356787efd3df77012a8d2501b79c4"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.mjs",
-      "size": 9952,
-      "sha256": "03d3f530636482401d6a2a5709cf0449cab6a3c12b160769b779f32fa6ef14ee"
+      "size": 10068,
+      "sha256": "f5c0d6046cc9da6789a687406ecde5a15b3c4b8d333ed7c37c54016f792e853b"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/engine.mjs",
@@ -7194,13 +7929,13 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/index.html",
-      "size": 5637,
-      "sha256": "21cfabffbdd2fb8e7394282ccaf4c95b2e19e7a8b1ffd5d31285feb2c8f025d0"
+      "size": 6039,
+      "sha256": "b741b38e126505a539acebf55650e3bf595cae4af922a54e73632bc58db9ccfb"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/lab.css",
-      "size": 9073,
-      "sha256": "c1678cc89262a2940be82d86dfcf3c5dfeaed064d735451cc7f07a5fb3be3404"
+      "size": 8833,
+      "sha256": "529c76e216ca10ffd986f1243089bea33f4332d0b25a01d4ac41b786a534b4b5"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/lab.mjs",
@@ -7209,8 +7944,8 @@
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/rfid-preview.html",
-      "size": 4621,
-      "sha256": "53a37445db69f89ba0c3026dd860ba5c7bf8f3d1e3f332ffc9b0888cac643bfb"
+      "size": 5026,
+      "sha256": "aec9c742efd4bb7291b653e46459ac84938e0aa414258be8ea0418d353e3d02a"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/rfid-preview.mjs",
@@ -7219,8 +7954,8 @@
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/index.html",
-      "size": 8274,
-      "sha256": "d5fe57c2ef0ff7fe3b6069381c6ebdbd96b5b608c4ae21cc9cdf23196d174502"
+      "size": 8602,
+      "sha256": "1865b0efc827f94fe17464ded8e46ebafde7dd4787c1345a8adb7816659fb6f9"
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/lab.css",
@@ -7259,8 +7994,8 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/index.html",
-      "size": 14797,
-      "sha256": "1d450f007e71fb55146609af6d655b0ed16661a03a019d97e2549a717059808c"
+      "size": 15125,
+      "sha256": "e495451f3f0c153ed13f054d7ca1435051742b7ae5b09425b9367cd5092432ec"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/lab.css",
@@ -7284,8 +8019,8 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.html",
-      "size": 12443,
-      "sha256": "801f493cce9e1d75f7fb9502552ddfe5f23a11fe36ad0407d4f2b1dbd6603512"
+      "size": 12771,
+      "sha256": "17c895b6174f177616ff5cd3ac934a3a7560ab180fd5a1e874d62e77bfce870b"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.mjs",
@@ -7294,8 +8029,8 @@
     },
     {
       "path": "normal-portfolio/dhan-drishti-case.js",
-      "size": 380986,
-      "sha256": "81dfe0db1bba872be65ee6170852476c38d62a1f5e1d935b7948adaa8f42ab02"
+      "size": 375993,
+      "sha256": "61562203745d24bc831bd44c5bc87b9e83fb7a6a94d267f2bf1782c72802ee9d"
     },
     {
       "path": "normal-portfolio/dhan-drishti-content.js",
@@ -7304,8 +8039,8 @@
     },
     {
       "path": "normal-portfolio/dhan-drishti-reading.html",
-      "size": 75808,
-      "sha256": "b76562852803d8b1e98a37e06f1bf17c5ca028bf1c97a7af0d81e0049d24655a"
+      "size": 77252,
+      "sha256": "6f995fca7124476ec244faa18c8b9fde7b56999252239cd002214a81d85e71b3"
     },
     {
       "path": "normal-portfolio/dhan-drishti.css",
@@ -7328,14 +8063,34 @@
       "sha256": "dfb42055e448b32957f9c82ed15dc6def6b87dd5e293cf6d220829e5205806c2"
     },
     {
+      "path": "normal-portfolio/exhibit.css",
+      "size": 9440,
+      "sha256": "28dbf1b898f33a727de8974273117cc9c13bc8108ab5a7fe37bcf11f761e40de"
+    },
+    {
+      "path": "normal-portfolio/field-notes.js",
+      "size": 15528,
+      "sha256": "b815ef4088b2bbf1df8cdf5693a58e8a43ffc5aab7817bfb9013477936e42a4c"
+    },
+    {
       "path": "normal-portfolio/footer-ui.css",
-      "size": 6312,
-      "sha256": "f0965dd87c71009faf841fa39f517e6b4be4feb955da8abe60f1c14e4489627b"
+      "size": 6688,
+      "sha256": "d1d65d1596d016e845732f9c9722b3bd87a58124d18834b9ec0b48dfe88bf8a1"
+    },
+    {
+      "path": "normal-portfolio/giggles-card-turn.css",
+      "size": 3649,
+      "sha256": "ce61b1184f13d93f017790b04906170b627ee67ccb82cf3953e7ee9d8d7cfe7b"
+    },
+    {
+      "path": "normal-portfolio/giggles-card-turn.js",
+      "size": 4654,
+      "sha256": "36258aaab7f544d090db88a961201633909ee296713d835300d032be8d3fb940"
     },
     {
       "path": "normal-portfolio/giggles-evidence.js",
-      "size": 37917,
-      "sha256": "dbec1c7702e4e67493936fe4db0530507fdc08e2f5d3a36d3bc411163c6e499e"
+      "size": 37368,
+      "sha256": "a30cc67ae2a591b5f70010230e1218d11c2b1199066646f7d11bead103240985"
     },
     {
       "path": "normal-portfolio/giggles-final-data.js",
@@ -7344,8 +8099,8 @@
     },
     {
       "path": "normal-portfolio/giggles-photo-data.js",
-      "size": 2648,
-      "sha256": "020d1e204479627c6c412e12531df9fac8a5eed397d40fe7d989278118d03737"
+      "size": 2643,
+      "sha256": "d5b7190055a4bc92cd58dda585690f84ca73a0fcc10ac6e1f63f6c4407f60e6f"
     },
     {
       "path": "normal-portfolio/giggles-presentation.js",
@@ -7353,19 +8108,39 @@
       "sha256": "6c4de065ac17e2153b74d2fdd7982194ac8eda5d3d75ab43882a11a662382ebe"
     },
     {
+      "path": "normal-portfolio/grip-frames.webp",
+      "size": 290734,
+      "sha256": "1d6f883fd9e028679f45198e7086d5d24c838fa41e78c91cffd2998e69dab253"
+    },
+    {
+      "path": "normal-portfolio/grip-motion.mp4",
+      "size": 375092,
+      "sha256": "d02d0734bb77a78ff5e8bc62da17866c3169d354b95bd3feec402dc2aae72db9"
+    },
+    {
+      "path": "normal-portfolio/grip-study.js",
+      "size": 9692,
+      "sha256": "f02d618b6bdd05307b22b4d6367ca7308d7e18c0539dcf7b8d4ebd009dd4f5b5"
+    },
+    {
+      "path": "normal-portfolio/home-review.css",
+      "size": 7828,
+      "sha256": "03a154407164c6c34458499262981a6ae76fa41124a08ad84593ff7192371108"
+    },
+    {
       "path": "normal-portfolio/homepage-release.css",
-      "size": 14046,
-      "sha256": "81296c0f1927203c819398d1f7cdbfb1cb31549f6b5117a9e7dd5012631aae76"
+      "size": 28621,
+      "sha256": "7ed6683752334607c9e5fa8801d1cb8c6515de21d268b21302c791941dddf486"
     },
     {
       "path": "normal-portfolio/homepage-resume.js",
-      "size": 13180,
-      "sha256": "cbbeffb3c7a9886e5cf727b49dc54ccba6c6520f9c2661fdc7d9308c9cd3f474"
+      "size": 14937,
+      "sha256": "bf737aa79d160157dc562b09caa2fe10d4f918a6c468655c5df7d364a87c39f2"
     },
     {
       "path": "normal-portfolio/homepage-toolkit.js",
-      "size": 19980,
-      "sha256": "f2ecefdf3f07374269101c5eec094340bf22e5450047a35e40624af942b73838"
+      "size": 19779,
+      "sha256": "3c58d34b933bd2d8ab7669e2aa57d27b14c0f5e5e41d99cdff1ac09af2028bc4"
     },
     {
       "path": "normal-portfolio/identity.css",
@@ -7374,58 +8149,103 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 38619,
-      "sha256": "348357f04b21dbff35c7b50b4e125972975a9d2a6fde7b56470dc461b9907154"
+      "size": 50581,
+      "sha256": "c5ebe591a442540a4b61fc312c6f6bdbb7af9e38f9d5faadf749023a74384d65"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
-      "size": 14271,
-      "sha256": "0eb7db3cb1f9e70105050e6787474bb2410af12c36bdc78f9447983077144dfc"
+      "size": 19625,
+      "sha256": "2a58cf6a35bbfea5bc66e1df8778d6f3ddd0f3f60e381d448f961868e2bde0e4"
     },
     {
       "path": "normal-portfolio/jan-evidence.js",
-      "size": 3476,
-      "sha256": "1a4cf6f2880d42fb4fae7a2ded5c007379af0d60c7def1f72a3fbeb2e92ee9ae"
+      "size": 3252,
+      "sha256": "72d00261ed24a63753dd18741c0485339644825e7e7a089ca6182355c2de3ba3"
+    },
+    {
+      "path": "normal-portfolio/jan-maps.css",
+      "size": 5574,
+      "sha256": "85336a08246adfff258a9b1c565426797aeed067e47a664dfaaa15b004ac108d"
+    },
+    {
+      "path": "normal-portfolio/jan-maps.js",
+      "size": 5832,
+      "sha256": "ab81ea430673fc37af17f1db3291e1f4ba9f0e808a061e0a488d0a640cf92511"
+    },
+    {
+      "path": "normal-portfolio/jan-showcase.css",
+      "size": 27928,
+      "sha256": "091cfbc2bf7e1ea30a11013bf5efba244eafe5b72e1f5cf84491e751eb0c5774"
+    },
+    {
+      "path": "normal-portfolio/jan-showcase.js",
+      "size": 19311,
+      "sha256": "99469bd85c08914bf04df72a7eae64d878f802e5e9e04d1d24a55320306e61b6"
+    },
+    {
+      "path": "normal-portfolio/library-demo.js",
+      "size": 2907,
+      "sha256": "b5a1bfb75eb1ef8d91b5fae57b8d361ddcca6b9a02fd16767818159ba82c805e"
+    },
+    {
+      "path": "normal-portfolio/lower.css",
+      "size": 23861,
+      "sha256": "24b365bf2922680d6d87a8b1f1dae0508898e5879de5ec82935d16d9de288e82"
     },
     {
       "path": "normal-portfolio/map.html",
-      "size": 15334,
-      "sha256": "0db9c233fabf8991c439f44369498e29b8aeaee1f1d3875a9760e61944d68b64"
+      "size": 15667,
+      "sha256": "34dcf45d28fde68ce34ea3cc93f5d1461df4987200c7b0ee655f030bd71473fc"
     },
     {
       "path": "normal-portfolio/mode-entry.js",
       "size": 1812,
-      "sha256": "b54d3021721f9f3e427254ef0a995ce31208b0464ed031fe18c8650da8d373e9"
+      "sha256": "b29ac086393db131a2492a13aa077cd2bd0dfb216b4c2ee8169468b61c521bf4"
     },
     {
       "path": "normal-portfolio/mode-selector.css",
-      "size": 9802,
-      "sha256": "ddc4d728372a43e5ea15950d1854efbb692d42ae1cfb4a7e502d578a6cf8e93c"
+      "size": 7851,
+      "sha256": "f4f9d7f3872121adf69142a21398d4ef133c7484d536deb0992c8efc96fec6f9"
     },
     {
       "path": "normal-portfolio/mode-selector.js",
-      "size": 14860,
-      "sha256": "9916a923d1676653080116623d86195a64710876669cf5274d5f037fe25cf130"
+      "size": 5847,
+      "sha256": "10ee0065387ec87a09794157d2000ea1cf3312940740abe9e8cddcfe897d186f"
+    },
+    {
+      "path": "normal-portfolio/motion-fixes.css",
+      "size": 2456,
+      "sha256": "9975cde55bba3a6d36a0be8911292a4cc5e1b7673e01b26b72d0a7670434cb17"
     },
     {
       "path": "normal-portfolio/normal-actions.css",
-      "size": 2686,
-      "sha256": "732e4731ff18c500c8f85c3c3cc189ef8ffdbe69d72d0440981cb480fa990a0f"
+      "size": 2611,
+      "sha256": "e5a9ffa015fad0f61f3f058a225c7dcf4a8a24760e4dbea18fa29bea3922abb1"
+    },
+    {
+      "path": "normal-portfolio/normal-cta.css",
+      "size": 3743,
+      "sha256": "1701da1414bd41c0c9eb68ff51c636a4735afea2ab0430d61698efe85679c67f"
     },
     {
       "path": "normal-portfolio/normal-projects.js",
-      "size": 14406,
-      "sha256": "4face3120e7a5003806af381df12731128a4b8bdecb29bb8217e3fa79355a3ce"
+      "size": 4626,
+      "sha256": "af49c55dfbda3eb98cc658e8f580b62f9a6a5847499c64a8f64b1a119a032275"
     },
     {
       "path": "normal-portfolio/normal-reading.css",
-      "size": 13379,
-      "sha256": "08465573e6e9c6808f619484b8ca2291f38a953808bfd1729e8c42ee66eb34ef"
+      "size": 19300,
+      "sha256": "24c85842629f244764209309757713907b55efb1120ce8f51df65fa59c1fe442"
     },
     {
       "path": "normal-portfolio/normal-theme.js",
-      "size": 2380,
-      "sha256": "4f5bb6d64dbc6cf4766020fa29abb540046a78d1191fdbd894b5e825a6b9c425"
+      "size": 2360,
+      "sha256": "fe36293e29cd5631d572ca02fa8b4c60e1d82332b84c811c21c84d4165e0c622"
+    },
+    {
+      "path": "normal-portfolio/notes.js",
+      "size": 8838,
+      "sha256": "f2a034b60c00806b5d16060b4f50dabf6818f8e62e7f395095eb5f9abe92ac07"
     },
     {
       "path": "normal-portfolio/personal-sections.css",
@@ -7444,8 +8264,8 @@
     },
     {
       "path": "normal-portfolio/pixel-mania-evidence.js",
-      "size": 28406,
-      "sha256": "ba216945ca63e1427d67e5081609bc6d9ba18b6d2e2a88299a3bf87baff99d33"
+      "size": 27960,
+      "sha256": "148558e119bef099586fa7fc01e068d27389762045401fc04ec9d9381b0836e0"
     },
     {
       "path": "normal-portfolio/pixel-mania-original-data.js",
@@ -7469,13 +8289,13 @@
     },
     {
       "path": "normal-portfolio/play-on-desktop.html",
-      "size": 2486,
-      "sha256": "e83b595156d44e526baab21f8145cfbc0377edc81ec1caec9e807c276866f848"
+      "size": 2913,
+      "sha256": "87dd00dc6c56bf9ff05148c91bf36f771a8245c68dccdce6de1468f591851ae1"
     },
     {
       "path": "normal-portfolio/portfolio-bundle.css",
-      "size": 232199,
-      "sha256": "6499e6d3f7e87ea3cf0ccf035a4e8677e3cf43236bc2572a16a0a0dd837344b5"
+      "size": 684779,
+      "sha256": "ee3825265cba94b8fc1cac918c018d52f16db0486363d75180c86642d8803d24"
     },
     {
       "path": "normal-portfolio/portfolio-extras.css",
@@ -7484,8 +8304,8 @@
     },
     {
       "path": "normal-portfolio/portfolio-extras.js",
-      "size": 24174,
-      "sha256": "696b0558b23a6569a872e4ed1e8ba29eada2cebf2e8f19a78d9bce149a130570"
+      "size": 24600,
+      "sha256": "a9883e062915baf300acccd172c4c40c277aee40f3ca5203813c60010fd16536"
     },
     {
       "path": "normal-portfolio/portfolio-motion.css",
@@ -7494,28 +8314,33 @@
     },
     {
       "path": "normal-portfolio/portfolio-motion.js",
-      "size": 14680,
-      "sha256": "e094bf730b16264b355cb811294eb70989d0103a80adb18632e1a693c2179696"
+      "size": 15018,
+      "sha256": "debac7b3f0469f6e4d79c9d53d9a378b60f3de33f71678ead613c79c5e04cda0"
     },
     {
       "path": "normal-portfolio/portfolio.js",
-      "size": 23177,
-      "sha256": "81abc2a920bc80eccbcea9ed1f603dc708e2f33275797281c291ff6c656761fe"
+      "size": 37975,
+      "sha256": "ecd47fc2c4a063de54304a4df360acc62d52fab9f42c54c8dd6c8281f04f28ef"
+    },
+    {
+      "path": "normal-portfolio/prints.css",
+      "size": 5277,
+      "sha256": "d75dadf6bcaccac4fb5d30fe390a7f4af64a66df62d2be53bc11ce3c1b308afa"
     },
     {
       "path": "normal-portfolio/process-data.js",
-      "size": 7495,
-      "sha256": "8a6947297e3ad5e63375a29efc3d53cc3ccc0de168bfa78fe076e2c0dbe83d2b"
+      "size": 6590,
+      "sha256": "30e6b627d4274ef750470924ac5fd94c1b9f0c75d2d18e3454fd3bd0a9a9ddb6"
     },
     {
       "path": "normal-portfolio/project-card-copy.js",
-      "size": 940,
-      "sha256": "7fd81f5ade42b084a4b2944001d7154de0655b5deb3f2a8c28cbd08b52e37e2f"
+      "size": 3584,
+      "sha256": "5bdd7aa12480a9993ab535d7253c794675310b307ba0c43eb648796dfe1fb7af"
     },
     {
       "path": "normal-portfolio/project-catalogue.js",
-      "size": 11470,
-      "sha256": "29245293ea3fb00b3cbda92ada953a8f5986377fb9ffd4a7e63736162825df3d"
+      "size": 11019,
+      "sha256": "0d93db3cd989fb59d862fc2cf04893d82f5f6a4ca6fec25b045b583625d0a38f"
     },
     {
       "path": "normal-portfolio/project-cover-recovery.js",
@@ -7524,8 +8349,8 @@
     },
     {
       "path": "normal-portfolio/project-cover-ui.css",
-      "size": 2667,
-      "sha256": "389aa2c541ee57f6b68539c497b716f93adc620d52395d468a6b216ddbc7ebbe"
+      "size": 2720,
+      "sha256": "cbcd085783a9fba144589a181c1e3aa9ea009d5079b06a02c85ca3b19eb34348"
     },
     {
       "path": "normal-portfolio/project-evidence-peek.js",
@@ -7534,53 +8359,78 @@
     },
     {
       "path": "normal-portfolio/project-preview.js",
-      "size": 5383,
-      "sha256": "cfb6b819a2619559982267f0a55c72b69ffc39e9879e2eb3d3df4ff532cbaba1"
+      "size": 10517,
+      "sha256": "e954adb500340ca215834d47db47615c9f25177acbf9ff3822b799c6228023c9"
     },
     {
       "path": "normal-portfolio/project-research-evidence.js",
-      "size": 13984,
-      "sha256": "23f4a834da438c64340d8d3b68ef8deea9c9fd5237ebd2d271cade420139089a"
+      "size": 13315,
+      "sha256": "a90ca82d198e2e92cd1b539e0d2c2df012ea19707b89c26c2bbd9876ff2f9cab"
+    },
+    {
+      "path": "normal-portfolio/project-workbench.css",
+      "size": 2318,
+      "sha256": "75b711a2ff04f629d63f728f3c7333ab7069d21d7ed0dc03bcd707a5afc48cb6"
+    },
+    {
+      "path": "normal-portfolio/project-workbench.js",
+      "size": 1119,
+      "sha256": "5ae90d06a5571a8a3a29294e3d0bfdcd488b6110ef80db245284bb1fbe1f92e4"
+    },
+    {
+      "path": "normal-portfolio/reader-controls.css",
+      "size": 8044,
+      "sha256": "76417783742f74800b143390e7e1908ef4c072deba736d55c86e71468e451194"
     },
     {
       "path": "normal-portfolio/reader-data/connectaid.json",
-      "size": 23738,
-      "sha256": "80d4a11bda0e45c0b204b00e4cc45ad4d7d2a7446dadb0183832ad5f1fbf40dd"
+      "size": 24566,
+      "sha256": "c8bb0bd1c6a7f8885c5c68a3265537e9f5a48ce2c5bcc00746c6e765c01ae72f"
     },
     {
       "path": "normal-portfolio/reader-data/dhan-drishti.json",
-      "size": 105558,
-      "sha256": "818c0dbb58ff831917cf16bad790f5dad3c474aa74e18175205fed185b324ba9"
+      "size": 106339,
+      "sha256": "bb185193e8581429f9a8947fd1ddba33d30b5ae0483e1963159924bfd82451e6"
     },
     {
       "path": "normal-portfolio/reader-data/giggles.json",
-      "size": 49114,
-      "sha256": "8a0122d2e178962b3126b905b96e74ed879320a90e662dd986a3272cb07d7629"
+      "size": 39324,
+      "sha256": "b770039535f615ae1d824b3f13ccf1a588db2e908b132f6dd433d0a1342ce6cf"
     },
     {
       "path": "normal-portfolio/reader-data/jan-aushadhi.json",
-      "size": 29991,
-      "sha256": "ae7d8bfcc39563d314df229d9acaf24621d7167e00773fed9325c38d8713783d"
+      "size": 12711,
+      "sha256": "e9bd59458950e8bb77e3347c7fe291a60da0987792ae7f5c7b90b63eb16e807f"
     },
     {
       "path": "normal-portfolio/reader-data/pixel-mania.json",
-      "size": 51230,
-      "sha256": "4feb5d15f796335179955da7d921825ae3eb860ce4939a0eb30065ea4d3fc3b1"
+      "size": 48850,
+      "sha256": "823d67e948e560ecd8fd1972ccb91de4c8f17fb8a65a68ba914b9c01b1ea527d"
     },
     {
       "path": "normal-portfolio/reader-data/syringe.json",
-      "size": 11001,
-      "sha256": "2ceba0d71609ce6156ae278cf8cf78b1313dcb91ff4f87b4b0fdd70975e61833"
+      "size": 11823,
+      "sha256": "4545559112c1b657ff480fb073c9aa1137696935c55b1bc63d399ac47fbc1773"
     },
     {
       "path": "normal-portfolio/reader-data/tear.json",
-      "size": 24316,
-      "sha256": "d74dc0c1502012e3b7d2940e0083950bb783be189eaee47f0afd88d995aaecef"
+      "size": 14854,
+      "sha256": "164ad2569e7af25ac7a69f81135590c75e7e71fe1f6020d3f5a5e5eb8ab73fc2"
     },
     {
       "path": "normal-portfolio/reader-data/workplace-mode.json",
-      "size": 37115,
-      "sha256": "bd2ed5099ada1cf87c3a5256af377b2603a7becc8746c8dc31be15277a74cb1d"
+      "size": 32975,
+      "sha256": "413da5f8fc07e72901dd768f1ace08cd9de446f022bc69d616c5cbe97e03e8d3"
+    },
+    {
+      "path": "normal-portfolio/reading.css",
+      "size": 21140,
+      "sha256": "36f1c5625ea5ca72e8d0a837239f45d8d0c8f4702236aaa8572bd741eb0e1987"
+    },
+    {
+      "path": "normal-portfolio/reading.js",
+      "size": 91304,
+      "sha256": "9af2deb0d4d5047e58de32fb7e6ebdcfd7996716205f5e66f7cf51eee3f01a8c"
     },
     {
       "path": "normal-portfolio/refinements.css",
@@ -7608,14 +8458,69 @@
       "sha256": "706a73c10cb9337e673e8d7b1d5b765508085b1a06fde9f0b849fd168f31b9ae"
     },
     {
+      "path": "normal-portfolio/review-evidence.css",
+      "size": 1953,
+      "sha256": "f801b9ee100f19bb971931b8dbd966ef5bc75043d900eae578839dbf08357cda"
+    },
+    {
+      "path": "normal-portfolio/review-evidence.js",
+      "size": 10356,
+      "sha256": "0d0f7e18981b268114daa5fc879d34f2cf382e87c063894a084e9b0d80b6bd2c"
+    },
+    {
+      "path": "normal-portfolio/review.css",
+      "size": 8236,
+      "sha256": "914586869546ba9b6bcea65f18cbd0e7ebbda628103ce66994affbcc0b714cc7"
+    },
+    {
       "path": "normal-portfolio/section-navigation.js",
-      "size": 7090,
-      "sha256": "a1f9ed9f19ffa14357348736996cd85de7e762f2de3cc7d6871875b7e9fcfc2d"
+      "size": 8250,
+      "sha256": "aa6f51e9cee205f88d9c6fd1f76b0ca67c8bf87e66f496a7d68611e5d4038e9e"
     },
     {
       "path": "normal-portfolio/sections.css",
       "size": 7249,
       "sha256": "0e8c598397529d0a04f8434f8d7ff0bf3425799d7ad0ff49ff35a5ba8b773102"
+    },
+    {
+      "path": "normal-portfolio/space.css",
+      "size": 22484,
+      "sha256": "c0bc488826745197b555d9df7bc67786bed07588ced3c5749a7a0ecaa4235b25"
+    },
+    {
+      "path": "normal-portfolio/studio-foundation.css",
+      "size": 299070,
+      "sha256": "cc70a450965687420cf4d3f28abc4ec0c63ea6c637c8d0e3a0d11dbcf9796d67"
+    },
+    {
+      "path": "normal-portfolio/studio-motion.css",
+      "size": 10040,
+      "sha256": "ffe227c0ee27959256c81524c32dd4da40fb5d436d8aa0eefe7cc7b4c165dfdb"
+    },
+    {
+      "path": "normal-portfolio/studio-motion.js",
+      "size": 2612,
+      "sha256": "f1e417287a5d3b814cfd4956ba38e0e692f46780670c95788e0c74f6c026a5cb"
+    },
+    {
+      "path": "normal-portfolio/studio.css",
+      "size": 10398,
+      "sha256": "be7f17230279dc9aaeb46810df952c99ccd5bbe821ffafe0b227cdb3110dce58"
+    },
+    {
+      "path": "normal-portfolio/studio.js",
+      "size": 11791,
+      "sha256": "285c44a9ae31cd0fbaa59e9f036a1ec669cebe0cf6f489599b01e8757285dfb4"
+    },
+    {
+      "path": "normal-portfolio/study-evidence.js",
+      "size": 5251,
+      "sha256": "b4c5eb8240d8c5e90b9c5de175d5e0279a21c188d811b33d81e0bf975cb30b5e"
+    },
+    {
+      "path": "normal-portfolio/study.css",
+      "size": 90152,
+      "sha256": "15b5aadb97ffac705d2c2e093e3bda6ed387fb42ca1928ac58f11be6052428d6"
     },
     {
       "path": "normal-portfolio/styles.css",
@@ -7624,13 +8529,28 @@
     },
     {
       "path": "normal-portfolio/syringe-evidence.js",
-      "size": 10454,
-      "sha256": "08464d5be43ab040a64232864547abc9cb2d016c0feb1338167788f20c5fd755"
+      "size": 9965,
+      "sha256": "6c0f7e83af1e48fb8dd1d20022a3bb7630adaa98f8e46edf97faec2b8903bdce"
+    },
+    {
+      "path": "normal-portfolio/syringe-pilot.js",
+      "size": 1645,
+      "sha256": "5840a18ac5869e58979dd211db55aedb661f7cb6827f9c6e431732793f987787"
+    },
+    {
+      "path": "normal-portfolio/syringe-rating-study.css",
+      "size": 10330,
+      "sha256": "17563ff36e66396d5c67b2b93a5dd9f9b7a80b51e272c2dbb0f265aaa704b453"
+    },
+    {
+      "path": "normal-portfolio/syringe-rating-study.js",
+      "size": 7140,
+      "sha256": "89d85158dd5b3af4c43467b2972c53f0beec1d4c7cc9d1dadc6bea8e9ee6be23"
     },
     {
       "path": "normal-portfolio/tear-case.js",
-      "size": 31631,
-      "sha256": "b75a6d9ec7c25dc8a5480226fc28e3fb40fc57692df3987d8dd8d24192afec0e"
+      "size": 21693,
+      "sha256": "449c1e688c5190bd0a56dcf7725789711f3d2a4d97d1cc6e767c5dd6584117f8"
     },
     {
       "path": "normal-portfolio/toolkit-motion.css",
@@ -7659,23 +8579,73 @@
     },
     {
       "path": "normal-portfolio/welcome-entry.js",
-      "size": 165,
-      "sha256": "7e4697a5f372d9f3ef51fa284cfda4e4c7b4633ab887e2d45e6f9c34ba447d5d"
+      "size": 164,
+      "sha256": "cef6d36b374ddb6fb2a81a88edf8c1a1f81f5d2eb61d5b34eba1e0178af47f3b"
     },
     {
       "path": "normal-portfolio/welcome-intro.css",
-      "size": 3296,
-      "sha256": "ea20ea2646b5013782b64222d9e66ccae5706b9bf98c3b0e2c50010e3e059953"
+      "size": 4257,
+      "sha256": "8a4e9a3efbe554f7aab16403218b0df6f5d6010af431c5db27c63fa996a1bd5f"
     },
     {
       "path": "normal-portfolio/welcome-intro.js",
-      "size": 11987,
-      "sha256": "944540657a7e69c1a86aebfe5833cc022b65196058a66b8b091a834baec641a3"
+      "size": 13901,
+      "sha256": "4bad67503621adacbcbbbaf56843b9e3639c05eda445497412d3ba933e016218"
+    },
+    {
+      "path": "normal-portfolio/work-filter-options.js",
+      "size": 854,
+      "sha256": "ec15a8aa75a4c2d962fbce4eb94a05cec981b38d33c864fb7dcd17cbaeb5e30a"
+    },
+    {
+      "path": "normal-portfolio/work/connectaid/index.html",
+      "size": 4176,
+      "sha256": "63dd38c3124f80cc1462224742b24b1ec829491a0b275fe45e31c05b9e3233b3"
+    },
+    {
+      "path": "normal-portfolio/work/dhan-drishti/index.html",
+      "size": 4113,
+      "sha256": "e280195dd91160ee71e4de079d3af44e77fe9c7afc2a5f96f25692abcc0ebdbe"
+    },
+    {
+      "path": "normal-portfolio/work/giggles/index.html",
+      "size": 4147,
+      "sha256": "b1c2f8f1a2334ac29318f173b7b9c58444646d1b7c0b7e4ff0cd1da7531bbc84"
+    },
+    {
+      "path": "normal-portfolio/work/jan-aushadhi/index.html",
+      "size": 3824,
+      "sha256": "0f5e3b935fc043059ce509ce435f8bcf41479b2d7ff60cd48aecea6594ebc370"
+    },
+    {
+      "path": "normal-portfolio/work/pixel-mania/index.html",
+      "size": 4223,
+      "sha256": "f09783f53bfdd2c32208880c645385fe5ec90164524f9fc5f332b9c1d9898a16"
+    },
+    {
+      "path": "normal-portfolio/work/syringe/index.html",
+      "size": 3936,
+      "sha256": "80f80a305f4026944cee8fc450fa02e6e62c2e0341a6289dbaa63ee4a8f037a8"
+    },
+    {
+      "path": "normal-portfolio/work/tear/index.html",
+      "size": 4122,
+      "sha256": "b0ce1495a00e34212b1173641a3c801816ca69adb49c086e76b38b3763673077"
+    },
+    {
+      "path": "normal-portfolio/work/workplace-mode/index.html",
+      "size": 4311,
+      "sha256": "b2cf0d2bf7cc3b720ccaffe349a6e7195250abcc7964d31130fafd2e11d27d60"
+    },
+    {
+      "path": "normal-portfolio/workbench.css",
+      "size": 5907,
+      "sha256": "4cff2f5700f084787889209dd24823ae9ac9ca2f620449b8c820579fcd30bf3a"
     },
     {
       "path": "normal-portfolio/workplace-mode-evidence.js",
-      "size": 36682,
-      "sha256": "33c69c3aea172f3ccd441c673800f49eb7fdbaeac3e876a945696dcd308b705f"
+      "size": 34784,
+      "sha256": "e986b889954307de7a5e70c57b5c7c79a00e1db160eebe18e5dd484541499d55"
     },
     {
       "path": "robots.txt",
@@ -7684,8 +8654,8 @@
     },
     {
       "path": "sitemap.xml",
-      "size": 529,
-      "sha256": "6ea42096856f8db16d55c4c3d9e7c45ae78673a72cf1f6d1f3e54151ecac4873"
+      "size": 1206,
+      "sha256": "48f7e955f8fbb33e8eeab6d740e8c0dcb5707657b1ca97aac00eaca0b9fb1cb0"
     }
   ]
 }

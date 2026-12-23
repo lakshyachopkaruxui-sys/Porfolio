@@ -1,4 +1,4 @@
-import {SYRINGE_RATINGS,measures} from './syringe-pilot.js?v=5840a18ac586';
+import {SYRINGE_RATINGS,measures} from './syringe-pilot.js';
 
 // Same two rows and order as the source study. No generated estimates.
 const pair = [0,2].map(i=>SYRINGE_RATINGS.find(row=>row[0]===measures[i].attribute));
@@ -55,9 +55,9 @@ export function mountGrip(stage,say,note) {
   stage.append(slider,nav);
   const summary=stage.closest('.trial').querySelector('.trial-observation');
   const info=[
-    {title:'Thumb rest',frame:1,metric:'Thumb strain',label:'Thumb comfort', text:'A wider pad spreads the push across the thumb.',finding:'Average thumb comfort improved. Mean effort stayed at 4.0 out of 10.'},
+    {title:'Thumb rest',frame:1,metric:'Thumb strain',label:'Thumb comfort', text:'I curved the rest to give the thumb a wider contact area.',finding:'Average thumb comfort improved. Mean effort stayed at 4.0 out of 10.'},
     {title:'Finger support',frame:30,metric:measures[0].attribute,label:'Grip security',text:'The curved flange supports two fingers as the thumb presses.',finding:'Mean grip security rose. All three practitioners tried the standard syringe first. Familiarity may have influenced their ratings.'},
-    {title:'Scale',frame:12,metric:measures[2].attribute,label:'Perceived precision',text:'Larger markings were easier to read, yet setting a dose felt less precise.',finding:'The printed channel leaked under pressure. We could compare impressions, but could not verify how much liquid was delivered.'}
+    {title:'Scale',frame:12,metric:measures[2].attribute,label:'Perceived precision',text:'The scale scored higher for readability, yet setting a dose felt less precise.',finding:'The printed channel leaked under pressure. We could compare impressions, but could not verify how much liquid was delivered.'}
   ];
   const wires=document.createElementNS('http://www.w3.org/2000/svg','svg');
   wires.setAttribute('viewBox','0 0 320 180');
@@ -138,4 +138,54 @@ export function mountGrip(stage,say,note) {
     say('A still view of the prototype. Choose a feature below to compare ratings.');
   };
   sheet.src='./grip-frames.webp';
+}
+
+// Count attributes, never people. Only use the 21 source rows, excluding the
+// aggregate at the end. Compare the reported decimal means as integer tenths.
+export function inspectRatings(section){
+  const table=section?.querySelector('.story-data-table');
+  if(!table||section.querySelector('.pilot-breakdown'))return;
+  const rows=Array.from(table.tBodies[0].rows);
+  const keys=new Set(SYRINGE_RATINGS.map(row=>row[0]));
+  const data=rows.filter(tr=>keys.has(tr.cells[0].textContent.trim())).map(tr=>{
+    const [name,original,print]=Array.from(tr.cells,c=>c.lastChild.textContent.trim());
+    return {tr,name,delta:Math.round(Number(print)*10)-Math.round(Number(original)*10)};
+  });
+  if(data.length!==keys.size||data.some(r=>!Number.isFinite(r.delta)))return;
+  const groups=[
+    ['All',data],
+    ['Higher',data.filter(r=>r.delta>0)],
+    ['Unchanged',data.filter(r=>r.delta===0)],
+    ['Lower',data.filter(r=>r.delta<0)]
+  ];
+  const [,up,same,down]=groups.map(g=>g[1].length);
+  const cluster=groups[3][1].filter(r=>/plunger|dose-setting/i.test(r.name)).length;
+  const node=document.createElement('div');
+  node.className='pilot-breakdown';
+  const summary=document.createElement('p');
+  summary.textContent='Across '+data.length+' attributes, '+up+' mean ratings rose, '+same+' stayed level and '+down+' fell. Of the '+down+' lower ratings, '+cluster+' concerned plunger movement, force or setting a dose.';
+  const caveat=document.createElement('p');
+  caveat.textContent='Each row is a group average for the same three practitioners. The table cannot tell us whether all three agreed.';
+  const control=document.createElement('label');
+  control.append('Show ratings');
+  const select=document.createElement('select');
+  table.id='pilot-source-table';
+  select.setAttribute('aria-controls',table.id);
+  for(const [i,[name,items]] of groups.entries()){
+    select.add(new Option(name+' ('+items.length+')',String(i)));
+  }
+  control.append(select);
+  const speaker=document.createElement('span');
+  speaker.className='visually-hidden';
+  speaker.setAttribute('role','status');
+  select.onchange=()=>{
+    const [name,items]=groups[Number(select.value)];
+    const visible=new Set(items.map(item=>item.tr));
+    for(const tr of rows)tr.hidden=select.value!=='0'&&!visible.has(tr);
+    speaker.textContent=items.length+' of '+data.length+' attributes. '+name+'.';
+  };
+  node.append(summary,caveat,control,speaker);
+  const wrap=table.closest('.story-table-scroll');
+  const title=wrap.previousElementSibling;
+  (title?.matches('.story-table-title')?title:wrap).before(node);
 }

@@ -1,11 +1,13 @@
-import {mountReviewEvidence, openReviewEvidence} from './review-evidence.js?v=0d0f7e18981b';
-export {openReviewEvidence};
-import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=fa0ab5182ec8';
+import {mountChapterArt} from './chapter-art.js?v=2c991a8a0c34';
+import {mountConnectAidEvidence} from './connectaid-finding.js?v=7d9f78ae2452';
+import {openings} from './field-notes.js?v=b815ef4088b2';
+import {installOverview, studyPlan} from './reading.js?v=9af2deb0d4d5';
+import {mountSyringeRatingStudy} from './syringe-rating-study.js?v=79bc2c9f36e4';
 import {mountDhanContent} from './dhan-drishti-content.js';
-import {mountCaseSectionNav} from './case-section-nav.js?v=d5324d12606e';
+import {mountCaseSectionNav} from './case-section-nav.js?v=cb21b2952012';
 import {mountCaseHeroArt} from './case-hero-art.js?v=20261110-approved-covers';
 import {mountGigglesCover} from './cover-artwork.js?v=20261108-care-mockups';
-import {mountCaseImageViewer} from './case-image-viewer.js?v=d2d49b657f17';
+import {mountCaseImageViewer} from './case-image-viewer.js?v=c4d5fd9a6db7';
 import {mountCaseVideo} from './case-video.js?v=20261104-project-evidence';
 import {mountPixelManiaSpecimen} from './pixel-mania-presentation.js?v=20261109-state-trace';
 
@@ -57,8 +59,10 @@ function figure(parent, visual) {
   image.style.maxWidth = `min(100%, ${visual.width}px)`; image.style.marginInline = 'auto';
   image.loading = 'lazy'; image.decoding = 'async';
   image.addEventListener('error', () => {
+    // A failed preview must not remove the text reading or its source.
     const caption = frame.querySelector('figcaption');
-    frame.replaceChildren(); node('p', 'This process image is unavailable.', frame);
+    frame.replaceChildren();
+    node('p', 'This process image is unavailable.', frame);
     if (caption) frame.append(caption);
   }, {once: true});
   if (source.pathname.includes('/giggles/evidence/teacher-') && visual.height / visual.width > 2.35) {
@@ -106,6 +110,73 @@ export async function prepareCaseOpening(opening, fallbackUrl) {
   finally { clearTimeout(timer); }
 }
 
+// A change of plate reveals a detail worth looking for in the second artefact.
+// Each drawing is an editorial cue. The images themselves stay untouched.
+const observations = {
+  connectaid: [
+    'The first tap',
+    'We sketched several ways into a consultation. In testing, people began by typing the specialty.',
+    'M8 9L37 6 39 50 11 53ZM13 15L32 13 33 20 14 22ZM15 29l8-1m-8 6 5-1M47 17l18-2 1 21-14 2M51 21l9-1m-9 5 6-1M28 49l-1-18q1-5 4-2l3 11 3-2 4 2 3-1 4 5q1 5-2 12m-13 1-10-9q-2-5 5-2M25 26l-4-3m12 1 3-4'
+  ],
+  syringe: [
+    'Room for a glove',
+    'Varun’s model shows the curved thumb rest and four finger supports. I kept the original 74 mm of plunger travel.',
+    'M17 14q-5-10 4-9l20 19 15-13q6-3 8 4l-6 7q13 7 1 13l-8-2-1 8q-3 5-8 0l1-9-21-19ZM18 5q-12 2-13 18 1 6 9 5l12-12M34 21l-8 10m18 3-9 11L24 36l7-10M16 52l20-1m-15-4-6 5 6 4m10-9 6 4-6 5M46 25l8-8'
+  ],
+  giggles: [
+    'Two places to look',
+    'The phone shows the question. The reader takes the answer. During play, some children reached for the phone first.',
+    'M6 13L63 9 67 48 10 53ZM24 19l22-1 1 12-22 1ZM27 21l15-1 1 7-15 1ZM29 36l13-1 1 10-13 1ZM12 18l7-1 1 7-7 1ZM50 16l8-1 1 7-7 1ZM14 37l6-1 1 7-6 1ZM51 35l7-1 1 6-7 1M13 4Q33 4 36 15l-6-4M36 15l1-6M60 55Q47 56 44 43l5 4M44 43l-1 7'
+  ],
+  'pixel-mania': [
+    'Before the first pixel',
+    'My Figma flow asks for a name before the tutorial. I took both steps out of the comparison board to isolate the act of drawing.',
+    'M9 10L60 9 61 46 10 47ZM17 17l6 0 0 6 6 0 0-6 6 0 0 6 5 0 0 6-6 0 0 5-10 0 0-5-7 0ZM17 39l19-1M44 26l20 12-9 1 6 12-5 3-6-12-6 6ZM48 13l1 6m8-4-4 6'
+  ],
+  'workplace-mode': [
+    'One driver’s delay',
+    'A driver recalled checking the screen while waiting for a song to change. I used that delay to compare two ways of showing a pending request.',
+    'M8 12l14-2 2 14-15 2ZM28 9l13 1-1 14-13-1ZM47 11l15-3 2 13-15 3ZM10 31l14-2 1 14-14 2ZM29 29l13-1 1 14-13 1ZM32 32l6-1m-6 5 5-1M26 37q-2-12 10-12 13-1 12 12-1 9-12 10-11 0-10-10M45 44l13 11 4-4-14-10'
+  ],
+  'jan-aushadhi': [
+    'At the counter',
+    'I designed the card in Hindi and English. In my proposal a scan identifies the patient, who chooses which prescription to share on their phone.',
+    'M7 16Q5 12 13 12L58 7Q63 7 63 11L66 41Q67 45 62 45L14 51Q9 51 10 46ZM10 22l52-6M19 30a4 4 0 1 1 8-1 4 4 0 1 1-8 1M16 41q2-11 13-4l1 3ZM35 26l20-2m-20 7 13-1m-13 7 19-2M11 53l33-4'
+  ],
+  tear: [
+    'On the other side',
+    'While the seam is open, Ocean is a glimpse. Holding it open puts the visitor inside the scene, able to look around.',
+    'M6 21q14-7 31 2 6 4 17-2l-5-9 8 4 8-5-3 11q-5 13-23 14Q14 41 6 21ZM14 24l2 0m-6 4 14 1 6-3m4 3q-7 13 9 6M10 46q5-5 11-1t12 0 13 0 13 0M22 8l1 4m-7-2 2 5m12-6-2 4'
+  ],
+  'dhan-drishti': [
+    'When the mist stops',
+    'In this concept the pump supplies the roots directly. The backup needs to keep the roots wet until someone can repair the pump.',
+    'M5 23l59-2 1 5-58 2ZM11 29l1 23 50-1 1-23M34 21q-3-11-12-14 11 0 14 12 2-12 14-15-9 6-11 17M32 27q-5 6-5 16m9-16-3 10 2 6m5-16 4 12m0-12 6 9M17 42l5-4m-5 8 7-3M56 41l-5-2m5 7-6-3'
+  ]
+};
+function showObservation(figure,caption,index,view) {
+  const info=observations[figure.closest('#case-reader')?.dataset.project];
+  if(index!==1 || !info) {
+    caption.classList.remove('art-observation');
+    caption.textContent=view.caption;
+    return;
+  }
+  const [label,argument,stroke]=info;
+  caption.classList.add('art-observation');
+  caption.replaceChildren();
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 72 60');
+  svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',stroke);
+  path.setAttribute('pathLength','1');
+  svg.append(path);
+  caption.append(svg);
+  const wording=node('span',undefined,caption);
+  node('strong',label,wording);
+  wording.append(argument);
+}
+
 function mountOpeningEvidence(figure, opening, preparedImage) {
   const views = opening.views.filter(view => contentURL(view.src, {asset: true}));
   if (!views.length) return false;
@@ -136,14 +207,14 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
       decodedImage.className = image.className;
       const previous = image;
       image.replaceWith(decodedImage);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && previous.complete && previous.naturalWidth && previous.animate) {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduce-motion') && previous.complete && previous.naturalWidth && previous.animate) {
         frame.querySelector('.artifact-wipe')?.remove();
         previous.classList.add('artifact-wipe');
         previous.alt = '';
         previous.setAttribute('aria-hidden','true');
         frame.append(previous);
         const wipe = previous.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],
-          {duration:260,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
+          {duration:460,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
         wipe.finished.then(()=>previous.remove(),()=>previous.remove());
       }
       image = decodedImage;
@@ -153,7 +224,8 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
     image.height = view.height;
     const preview = contentURL(view.previewSrc, {asset: true})?.href || src;
     if (image.src !== preview) image.src = preview;
-    caption.textContent = view.caption;
+    showObservation(figure,caption,index,view);
+    figure.dataset.activeView = String(index);
     visibleIndex = index;
   }
   function select(index) {
@@ -161,10 +233,11 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
   }
   async function show(index) {
     const ticket = ++revision;
+    figure.querySelector('figcaption')?.classList.remove('art-retry');
     select(index);
     if (index === visibleIndex) {
       figure.removeAttribute('aria-busy');
-      caption.textContent = views[index].caption;
+      showObservation(figure,caption,index,views[index]);
       return;
     }
     figure.setAttribute('aria-busy', 'true');
@@ -176,6 +249,8 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
       if (ticket !== revision || !figure.isConnected) return;
       figure.removeAttribute('aria-busy');
       select(visibleIndex);
+      caption.classList.remove('art-observation');
+      caption.classList.add('art-retry');
       caption.textContent = views[visibleIndex].caption + ' Couldn’t load ' + views[index].label + '. Select it again to retry.';
       return;
     }
@@ -270,83 +345,11 @@ function mountDecisionSpread(parent, decision) {
   node('p', decision.conclusion.text, conclusion);
 }
 
-function mountPatientScreens(parent, chapters) {
-  const root = node('div', undefined, parent, 'ja-patient');
-  root.setAttribute('role','region');
-  root.setAttribute('aria-label','Patient app walkthrough');
-  const base = 'assets/cases/jan-aushadhi/patient-app/';
-  const brand = node('div', undefined, root, 'ja-head');
-  const mark = node('img', undefined, brand);
-  mark.src = contentURL(base+'pmbjp.svg',{asset:true}).href;
-  mark.alt = 'Pradhan Mantri Bhartiya Janaushadhi Pariyojana';
-  mark.width = 66; mark.height = 57;
-  const select = node('select',undefined,brand);
-  select.setAttribute('aria-label','Choose a part of the patient journey');
-  const number = i => String(i + 1).padStart(2, '0');
-  chapters.forEach(([name],i) => select.add(new Option(number(i)+'  '+name,String(i))));
-  const stage = node('div',undefined,root,'ja-screen');
-  const link = node('a',undefined,stage);
-  link.dataset.caseImage = '';
-  link.target = '_blank'; link.rel = 'noopener';
-  const screen = node('img',undefined,link);
-  screen.loading = 'lazy'; screen.decoding = 'async';
-  const copy = node('div', undefined,root,'ja-copy');
-  copy.setAttribute('aria-live','polite'); copy.setAttribute('aria-atomic','true');
-  const title = node('h4',undefined,copy);
-  const description = node('p',undefined,copy);
-  const toggles = node('div',undefined,root,'ja-states');
-  toggles.setAttribute('role','group');
-  toggles.setAttribute('aria-label','View related screens');
-  const actions = node('div',undefined,root,'ja-controls');
-  const back = node('button',undefined,actions);
-  const count = node('span',undefined,actions);
-  const next = node('button',undefined,actions);
-  for(const [button,d] of [[back,'M19 12H5m6-6-6 6 6 6'],[next,'M5 12h14m-6-6 6 6-6 6']]) {
-    button.type = 'button';
-    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true');
-    const path = document.createElementNS(svg.namespaceURI,'path'); path.setAttribute('d',d);
-    svg.append(path); button.append(svg);
-  }
-  let step = 0;
-  function render(idx) {
-    step = (idx + chapters.length) % chapters.length;
-    const [,heading,body,states] = chapters[step];
-    select.value = String(step);
-    title.textContent = heading; description.textContent = body;
-    count.textContent = number(step) + ' / ' + number(chapters.length-1);
-    back.setAttribute('aria-label', step ? 'Previous chapter' : 'Last chapter');
-    next.setAttribute('aria-label', step === chapters.length-1 ? 'Restart walkthrough' : 'Next chapter');
-    toggles.replaceChildren();
-    function show(i) {
-      const [name,label,alt] = states[i];
-      const src = contentURL(base+name+'.png',{asset:true}).href;
-      link.href = src; link.setAttribute('aria-label','Enlarge '+label+'. '+alt);
-      screen.src = src; screen.alt = alt;
-      screen.width = name==='mr'?320:name==='hi'?360:390;
-      screen.height = name==='mr'?570:name==='hi'?720:830;
-      [...toggles.children].forEach((btn,k) => btn.setAttribute('aria-pressed',String(i===k)));
-    }
-    states.forEach(([name,label],i) => {
-      const btn = node('button',label,toggles); btn.type = 'button';
-      if (name==='mr'||name==='hi') btn.lang = name;
-      btn.addEventListener('click',()=>show(i));
-    });
-    show(0);
-  }
-  select.addEventListener('change',()=>render(Number(select.value)));
-  back.addEventListener('click',()=>render(step-1));
-  next.addEventListener('click',()=>render(step+1));
-  render(0);
-}
-
-
 function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
   for (let index = 0; index < blocks.length; index++) {
     const block = blocks[index];
     if (block.type === 'dhan-content') { mountDhanContent(parent, block.nodes, {reader, cleanups}); }
     else if (block.type === 'paragraph') node('p', block.text, parent, block.sourceNote ? 'story-body story-source-note' : 'story-body');
-    else if (block.type === 'patient-screens') mountPatientScreens(parent, block.chapters);
     else if (block.type === 'decision-spread') mountDecisionSpread(parent, block);
     else if (block.type === 'heading') node('h4', block.text, parent, 'story-block-heading');
     else if (block.type === 'supporting-artifacts') {
@@ -356,8 +359,8 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
       evidenceBlocks(body, block.blocks, {reader, cleanups});
     }
     else if (block.type === 'details') {
-      const disclosure = node('section', undefined, parent, 'story-disclosure');
-      node('h4', block.title, disclosure);
+      const disclosure = node('details', undefined, parent, 'story-disclosure');
+      node('summary', block.title, disclosure);
       const body = node('div', undefined, disclosure, 'story-disclosure-body');
       evidenceBlocks(body, block.blocks, {reader, cleanups});
     }
@@ -385,7 +388,7 @@ function evidenceBlocks(parent, blocks = [], {reader, cleanups} = {}) {
       wrap.setAttribute('aria-label', block.caption || 'Project data table');
       const table = node('table', undefined, wrap, 'story-data-table');
       const headers = block.headers || block.columns || [];
-      const stackOnNarrowScreens = headers.length > 2 && block.layout !== 'numeric';
+      const stackOnNarrowScreens = headers.length >= 2 && block.layout !== 'numeric';
       const showCellLabels = stackOnNarrowScreens || block.layout === 'numeric';
       table.classList.toggle('story-table-records', stackOnNarrowScreens);
       table.classList.toggle('story-table-numeric', block.layout === 'numeric');
@@ -466,6 +469,13 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   hero.id = 'case-top';
   const heroCopy = node('div', undefined, hero, 'story-hero-copy');
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
+  if(project.id==='dhan-drishti'){
+    opening={...opening,views:[
+      {label:'Rice fields',src:'./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp',width:1280,height:670,fit:'cover',alt:'Green rice plants and grain heads in the field.',caption:'Paddy photograph by Sandhiya Rangasami (cropped).'},
+      {label:'Root study',src:'./assets/cases/dhan-drishti/visuals/roots-in-mist.webp',width:1408,height:768,fit:'contain',alt:'Concept drawing showing rice roots suspended above a nutrient mist.',caption:'A concept drawing of the pump supplying mist to exposed roots.'}
+    ]};
+    preparedImage=null;
+  }
   const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening, preparedImage);
   if (opening) hero.classList.add('story-evidence-hero');
   const heroPresentation = hasEvidence ? null : mountCaseHeroArt(heroArt, {project, artifact, artifactUrl});
@@ -476,28 +486,20 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     credit.append(' / ');
     node('a', 'CC BY 4.0', credit).href = 'https://creativecommons.org/licenses/by/4.0/';
   } else if (heroCaption) node('figcaption', heroCaption, heroArt);
-  node('p', project.status, heroCopy, 'story-status');
-  const title = node('h2', project.title, heroCopy); title.id = 'case-title'; title.tabIndex = -1;
-  node('p', opening?.intro || project.summary, heroCopy, 'story-intro');
-  if (opening?.ownership) {
-    const role = node('div', undefined, heroCopy, 'opening-ownership');
-    node('h3', 'My contribution', role);
-    node('p', opening.ownership, role);
+  node('p', project.status || context.type, heroCopy, 'story-status');
+  const title = node('h2', (project.id==='syringe'?'20 cc Syringe':project.title).replace(/(\d) cc\b/g, '$1\u00a0cc'), heroCopy); title.id = 'case-title'; title.tabIndex = -1;
+  const summary = node('dl', undefined, heroCopy, 'story-intro project-brief');
+  summary.setAttribute('aria-label', 'Project summary');
+  const brief = openings[project.id];
+  for (const key of ['what', 'why', 'how']) {
+    const pair = node('div', undefined, summary);
+    node('dt', key[0].toUpperCase() + key.slice(1), pair);
+    node('dd', brief[key], pair);
+    pair.dataset.question = key;
   }
   if (story?.award || project.id === 'giggles') {
     const award = story?.award;
     node('p', `${award?.title || 'Best Project'} · ${award?.event || 'Meraki pre-grad show'}`, heroCopy, 'story-award');
-  }
-  const facts = node('dl', undefined, content, 'story-facts');
-  for (const [label, value] of [['Project type', context.type || project.status], ['Duration', context.timeline], ['Team', context.team]]) {
-    if (!value) continue;
-    const group = node('div', undefined, facts, label === 'My contribution' ? 'story-role' : '');
-    node('dt', label, group); node('dd', value, group);
-  }
-  if (!opening?.ownership && !story?.omitContribution) {
-  const contribution = node('section', undefined, content, 'story-contribution');
-  node('h3', 'My contribution', contribution);
-  node('p', project.role, contribution);
   }
   const layout = node('div', undefined, content, 'story-layout');
   const aside = node('aside', undefined, layout, 'story-index');
@@ -506,10 +508,19 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   nav.setAttribute('aria-label', 'Case-study sections');
   const main = node('div', undefined, layout, 'story-narrative');
   const entries = [];
+  const plan=studyPlan[project.id];
   function section(id, title) {
-    const section = node('section', undefined, main, 'story-section');
+    const supporting=id!=='overview' && !plan.chapters.includes(id);
+    const section = node(supporting?'details':'section', undefined, main, 'story-section');
+    if(supporting){
+      section.classList.add('chapter-note');
+      section.addEventListener('toggle',()=>{
+        if(!section.open)for(const video of section.querySelectorAll('video'))video.pause();
+      });
+    }
     section.id = `case-${id}`;
-    const heading = node('h3', title, section); heading.tabIndex = -1;
+    const heading = node('h3', title, supporting?node('summary',undefined,section):section); heading.tabIndex = -1;
+    section.setAttribute('aria-labelledby', heading.id = section.id + '-heading');
     // One authored title names both the destination and its navigation link.
     const jump = node('a', title, nav);
     jump.href = location.href;
@@ -517,25 +528,27 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     entries.push({section, jump});
     return section;
   }
-  const overview = section('overview', story?.overviewTitle || 'Overview');
+  const overview = section('overview', plan.title);
   node('p', story?.intro || project.summary, overview, 'story-body story-overview-intro');
   if (story?.introBlocks?.length) evidenceBlocks(overview, story.introBlocks, {reader, cleanups});
   if (story?.communicationTurn?.length && mountCardTurn) mountCardTurn(overview, story.communicationTurn);
-  const processSection = node('div', undefined, overview, 'story-process-summary');
-  node('h4', 'Process at a glance', processSection);
-  const sequence = node('ol', undefined, processSection, 'story-process');
-  process.steps.forEach(([title, description, planned], index) => {
-    const step = node('li', undefined, sequence, planned ? 'is-planned' : '');
-    node('span', planned ? 'Next' : String(index + 1).padStart(2, '0'), step, 'story-step-number');
-    const copy = node('div', undefined, step);
-    node('h4', title, copy); node('p', description, copy);
-    if (project.id === 'connectaid' && index < process.steps.length - 1) node('span', '→', step, 'story-phase-connector').setAttribute('aria-hidden', 'true');
-  });
   // Project-specific context belongs with the overview, before the evidence chapters.
   if (story?.overviewBlocks?.length) evidenceBlocks(overview, story.overviewBlocks, {reader, cleanups});
+  if (!story?.methodsInChapters) {
+    const toolSection = section('tools', 'Tools and methods');
+    const tools = node('dl', undefined, toolSection, 'story-tools story-tools-visible');
+    process.tools.forEach(([name, description]) => {
+      const row = node('div', undefined, tools, 'story-tool-row');
+      node('dt', name, row);
+      node('dd', description, row);
+    });
+    const methodList = node('ul', undefined, toolSection, 'story-methods');
+    context.methods.forEach(method => node('li', method, methodList));
+  }
   const sections = story?.sections || project.sections;
   for (const item of sections) {
-    const panel = section(item.id, item.title);
+    const panel = section(item.id, plan.headings[item.id] || item.title);
+    if (plan.headings[item.id]) panel.dataset.originalTitle = item.title;
     if (item.blocks?.length) evidenceBlocks(panel, item.blocks, {reader, cleanups});
     const personalReflection = item.figures?.some(visual => visual.personal);
     if (personalReflection) panel.classList.add('story-personal-reflection');
@@ -618,75 +631,111 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     if (item.evidence) node('p', item.evidence, panel, 'story-note');
     if (item.limitation) node('p', item.limitation, panel, 'story-note');
   }
-  if (!story?.methodsInChapters) {
-    const toolSection = section('tools', 'Tools and methods');
-    const tools = node('dl', undefined, toolSection, 'story-tools story-tools-visible');
-    process.tools.forEach(([name, description]) => {
-      const row = node('div', undefined, tools, 'story-tool-row');
-      node('dt', name, row);
-      node('dd', description, row);
-    });
-    const methodList = node('ul', undefined, toolSection, 'story-methods');
-    context.methods.forEach(method => node('li', method, methodList));
-  }
   const topLink = node('a', 'Top', aside, 'story-top-link');
   node('span', '↑', topLink, 'story-top-arrow').setAttribute('aria-hidden', 'true');
   topLink.href = location.href;
   const goTop = event => {
     if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const url = new URL(location.href);
+    url.searchParams.delete('chapter');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
     title.focus({preventScroll: true});
-    reader.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
+    reader.scrollTo({top: 0, behavior:quiet ? 'instant' : 'smooth'});
   };
   topLink.addEventListener('click', goTop);
   cleanups.push(() => topLink.removeEventListener('click', goTop));
   if (project.id === 'syringe') mountSyringeRatingStudy(content, story);
-  if (project.id === 'syringe' || project.id === 'connectaid') mountReviewEvidence(content, story);
+  if (project.id === 'connectaid') mountConnectAidEvidence(content, story);
   const designEntry = entries.find(entry => entry.section.id === 'case-overview');
   const heroActions = node('div', undefined, heroCopy, 'story-hero-actions');
-  const shortcut = node('a', opening?.action || 'Follow the design process', heroActions, 'case-design-jump case-story-jump');
-  shortcut.href = location.href;
-  shortcut.addEventListener('click', event => {
-    if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); designEntry.jump.click();
-  });
-  if (story?.appChapter) {
-    const destination = entries.find(entry => entry.section.id === 'case-' + story.appChapter);
-    if (destination) {
-      const seeApp = node('button', 'See app screens', heroActions, 'normal-cta');
-      seeApp.type = 'button';
-      seeApp.addEventListener('click', () => {
-        const tour = destination.section.querySelector('.ja-patient');
-        if (!tour) return destination.jump.click();
-        tour.querySelector('select').focus({preventScroll:true});
-        reader.scrollTo({top:reader.scrollTop + tour.getBoundingClientRect().top - reader.getBoundingClientRect().top - 72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-      });
+  node('button', 'Role and findings', heroActions, 'case-design-jump case-story-jump').type='button';
+  // Use the project's own hosted URL in both places. Keep this reader
+  // and its current position available while the experience is open.
+  const tear=project.id==='tear';
+  const original=contentURL(tear ? story?.prototype?.url :
+    project.id==='pixel-mania' ? story?.playable?.url : undefined);
+  if(original?.protocol==='https:'){
+    const label=tear ? 'Visit TEAR' : 'Play Pixel Mania';
+    const visit=parent=>{
+      const link=node('a',undefined,parent,'project-visit');
+      link.href=original.href;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      link.setAttribute('aria-label',label+' (opens in a new tab)');
+      link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M10 7.7l6.5 4.3L10 16.3Z" fill="currentColor" stroke="none"/></svg>';
+      link.append(label);
+      return link;
+    };
+    const entry=visit(heroActions);
+    const last=entries.find(e=>e.section.id==='case-'+plan.chapters.at(-1)).section;
+    const finish=node('div',undefined,last,'project-finish');
+    const exit=visit(finish);
+    if(tear){
+      const tip=node('span','TEAR requires a desktop or Meta Quest.',heroActions,'project-device');
+      tip.id='tear-devices';
+      entry.setAttribute('aria-describedby',tip.id);
+      const help=node('p','Use a mouse and keyboard on desktop, or hand tracking in Meta Quest Browser.',finish,'project-device');
+      help.id='tear-instructions';
+      exit.setAttribute('aria-describedby',help.id);
     }
   }
+  installOverview({project,content,layout,heroActions,entries,opening,context,cleanups,hasOriginal:!!original});
+
+
+  const resources = node('div', undefined, content, 'study-resources');
+  designEntry.section.querySelector('.study-credit')?.after(resources);
   const turn = project.id === 'giggles' && content.querySelector('.giggles-turn');
   if (turn) {
-    const playTurn = node('button', 'Try one turn', heroActions, 'normal-cta');
+    const playTurn = node('button', 'Play a full communication turn', resources, 'normal-cta');
     playTurn.type = 'button';
     playTurn.addEventListener('click', () => {
       turn.querySelector('.giggles-turn-question').focus({preventScroll: true});
       turn.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     });
   }
-  if (contentURL(story?.playable?.url)) {
-    const play = node('a', story.playable.label || 'Play the game', heroActions, 'case-prototype-link case-play-link');
+  if (!original && contentURL(story?.playable?.url)) {
+    const play = node('a', story.playable.label || 'Play the game', resources, 'case-prototype-link case-play-link');
     play.href = story.playable.url;
     play.target = '_blank'; play.rel = 'noopener';
     play.setAttribute('aria-label', `${story.playable.label || 'Play the game'} (opens in a new tab)`);
   }
-  if (contentURL(story?.prototype?.url)) {
-    const prototype = node('a', story.prototype.label || 'Open prototype', heroActions, 'case-prototype-link');
+  if (story?.screenChapter) {
+    const target = entries.find(entry => entry.section.id === 'case-' + story.screenChapter.id);
+    if (target) {
+      const screens = node('a', story.screenChapter.label, resources, 'case-prototype-link');
+      screens.href = target.jump.href;
+      screens.addEventListener('click', event => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        target.jump.click();
+      });
+    }
+  }
+  if (!original && contentURL(story?.prototype?.url)) {
+    const prototype = node('a', story.prototype.label || 'Open prototype', resources, 'case-prototype-link');
     prototype.href = story.prototype.url;
     prototype.target = '_blank'; prototype.rel = 'noopener';
     prototype.setAttribute('aria-label', `${story.prototype.label || 'Open prototype'} (opens in a new tab)`);
   }
+  if (!resources.children.length) resources.remove();
+  const questions = {
+    connectaid:'Can someone book a doctor straight from search?',
+    syringe:'Does a more secure grip make it easier to set a dose?',
+    giggles:'What does a teacher miss when two players get the same score?',
+    'pixel-mania':'How many taps does it take to draw a name in magenta?',
+    'workplace-mode':'Did the song change, or did the screen just register a tap?',
+    'jan-aushadhi':'Would you walk further to collect both medicines?',
+    tear:'Can you peek into a world without stepping through?',
+    'dhan-drishti':'Who gets the mist running again if a pump fails at night?'
+  };
   const foot = node('footer', undefined, content, 'story-related');
-  node('h3', 'Other projects', foot);
+  node('h3', 'More projects', foot);
   const relatedGrid = node('div', undefined, foot, 'story-related-grid project-grid');
+  // Reserve the full artwork boxes but start related-project transfers only
+  // when the visitor approaches the end, including on deep links.
+  const loadCovers = [];
   for (const item of related) {
     if (!contentURL(item.href)) continue;
     const link = node('a', undefined, relatedGrid, 'story-related-card');
@@ -696,30 +745,38 @@ export function renderCaseStudy({reader, content, project, context, process, sto
       const frame = node('figure', undefined, link, `project-art art-${item.id} is-project-cover`);
       frame.style.aspectRatio = `${item.cover.width} / ${item.cover.height}`;
       const image = node('img', undefined, frame);
-      image.src = coverURL.href;
+
       image.alt = item.cover.alt; image.width = item.cover.width; image.height = item.cover.height;
       image.loading = 'lazy'; image.decoding = 'async';
-      if (item.id === 'giggles') mountGigglesCover(frame);
+      loadCovers.push(() => {
+        image.src = coverURL.href;
+        if (item.id === 'giggles') mountGigglesCover(frame);
+      });
     }
-    node('strong', item.title, link); node('span', item.status, link);
+    node('strong', item.title, link); node('span', questions[item.id] || item.status, link);
     link.addEventListener('click', event => {
       if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault(); onRelated(item.id, link);
     });
   }
+  const revealCovers = () => loadCovers.splice(0).forEach(load => load());
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        near.disconnect();
+        revealCovers();
+      }
+    }, {root:reader,rootMargin:'1500px 0px'});
+    near.observe(foot);
+    foot.addEventListener('focusin',revealCovers);
+    cleanups.push(() => {
+      near.disconnect();
+      foot.removeEventListener('focusin',revealCovers);
+    });
+  } else revealCovers();
+  mountChapterArt(project.id,content);
   cleanups.push(mountCaseSectionNav({scroller: reader, nav, sections: entries.map(entry => entry.section)}));
   cleanups.push(mountCaseImageViewer({root: content, reader}));
-  const progress = document.querySelector('#case-progress');
-  const update = () => {
-    const span = reader.scrollHeight - reader.clientHeight;
-    if (progress) progress.value = span > 0 ? Math.round(reader.scrollTop / span * 100) : 100;
-  };
-  let frame = null;
-  const onScroll = () => { if (!frame) frame = requestAnimationFrame(() => { frame = null; update(); }); };
-  reader.addEventListener('scroll', onScroll, {passive: true});
-  cleanups.push(() => { reader.removeEventListener('scroll', onScroll); if (frame) cancelAnimationFrame(frame); });
-  update();
-  frame = requestAnimationFrame(() => { frame = null; update(); });
   return dispose;
   } catch (error) {
     dispose();

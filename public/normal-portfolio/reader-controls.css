@@ -1,0 +1,188 @@
+/* Keep the reader's navigation in a single row. The same slots remain
+   available when an auxiliary dialog temporarily hides its launcher. */
+#case-reader .reader-portfolio-bar:has(.chapter-launcher) {
+  gap:clamp(8px,1.6vw,20px);
+  --toolbar-ink:var(--muted);
+  background:var(--paper);
+}
+#case-reader .reader-portfolio-bar #reader-back {color:var(--ink);font-weight:500}
+#case-reader .reader-portfolio-bar .chapter-launcher {
+  color:var(--studio);
+  font-weight:600;
+  white-space:nowrap;
+  margin-inline-start:auto;
+}
+#case-reader .reader-portfolio-bar .chapter-launcher-count {
+  color:var(--muted);
+  font-size:.875rem;
+  font-weight:500;
+}
+#case-reader .reader-portfolio-bar .chapter-launcher:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+#case-reader .reader-portfolio-bar #portfolio-assistant[hidden] {
+  display:block!important;
+  visibility:hidden;
+}
+#case-reader .reader-portfolio-bar #portfolio-assistant > button.portfolio-assistant-launcher {
+  gap:7px;
+  background:transparent;
+  color:var(--toolbar-ink);
+  border:0;
+  border-radius:6px;
+  font-weight:500;
+  box-shadow:none;
+  transform:none;
+}
+#case-reader .reader-portfolio-bar #portfolio-assistant > button.portfolio-assistant-launcher:is(:focus-visible,:hover) {
+  color:var(--studio);
+  background:var(--tint);
+}
+#case-reader .reader-portfolio-bar #portfolio-assistant .assistant-mascot {
+  position:relative;
+  width:21px;
+  height:18px;
+  border-radius:7px;
+  border:1.7px solid currentColor;
+  border-bottom-left-radius:1px;
+  background:none;
+  transform:none;
+}
+#case-reader .reader-portfolio-bar #portfolio-assistant .assistant-mascot::before {
+  inset:calc(50% - 1.2px) auto auto calc(50% - 1.2px);
+  width:2.4px;
+  height:2.4px;
+  background:currentColor;
+  box-shadow:-4.4px 0 currentColor,4.4px 0 currentColor;
+}
+#case-reader .reader-portfolio-bar #portfolio-assistant :is(.assistant-smile,.assistant-glint) {display:none}
+/* Enlarged work has its own controls. Dismiss it to return to the assistant. */
+:is(.case-image-viewer,#giggles-board-inspector) > #portfolio-assistant {display:none}
+@media(max-width:850px) {
+  #case-reader .reader-portfolio-bar #portfolio-assistant .assistant-action {display:none}
+  #case-reader .reader-portfolio-bar #portfolio-assistant:focus-within .assistant-action {display:none}
+}
+@media(max-width:400px) {
+  #case-reader .reader-portfolio-bar:has(.chapter-launcher) {gap:4px}
+  #case-reader .reader-portfolio-bar .chapter-launcher {gap:6px}
+}
+@layer portfolio-control-geometry {
+  #case-reader .reader-portfolio-bar #portfolio-assistant>button.portfolio-assistant-launcher {
+    min-height:44px!important;
+    padding:0 8px!important;
+    font-size:.9375rem!important;
+  }
+  @media(max-width:400px) {
+    #case-reader .reader-portfolio-bar :is(#reader-back,.chapter-launcher) {
+      padding-inline:6px!important;
+      font-size:.9375rem!important;
+    }
+  }
+}
+/* Searching leaves only matching chapters in the scroll area. */
+#case-reader .case-chapters {background:var(--paper);border-radius:14px}
+#case-reader .case-chapters header {border:0;padding-block:16px 0}
+#case-reader .case-chapters header h2 {text-wrap:balance;font-weight:550;font-size:clamp(1.125rem,2.2vw,1.45rem)}
+#case-reader .case-chapters header button {
+  background:transparent;
+  border:0;
+  color:var(--studio);
+  font-weight:550;
+  min-width:44px;
+}
+#case-reader .case-chapters header button:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
+#case-reader .case-chapters .chapter-controls {flex:none;padding-top:10px}
+#case-reader .case-chapters .chapter-controls input {background:var(--sheet);border-color:var(--muted);border-radius:7px}
+#case-reader .case-chapters .chapter-controls input::placeholder {color:var(--muted);opacity:1}
+#case-reader .case-chapters nav {padding-top:2px;scroll-padding-block:12px}
+#case-reader .case-chapters nav [data-section-target] {align-content:center}
+#case-reader .case-chapters nav [aria-current=location] {background:var(--tint);color:var(--studio)}
+#case-reader .case-chapters nav ol a:is(:focus-visible,:hover) {background:var(--tint);color:var(--studio)}
+#case-reader .case-chapters nav ol a:focus-visible {outline-offset:-2px}
+#case-reader .case-chapters nav[data-search] {padding-top:10px}
+#case-reader .case-chapters nav[data-search] ol {grid-template-columns:minmax(0,1fr)}
+#case-reader .case-chapters nav[data-search] :is(.story-top-link,.chapter-quick,.chapter-mode) {display:none}
+#case-reader .case-chapters .chapter-excerpt {max-width:64ch}
+#case-reader .story-section :is(a,button,summary,input,select,textarea,[tabindex]) {scroll-margin-block-start:calc(var(--reader-bar-height) + 13px)}
+@media(max-width:639px) {
+  #case-reader .case-chapters {border-radius:14px 14px 0 0;max-height:90dvh}
+  #case-reader .case-chapters header {padding-block:8px 0}
+}
+@media(max-height:450px) {
+  #case-reader .case-chapters {max-height:98dvh}
+  #case-reader .case-chapters header {padding-block:0}
+  #case-reader .case-chapters .chapter-controls {padding-top:4px}
+}
+
+/* Subtopics stay collapsed until the reader chooses a chapter to inspect. */
+#case-reader .case-chapters #chapter-results>li {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-content:start;
+  align-items:start;
+}
+#case-reader .case-chapters #chapter-results>li>a {min-width:0;line-height:1.35}
+#case-reader .case-chapters .chapter-controls {gap:4px 12px}
+#case-reader .case-chapters .chapter-controls span {flex:1 1 auto}
+#case-reader .case-chapters .chapter-controls input {flex-basis:100%}
+#case-reader .case-chapters :is(.topic-toggle,.chapter-reset) {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:44px;
+  cursor:pointer;
+  font:500 .875rem/1.3 var(--body);
+  padding:0 6px;
+  border:0;
+  background:none;
+  border-radius:4px;
+  color:var(--studio);
+  white-space:nowrap;
+}
+#case-reader .case-chapters .topic-toggle::after {
+  content:'';
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+  transform:translateY(-1px) rotate(45deg);
+}
+#case-reader .case-chapters .topic-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#case-reader .case-chapters :is(.topic-toggle,.chapter-reset):is(:focus-visible,:hover) {background:var(--tint)}
+#case-reader .case-chapters .chapter-reset {text-decoration:underline;text-underline-offset:4px}
+#case-reader .case-chapters .chapter-reset[hidden] {display:none}
+#case-reader .case-chapters .chapter-topics {
+  grid-column:1/-1;
+  margin:0 0 10px 18px;
+  border-inline-start:2px solid var(--line);
+}
+#case-reader .case-chapters #chapter-results .chapter-topics a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:9px 12px;
+}
+#case-reader .case-chapters #chapter-results .chapter-topics a span {
+  font-size:.9375rem;
+  color:inherit;
+}
+#case-reader .case-chapters .chapter-topics a[aria-current] {color:var(--studio)}
+#case-reader .case-chapters #chapter-results li:has(.chapter-topics:not([hidden])) {grid-column:1/-1}
+@layer portfolio-control-geometry {
+  #case-reader .case-chapters :is(.topic-toggle,.chapter-reset) {padding:0 6px!important;font-size:.875rem!important;min-height:44px!important}
+}
+@media(max-width:480px) {
+  #case-reader .case-chapters #chapter-results>li>a {padding-inline:3px;column-gap:8px}
+  #case-reader .case-chapters .chapter-controls span {font-size:.875rem}
+  #case-reader .case-chapters nav[data-search] #chapter-results>li {grid-template-columns:minmax(0,1fr)}
+  #case-reader .case-chapters nav[data-search] .topic-toggle {justify-self:start;margin-inline-start:20px}
+}
+#case-reader .case-chapters #chapter-results>li:has(> [aria-current=location])>.topic-toggle {
+  background:var(--tint);align-self:stretch;border-radius:0;
+}
+#case-reader .case-chapters .topic-toggle:hover {text-decoration:underline;text-underline-offset:4px}
+
+#case-reader .case-chapters .chapter-controls{padding-bottom:12px;border-bottom:1px solid var(--line)}

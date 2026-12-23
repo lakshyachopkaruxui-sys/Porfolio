@@ -1,4 +1,4 @@
-import {mountGrip as grip} from './grip-study.js?v=6c82c8e4ebd1';
+import {mountGrip as grip} from './grip-study.js?v=f02d618b6bdd';
 // All interactions stay on the visitor's device. No payments, records or patient data.
 const asset='./assets/cases/';
 function add(parent, tag, text, cls){
@@ -76,14 +76,14 @@ function crossing(stage,say,note){
  function narrate(){
   const n=+range.value;
   if(n===0){
-   say('Back in the room. Pull the seam outwards to cross again.');
+   say('Back in the room. Pull the seam outwards to preview a world.');
    note('doorway','In VR a two-handed pinch opens a seam. Let go early and the room returns.','Opening gesture');
   }else if(n<55){
-   say('Pull either edge outwards or use the arrow keys. Try another world through the same tear.');
-   note('first-feedback','One visitor needed a spoken cue on desktop. They repeated the gesture unaided after crossing.','First session');
+   say('Drag either edge or use the arrow keys. In VR you hold the seam open to cross.');
+   note('first-feedback','One visitor needed a spoken cue on desktop, then repeated the gesture in later worlds. This slider previews the view.','First session');
   }else{
    const story={
-    Ocean:['Look up. A school of fish drifts above the room’s footprint.','first-feedback','The first visitor recalled the whale overhead. The same session exposed an unreliable help gesture.','First session'],
+    Ocean:['Look up. A school of fish drifts above the room’s footprint.','first-feedback','In headset feedback the visitor remembered the whale overhead. In the desktop session they needed a spoken cue to start.','First session'],
     Forest:['Look down. Grass and stones fill the space where the rug lay.','forest','Headset visitors noticed bare ground underfoot. I tried denser grass on a five-metre square before changing the whole forest.','Forest revisions'],
     Shadow:['Follow the red light up the ridge to the planets.','shadow','Shadow and Forest both began as woodland. I wanted visitors to recognise each place the moment they crossed.','Shadow revisions']
    }[world];
@@ -173,9 +173,9 @@ function tile(stage,say,note){
   if(challenge){
    say(taps?message+' '+(matched?'One cheek left. ':'')+count.textContent+'.':brush<0?'Tap each dotted square to cycle colours.':message);
   }else say(message+' '+count.textContent+'.');
-  if(brush>=0)note('iteration','Repeated taps took effort on large drawings. Choosing a colour first is a proposed alternative that still needs testing.','Painting alternatives');
+  if(brush>=0)note('iteration','The counter tracks tile taps only. If you choose magenta first, add one swatch tap. No visitor has tested this comparison.','Painting alternatives');
   else if(taps)note('exhibition','Exhibition visitors used the same rule on an iPad to draw letters and patterns. Select a swatch to skip repeated taps.','Exhibition work');
-  else note('interaction','The full board has 504 squares. Try cycling colours, then compare a swatch.','Five colour states');
+  else note('interaction','This sample has 64 squares. The full board has 504. Compare cycling each square with choosing a colour first.','Five colour states');
  }
  function paint(i,n){
   const b=grid.children[i];b.dataset.n=n;
@@ -248,13 +248,21 @@ function giggles(stage,say,note){
   </g>`);
  const question=add(stage,'strong');
  const pads=add(stage,'div',null,'pads');
+ // Show a recognisable shape even before the classroom photograph downloads.
+ const shapes = [
+  'M16 2 31 29H1Z', 'M3 3H29V29H3Z',
+  'M16 2a14 14 0 1 0 0 28a14 14 0 1 0 0-28',
+  'M16 1 20 11 31 12 23 19 25 30 16 24 7 30 9 19 1 12 12 11Z'
+ ];
+ const controlsPhoto = new Image();
+ controlsPhoto.src=new URL(asset+'giggles/final-documentation/shape-controls.webp',import.meta.url).href;
  let attempts=0,step=0;
- const hints=['Try again.','Hint · Count three straight edges.','It’s the triangle. Press it to finish the turn.'];
+ const hints=['Try again.','Hint · The shape has no corners.','It’s the circle. Press it to finish the turn.'];
  for(const [i,name] of ['Triangle','Square','Circle','Star'].entries()){
   const b=button(pads,'',()=>{
    resetTurn.disabled=false;
-   if(i===0){
-    say('Triangle! '+(attempts<3?'One point. ':'')+'Pass the turn to the next player.');
+   if(name==='Circle'){
+    say('Circle! '+(attempts<3?'One point. ':'Answer revealed. No point this turn. ')+'Pass the turn to the next player.');
     [...pads.children].forEach(p=>p.disabled=true);
     compare.focus();
     if(step===0)note('findings','The shape was right, but the question began while the pawn was still at the start. What should count as arrival?','Classroom findings');
@@ -265,21 +273,41 @@ function giggles(stage,say,note){
     else if(attempts===2)note('feedback','The hint gives a clue without moving on. One more miss reveals the shape.','Hint logic');
     else note('feedback','Even after the answer appears, the child finishes the turn by pressing the right shape. No point is added after a reveal.','Hint logic');
    }
-   b.dataset.result=i===0?'correct':'retry'
+   b.dataset.result=name==='Circle'?'correct':'retry'
   },'shape');
-  b.setAttribute('aria-label',name);b.title=name;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 32 32');
+  svg.setAttribute('width','32');
+  svg.setAttribute('height','32');
+  svg.setAttribute('aria-hidden','true');
+  const icon=document.createElementNS(svg.namespaceURI,'path');
+  icon.setAttribute('d',shapes[i]);
+  icon.setAttribute('fill','#134baf');
+  svg.append(icon);
+  b.append(svg);
+  b.style.backgroundImage='none';
+  b.dataset.working=String(name==='Square'||name==='Circle');
+  b.title=b.dataset.working==='true'?name:name+' (inactive on the prototype)';
+  b.setAttribute('aria-label',b.title);
  }
+ controlsPhoto.decode().then(()=>{
+  if(!pads.isConnected)return;
+  for(const key of pads.children){
+   key.style.removeProperty('background-image');
+   key.querySelector('svg')?.remove();
+  }
+ }).catch(()=>{ /* Keep the inline controls if the photo is unavailable. */ });
  const compare=button(stage,'',()=>{step=(step+1)%3;reset()},'compare-pawn');
- const resetTurn=button(stage,'Restart turn',()=>{step=0;reset();pads.firstElementChild.focus()},'reset-turn');
+ const resetTurn=button(stage,'Restart turn',()=>{step=0;reset();pads.querySelector('button:enabled')?.focus()},'reset-turn');
  function reset(){
   attempts=0;stage.dataset.turn=step;resetTurn.disabled=step===0;
-  [...pads.children].forEach(p=>{p.disabled=step===1;delete p.dataset.result});
+  [...pads.children].forEach(p=>{p.disabled=step===1||p.dataset.working!=='true';delete p.dataset.result});
   phase.textContent=['Touch sensor · Early start','Proposed · Pawn sensor','Proposed · Pawn sensor'][step];
   board.setAttribute('aria-label',['A counting finger triggers the question before the blue pawn moves.','The same finger touches the sensor while the pawn waits.','The blue pawn reaches the sensor.'][step]);
-  question.textContent=step===1?'Waiting for the pawn…':'Which shape has three sides?';
+  question.textContent=step===1?'Waiting for the pawn…':'Which shape matches a ball?';
   compare.textContent=['Try pawn sensor','Move the pawn','Replay touch sensor'][step];
-  say(['Choose a shape or try the proposed sensor.','The finger touches the same space. This time the board waits.','The pawn arrived. Choose a shape to finish the turn.'][step]);
-  if(!step)note('findings','Counting fingers could start a question before the pawn arrived.','Classroom findings');
+  say(['Only Square and Circle worked on the board. Try a shape or compare the proposed sensor.','The finger touches the same space. This time the board waits.','The pawn arrived. Choose Square or Circle to finish the turn.'][step]);
+  if(!step)note('findings','A finger could start a question while counting spaces. This example uses the ball prompt from our question bank. We could not verify which prompts ran in class.','Classroom findings');
   else note('next','A magnet or tag could identify the pawn. Children have yet to try this change.','Next test')
  }
  reset()
@@ -390,9 +418,9 @@ function booking(stage,say,note){
     filter();
     if(original){
      if(!specialty)say('Browse categories or try Revised for the same task.');
-     note('testing--review-doctor-search','People tried typing the specialty. Our first flow expected them to browse.','Search finding');
+     note('testing--review-doctor-search','This demo shows the original category route. The search box also mentioned specialties, and people tried typing one.','Search finding');
     }else{
-     note('testing--review-doctor-search','We added specialty search beside the categories. Try Earlier to compare.','Search finding');
+     note('testing--review-doctor-search','We connected specialty search to booking. The category route stayed available. We have yet to retest the change.','Search finding');
      if(!specialty&&!query)say('Find a dermatologist by typing a specialty.');
     }
     if(replay)reveal(original?prompt:search);
@@ -508,7 +536,7 @@ function stories(stage,say,note,rice){
    note(i===3?'values':'futures',insights[i],i===3?'Preferred values':'Scenario framework')
   }else{
    say(['Check stock before travelling to the pharmacy.','A listing cannot reserve medicine. Request pickup or wait for a staff check.','Sample request sent. Try either staff response.'][i]);
-   if(i===0)note('context','A caregiver needed help matching medicine names and contacted the pharmacy before travelling.','Field research');
+   if(i===0)note('context','Our caregiver persona keeps a list of medicine names and photos of the packs.','Field research');
    if(i===1)note('selected-service','In the proposed service, caregivers can see the prescription and request collection from the same account.','Service proposal');
    if(i===2)note('next','A collection request still needs a staff handoff. A field pilot would test wait times and whether orders are ready.','Pilot priorities')
   }
@@ -521,7 +549,7 @@ export function demo(root,id){
  root.classList.add('study-modal');
  const project=root.querySelector('small');
  project.textContent=titles[id];
- add(project,'span',' · Studio demo','demo-label');
+ add(project,'span',id==='tear'?' · Visual preview':id==='giggles'?' · Sample turn':' · Studio demo',id==='tear'||id==='giggles'?'demo-kind':'demo-label');
  const layout=add(root,'div',null,'trial');
  const hands=add(layout,'div',null,'trial-object');
  const stage=add(hands,'div',null,'bench '+id);
@@ -535,7 +563,7 @@ export function demo(root,id){
   event.preventDefault();
   const chapter=link.dataset.chapter;
   root.addEventListener('close',()=>{
-   document.dispatchEvent(new CustomEvent('portfolio:open-study', {detail:{id,chapter,launcher:document.activeElement}}))
+   import('./reading.js').then(({openSource})=>openSource(id,chapter)).catch(()=>location.assign(link.href))
   },{once:true});
   root.close()
  });

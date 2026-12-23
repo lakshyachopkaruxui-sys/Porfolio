@@ -1,4 +1,4 @@
-import {mountPortfolioAssistant} from './portfolio-extras.js?v=bef738afb64f';
+import {mountPortfolioAssistant} from './portfolio-extras.js?v=a9883e062915';
 
 // A shared case URL uses its outer document as a handoff to the reader.
 // Only the active document owns a launcher.

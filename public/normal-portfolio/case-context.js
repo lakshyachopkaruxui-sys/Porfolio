@@ -35,7 +35,7 @@ export const CASE_CONTEXT = {
     },
   },
   giggles: {
-    type: 'Physical–digital learning prototype',
+    type: 'Classroom board game',
     summary: 'A learning game for autistic children that connects a physical board, answer cards and shape buttons to questions on a phone.',
     artifactCaption: 'Board-layout design for the physical prototype, with tangible shape answers and a phone-based question area.',
     timeline: '6-week course project; later testing',

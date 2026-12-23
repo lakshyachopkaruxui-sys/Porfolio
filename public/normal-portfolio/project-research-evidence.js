@@ -11,7 +11,7 @@ const visuals = {
     src: `${jan}purchase-sequence.webp`, previewSrc: `${jan}purchase-sequence-preview.webp`,
     width: 1840, height: 1875,
     alt: 'Original Jan Aushadhi purchase sequence maps a medicine stockout to waiting for restocking, visiting another Kendra or asking about an alternative.',
-    caption: 'The stockout map shows three routes. Wait for a call and make a second trip, try another pharmacy, or ask the pharmacist about an alternative.',
+    caption: 'When stock ran out, people had to decide whether to wait, visit another pharmacy or ask about another medicine.',
   },
   stakeholders: {
     src: `${jan}stakeholder-map.webp`, previewSrc: `${jan}stakeholder-map-preview.webp`,
@@ -33,7 +33,7 @@ const visuals = {
     src: `${jan}kiosk-alternative-flow.webp`, previewSrc: `${jan}kiosk-alternative-flow-preview.webp`,
     width: 1896, height: 2776,
     alt: 'Earlier unbuilt kiosk flow includes a QR card, OTP or biometric verification, prescription and stock checks, payment, dispensing and receipt paths.',
-    caption: 'The first kiosk concept used a QR card and a one-time password or biometric check. A stockout could lead to a different Kendra. I later tried card and PIN entry in a separate simulation.',
+    caption: 'The first kiosk flow explored identification by QR code, one-time password or biometrics. I later tried card and PIN entry in a separate simulation.',
   },
   researchScope: {
     src: `${workplace}research-scope.svg`, width: 1208, height: 620,

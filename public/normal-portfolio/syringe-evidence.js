@@ -19,7 +19,7 @@ export function enrichSyringeStory(story) {
   return {
     ...story,
     overviewTitle: 'The brief and our approach',
-    intro: 'What did a better grip cost? At a Pune hospital, 16 of 25 respondents reported pain after extended use. Twelve found the thumb rest small or painful. I curved the thumb rest, added four rounded finger supports and wrapped the major markings around the barrel. Three practitioners tried both syringes in the same order. The print leaked under pressure. We did not measure delivered doses.',
+    intro: 'Could a different grip help practitioners hold the syringe steady without hiding its dose markings? We kept the 20 cc capacity and plunger mechanism, and explored the shape of the parts that meet the hand.',
     methodsInChapters: true,
     readingTime: 6,
     sections: [
@@ -32,7 +32,7 @@ export function enrichSyringeStory(story) {
         paragraph('Our hospital survey included 15 doctors, five students, three nurses, one pharmacist and one other respondent. We also reviewed nine published studies, measured four commercial syringe sizes and used published Indian hand dimensions to check reach and clearance. The Quick Exposure Check scored the wrist and hand at 32, the shoulder and arm at 20, and the back at 16.'),
         figure('affinity-map-original.png', 12448, 6976,
           'Research notes grouped by pressure, grip, pain, syringe size and hand position.',
-          'We grouped observations about grip, pressure, markings and pain alongside reports of no difficulty. Some notes concern 50 cc syringes. Our redesign focused on 20 cc.', 'affinity-map-1600.webp'),
+          'How we grouped practitioner feedback before choosing which contact points to redesign.', 'affinity-map-1600.webp'),
         paragraph('We separated two problems. A different surface could support the thumb or help gloved fingers stay in place. Reducing the force needed to push fluid would also require work on the plunger mechanism. We chose to prototype the contact surfaces first.'),
       ]),
       chapter('alternatives', 'Two ways to support the hand', [
@@ -81,8 +81,8 @@ export function enrichSyringeStory(story) {
         paragraph('Three healthcare practitioners rated the standard syringe and the prototype across 21 attributes on a ten-point scale. Each person tried both devices. The team used the same order for everyone, so familiarity or novelty could have influenced the scores.'),
         figure('pilot-rating-comparison.svg', 1200, 890,
           'Standard syringe and prototype pilot ratings. Grip security rose from 2.3 to 7.0, physical effort stayed at 4.0, and perceived dose-setting precision fell from 6.7 to 5.0.',
-          'Mean ratings out of ten from three practitioners. Grip security rose from 2.3 to 7.0, perceived dose precision fell from 6.7 to 5.0 and effort stayed at 4.0. Higher scores reflect a more favourable impression.'),
-        paragraph('On average, the markings scored higher for readability and lower for perceived dose precision. The prototype dispensed fluid, but the printed channel leaked under pressure. We did not measure the volume delivered or the force needed to push the plunger.'),
+          'Handling ratings from three practitioners. Higher scores mean a more favourable impression.'),
+        paragraph('Grip security rose from 2.3 to 7.0 out of 10, and thumb comfort rose from 2.0 to 6.7. Practitioners also found the markings easier to read, yet felt less precise setting a dose, down from 6.7 to 5.0. Physical effort stayed at 4.0. The prototype could dispense fluid, but the printed channel leaked under pressure. We did not measure the amount delivered or the force required.'),
       ]),
       chapter('evidence', 'The full handling ratings', [
         {type: 'table', layout: 'numeric', caption: 'Mean practitioner ratings across 21 attributes. Higher scores indicate a more favourable impression.',

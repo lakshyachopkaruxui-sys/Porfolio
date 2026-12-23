@@ -47,9 +47,13 @@ export function mountCaseImageViewer({root, reader} = {}) {
   let lastLink;
   let waitingForBack = false;
   function motionAllowed() {
-    return !view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return !view.matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('reduce-motion');
   }
   function originOf(link) {
+    // When a preview is a crop, animate from its visible frame. The image
+    // itself can be several times the size of that frame.
+    if (link?.parentElement?.classList.contains('finding-study')) return link.querySelector('.finding-crop') || link;
+    if (link?.matches('.opening-evidence-frame,.decision-art')) return link;
     return link?.querySelector('img') || link?.closest('figure')?.querySelector('.teacher-viewport');
   }
   function transformAt(source, target) {
@@ -68,7 +72,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
     } else {
       const end = image.getBoundingClientRect();
       enlargement = image.animate([{transform:transformAt(origin,end)}, {transform:'none'}],
-        {duration:320,easing:'cubic-bezier(.22,.75,.2,1)',direction:'reverse',fill:'both'});
+        {duration:540,easing:'cubic-bezier(.22,.75,.2,1)',direction:'reverse',fill:'both'});
     }
     viewer.dataset.returning = '';
     enlargement.finished.then(() => finishClose(), () => { if (returning) finishClose(); });
@@ -91,7 +95,9 @@ export function mountCaseImageViewer({root, reader} = {}) {
     }
   }
   view.addEventListener('popstate', historyChanged, true);
-  function setMode(actual) {
+  // At actual size a source can be several thousand pixels wide. Preserve
+  // the chosen point instead of jumping to a blank corner of the sheet.
+  function setMode(actual, point) {
     if (returning) return;
     enlargement?.cancel();
     enlargement = null;
@@ -105,7 +111,28 @@ export function mountCaseImageViewer({root, reader} = {}) {
     } else image.style.removeProperty('width');
     stage.scrollTop = 0;
     stage.scrollLeft = 0;
-    status.textContent = actual ? 'Original size. Scroll to inspect the image.' : 'Image fitted to the window.';
+    if (actual && point) {
+      const box = image.getBoundingClientRect();
+      const frame = stage.getBoundingClientRect();
+      stage.scrollLeft = box.left - frame.left + box.width * point.x - stage.clientWidth / 2;
+      stage.scrollTop = box.top - frame.top + box.height * point.y - stage.clientHeight / 2;
+    }
+    status.textContent = actual ? 'Original size. Scroll or use arrow keys to inspect the image.' : 'Image fitted to the window.';
+    image.title = actual ? 'Fit image' : 'Select a detail to enlarge it';
+  }
+
+  function inspectPoint(event) {
+    if (event.target !== image || returning || event.defaultPrevented ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (actualSize) { setMode(false); return; }
+    const rect = image.getBoundingClientRect();
+    const scale = Math.min(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+    if (!scale) return;
+    const x = .5 + (event.clientX - rect.left - rect.width / 2) / (image.naturalWidth * scale);
+    const y = .5 + (event.clientY - rect.top - rect.height / 2) / (image.naturalHeight * scale);
+    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    setMode(true, {x, y});
+    stage.focus({preventScroll:true});
   }
 
   function finishClose({restoreFocus = true} = {}) {
@@ -156,7 +183,22 @@ export function mountCaseImageViewer({root, reader} = {}) {
     caption = create('p', 'case-image-viewer-caption', viewer);
     status = create('span', 'case-image-viewer-status', viewer);
     status.setAttribute('role', 'status');
-    listen(modeButton, 'click', () => setMode(!actualSize));
+    listen(modeButton, 'click', () => {
+      setMode(!actualSize);
+      // The stage accepts native arrow-key panning immediately after zoom.
+      if (actualSize) stage.focus({preventScroll:true});
+    });
+    // Native scrolling and browser pinch zoom remain available on touch.
+    // The two existing toolbar actions are the keyboard equivalents.
+    listen(stage, 'click', inspectPoint);
+    listen(stage, 'keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || image.hidden) return;
+      if (!['Enter',' ','+','=','-','0'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === '+' || event.key === '=' ? true
+        : event.key === '-' || event.key === '0' ? false : !actualSize;
+      setMode(next, {x:.5, y:.5});
+    });
     listen(closeButton, 'click', requestReturn);
     listen(viewer, 'cancel', event => {
       event.preventDefault();
@@ -192,6 +234,7 @@ export function mountCaseImageViewer({root, reader} = {}) {
     const candidate = new Image();
     candidate.className = 'case-image-viewer-image';
     candidate.alt = original.alt;
+    candidate.draggable = false;
     candidate.decoding = 'async';
     candidate.src = source.href;
     let ready = true;
@@ -216,33 +259,46 @@ export function mountCaseImageViewer({root, reader} = {}) {
     // their word boundary when the viewer presents them as one line of text.
     const captionText = sourceCaption?.matches?.('.pixel-specimen-item-caption')
       ? Array.from(sourceCaption.children).map(part => part.textContent?.trim()).filter(Boolean).join(' ')
-      : sourceCaption?.textContent?.trim();
+      : sourceCaption && [...sourceCaption.childNodes]
+        .filter(child => !child.matches?.('.board-reading,.ja-face-controls'))
+        .map(child => child.textContent?.trim()).filter(Boolean).join(' ');
     caption.textContent = captionText || original.alt;
+    caption.scrollTop = 0;
+    caption.tabIndex = -1;
     setMode(false);
     const start = originOf(link).getBoundingClientRect();
     try { viewer.showModal(); }
     catch { returnLink = null; link.focus({preventScroll: true}); return; }
     opened = true;
+    // Only introduce another Tab stop when the caption actually scrolls.
+    caption.tabIndex = caption.scrollHeight > caption.clientHeight + 1 ? 0 : -1;
     lastLink = link;
     if (!view.history.state?.caseImageViewer) view.history.pushState({...view.history.state, caseImageViewer:true}, '', view.location.href);
     if (ready && image.animate && start.width > 0 && start.bottom > 0 && start.top < view.innerHeight &&
-        !view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        motionAllowed()) {
       const end = image.getBoundingClientRect();
       if (end.width && end.height) enlargement = image.animate([
         {transform: transformAt(start, end)},
         {transform: 'none'},
-      ], {duration: 320, easing: 'cubic-bezier(.22,.75,.2,1)', fill:'both'});
+      ], {duration: 540, easing: 'cubic-bezier(.22,.75,.2,1)', fill:'both'});
     }
     if (!ready) status.textContent = 'This image could not load. An original image link is available.';
   }
 
+  // Decoding a detailed board can take time on a phone. If another control
+  // wins focus during the download, do not open a dialog over it.
   function cancelPending(event) {
-    if (!pendingLink || event.key !== 'Escape') return;
-    event.preventDefault();
-    event.stopPropagation();
+    if (!pendingLink || pendingLink.contains(event.target) && event.type !== 'keydown') return;
+    if (event.type === 'keydown') {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
     imageRequest++;
     clearPending();
   }
+  listen(document, 'pointerdown', cancelPending);
+  listen(document, 'focusin', cancelPending);
   document.addEventListener('keydown', cancelPending, true);
   root.addEventListener('click', activate);
   return () => {

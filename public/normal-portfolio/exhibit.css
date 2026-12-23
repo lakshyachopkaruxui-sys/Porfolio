@@ -32,17 +32,10 @@
  :is(#work,.case-paper) .car-study .car-prefix{display:none}
  :is(#work,.case-paper) .car-study svg{width:70%;margin:1.8cqw auto}
 }
-/* Frame the participant photograph beside one panel of the service storyboard. */
+/* The Jan Aushadhi photograph fills the complete 1280 by 670 print. */
 :is(#work #project-grid:not([data-format=index],[data-format=notes]),.case-paper) .art-jan-aushadhi>img{
- position:absolute;inset:0 auto auto 0;width:63%;height:100%;object-fit:cover;object-position:52% 50%
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center
 }
-:is(#work #project-grid,.case-paper) .project-art .pickup-study{
- inset:-1% -2% -1% 59%;background:#fffdf8;rotate:2deg;overflow:hidden;border-left:1cqw solid #fffdf8
-}
-:is(#work #project-grid,.case-paper) .project-art .pickup-study img{
- position:absolute;inset:-9% auto auto -146%;width:267%;height:auto;object-fit:contain;clip-path:inset(8% 0 22%)
-}
- :is(#work,.case-paper) .pickup-study>span{position:absolute;left:3%;bottom:3.5%;width:88%;text-align:center;font-size:5.1cqw;rotate:-4deg}
  /* Cut through to the second environment, retaining both hands. */
 :is(#work #project-grid,.case-paper) .project-art .seam-study{
  inset:0;clip-path:polygon(54% 0,51% 12%,52% 14%,49% 24%,50% 29%,47% 38%,45% 43%,46% 53%,42% 65%,43% 68%,38% 83%,39% 86%,35% 100%,58% 100%,59% 88%,62% 82%,61% 77%,66% 67%,65% 63%,69% 54%,68% 43%,70% 31%,68% 28%,73% 14%,73% 10%,80% 0)

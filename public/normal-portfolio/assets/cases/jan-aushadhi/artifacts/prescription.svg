@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 152" fill="none" stroke="#1e211f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+ <title>A folded prescription with two handwritten entries</title>
+ <defs>
+  <pattern id="h" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M1 0v4.2" stroke="#194ec6" stroke-width=".85"/></pattern>
+ </defs>
+ <g transform="translate(112 75) rotate(-8) translate(-112 -75)">
+  <path d="M47 23 157 19l29 31-1 88-39-1-90 2-8-42Z" fill="#d8e3fa" stroke="none"/>
+  <path d="m161 36 26 13-1 92-85-4 58-6Z" stroke="none" fill="url(#h)"/>
+  <path d="M48 21q24-1 55-4l48-2 25 28 2 48q-2 23 2 39-46-2-79 1l-46 2-2-5" fill="#faf8f3" stroke-width="1.3"/>
+  <path d="M44 18q19 0 61-3l44-1q14 10 26 26l-.5 32 2 44-2 11q-37-3-74 .1-31 3-49 1-5-14-4-42.5Q48 49 44 18Z" fill="#faf8f3" stroke-width="2.2"/>
+  <path d="M41 19q62-5 83-5m-16 113 65-.8m2-78 1.6 34M47 64q0 46 3.6 63" stroke-width=".8"/>
+  <path d="M149 15q0 17-6 31l29-4 .7-2Z" stroke="none" fill="#cfdef8"/>
+  <path d="M151 16q-2 18-6 29l27-4Z" stroke="none" fill="url(#h)"/>
+  <path d="M149 14q3 15-1 27 12-4 27-1-7-8-11-11-6-7-15-15Z" fill="#f7f8f6"/>
+  <path d="m151 38 13-1m-14-4q1-5 .3-10" stroke-width=".8"/>
+  <path d="M49 61q30 8 57 8l66-1-55 5q-27 1-68-11" stroke="none" fill="#dce4f4"/>
+  <path d="M50 61q27 7 52 8m22 .2 48-1" stroke="#8795a8" stroke-width=".75"/>
+  <path d="m105 17 1 43m1 17 3 47" opacity=".38" stroke-width=".8" stroke="#98a7bf"/>
+  <g stroke="#194ec6">
+   <path d="M63 55q1-7 7-27m-11 6c6-8 28-13 25-3-1 6-9 10-17 10q7 1 12 9 5 9 10 11m-3-16Q78 56 72 60" stroke-width="2.9"/>
+   <path d="m62 55 9-28m-.2 32 12-9m-17-6q8-1 12 6" stroke-width=".8"/>
+   <path d="m113 30 5-.4m5-.2q8 0 13-1M111 36q15 .4 26-1" stroke-width="1.6"/>
+   <path d="M60 72q-2 5 1 4l2-4zm1 17q-2 5 1 4l2-4z" fill="#194ec6"/>
+   <path d="M71 77q11-14 6-6-3 6 0 5 8-8 6-4-1 6 5 0-1 5 8 1t8-1l8-1m5 2q9-10 7-5-4 8 3 3 5-4 5-1-2 3 9 0m6 .2 8-1M72 94q8-12 7-6l-1.4 5q8-7 8-4-2 6 5 0q3-4 3-1l-.5 3q8-3 14-2m9 1q6-7 6-4l-1 3q6-5 6-1t9-1" stroke-width="2.25"/>
+   <path d="M72 81q16-2 25-2m6 0 7-.4M73 99q20-3 37-2" stroke-width="1.2"/>
+   <path d="M115 116q31-24 24-12-22 28-5 6 5-8 7-6 2 1-1 6 9-8 8-3-1 3 5-1l1 2q3-1 8-2" stroke-width="2.15"/>
+   <path d="m125 117 41-7-21 5m-86-2 9-.3" stroke-width="1.1"/>
+  </g>
+ </g>
+</svg>

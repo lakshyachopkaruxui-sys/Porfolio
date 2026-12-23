@@ -1,9 +1,9 @@
 import {bundlePlayEntry} from './bundle-play-entry.mjs';
 import {buildModelTransfers} from './build-model-transfers.mjs';
 import {buildCaseEntries} from './build-case-entries.mjs';
-import {buildReaderData} from './build-reader-data.mjs';
+import {verifyStudio} from './verify-studio.mjs';
 import {prepareResume} from './preview-resume.mjs';
-import {prerenderPortfolio} from './prerender-portfolio.mjs';
+
 import {bundlePortfolioCSS, bundlePlayCSS} from './bundle-portfolio-css.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -66,7 +66,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   const publicRoot = path.join(siteRoot,'public');
   await buildModelTransfers(publicRoot);
   const playEntry = await bundlePlayEntry(publicRoot);
-  await buildReaderData(publicRoot);
+  await verifyStudio(publicRoot);
   const caseEntries = await buildCaseEntries(publicRoot);
   let caseOrigin = config.publicOrigin;
   if (config.preview && env.CF_PAGES_URL) {
@@ -93,7 +93,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     if (file === 'normal-portfolio/index.html') {
       html = html.replace(/(href=["']\.\/assets\/)Lakshya-Chopkar-Product-Designer-Resume(?:\.preview)?\.pdf(["'])/g,
         (_, prefix, quote) => prefix + resumeName + quote);
-      html = await prerenderPortfolio({html, publicRoot});
+
       ({html} = await bundlePortfolioCSS({siteRoot, html}));
     }
     if (file === 'bicycle-world/dist/index.html') {

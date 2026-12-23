@@ -1,0 +1,429 @@
+@font-face{font-family:JanNoto;src:url("./assets/cases/jan-aushadhi/patient-app/Noto.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:JanDeva;src:url("./assets/cases/jan-aushadhi/patient-app/Deva.woff2") format("woff2");font-weight:100 900;font-display:swap}
+#case-reader #case-content :is(.ja-tour,.ja-id,.ja-spec){
+  display:block; width:100%; max-width:55rem; margin:2rem 0 2.8rem; padding:0; container:ja / inline-size;
+  color:var(--ink); font:400 1.04rem/1.55 var(--body); letter-spacing:normal; text-align:left;
+}
+#case-reader #case-content :is(.ja-tour,.ja-id,.ja-spec) p {color:var(--study-secondary);font:inherit;line-height:1.6; margin:0;max-width:42ch;text-wrap:pretty}
+#case-reader #case-content .ja-enlarge {display:block; cursor:zoom-in; text-decoration:none; padding:0; margin:0; position:relative; color:inherit}
+#case-reader #case-content .ja-enlarge img {display:block;width:100%;height:auto;max-height:none;max-width:none;margin:0;border-radius:inherit;object-fit:contain}
+#case-reader #case-content :is(.ja-tour,.ja-id,.ja-spec) :is(a,button):focus-visible {outline:3px solid var(--studio);outline-offset:4px}
+#case-reader #case-content :is(.ja-choose,.ja-tour-controls) {
+  display:flex;align-items:center; gap:.5rem; flex-wrap:wrap; margin:0; padding:0;
+}
+#case-reader #case-content :is(.ja-choose,.ja-tour-controls) button {
+  appearance:none; display:inline-flex;align-items:center;justify-content:center;
+  margin:0; padding:.55rem 1rem; min-height:48px; min-width:48px; width:auto; background:transparent;
+  border-radius:40px; border:1px solid color-mix(in srgb,var(--ink) 36%,transparent); text-decoration:none;
+  font:530 1rem/1.38 var(--body); letter-spacing:normal; color:var(--ink); cursor:pointer;
+  transition:background-color .24s, color .24s,border-color .24s;
+}
+#case-reader #case-content .ja-choose button[aria-pressed="true"],
+#case-reader #case-content .ja-tour-controls button.ja-next {background:var(--studio);border-color:var(--studio);color:var(--paper)}
+#case-reader #case-content .ja-tour-controls button.ja-back {font-size:1rem;line-height:1.3;padding:.5rem .85rem;min-width:4rem}
+#case-reader #case-content .ja-tour-controls button:disabled {opacity:.35;cursor:default}
+@media (hover:hover){
+  #case-reader #case-content :is(.ja-choose,.ja-tour-controls) button:enabled:hover{background:var(--ink);border-color:var(--ink); color:var(--paper)}
+}
+#case-reader #case-content .ja-tour {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));align-items:center;gap:clamp(1.4rem,4vw,4rem);
+}
+#case-reader #case-content .ja-stage {
+  display:grid;place-items:center; padding:2rem .5rem; border-radius:1.2rem;
+  background:linear-gradient(135deg,#ebf6ef,#c4e2d5); touch-action:pan-y pinch-zoom;
+}
+#case-reader #case-content .ja-stage .ja-enlarge {
+  width:min(100%, 30cqi, 16.25rem);border-radius:1.5rem; overflow:hidden;
+  box-shadow:0 0 0 4px #19241f,0 0 0 6px #759284,0 14px 28px -6px #193e3861;
+}
+#case-reader #case-content .ja-step-text {display:flex;flex-direction:column;min-width:0;gap:1.45rem}
+#case-reader #case-content .ja-step-number {display:block;color:var(--studio);font-size:1rem;font-weight:580}
+#case-reader #case-content :is(.ja-step-title,.ja-type-info strong){
+  display:block; text-wrap:balance; font:560 clamp(1.48rem,4cqi,2.18rem)/1.12 var(--display);letter-spacing:-.04em;margin:.7rem 0 1.05rem;
+}
+#case-reader #case-content .ja-instruction p {font-size:1.1rem}
+#case-reader #case-content .ja-progress {display:flex;gap:.32rem}
+#case-reader #case-content .ja-progress span {height:3px;flex:1;border-radius:6px;background:var(--rule)}
+#case-reader #case-content .ja-progress .passed {background:var(--studio)}
+#case-reader #case-content .ja-card-stage {
+  display:grid;place-items:center; padding:clamp(1.35rem,6.2cqi,4rem) 4%;
+  border-radius:1.2rem;background:linear-gradient(154deg,#eee8db,#e0ddce);
+}
+#case-reader #case-content .ja-card-stage .ja-enlarge {
+  width:min(100%,34rem);aspect-ratio:16/9; border-radius:2cqi;
+  box-shadow:0 2px 1px #1c261e55,0 15px 23px -9px #3a322559;
+}
+#case-reader #case-content .ja-card-stage .ja-enlarge img {position:absolute;inset:0}
+#case-reader #case-content .ja-card-stage .ja-enlarge img[hidden] {display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.reduce-motion) #case-reader #case-content .ja-card-stage .ja-enlarge img:not([hidden]) {animation:ja-face .25s ease-out}
+}
+@keyframes ja-face {from{opacity:.64}to{opacity:1}}
+#case-reader #case-content .ja-card-info {display:flex;align-items:flex-start;justify-content:space-between;gap:1.25rem; margin:1.5rem 0 0; padding:0; font:inherit}
+#case-reader #case-content .ja-card-info p {max-width:57ch}
+#case-reader #case-content .ja-face-controls {flex:none}
+#case-reader #case-content .ja-legend {display:block; margin-top:.875rem; font-size:.93rem; color:var(--study-secondary)}
+#case-reader #case-content .ja-palette {display:grid; grid-template-columns:repeat(4,1fr);margin:0;gap:1.4rem 1rem}
+#case-reader #case-content .ja-palette :is(dt,dd) {font:inherit;color:var(--ink); margin:0}
+#case-reader #case-content .ja-palette dt {font-weight:570}
+#case-reader #case-content .ja-palette dt::before {
+  display:block;content:'';background:var(--chip);height:clamp(4rem,11cqi,6.25rem); margin-bottom:.8rem; border-radius:.65rem;box-shadow:inset 0 0 0 1px #17312824;
+}
+#case-reader #case-content .ja-palette dd {color:var(--study-secondary); font-size:.95rem}
+#case-reader #case-content .ja-palette dd.ja-hex {font-variant-numeric:tabular-nums;letter-spacing:.016em;margin:.1rem 0}
+#case-reader #case-content .ja-type {display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(1.5rem,5cqi,3.2rem);margin:clamp(2rem,6cqi,4rem) 0 0}
+#case-reader #case-content .ja-type-info strong {margin-top:0}
+#case-reader #case-content .ja-languages {margin-top:1.5rem}
+#case-reader #case-content .ja-languages button {font-family:JanNoto,JanDeva,sans-serif; padding:.5rem .8rem}
+#case-reader #case-content .ja-sample {background:#f4f8f6;color:#142e26;border:1px solid #d6e3db;border-radius:1.25rem;padding:clamp(1rem,3cqi,1.65rem);font:480 1rem/1.5 JanNoto,JanDeva,sans-serif}
+#case-reader #case-content .ja-sample-label {color:#405e53; font:500 .93rem/1.5 var(--body)}
+#case-reader #case-content .ja-sample-title {display:block; margin:.35rem 0 1.2rem; font-size:1.3rem;line-height:1.4;letter-spacing:-.02em}
+#case-reader #case-content .ja-example {padding:.85rem;border-radius:1rem;border:1px solid #758c82;background:white}
+#case-reader #case-content :is(.ja-choice-label,.ja-warning strong) {display:block; color:#ad4e00;font-size:.95rem;font-weight:680;margin-bottom:.25rem}
+#case-reader #case-content .ja-prices {display:flex;gap:.4rem; justify-content:space-between;flex-wrap:wrap;margin-top:.25rem}
+#case-reader #case-content .ja-warning {margin-top:.65rem;background:#fff6e5; padding:.85rem;border-radius:1rem}
+#case-reader #case-content .ja-call {display:block; text-align:center;background:#ddf2e6;color:#006939;font-weight:680;padding:.8rem .4rem; border-radius:2rem; margin-top:1rem}
+@container ja (max-width:40rem) {
+  #case-reader #case-content .ja-type {grid-template-columns:1fr}
+  #case-reader #case-content .ja-palette {grid-template-columns:1fr 1fr}
+  #case-reader #case-content .ja-card-info {flex-direction:column-reverse;gap:.85rem;margin-top:1rem}
+  #case-reader #case-content .ja-choose button {padding:.5rem .75rem}
+  #case-reader #case-content .ja-step-text {gap:1rem}
+  #case-reader #case-content .ja-stage {padding:1.35rem .5rem}
+  #case-reader #case-content .ja-stage .ja-enlarge {width:min(66cqi,23svh,14rem);border-radius:1rem}
+  #case-reader #case-content .ja-instruction p {font-size:1rem;line-height:1.52}
+  #case-reader #case-content .ja-step-title {margin:.28rem 0 .5rem}
+}
+
+/* Keep the next step under the reader’s thumb as the amount of copy changes. */
+#case-reader #case-content .ja-instruction p {min-height:4lh}
+#case-reader #case-content .ja-tour-controls button.ja-next {min-width:min(13rem,calc(100% - 5rem));overflow-wrap:anywhere}
+@container ja (max-width:46rem) and (min-width:36rem){
+  #case-reader #case-content .ja-instruction p {min-height:6lh}
+}
+@container ja (max-width:35.99rem){
+  #case-reader #case-content .ja-stage .ja-enlarge {width:min(70cqi,22svh,15rem)}
+  #case-reader #case-content .ja-stage {padding:1rem .5rem}
+  #case-reader #case-content .ja-tour-controls button.ja-next {flex:1;min-width:0}
+  #case-reader #case-content .ja-step-text {gap:.8rem}
+}
+@container ja (max-width:20.5rem){
+  #case-reader #case-content .ja-instruction p {min-height:5lh}
+  #case-reader #case-content .ja-step-title {font-size:1.35rem}
+}
+#case-reader #case-content .ja-languages .ja-choose button {font-family:JanNoto,JanDeva,sans-serif}
+@container ja (max-width:23rem) {
+  #case-reader #case-content .ja-languages .ja-choose {gap:.4rem}
+  #case-reader #case-content .ja-languages .ja-choose button {padding-inline:.62rem}
+}
+
+#case-reader[data-project=jan-aushadhi] #case-content #case-top .study-print .field-note{
+  top:-5%;bottom:auto;left:-5%;width:23%;padding:2.6% 1%;rotate:-7deg;
+}
+#case-reader #case-content .ja-tour .ja-stage {position:relative;row-gap:1rem;padding-bottom:.45rem}
+#case-reader #case-content .ja-tour .ja-view > svg{
+  display:block;flex:0 0 21px;min-width:21px;width:21px;max-width:21px;height:21px;margin:0;pointer-events:none;
+}
+#case-reader #case-content .ja-tour .ja-view:focus-visible {outline:3px solid #174831;outline-offset:-4px}
+#case-reader #case-content .ja-concept + .ja-concept .story-figure img{object-fit:cover;aspect-ratio:3/2;transform:none}
+#case-reader #case-content .ja-concept .story-figure a{overflow:hidden;border-radius:.85rem}
+#case-reader #case-content .ja-tour .ja-view {
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:48px;padding:.55rem;color:#174831;cursor:zoom-in;letter-spacing:normal;
+  font:560 .95rem/1.35 var(--body);background:none;border:none;
+}
+#case-reader #case-content .ja-tour{margin-bottom:1.05rem}
+#case-reader #case-content .ja-concepts{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  align-items:start; gap:clamp(2rem,4vw,3.2rem);margin-top:clamp(2rem,4vw,3rem);
+}
+#case-reader #case-content .ja-concept {min-width:0}
+#case-reader #case-content .ja-concept .ja-status{
+  display:block;color:var(--studio); font:570 1rem/1.45 var(--body); letter-spacing:normal;
+}
+#case-reader #case-content .ja-concept h4{
+  font:555 clamp(1.45rem,2vw,1.95rem)/1.18 var(--display);letter-spacing:-.033em;margin:.45rem 0 1.35rem;
+}
+#case-reader #case-content .ja-concept :is(.story-media-group,.story-figure,.story-figure a){
+  display:block;max-width:none;width:100%;padding:0;margin:0;
+}
+#case-reader #case-content .ja-concept .story-figure img {
+  width:100%;height:auto;max-height:none;aspect-ratio:3/2;object-fit:cover;border-radius:.85rem;
+}
+#case-reader #case-content .ja-concept .story-figure figcaption{
+  margin:.75rem 0 0; padding:0; color:var(--study-secondary);font:400 .925rem/1.48 var(--body);
+}
+#case-reader #case-content .ja-concept p.story-body{
+  margin:1.25rem 0 0;color:var(--ink);font:400 1.06rem/1.6 var(--body);text-wrap:pretty;
+}
+@media(max-width:850px){
+  #case-reader[data-project=jan-aushadhi] #case-content #case-top .study-print .field-note {
+    width:26%;top:-8%;left:-5%;font-size:clamp(.93rem,3.4vw,1.2rem);gap:.15em;
+  }
+}
+@container ja (max-width:35.99rem){
+  #case-reader #case-content .ja-tour .ja-stage{padding-block:1rem}
+  #case-reader #case-content .ja-tour .ja-stage .ja-enlarge{width:min(calc(100cqi - 118px),22svh,15rem)}
+  #case-reader #case-content .ja-tour .ja-view{
+    position:absolute;top:.35rem;right:.35rem;gap:0;width:48px;height:48px;padding:0;border-radius:50%;background:rgba(255,255,255,.78);
+  }
+  #case-reader #case-content .ja-tour .ja-view span{display:none}
+}
+
+/* Jan Aushadhi. Keep the field materials on the same grid as the product. */
+#case-reader[data-project="jan-aushadhi"] #case-content {
+  --ja-space:clamp(1.85rem,3.5vw,3rem);
+  --ja-reading:400 clamp(1.05rem,1.25vw,1.2rem)/1.62 var(--body);
+  --ja-label:560 clamp(1.26rem,1.9vw,1.7rem)/1.26 var(--body);
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .ja-ownership {
+  display:grid;grid-template-columns:1.33fr 1fr;gap:clamp(2rem,6vw,6rem);
+  margin:0 auto;padding:var(--ja-space) 0;border-block:1px solid var(--rule);align-items:center;
+}
+#case-reader #case-content .ja-ownership h4 {
+  font:var(--ja-label);margin:0 0 .75rem;letter-spacing:-.025em;color:var(--ink)
+}
+#case-reader #case-content .ja-ownership p,
+#case-reader #case-content .ja-visit p,
+#case-reader #case-content .ja-future p {
+  margin:0;font:var(--ja-reading);color:var(--study-secondary);text-wrap:pretty;max-width:58ch;
+}
+#case-reader #case-content .ja-ownership .project-facts{margin:0;line-height:1.55;font-size:1.01rem;row-gap:.75rem}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-layout .story-section {
+  container:jaStory / inline-size;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-layout .story-section > h3 {
+  font:550 clamp(2rem,3.45vw,3.25rem)/1.12 var(--display);letter-spacing:-.05em;
+  margin:0 0 clamp(1.5rem,2.1vw,2rem);text-wrap:balance;color:var(--ink);max-width:31ch;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section > h4,
+#case-reader #case-content .ja-future h4 {
+  margin:var(--ja-space) 0 1.25rem;font:var(--ja-label);
+  letter-spacing:-.025em;color:var(--ink);text-wrap:balance;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-layout .story-section > :last-child{margin-bottom:0}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section > h3 + h4 {margin-top:1.2rem}
+#case-reader #case-content .ja-kicker {
+  display:block;font:570 1rem/1.5 var(--body);margin:0 0 .85rem;color:var(--studio);letter-spacing:-.01em;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content :is(#case-research,#case-stakeholders) .story-points{
+  display:grid;grid-template-columns:1fr 1fr;list-style:none;margin:1.4rem 0 0;
+  gap:1.65rem clamp(1.7rem,4vw,3.75rem);padding:0;width:100%;border:0;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content :is(#case-research,#case-stakeholders) .story-points>div{
+  display:block;min-width:0;margin:0;padding:1.15rem 0 0;border:0;border-top:1px solid var(--rule);background:none
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-points .story-point-number{display:none}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-points h4,
+#case-reader #case-content .ja-artifacts strong{
+  display:block;font:600 1.14rem/1.33 var(--body);letter-spacing:-.015em;color:var(--ink);margin:0 0 .5rem;text-wrap:pretty;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-points p,
+#case-reader #case-content .ja-artifacts p{
+  margin:0;font:400 1.045rem/1.55 var(--body);color:var(--study-secondary);text-wrap:pretty;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section > .story-media-group,
+#case-reader #case-content .ja-visit .story-media-group{
+  display:block;margin:1.8rem 0;max-width:none;width:100%;padding:0;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section :is(.story-media-group,.ja-visit) .story-figure{
+  display:block;width:100%;min-width:0;max-width:none;padding:0;margin:0;border:0;background:none;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section :is(.story-media-group,.ja-visit) .story-figure a{
+  display:block;margin:0;max-width:100%;border:0;background:none;padding:0;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content :is(#case-context,#case-stakeholders,#case-service-models,#case-synthesis) .story-figure img{
+  display:block;width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto;border-radius:.82rem;
+}
+#case-reader #case-content .ja-visit {display:grid;grid-template-columns:1.05fr 1fr;gap:var(--ja-space);align-items:center;margin-top:var(--ja-space)}
+#case-reader #case-content .ja-visit .story-media-group{margin:0}
+#case-reader #case-content .ja-visit p + p{color:var(--ink);font-weight:540;margin-top:1rem}
+#case-reader #case-content .ja-artifacts {width:100%;margin:var(--ja-space) 0;padding:0}
+#case-reader #case-content .ja-artifacts ul{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;list-style:none;
+  margin:0;padding:1.8rem 1.2rem;background:#f3f2eb;border-radius:.85rem;color:#1f2522
+}
+#case-reader #case-content .ja-artifacts li {margin:0;padding:0;display:block;text-align:center;list-style:none}
+#case-reader #case-content .ja-artifacts li::before {content:none}
+#case-reader #case-content .ja-artifacts img{display:block;width:min(100%,12rem);margin:0 auto 1rem;height:auto}
+#case-reader #case-content .ja-artifacts strong{color:#1f2522;}
+#case-reader #case-content .ja-artifacts p{color:#434944;font-size:1rem;max-width:23ch;margin-inline:auto;}
+#case-reader #case-content .ja-artifacts figcaption,
+#case-reader[data-project="jan-aushadhi"] #case-content .story-media-group .story-figure figcaption {
+  display:block;text-align:left;letter-spacing:normal;font:400 1rem/1.52 var(--body);
+  width:100%;max-width:58ch;margin:1rem 0 0;padding:0;color:var(--study-secondary);text-wrap:pretty;
+}
+#case-reader #case-content .ja-artifacts figcaption{font-size:.94rem}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section>.story-media-group:is(.story-photo-grid,.story-phone-spread){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.3rem,3.6vw,3.25rem);
+  align-items:start;margin:2rem 0;overflow:visible;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-media-group.story-phone-spread .story-figure a {
+  padding:clamp(1.3rem,2.5vw,2rem) 0;background:#e0eee6;border-radius:1rem;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-media-group.story-phone-spread .story-figure img{
+  width:min(75%,14.75rem);height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;padding:0;
+  margin:0 auto;border:4px solid #20302b;border-radius:clamp(1rem,2vw,1.6rem);box-shadow:0 9px 19px #0e2c201c
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-media-group.story-phone-spread .story-figure figcaption{
+  font:400 1.07rem/1.58 var(--body);margin-top:1.35rem;
+}
+#case-reader #case-content .ja-future {display:grid;grid-template-columns:repeat(2,1fr);gap:var(--ja-space);margin:var(--ja-space) 0 0}
+#case-reader #case-content .ja-future h4{margin-top:0}
+#case-reader #case-content .ja-future p {font-size:clamp(1.04rem,1.19vw,1.13rem)}
+#case-reader[data-project="jan-aushadhi"] #case-content .jan-map .jm-chain {margin:0}
+@media(max-width:850px){
+  #case-reader[data-project="jan-aushadhi"] #case-content .ja-ownership {grid-template-columns:1fr;gap:1.4rem}
+  #case-reader[data-project="jan-aushadhi"] #case-content #case-top.story-hero .story-hero-art{margin-block:1.3rem 0}
+  #case-reader[data-project="jan-aushadhi"] #case-content #case-top.story-hero dl.story-intro.project-brief{margin-bottom:.6rem}
+}
+@container jaStory (max-width:38rem){
+  #case-reader #case-content :is(.ja-visit,.ja-future),
+  #case-reader[data-project="jan-aushadhi"] #case-content :is(#case-research,#case-stakeholders) .story-points,
+  #case-reader[data-project="jan-aushadhi"] #case-content .story-section>.story-media-group:is(.story-photo-grid,.story-phone-spread){
+    grid-template-columns:minmax(0,1fr);gap:1.65rem;
+  }
+  #case-reader #case-content .ja-artifacts ul{grid-template-columns:1fr;gap:1.8rem;padding:1.5rem 1rem}
+  #case-reader #case-content .ja-artifacts li{display:grid;grid-template-columns:32% 1fr;gap:1rem;text-align:left;align-items:center}
+  #case-reader #case-content .ja-artifacts img{width:100%;margin:0}
+  #case-reader #case-content .ja-artifacts p {max-width:none}
+}
+
+#case-reader #case-content #case-synthesis .jm-journey {margin-top:1.15rem}
+#case-reader #case-content #case-synthesis .jm-prompt {margin-top:0}
+#case-reader #case-content #case-synthesis .jm-branches {border-left:0}
+
+#case-reader #case-content .ja-options p {
+  font:400 1.04rem/1.5 var(--body);letter-spacing:normal;color:var(--study-secondary);
+  margin:0; padding:0; text-wrap:pretty;
+}
+#case-reader #case-content #project-summary #case-overview .ja-options {
+  display:block;margin:1.5rem 0;width:100%;max-width:none;padding:0;
+}
+#case-reader #case-content #project-summary #case-overview .ja-options p {
+  margin:0;font:var(--ja-reading);color:var(--study-secondary);max-width:56ch;text-wrap:pretty;
+}
+#case-reader #case-content .ja-options ul {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,6cqi,4rem);
+  list-style:none;margin:1.5rem 0 0;padding:0;
+}
+#case-reader #case-content .ja-options li {position:relative;display:block;min-width:0;padding:0;margin:0;list-style:none}
+#case-reader #case-content .ja-options li::before{display:none}
+#case-reader #case-content .ja-road {
+  --walk:calc(100% - 6.6rem);
+  display:flex;align-items:flex-end;color:var(--studio);margin-bottom:.75rem;
+}
+#case-reader #case-content .ja-road svg{
+  display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;
+  stroke-linecap:round;flex:none;margin:0;height:auto;width:3rem;
+}
+#case-reader #case-content .ja-road svg:nth-child(2){width:var(--walk);height:2rem;stroke-width:1.9}
+#case-reader #case-content .ja-near .ja-road svg:nth-child(2){width:calc(var(--walk) / 2)}
+#case-reader #case-content .ja-road svg:last-child{width:3.6rem}
+#case-reader #case-content .ja-place {
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem .65rem;
+  margin:0 0 .45rem;padding:0;
+}
+#case-reader #case-content .ja-place strong {font:590 1.23rem/1.32 var(--body);color:var(--ink);letter-spacing:-.025em}
+#case-reader #case-content .ja-ink-title {
+  color:var(--studio);font:580 1.6rem/1.12 Caveat,cursive;letter-spacing:normal;display:block;margin:0;
+}
+#case-reader #case-content .ja-route .ja-ink-title {position:absolute;top:-.35rem;left:50%;transform:translateX(-50%);white-space:nowrap}
+#case-reader #case-content .ja-near .ja-ink-title {left:calc(25% + 1.35rem)}
+@container plate (max-width:33rem) {
+  #case-reader #case-content .ja-options ul {grid-template-columns:minmax(0,1fr);gap:1.8rem}
+}
+@container plate (max-width:20rem) {
+  #case-reader #case-content .ja-route .ja-ink-title{font-size:1.32rem}
+}
+
+#case-reader #case-content #case-research .ja-tally {
+  width:min(100%,21rem); height:auto; fill:var(--studio); stroke:none; display:block; margin:.85rem 0;
+}
+#case-reader #case-content .ja-matrix {margin:var(--ja-space) 0;padding:0;width:100%;max-width:48rem}
+#case-reader #case-content .ja-matrix dl {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;
+  position:relative;
+}
+#case-reader #case-content .ja-matrix dl::before{
+  content:"";position:absolute;left:50%;top:0; height:100%;width:1.6px;
+  border-radius:70%;background:var(--studio);transform:rotate(.55deg);
+}
+#case-reader #case-content .ja-matrix dl>div {
+  position:relative;padding:clamp(.9rem,3.6cqi,1.7rem) 0;min-width:0;
+}
+#case-reader #case-content .ja-matrix dl>div:nth-child(odd){padding-right:clamp(.88rem,4cqi,2rem)}
+#case-reader #case-content .ja-matrix dl>div:nth-child(even){padding-left:clamp(.88rem,4cqi,2rem)}
+#case-reader #case-content .ja-matrix dl>div:nth-child(-n+2)::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:1.7px;border-radius:42%;background:var(--studio);
+}
+#case-reader #case-content .ja-matrix dt {
+  display:block; font:540 1rem/1.35 var(--body);margin:0 0 .56rem;color:var(--studio);text-wrap:balance;
+}
+#case-reader #case-content .ja-matrix dd {
+  margin:0;display:block;font:530 clamp(1.04rem,2.8cqi,1.35rem)/1.32 var(--body);
+  text-wrap:pretty;color:var(--ink);letter-spacing:-.015em;overflow-wrap:anywhere;
+}
+#case-reader #case-content #case-synthesis .jm-journey {margin:var(--ja-space) 0}
+#case-reader #case-content #case-synthesis .jm-branches {margin-left:0}
+#case-reader #case-content #case-synthesis .jm-branches li::before {content:none}
+#case-reader #case-content #case-synthesis .jm-branches li {
+  display:grid; grid-template-columns:3.3rem minmax(0,1fr); align-items:start; gap:.85rem; padding:0;
+}
+/* Arrows join the steps across the row. On narrow screens they turn downward. */
+@container janmap (min-width:37rem){
+  #case-reader #case-content .jan-map .jm-triplet {position:relative}
+  #case-reader #case-content .jan-map .jm-triplet li {position:static}
+  #case-reader #case-content .jan-map .jm-triplet li .jm-turn {width:12%;left:27.33%}
+  #case-reader #case-content .jan-map .jm-triplet li:nth-child(2) .jm-turn {left:60.67%}
+  #case-reader #case-content #case-synthesis .jm-branches li {display:block; padding-inline:1.65cqi}
+  #case-reader #case-content #case-synthesis .jm-branches .jm-ink {width:4.7rem;margin:0 auto 1rem}
+  #case-reader #case-content .jan-map :is(.jm-branches,.jm-triplet) :is(p,strong){text-align:center;text-wrap:balance}
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section>.story-media-group.ja-source {
+  display:flex; width:100%; gap:1rem 2rem;flex-wrap:wrap; margin:1.6rem 0 0; padding:0;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section .ja-source .story-figure{
+  width:auto;max-width:100%;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section .ja-source .story-figure>a {
+  display:flex;min-height:0;align-items:center; gap:.9rem;color:var(--studio);font:540 1rem/1.4 var(--body);
+  text-align:left;text-decoration:none;cursor:zoom-in; letter-spacing:normal;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content :is(#case-synthesis,#case-stakeholders,#case-service-models) .ja-source .story-figure img{
+  width:5.2rem;height:3.8rem;border-radius:.38rem;background:#fff;object-fit:contain;
+  border:1px solid var(--rule);transition:transform .2s ease;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content .story-section .ja-source .story-figure a:focus-visible,
+#case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-figure a:focus-visible{
+  outline:2px solid var(--studio);outline-offset:5px
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #case-reader #case-content .ja-source a:hover img{transform:rotate(-2deg) scale(1.055)}
+}
+
+/* Two details from the actual Android screens. The links retain the full context. */
+#case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-photo-grid{
+  gap:2rem clamp(1.15rem,3cqi,2.5rem);max-width:51rem;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-figure h4 {
+  font:560 1.23rem/1.3 var(--body);letter-spacing:-.018em;margin:0 0 1rem;color:var(--ink);
+}
+#case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-figure>a{
+  aspect-ratio:390/214;min-height:0;position:relative;overflow:hidden;background:#f7faf8;border-radius:.85rem;
+  box-shadow:0 0 0 1px var(--rule);cursor:zoom-in;
+}
+#case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-figure a img{
+  display:block;position:absolute;top:0;left:0;margin:0; width:100%;height:auto;max-height:none;
+  object-fit:contain;aspect-ratio:390/908;border-radius:0;transform:translateY(-58.37%);
+  clip-path:inset(60.57% 0 20.37% 0);
+}
+#case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-figure:last-child a img {
+  transform:translateY(-41.52%);clip-path:none;
+}
+@container jaStory (max-width:42rem){
+  #case-reader[data-project="jan-aushadhi"] #case-content .ja-ownership {grid-template-columns:1fr;gap:1.4rem}
+  #case-reader[data-project="jan-aushadhi"] #case-content #case-opportunity .story-photo-grid{
+    grid-template-columns:1fr;max-width:24.375rem;
+  }
+}

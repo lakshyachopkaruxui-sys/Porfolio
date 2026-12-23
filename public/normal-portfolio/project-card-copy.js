@@ -1,15 +1,15 @@
-export {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=e940a183d138';
+export {FEATURED_PROJECTS, COMPACT_FILTER_LABELS, VR_FILTER} from './work-filter-options.js?v=ec15a8aa75a4';
 
 // Project roles, observations and evidence are drawn from the eight authored case studies.
 export const PROJECT_CARD_CONTRIBUTIONS = Object.freeze({
-  connectaid: 'I built the core design system and coordinated remote usability testing.',
-  giggles: 'I built the electronics and programmed the game rules.',
-  syringe: 'Varun Panda modelled my design in Maya. We researched and 3D-printed the grip together.',
-  'pixel-mania': 'I designed the visual system, assets and Figma prototype.',
-  'workplace-mode': 'I ran the interviews, analysed the findings and built the playback prototype.',
-  'jan-aushadhi': 'I shared the fieldwork and health-card concept development, then built a collection walkthrough.',
-  tear: 'I designed the gesture, worlds and emotional arc.',
-  'dhan-drishti': 'I conducted the research and developed the scenarios and concepts independently.',
+  connectaid: "I built the shared Figma library and coordinated testing with six people.",
+  giggles: "I programmed the card reader, hints and turn rules. My teammates designed the screens.",
+  syringe: "I designed the grip and markings. Varun Panda modelled the syringe in Maya and we printed it together.",
+  'pixel-mania': "I drew the assets, designed five Figma scenes and built the game with AI assistance.",
+  'workplace-mode': "I recruited and interviewed drivers with my team, then built the desktop comparison independently.",
+  'jan-aushadhi': "I proposed the app and kiosk, designed the bilingual card and built the prototype with AI assistance.",
+  tear: "I wrote the story, designed the environments and directed the build with AI assistance.",
+  'dhan-drishti': "I studied water and labour pressures and wrote four scenarios about who makes decisions on the farm.",
 });
 
 export function projectContribution(id, fallback = '') {
@@ -19,36 +19,36 @@ export function projectContribution(id, fallback = '') {
 const PROJECT_CARD_OPENINGS = {
   connectaid: {
     category: 'Healthcare UX', evidence: 'Five-person team',
-    summary: 'A mobile healthcare prototype for patients and their families to book a doctor, arrange tests and find their records for the next visit.',
+    summary: "Our healthcare app mentioned specialties in search, yet booking started with category tiles. Six people tried the prototype and we added a route from search.",
   },
   giggles: {
     category: 'Physical computing', evidence: 'Five-person team',
-    summary: 'A classroom board game for autistic children. Players answer a question on a phone by tapping a picture card or pressing a shape on the board.',
+    summary: "I wired a board game for autistic children. Two players could earn the same point even when one needed a hint. What could a teacher learn from the score?",
   },
   syringe: {
     category: 'Ergonomics', evidence: 'Physical prototype',
-    summary: 'I redesigned the grip of a 20 cc syringe to help practitioners with smaller hands reach the plunger with one hand.',
-    recognition: 'My paper on this redesign was selected for publication. I presented the research at HWWE 2026 in Dehradun.',
+    summary: "I redesigned the grip of a 20 cc syringe. In a pilot with three practitioners, mean grip security rose and perceived dose precision fell.",
+    recognition: 'I presented our research at HWWE 2026 in Dehradun. Publication is pending.',
   },
   'pixel-mania': {
     category: 'Interaction design', evidence: 'Playable drawing game',
-    summary: 'An open-ended pixel drawing game. Players make pictures by tapping individual squares to change their colour.',
+    summary: "I made every square a colour picker. A visitor drew a name in blue. On a blank board those letters would take four times as many taps in magenta.",
   },
   'workplace-mode': {
     category: 'Automotive HMI', evidence: 'Driver research and prototyping',
-    summary: 'A study of how drivers in India use in-car displays, followed by a dashboard prototype for changing music while keeping directions in view.',
+    summary: "One driver recalled checking the screen repeatedly when a song was slow to change. I built two dashboard versions to explore what a driver could tell from the display.",
   },
   'jan-aushadhi': {
-    category: 'Service design', evidence: 'Four-person team',
-    summary: 'A service-design study of how patients and caregivers find affordable generic medicines at Jan Aushadhi pharmacies in India.',
+    category: 'Service design', evidence: 'Academic project',
+    summary: "Would you travel 600 metres for one medicine or 1.2 kilometres for both? I designed a pickup comparison that shows what each trip would leave on the list.",
   },
   tear: {
     category: 'Immersive interaction', evidence: 'Independent course project',
-    summary: 'An interactive dream for desktop and VR. Visitors pull an opening in a room and step through it into an underwater world.',
+    summary: "I designed a seam between worlds that visitors can open with both hands. One visitor needed a spoken cue to start on desktop, then repeated the gesture.",
   },
   'dhan-drishti': {
     category: 'Design futures', evidence: 'Independent study',
-    summary: 'A study of how future rice-growing systems might change water use, daily work and the decisions farmers control.',
+    summary: "I sketched four futures for rice farming. In one imagined season, the pump fails at night. Could a technician get there before the backup runs out?",
   },
 };
 
