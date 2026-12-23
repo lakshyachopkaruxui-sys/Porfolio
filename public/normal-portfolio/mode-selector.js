@@ -88,7 +88,8 @@ export function portfolioModeURLs(pageURL) {
   };
   return {
     portfolio: destination(`${prefix}/normal-portfolio/`),
-    play: destination(`${prefix}/bicycle-world/dist/`),
+    play: destination(globalThis.frameElement?.id === 'portfolio-app' && globalThis.parent.portfolioPlayBlocked
+      ? `${prefix}/normal-portfolio/play-on-desktop` : `${prefix}/bicycle-world/dist/`),
   };
 }
 

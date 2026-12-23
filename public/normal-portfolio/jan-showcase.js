@@ -356,8 +356,8 @@ export function mountJanShowcase(entries,hero,layout) {
     const obj=el(set,'li');
     const drawing=el(obj,'img');
     drawing.alt='';
-    drawing.src='./assets/cases/jan-aushadhi/artifacts/'+id+'.svg';
     drawing.loading='lazy';
+    drawing.src='./assets/cases/jan-aushadhi/artifacts/'+id+'.svg';
     drawing.width=224;
     drawing.height=152;
     const label=el(obj,'div');

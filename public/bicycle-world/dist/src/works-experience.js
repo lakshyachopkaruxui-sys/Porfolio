@@ -25,8 +25,8 @@ const processSamples={
       "Building the game board"
     ],
     [
-      "../../normal-portfolio/assets/cases/giggles/field-visit/session-start-layout.webp",
-      "Board layout for a field session"
+      "../../normal-portfolio/assets/cases/giggles/field-visit/session-board-reader.jpg",
+      "A player reaches for the card reader"
     ]
   ],
   "pixel-mania": [

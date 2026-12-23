@@ -1,4 +1,4 @@
-@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url(/entrance/b0ae3e89a7d3ef2b.woff2?v=005c23a688a8)}@font-face{font-family:'DM Sans';font-weight:600;font-display:swap;src:url(/entrance/b79a2ea7a38f33fd.woff2?v=dfb97834ffca)}@font-face{font-family:'Mochiy';font-weight:400;font-display:swap;src:url(/entrance/90d53f9b1bdaba1d.woff2)}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url(/bicycle-world/assets/fonts/welcome-0.woff2)}@font-face{font-family:'DM Sans';font-weight:600;font-display:swap;src:url(/bicycle-world/assets/fonts/welcome-2.woff2)}@font-face{font-family:'Mochiy';font-weight:400;font-display:swap;src:url(/bicycle-world/assets/fonts/mochiy-pop-p-one-latin.woff2)}
 
 *{box-sizing:border-box}
 body{margin:0;color:#162336;background:#e9e4da;min-height:100svh;font:400 17px/1.5 'DM Sans',sans-serif}

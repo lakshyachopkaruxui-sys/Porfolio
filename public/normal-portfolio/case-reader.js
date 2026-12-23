@@ -54,10 +54,13 @@ function figure(parent, visual) {
   link.target = '_blank'; link.rel = 'noopener';
   link.setAttribute('aria-label', `Open full-size image: ${visual.alt}`);
   const image = node('img', undefined, link);
-  image.src = contentURL(visual.previewSrc, {asset: true})?.href || link.href; image.alt = visual.alt;
+  image.alt = visual.alt;
   image.width = visual.width; image.height = visual.height;
   image.style.maxWidth = `min(100%, ${visual.width}px)`; image.style.marginInline = 'auto';
+  // WebKit can start a request the moment a connected image receives src.
+  // Establish both its intrinsic size and lazy policy before that point.
   image.loading = 'lazy'; image.decoding = 'async';
+  image.src = contentURL(visual.previewSrc, {asset: true})?.href || link.href;
   image.addEventListener('error', () => {
     // A failed preview must not remove the text reading or its source.
     const caption = frame.querySelector('figcaption');
@@ -98,13 +101,15 @@ export async function prepareCaseOpening(opening, fallbackUrl) {
   if (!url) return null;
   const image = new Image();
   image.decoding = 'async';
+  image.fetchPriority = 'high';
   image.src = url;
   let timer;
   try {
-    // A slow image must never withhold the whole written case.
+    // Keep the same in-flight request if the written study is ready first.
+    // The opening frame already reserves this image's aspect ratio.
     return await Promise.race([
       image.decode().then(() => image),
-      new Promise(resolve => { timer = setTimeout(() => resolve(null), 950); }),
+      new Promise(resolve => { timer = setTimeout(() => resolve(image), 280); }),
     ]);
   } catch { return null; }
   finally { clearTimeout(timer); }
@@ -301,12 +306,12 @@ function mountDecisionSpread(parent, decision) {
     link.setAttribute('aria-label', `Enlarge: ${exhibit.label}`);
     const viewport = node('span', undefined, link, 'decision-art-viewport');
     const image = node('img', undefined, viewport);
-    image.src = source.href;
     image.width = exhibit.width;
     image.height = exhibit.height;
     image.alt = exhibit.alt;
     image.loading = 'lazy';
     image.decoding = 'async';
+    image.src = source.href;
     if (exhibit.crop) {
       // Show the exact control without rerasterising the author's full evidence sheet.
       const [x, y, width, height] = exhibit.crop;
@@ -474,7 +479,6 @@ export function renderCaseStudy({reader, content, project, context, process, sto
       {label:'Rice fields',src:'./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp',width:1280,height:670,fit:'cover',alt:'Green rice plants and grain heads in the field.',caption:'Paddy photograph by Sandhiya Rangasami (cropped).'},
       {label:'Root study',src:'./assets/cases/dhan-drishti/visuals/roots-in-mist.webp',width:1408,height:768,fit:'contain',alt:'Concept drawing showing rice roots suspended above a nutrient mist.',caption:'A concept drawing of the pump supplying mist to exposed roots.'}
     ]};
-    preparedImage=null;
   }
   const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening, preparedImage);
   if (opening) hero.classList.add('story-evidence-hero');

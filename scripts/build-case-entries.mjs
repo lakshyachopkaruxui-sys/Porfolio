@@ -30,9 +30,9 @@ export async function buildCaseEntries(publicRoot) {
 <link rel="icon" href="/normal-portfolio/assets/identity/shared-curve/icon-32.png">
 <meta name="theme-color" content="#f2f4f7">
 <script src="/normal-portfolio/normal-theme.js"></script>
-<link rel="stylesheet" href="/entrance/site-shell.css?v=fad1fc9e9a9e">
+<link rel="stylesheet" href="/entrance/site-shell.css?v=0574ca99acd2">
 <link rel="stylesheet" href="/normal-portfolio/case-entry.css?v=${cssVersion}">
-<script src="/entrance/play-device.js"></script><script defer src="/entrance/site-shell.js?v=f188bfd34eb1"></script>
+<script src="/entrance/play-device.js?v=626aebafe731"></script><script defer src="/entrance/site-shell.js?v=7402c920da3c"></script>
 </head><body data-case-entry="${escape(id)}"><main>
 <a href="/normal-portfolio/#work">Lakshya Chopkar · Projects</a>
 <h1>${escape(title)}</h1><p>${escape(opening.intro)}</p>

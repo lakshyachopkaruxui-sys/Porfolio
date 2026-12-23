@@ -873,8 +873,8 @@ function dreamSequence(root){
     button.type='button';
     const thumb=document.createElement('img');
     thumb.alt='';
-    thumb.src=image.getAttribute('src');
     thumb.loading='lazy';
+    thumb.src=image.getAttribute('src');
     thumb.decoding='async';
     const label=document.createElement('span');
     label.textContent=name;

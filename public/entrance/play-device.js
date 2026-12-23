@@ -13,7 +13,11 @@
   const phone = /Windows Phone|Mobi/i.test(userAgent) ||
     userAgentData?.mobile || (touch && shortEdge > 0 && shortEdge < 600);
   window.portfolioPlayBlocked = applePhone || (!ipad && Boolean(phone || android));
-  if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/')) {
+  // The lightweight HTML project summaries must still work on phones
+  // when the interactive reader fails. They never start the 3D scene.
+  const summaries = /^\/bicycle-world\/dist\/projects(?:\.html)?\/?$/.test(location.pathname);
+  if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/') && !summaries) {
+    window.portfolioPlayRedirecting = true;
     const project = /^#(?:portfolio\/)?project-([a-z0-9-]+)$/.exec(location.hash);
     location.replace(project && project[1] !== 'portfolio-world'
       ? '/normal-portfolio/#project-' + project[1]

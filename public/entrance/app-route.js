@@ -8,7 +8,7 @@
   if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
       (['4186','4187'].includes(location.port)||localReviewQuery)) return;
 
-  if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/')) return;
+  if (window.portfolioPlayRedirecting) return;
   const route = () => location.pathname + location.search + location.hash;
   if (self === top) {
     // Pass the requested location to the shell without changing this document's

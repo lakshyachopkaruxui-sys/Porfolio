@@ -26,9 +26,14 @@ export function mountDhanContent(parent, nodes, {reader, cleanups}) {
     const element = isSVG ? document.createElementNS('http://www.w3.org/2000/svg', item.tag) : document.createElement(item.tag);
     for (const [key,value] of Object.entries(item.attrs || {})) {
       if (/^on/i.test(key) || key === 'style') continue;
+      // Set the intrinsic size and lazy policy before either URL. WebKit
+      // otherwise starts the original and then requests the responsive copy.
+      if (item.tag === 'img' && (key === 'src' || key === 'srcset')) continue;
       element.setAttribute(isSVG ? svgNames[key] || key : key,value);
     }
     if (item.tag === 'img') {
+      if (item.attrs.srcset) element.setAttribute('srcset',item.attrs.srcset);
+      element.setAttribute('src',item.attrs.src);
       const link=document.createElement('a');
       link.href=item.attrs.src; link.target='_blank'; link.rel='noopener';
       link.setAttribute('aria-label',`Inspect image: ${item.attrs.alt}`);

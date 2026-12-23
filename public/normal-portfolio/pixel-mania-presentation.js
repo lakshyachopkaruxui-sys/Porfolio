@@ -17,6 +17,25 @@ export function mountPixelManiaSpecimen({parent, block} = {}) {
   const ordered = ['origin', 'rules', 'flow'].includes(block.kind);
   const cleanups = [];
   let disposed = false;
+  // The component sheets have dozens of small, independent SVGs. Wait for
+  // each row rather than letting distant controls contend with the opening.
+  const pending = new Map();
+  const view = document.defaultView;
+  const observer = view?.IntersectionObserver && new view.IntersectionObserver(entries=>{
+    for(const entry of entries) if(entry.isIntersecting)load(entry.target);
+  },{rootMargin:'900px 0px'});
+  function load(image){
+    const url=pending.get(image);
+    if(!url || disposed)return;
+    observer?.unobserve(image);
+    pending.delete(image);
+    image.src=url;
+  }
+  if(observer){
+    const print=()=>pending.forEach((_,image)=>load(image));
+    view.addEventListener('beforeprint',print);
+    cleanups.push(()=>{view.removeEventListener('beforeprint',print);observer.disconnect();pending.clear()});
+  }
 
   function element(tag, className, container, text) {
     const node = document.createElement(tag);
@@ -77,7 +96,6 @@ export function mountPixelManiaSpecimen({parent, block} = {}) {
     if (['blue', 'ink', 'teal'].includes(item.surface)) stage.dataset.surface = item.surface;
     else if (colour(item.surface)) stage.style.backgroundColor = item.surface;
     const image = element('img', 'pixel-specimen-image', stage);
-    image.src = source.href;
     image.alt = item.alt || item.label || item.title || 'Original Pixel Mania artifact';
     const width = dimension(item.width), height = dimension(item.height);
     if (width) image.width = width;
@@ -90,6 +108,15 @@ export function mountPixelManiaSpecimen({parent, block} = {}) {
       element('p', 'pixel-specimen-unavailable', stage, 'This project artifact could not load.');
     };
     image.addEventListener('error', unavailable, {once: true});
+    pending.set(image,source.href);
+    if (observer && width && height) {
+      observer.observe(image);
+      if (target.tagName==='A') {
+        const focus=()=>load(image);
+        target.addEventListener('focus',focus);
+        cleanups.push(()=>target.removeEventListener('focus',focus));
+      }
+    } else load(image);
     cleanups.push(() => image.removeEventListener('error', unavailable, {once: true}));
   }
 

@@ -36,54 +36,25 @@ export function mountCampusGallery(host) {
       anchor.addEventListener(type, prepareOpening, {once: true, passive: true});
     }
   }
-  let near = false, visible = false, stopped = false;
+  let near = false, visible = false, hovering = false;
   let animations = [];
   let distance = 0, elapsed = 0, pageHidden = false;
   let lastStillScroll = 0;
   const copies = [];
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'studio-pause';
-  const controls = document.createElement('div');
-  controls.className = 'campus-controls';
-  controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', 'Campus photographs');
-  const announcement = document.createElement('span');
-  announcement.className = 'visually-hidden';
-  announcement.setAttribute('role', 'status');
-  announcement.setAttribute('aria-atomic', 'true');
   function step(direction) {
     if (reduced.matches) return;
-    stopped = true;
-    syncPlayback();
     const position = (animations[0]?.currentTime ?? elapsed) / timePerPhoto;
     const index = (Math.round(position) + direction + slides.length) % slides.length;
     elapsed = index * timePerPhoto;
     prepare(originals[index]);
     for (const animation of animations) animation.currentTime = elapsed;
-    announcement.textContent = (index+1) + ' of ' + slides.length + '. ' + slides[index].querySelector('figcaption').textContent;
   }
-  function stepButton(name, direction) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'campus-step';
-    button.textContent = name;
-    button.setAttribute('aria-label', name + ' photograph');
-    button.onclick = () => step(direction);
-    return button;
-  }
-  controls.append(pause, stepButton('Previous', -1), stepButton('Next', 1), announcement);
-  controls.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    step(event.key === 'ArrowRight' ? 1 : -1);
-  });
   const bar = document.createElement('div');
   bar.className = 'campus-heading';
   const title = host.querySelector('h3');
   title.before(bar);
-  bar.append(title, controls);
-  const openAlbum = mountCampusAlbum(bar, strip, slides, originals, reduced, prepare);
+  bar.append(title);
+  const {openAlbum, opener} = mountCampusAlbum(bar, strip, slides, originals, reduced, prepare);
   let swiped = false;
   strip.addEventListener('click', event => {
     if (swiped) return;
@@ -95,7 +66,15 @@ export function mountCampusGallery(host) {
     event.preventDefault();
     openAlbum();
   });
-  pause.onclick = () => { stopped = !stopped; syncPlayback(); };
+  // Give visitors time to read a caption or select a moving photo.
+  opener.addEventListener('focus', syncPlayback);
+  opener.addEventListener('blur', syncPlayback);
+  strip.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; syncPlayback(); }
+  });
+  strip.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') { hovering = false; syncPlayback(); }
+  });
 
   // Only a deliberate horizontal gesture on the moving strip counts as a step.
   // Vertical page scrolling and pinch zoom always stay with the browser.
@@ -104,23 +83,23 @@ export function mountCampusGallery(host) {
     swiped = false;
     gesture = event.isPrimary && event.pointerType === 'touch' && !reduced.matches
       ? {id:event.pointerId, x:event.clientX, y:event.clientY} : null;
+    syncPlayback();
   }, {passive:true});
-  strip.addEventListener('pointercancel', () => { gesture = null; });
+  strip.addEventListener('pointercancel', () => { gesture = null; syncPlayback(); });
   strip.addEventListener('pointerup', event => {
     const start = gesture;
-    gesture = null;
     if (!start || event.pointerId !== start.id) return;
+    gesture = null;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     swiped = Math.hypot(dx, dy) > 10;
     if (Math.abs(dx) >= 36 && Math.abs(dx) > 1.6 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    syncPlayback();
   }, {passive:true});
 
   function syncPlayback() {
-    controls.hidden = reduced.matches;
-    const label = stopped ? 'Resume gallery' : 'Pause gallery';
-    if (pause.textContent !== label) pause.textContent = label;
-    const paused = stopped || !visible || document.hidden || pageHidden || reduced.matches || !!document.querySelector('dialog[open]');
+    const paused = hovering || !!gesture || opener.matches(':focus-visible') ||
+      !visible || document.hidden || pageHidden || reduced.matches || !!document.querySelector('dialog[open]');
     strip.classList.toggle('is-paused', paused);
     for (const animation of animations) {
       if (paused && animation.playState !== 'paused') animation.pause();
@@ -131,6 +110,9 @@ export function mountCampusGallery(host) {
   function measure() {
     if (!near || reduced.matches || !strip.clientWidth) return;
     if (!copies.length) {
+      // The static, swipeable strip can rely on native lazy loading.
+      // Only warm the full loop when a moving copy is actually needed.
+      if (!navigator.connection?.saveData) originals.forEach(img => prepare(img, 'low'));
       for (const slide of slides) {
         const copy = slide.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
@@ -165,21 +147,19 @@ export function mountCampusGallery(host) {
       distance = 0;
       strip.classList.remove('is-moving');
       for (const copy of copies.splice(0)) copy.remove();
-      const moveFocus = controls.contains(document.activeElement);
       syncPlayback();
       requestAnimationFrame(() => {
         if (!reduced.matches || !near) return;
         const index = Math.round(elapsed / timePerPhoto) % slides.length;
         strip.scrollLeft = slides[index].offsetLeft - slides[0].offsetLeft;
         lastStillScroll = strip.scrollLeft;
-        if (moveFocus) strip.focus({preventScroll:true});
       });
     } else {
       const moveFocus = document.activeElement === strip;
       strip.scrollLeft = 0;
       syncPlayback();
       measure();
-      if (moveFocus) pause.focus({preventScroll:true});
+      if (moveFocus) opener.focus({preventScroll:true});
     }
   }
   strip.addEventListener('scroll', () => {
@@ -192,7 +172,6 @@ export function mountCampusGallery(host) {
   const nearby = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near = true;
-    if (!navigator.connection?.saveData) originals.forEach(img => prepare(img, 'low'));
     nearby.disconnect();
     measure();
   }, {rootMargin:'900px 0px'});
@@ -200,7 +179,12 @@ export function mountCampusGallery(host) {
   syncPlayback();
   reduced.addEventListener('change', syncPreference);
   document.addEventListener('visibilitychange', syncPlayback);
-  window.addEventListener('pagehide', () => { pageHidden = true; syncPlayback(); });
+  window.addEventListener('pagehide', () => {
+    gesture = null;
+    hovering = false;
+    pageHidden = true;
+    syncPlayback();
+  });
   window.addEventListener('pageshow', () => { pageHidden = false; syncPlayback(); });
   const modalChanges = new MutationObserver(changes => {
     if (changes.some(change => change.target.localName === 'dialog')) syncPlayback();
@@ -333,5 +317,5 @@ function mountCampusAlbum(bar, strip, slides, originals, reduced, prepare) {
       if (!dialog.open) (returnTo === strip && reduced.matches ? strip : opener).focus({preventScroll:true});
     });
   }
-  return open;
+  return {openAlbum:open, opener};
 }

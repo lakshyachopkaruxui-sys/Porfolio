@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
   <meta name="theme-color" content="#f7f5ef">
+  <script>
+  if (self===top && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+    location.replace('/#'+new URLSearchParams({open:location.pathname+location.search+location.hash}));
+  }
+  </script>
   <script src="./normal-theme.js?v=20261110-hierarchy"></script>
   <script>
   // Shared study links can start the module graph and the requested
@@ -12,7 +17,10 @@
   (() => {
     const routes = {"pixel-mania":["./reader-data/pixel-mania.json?v=823d67e948e5","assets/project-covers/evidence/pixel-mania-editorial.webp"],"syringe":["./reader-data/syringe.json?v=4545559112c1","assets/cases/syringe/evidence/syringe-studio-v2.webp"],"connectaid":["./reader-data/connectaid.json?v=c8bb0bd1c6a7","assets/android-mockup/connectaid-home.webp"],"giggles":["./reader-data/giggles.json?v=b770039535f6","assets/cases/giggles/field-visit/session-board-reader.jpg"],"workplace-mode":["./reader-data/workplace-mode.json?v=413da5f8fc07","assets/cases/workplace-mode/audio-refinement/playback-status.webp"],"jan-aushadhi":["./reader-data/jan-aushadhi.json?v=e9bd59458950","assets/cases/jan-aushadhi/patient-app/android/green-mockup.webp"],"tear":["./reader-data/tear.json?v=164ad2569e7a","assets/cases/tear/earlier-shadow-room-tear-preview.webp"],"dhan-drishti":["./reader-data/dhan-drishti.json?v=bb185193e858","assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp"]};
     const key = location.hash.slice(9);
-    if (!location.hash.startsWith('#project-') || !Object.hasOwn(routes,key)) return;
+    if (!location.hash.startsWith('#project-') || !Object.hasOwn(routes,key)) {
+      hint('./assets/personal/carousel/n103-waterside.webp','image');
+      return;
+    }
     const root=document.documentElement;
     root.setAttribute('data-study-entry','');
     setTimeout(()=>{if(!document.querySelector('#case-reader[open]')) root.removeAttribute('data-study-entry')},15000);
@@ -21,12 +29,12 @@
       link.rel=as?'preload':'modulepreload';
       link.href=href;
       if(as) link.as=as;
+      if(as==='image') link.fetchPriority='high';
       if(as==='fetch') link.crossOrigin='anonymous';
       document.head.append(link);
     }
-    import('./studio-entry-case-reader-H6AJSWBH.js').catch(()=>{});
+    import('./studio-entry-case-reader-CIBEBYWY.js').catch(()=>{});
     hint(routes[key][0],'fetch');
-    document.addEventListener('DOMContentLoaded',()=>{const img=document.querySelector('[data-lead-portrait]'); if(img)img.fetchPriority='low'},{once:true});
     if (!navigator.connection?.saveData && !new URLSearchParams(location.search).has('chapter')) hint(routes[key][1],'image');
   })();
   </script>
@@ -34,16 +42,16 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
   <link data-studio-preload rel="modulepreload" href="./studio-part-MDJ6QLIW.js">
-<link data-studio-preload rel="modulepreload" href="./studio-part-W3X2KQ33.js">
-<link data-studio-preload rel="modulepreload" href="./studio-part-ETVVSCM7.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-2H7T2DCU.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-27YTNRJB.js">
 <title>Lakshya Chopkar | AI-Native Experience Designer</title>
-  <link rel="stylesheet" href="./portfolio-bundle.css?v=474563a81e278c2d">
+  <link rel="stylesheet" href="./portfolio-bundle.css?v=29022ea13817d927">
 
-  <script type="module" src="./studio-entry-welcome-entry-CWVGS7NP.js"></script>
+  <script type="module" src="./studio-entry-welcome-entry-N4OZDXLP.js"></script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./studio-entry-portfolio-WARFJIYP.js"></script>
+  <script type="module" src="./studio-entry-portfolio-QXGELCZC.js"></script>
 
-  <script type="module" src="./studio-entry-mode-entry-VZEI7MMQ.js"></script>
+  <script type="module" src="./studio-entry-mode-entry-W45Z6WV3.js"></script>
 
 <style>
   #about .campus-strip img.puppy-portrait {
@@ -52,28 +60,7 @@
   }
   #work .project-copy .paper-selection { color: var(--accent); font-weight: 650; margin: .65rem 0 .25rem; line-height: 1.45; }
 </style>
-<!-- portfolio-publishing:start -->
-<script defer src="/entrance/visit-session.js"></script>
-<script defer src="/entrance/simple-analytics.js?v=20261114"></script>
-<script src="/entrance/app-route.js?v=3c13eed88834"></script>
-<link rel="canonical" href="https://lakshyachopkar.com/normal-portfolio/">
-<meta property="og:url" content="https://lakshyachopkar.com/normal-portfolio/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Lakshya Chopkar | AI-Native Experience Designer">
-<meta property="og:description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
-<meta property="og:image" content="https://lakshyachopkar.com/normal-portfolio/assets/social/pick-your-ticket-v5.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Lakshya Chopkar, AI-Native Experience Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lakshya Chopkar | AI-Native Experience Designer">
-<meta name="twitter:description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
-<meta name="twitter:image" content="https://lakshyachopkar.com/normal-portfolio/assets/social/pick-your-ticket-v5.jpg">
-<meta name="twitter:image:alt" content="Lakshya Chopkar, AI-Native Experience Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://lakshyachopkar.com/normal-portfolio/","mainEntity":{"@type":"Person","name":"Lakshya Chopkar","jobTitle":"AI-Native Experience Designer","url":"https://lakshyachopkar.com/normal-portfolio/","sameAs":["https://www.linkedin.com/in/lakshyachopkar/","https://www.behance.net/lakshyachopkaruiux"]}}</script>
-<meta name="google-site-verification" content="V0VfB5g6nvba-wPfJufHcsvkC3dOxJhuvvGjsuthHSE">
-<!-- portfolio-publishing:end -->
+
 </head>
 <body class="editorial-portfolio">
   <a class="skip-link" href="#work">Skip to work</a>
@@ -94,8 +81,8 @@
     </div>
   </header>
 
-  <script type="module" src="./studio-entry-library-demo-LY6TK7BF.js"></script>
-  <script type="module" src="./studio-entry-studio-motion-2BXVJWH2.js"></script>
+  <script type="module" src="./studio-entry-library-demo-ISYEBR66.js"></script>
+  <script type="module" src="./studio-entry-studio-motion-ZWBPGQZW.js"></script>
   <script type="module" src="./studio-entry-section-navigation-SXZXY3YI.js"></script>
   <main>
     <div class="portfolio-opening wrap">
@@ -113,7 +100,24 @@
       <figure class="hero-portrait hero-waterside" id="studio-frame">
         <div class="proof-frame" data-show="portrait">
         <div class="still print" data-view="portrait">
-        <img data-lead-portrait src="./assets/personal/carousel/n103-waterside.webp" width="1600" height="900" fetchpriority="high" alt="Lakshya in profile beside the water, in black and white.">
+        <template id="portrait-source"><img data-lead-portrait src="./assets/personal/carousel/n103-waterside.webp" width="1600" height="900" fetchpriority="high" alt="Lakshya in profile beside the water, in black and white."></template>
+        <noscript><img src="./assets/personal/carousel/n103-waterside.webp" width="1600" height="900" alt="Lakshya in profile beside the water, in black and white."></noscript>
+        <script>
+        (() => {
+          // A shared study needs only its own opening photo. Restore the
+          // portrait on close, load cancellation or the existing timeout.
+          const source = document.getElementById('portrait-source');
+          const root = document.documentElement;
+          const show = () => source.replaceWith(source.content);
+          if (!root.hasAttribute('data-study-entry')) return show();
+          const observer = new MutationObserver(() => {
+            if (root.hasAttribute('data-study-entry')) return;
+            observer.disconnect();
+            show();
+          });
+          observer.observe(root, {attributes:true, attributeFilter:['data-study-entry']});
+        })();
+        </script>
         </div>
         <div class="still" data-view="connectaid" aria-hidden="true"></div>
         <div class="still" data-view="syringe" aria-hidden="true"></div>
@@ -407,7 +411,7 @@
     </div>
     <a class="portfolio-primary-action" href="../bicycle-world/dist/" data-play-mode-link>Enter Play mode</a>
   </header>
-  <a class="play-preview" href="../bicycle-world/dist/" data-play-mode-link aria-label="Explore the bicycle garden in Play mode"><img src="./assets/play-promo/approved-20261110/play-mode.webp" width="1734" height="907" loading="lazy" decoding="async" alt="A cyclist approaching the Viewfinder in Lakshya’s bicycle garden."><video muted playsinline preload="none" aria-hidden="true" data-src="../entrance/5571388abbcb0857.mp4"></video></a>
+  <a class="play-preview" href="../bicycle-world/dist/" data-play-mode-link aria-label="Explore the bicycle garden in Play mode"><img src="./assets/play-promo/approved-20261110/play-mode.webp" srcset="./assets/play-promo/approved-20261110/play-mode-760.webp 760w, ./assets/play-promo/approved-20261110/play-mode-1140.webp 1140w, ./assets/play-promo/approved-20261110/play-mode.webp 1734w" sizes="(max-width:700px) 90vw, 85vw" width="1734" height="907" loading="lazy" decoding="async" alt="A cyclist approaching the Viewfinder in Lakshya’s bicycle garden."><video muted playsinline preload="none" aria-hidden="true" data-src="../entrance/5571388abbcb0857.mp4"></video></a>
   <p class="play-connection-note">Pick a stop on the map. Choose Portfolio to return here. <a class="studio-jump" href="#resources">Back to library</a></p>
 </section>
 

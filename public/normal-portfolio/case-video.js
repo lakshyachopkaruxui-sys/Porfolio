@@ -58,8 +58,25 @@ export function mountCaseVideo({parent, reader, media} = {}) {
   video.height = Number(media.height) > 0 ? Number(media.height) : 720;
   video.setAttribute('aria-label', media.alt || media.caption || 'Project film');
   const poster = localAsset(media.poster);
-  if (poster) video.poster = poster.href;
-  video.src = source.href;
+  // Safari may make range requests for video even with preload="none".
+  // Keep the direct film link available throughout and attach the player
+  // near its chapter, or synchronously when a keyboard or touch reaches it.
+  let nearby;
+  function attach(){
+    if(disposed || video.hasAttribute('src'))return;
+    nearby?.disconnect();
+    if (poster) video.poster = poster.href;
+    video.src = source.href;
+  }
+  if(view?.IntersectionObserver){
+    nearby=new view.IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting))attach();
+    },{rootMargin:'1000px 0px'});
+    nearby.observe(video);
+    cleanups.push(()=>nearby.disconnect());
+    for (const event of ['focus','pointerdown','keydown'])listen(video,event,attach);
+    listen(view,'beforeprint',attach);
+  } else attach();
   video.append(create('p', undefined, 'Your browser cannot play this video. Use the video file link below.'));
 
   const status = create('p', 'story-video-error');

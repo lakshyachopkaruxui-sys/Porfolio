@@ -52,3 +52,17 @@ body.hybrid-world dialog.place-reader[open] {animation:none;}
 @media (prefers-reduced-motion:no-preference) {
   body.hybrid-world:not([data-play-ui-motion="reduced"]) dialog.place-reader[open]>article {animation:reader-in .25s ease-out;}
 }
+
+:is(button, [role="button"], [role="tab"], summary, .normal-cta, .text-action, .text-button, .button-link, .primary-action, .primary, .secondary, .tertiary),
+:is(button, [role="button"], [role="tab"], summary) :is(span, strong, em, b),
+:is(header, nav, footer, .studio-controls, .hero-actions, .story-hero-actions, .resources-actions, .resume-document-links, .project-email-actions, .reader-portfolio-bar, .study-guide, .study-shortcuts, .case-chapters, .map-notes, .field-entry, .actions, .welcome-actions, .album-steps) a,
+:is(.demo-open, .studio-jump, .quick-evidence, .study-source, .story-image-source, .chapter-continue, .story-related-card, .project-case-label, .project-link, .place-read-link, .map-read, .project-process-link, #portfolio-process, .works-process-link, .works-project-summary-action, .works-project-link, .story-video-fallback, .reading-link, .assistant-source, .plain-reading),
+:is(.chapter-continue,.story-related-card,.project-link,.works-project-link) :is(strong, h3, span) {
+ text-decoration:none!important;
+}
+:is(button, summary, [role="button"], [role="tab"], .demo-open, .quick-evidence, .study-guide a, .studio-jump):focus-visible {
+ outline:2px solid var(--studio,currentColor);outline-offset:3px
+}
+@media(prefers-reduced-motion:no-preference){
+ :is(.guide-target, .guide-summary, .demo-open, .quick-evidence, .studio-jump, .study-source, .work-format button) {transition:color 200ms ease-out, background-color 200ms ease-out}
+}

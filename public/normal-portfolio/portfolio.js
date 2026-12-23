@@ -418,14 +418,14 @@ async function start() {
     history[pendingProject ? 'replaceState' : 'pushState']({
       normalPortfolioCase:true, normalCaseDepth:depth
     }, '', url);
-    openProject(id);
+    openProject(id, launcher);
   }
   document.addEventListener('portfolio:open-study', event => {
     const {id,chapter,launcher} = event.detail || {};
     visitStudy(id, launcher || cardLauncher(id), chapter);
   });
 
-  function openProject(id) {
+  function openProject(id, sourceLink) {
     const sourceProject = PROJECTS.find(item => item.id === id);
     if (!sourceProject) return false;
     if (returning) { returning=false; readerRevision++; caseMotion.cancel(); }
@@ -453,11 +453,11 @@ async function start() {
       openingStatus.textContent = 'Opening ' + project.title + '…';
       if (!waiting.open) waiting.showModal();
     }, 280);
-    void fillReader({id, project, artifact, summaryURL, revision});
+    void fillReader({id, project, artifact, summaryURL, revision, sourceLink});
     return true;
   }
 
-  async function fillReader({id, project, artifact, summaryURL, revision}) {
+  async function fillReader({id, project, artifact, summaryURL, revision, sourceLink}) {
     const isCurrent = () => readerRevision === revision && pendingProject === id;
     function commit() {
       clearPending();
@@ -489,8 +489,10 @@ async function start() {
       // Keep the old page visible during fetch and decode. Cover it only once
       // we can synchronously commit the next page under the same sheet.
       clearTimeout(statusTimer);
-      const launcher = reader.open ? document.activeElement : returnFocus;
-      if (launcher || reader.open) await caseMotion.cover(launcher, hasChapter);
+      // A tap need not change activeElement on iOS. Retain the actual
+      // source across the fetch, even when the waiting dialog takes focus.
+      const launcher = sourceLink?.isConnected ? sourceLink : reader.open ? null : returnFocus;
+      if (launcher || reader.open) await caseMotion.cover(launcher, hasChapter, waiting);
       if (!isCurrent()) return;
       commit();
       disposeStory = renderCaseStudy({

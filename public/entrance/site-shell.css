@@ -104,8 +104,8 @@ dialog.folio-wait::backdrop {background:transparent}
 }
 .folio-wait .wait-cancel {
   background:transparent; color:inherit; border:0;
-  font:inherit; font-size:.9rem; line-height:1.25; text-decoration:underline;
-  text-underline-offset:4px; min-height:44px; padding:8px 20px; cursor:pointer;
+  font:inherit; font-size:.9rem; line-height:1.25; text-decoration:none;
+  min-height:44px; padding:8px 20px; cursor:pointer;
 }
 .folio-wait .wait-cancel:focus-visible {outline:2px solid var(--wait-pen);outline-offset:2px}
 .folio-wait .wait-cancel:hover {color:var(--wait-pen)}
@@ -141,7 +141,8 @@ html.portfolio-app-open,
   overflow: hidden;
 }
 
-#portfolio-app {
+#resting-portfolio {visibility:hidden;pointer-events:none}
+#portfolio-app, #resting-portfolio {
   display: block;
   position: fixed;
   inset: 0;
@@ -169,7 +170,7 @@ html.portfolio-app-open,
 }
 .folio-wait[data-destination="garden"] {
   --transfer-ink:#193c31; --transfer-accent:#205c49;
-  background:linear-gradient(#dcece8 0%,#edf4e8 78%,#e2edda 100%);
+  background:linear-gradient(175deg,#e3efeb,#f3f5e9 86%);
 }
 .folio-wait[data-destination] .transfer-logo {
   width:clamp(76px,12vh,112px); aspect-ratio:771/635;
@@ -186,16 +187,63 @@ html.portfolio-app-open,
 .folio-wait[data-destination] .wait-title::after {display:none}
 .folio-wait[data-destination][data-quiet],.folio-wait[data-quiet] * {animation:none!important}
 @media (prefers-reduced-motion:no-preference) {
-  .folio-wait[data-destination][data-crossing] { animation:ticket-in .14s ease-out both }
-  .folio-wait[data-destination] > * {animation:stamp-in .24s .12s ease-out both}
-  .folio-wait[data-destination] > .wait-title {animation:stamp-in .2s .24s ease-out both}
-  .transfer-bike {animation:ride-ink 2.8s ease-in-out both infinite}
+  .folio-wait[data-destination][data-crossing] { animation:ticket-in .18s ease-out both }
+  .folio-wait[data-destination] > :not(.wait-cancel) {animation:stamp-in .23s ease-out both}
+  .folio-wait[data-destination] > .wait-title {animation:stamp-in .23s .04s ease-out both}
   .transfer-pen {animation:pen-ink 2.8s ease-in-out both infinite}
   .transfer-stroke {stroke-dasharray:188;animation:draw-ink 2.8s ease-in-out both infinite}
 }
 @keyframes stamp-in { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)} }
 @keyframes ticket-in {from{opacity:0}to{opacity:1}}
 @keyframes draw-ink {0%{stroke-dashoffset:180}68%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:-188}}
-@keyframes ride-ink {0%{transform:translate(-62px,0);opacity:0}9%,68%{opacity:1}80%,100%{transform:translate(56px,0);opacity:0}}
 @keyframes pen-ink {0%{transform:translate(-82px,0);opacity:0}8%,65%{opacity:1}68%{transform:translate(44px,-1px)}82%,100%{transform:translate(47px,-7px);opacity:0}}
 
+
+.folio-wait[data-inline][data-quiet] .wait-title::after {display:none}
+.folio-wait[data-destination] .wait-cancel {min-height:48px;margin-top:12px;color:var(--transfer-accent)}
+@media(max-height:430px){
+  .folio-wait[data-destination]{padding:8px 14px}
+  .folio-wait[data-destination] .transfer-logo{width:16vh}
+  .folio-wait[data-destination] .transfer-sketch{width:34vh;margin:0}
+  .folio-wait[data-destination] .wait-cancel{margin-top:2px}
+}
+
+button, [role="button"], .stop > a, .stop > a .action, .note .inline-route, .peek, .folio-wait .wait-cancel {
+ text-decoration:none!important;
+}
+.folio-wait .wait-cancel:focus-visible,.peek:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+
+/* One illustrated crossing. All dimensions are relative to the same viewBox. */
+.trail-illustration {
+  display:block;width:min(468px,84vw,107vh);height:auto;max-width:100%;
+  overflow:visible;pointer-events:none;
+}
+.trail-cycle {transform:translate(260px,140px)}
+.trail-wheel {transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.reduce-motion) body:not([data-play-ui-motion=reduced]) .trail-cycle {animation:cross-the-bridge 5.6s linear infinite}
+  html:not(.reduce-motion) body:not([data-play-ui-motion=reduced]) .trail-wheel {animation:turn-the-wheel 1.13s linear infinite}
+  .trail-birds {animation:lift-on-air 4.8s ease-in-out infinite alternate}
+  .trail-ripples {animation:quiet-current 3.2s ease-in-out infinite alternate}
+}
+[data-quiet] .trail-illustration *, .reduce-motion .trail-illustration *, [data-play-ui-motion=reduced] .trail-illustration * {animation:none!important}
+@keyframes cross-the-bridge {
+  0%   {transform:translate(69px,155px) rotate(-8deg);opacity:0}
+  10%  {transform:translate(107px,151px) rotate(-7deg);opacity:1}
+  25%  {transform:translate(165px,145px) rotate(-4deg);opacity:1}
+  50%  {transform:translate(260px,140px) rotate(0deg);opacity:1}
+  75%  {transform:translate(355px,145px) rotate(4deg);opacity:1}
+  90%  {transform:translate(413px,151px) rotate(7deg);opacity:1}
+  100% {transform:translate(451px,155px) rotate(8deg);opacity:0}
+}
+@keyframes turn-the-wheel {to{transform:rotate(1turn)}}
+@keyframes lift-on-air {from{transform:translate(-5px,1px)} to{transform:translate(7px,-4px)}}
+@keyframes quiet-current {from{transform:translate(-4px,0);opacity:.55} to{transform:translate(5px,0);opacity:1}}
+
+.folio-wait:is([data-destination=garden],[data-preview]) .transfer-sketch {width:min(468px,84vw,107vh);margin:0 0 clamp(12px,3.5vh,28px)}
+.folio-wait:is([data-destination=garden],[data-preview]) .wait-title {font:550 clamp(16px,1.3vw,19px)/1.45 "DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.folio-wait[data-destination] .wait-cancel {position:absolute;bottom:max(12px,env(safe-area-inset-bottom));margin:0;left:50%;transform:translateX(-50%);width:max-content}
+.folio-wait[data-destination][data-quiet] .transfer-sketch,.folio-wait[data-destination][data-quiet] .wait-title {animation:none}
+@media(max-height:400px){
+ .folio-wait:is([data-destination=garden],[data-preview]) .transfer-sketch {width:min(74vw,82vh)}
+}

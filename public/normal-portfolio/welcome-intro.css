@@ -24,9 +24,6 @@ html[data-welcome-state='composition']:has(#welcome-intro[open]) body { backgrou
 }
 #welcome-intro::backdrop { background: transparent; }
 .welcome-backdrop { position: absolute; inset: 0; background: var(--paper, #f4f2ed); }
-.welcome-meta { position: absolute; z-index: 3; inset: 28px 36px auto; display: flex; justify-content: flex-end; }
-.welcome-skip { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 32px; background: transparent; color: var(--ink, #1c1d1b); font-size: 13px; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
-.welcome-skip:focus-visible { outline: 2px solid var(--ink, #1c1d1b); outline-offset: 4px; }
 .welcome-composition { position: absolute; inset: 0; pointer-events: none; }
 .welcome-logo { position: absolute; left: 50%; top: 42%; width: min(314px, 56vw, 39vh); aspect-ratio: 1.2; transform: translate(-50%, -50%); transform-origin: 0 0; }
 .welcome-logo-plane { position: absolute; inset: 0; transform-origin: center; }
@@ -40,11 +37,9 @@ html[data-welcome-state='composition']:has(#welcome-intro[open]) body { backgrou
 .welcome-caption p { margin: 0; color: var(--muted, #60615b); font-size: clamp(1rem, .91rem + .45vw, 1.25rem); font-weight: 400; line-height: 1.4; }
 .welcome-caption .welcome-name { margin: 0 0 .35em; color: var(--ink, #1c1d1b); font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.5rem); font-weight: 500; line-height: 1.12; letter-spacing: -.025em; }
 @media (max-width: 600px) {
-  .welcome-meta { inset: 18px 20px auto; }
   .welcome-logo { width: min(260px, 55vw, 36vh); }
 }
 @media (max-height: 500px) {
-  .welcome-meta { inset: 12px 20px auto; }
   .welcome-logo { top: 36%; width: min(250px, 45vw, 37vh); }
   .welcome-caption p { font-size: 1rem; }
   .welcome-caption .welcome-name { margin-bottom: .25em; font-size: 1.625rem; }
@@ -55,17 +50,12 @@ html[data-welcome-state='composition']:has(#welcome-intro[open]) body { backgrou
   #welcome-intro .welcome-logo-plane { transform: none !important; }
 }
 
-#welcome-intro .welcome-skip {color:var(--muted);font:500 .875rem/1.25 var(--body);transition:color .2s,background .2s}
-#welcome-intro .welcome-skip:is(:hover,:focus-visible) {background:var(--tint);color:var(--studio)}
-#welcome-intro .welcome-skip svg {transition:transform .22s var(--ease)}
-#welcome-intro .welcome-skip:hover svg {transform:translateX(3px)}
 #welcome-intro .welcome-birds {position:absolute;height:auto;transform-origin:0 0;overflow:visible;color:var(--studio)}
 #welcome-intro .welcome-caption .welcome-name {
   font:600 clamp(2rem,3.25vw,3rem)/1.1 Caveat,cursive;
   margin:0 0 7px;letter-spacing:-.02em;color:var(--studio)
 }
 #welcome-intro .welcome-caption p:last-child {font:400 clamp(.94rem,1.15vw,1.125rem)/1.45 var(--body);letter-spacing:-.02em}
-#welcome-intro[data-phase=revealing] .welcome-skip {pointer-events:none}
 @media(max-height:480px) {
   #welcome-intro .welcome-caption .welcome-name {font-size:1.75rem}
   #welcome-intro .welcome-caption p:last-child {font-size:.875rem}

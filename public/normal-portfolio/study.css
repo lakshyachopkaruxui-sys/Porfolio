@@ -116,7 +116,7 @@
 #case-reader #case-top .opening-options button:after {display:none}
 #case-reader #case-top .opening-options button[aria-pressed=true],
 #case-reader #case-top .opening-options button:hover {
-  color:var(--studio);text-decoration:underline;text-decoration-thickness:1.6px;text-underline-offset:7px
+  color:var(--studio);font-weight:620;text-decoration:none
 }
 #case-reader #case-top .study-print .field-note {
   font:560 clamp(1.1rem,1.42vw,1.48rem)/1.05 Caveat,cursive;color:#14449d;
@@ -162,7 +162,7 @@
 #case-reader .study-guide .study-home {font-weight:620;font-size:1.125rem;letter-spacing:-.025em;color:var(--ink);margin-bottom:.6rem}
 #case-reader .study-guide .all-chapters {color:var(--studio);margin-top:.95rem;border-top:1px solid var(--rule);padding:1rem 0}
 #case-reader .study-guide a[aria-current]{color:var(--studio);font-weight:630}
-#case-reader .study-guide :is(a,button):hover {color:var(--studio);text-decoration:underline;text-underline-offset:5px}
+#case-reader .study-guide :is(a,button):is(:hover,:focus-visible) {color:var(--studio)}
 #case-reader #case-content .story-layout .story-narrative>.story-section {
  border:0;margin:0;padding:0;scroll-margin-top:6rem;
 }
@@ -246,7 +246,12 @@
   font-size:1rem!important;min-height:3.15rem!important;padding:12px 1.45rem!important;
  }
  #case-reader #case-content #case-top .story-hero-actions .demo-open{padding-inline:0!important}
- #case-reader #case-content .study-guide .all-chapters {padding-inline:0!important}
+ /* The summary opens a panel but should read on the same baseline as the chapter links. */
+ #case-reader #case-content .study-guide .guide-summary {padding-block:.45rem!important;line-height:1.35!important}
+ #case-reader #case-content .study-guide :is(.guide-summary,.all-chapters) {
+  padding-inline:0!important;justify-content:flex-start!important;
+  text-align:left!important;min-height:44px!important;
+ }
  @media(max-width:560px){
   #case-reader #case-top .opening-options button {font-size:.94rem!important}
   #case-reader #case-content #case-top .story-hero-actions :is(.demo-open,.case-design-jump){font-size:.96rem!important;padding-inline:1.12rem!important}

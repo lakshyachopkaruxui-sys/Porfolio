@@ -71,10 +71,7 @@ export function mountWelcomeIntro() {
           <div class="welcome-assembled">${mark}</div>
         </div></div>
         <div class="welcome-caption"><p class="welcome-name">Lakshya Chopkar</p><p>AI-Native Experience Designer</p></div>
-      </div>
-      <div class="welcome-meta"><button class="welcome-skip" type="button">Skip intro
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h12M9 4l5 5-5 5"/></svg>
-      </button></div>`;
+      </div>`;
     const sketch = doc.querySelector('#studio-frame .flight-sketch');
     const birds = sketch?.cloneNode(true);
     if (birds) {
@@ -158,9 +155,10 @@ export function mountWelcomeIntro() {
       listen(win, 'hashchange', () => finish('navigation'));
       listen(win, 'popstate', () => finish('navigation'));
       listen(win, 'scroll', () => { if (Math.abs((win.scrollY || 0) - initialScroll) > 2) finish('restored-scroll'); }, {passive: true});
-      const width = win.innerWidth, height = win.innerHeight;
+      const width = win.innerWidth;
       listen(win, 'resize', () => {
-        if (win.innerWidth !== width || win.innerHeight !== height) finish('resize');
+        if (win.innerWidth !== width) finish('resize');
+        else dialog.style.height = `${win.innerHeight}px`;
       });
       listen(doc, 'visibilitychange', () => { if (doc.hidden) finish('hidden'); });
       if (preference?.addEventListener) listen(preference, 'change', () => finish('preference'));
@@ -239,7 +237,6 @@ export function mountWelcomeIntro() {
           {opacity:1,transform:'translate(-50%,0)'},
           {opacity:0,transform:'translate(-50%,-9px)'},
         ], {duration:280, easing:EASE_OUT});
-        animate(dialog.querySelector('.welcome-meta'), [{opacity:1},{opacity:0}], {duration:200,easing:EASE_OUT});
         const unveiling = animate(dialog.querySelector('.welcome-backdrop'), [{opacity:1},{opacity:0}],
           {duration:740,delay:75,easing:EASE_MOVE});
         // A congested main thread can start the flight late. Let the final

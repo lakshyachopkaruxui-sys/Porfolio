@@ -88,14 +88,21 @@ export function mountCaseMotion(reader) {
     return active;
   }
 
-  async function cover(link, chapter=false) {
+  async function cover(link, chapter=false, waiting) {
     cancel();
     if (quiet()) return;
-    const run=make(take(photoAt(link)),reader.open?reader:document.body);
+    // Once a slow request has covered the source, dissolve the mark
+    // directly into the story. Reintroducing the thumbnail here flashes it.
+    const covered=waiting?.open;
+    const run=make(covered ? null : take(photoAt(link)),reader.open?reader:document.body);
     run.layer.dataset.phase='cover';
     run.chapter=chapter;
     // A chapter already has a short reading jump. Never wait for its hero.
-    if (!chapter) await motion(run,run.paper,[{opacity:0},{opacity:1}],130);
+    if (covered && !chapter) {
+      const marks=[...waiting.children];
+      await Promise.all(marks.map(node=>motion(run,node,[{opacity:1},{opacity:0}],125)));
+      for (const effect of run.effects) if (marks.includes(effect.effect.target)) effect.cancel();
+    } else if (!chapter) await motion(run,run.paper,[{opacity:0},{opacity:1}],130);
   }
   async function land(run, image, host) {
     if (active!==run) return;
@@ -149,8 +156,17 @@ export function mountCaseMotion(reader) {
     await Promise.all(jobs);
     if (active===run) cancel();
   }
+  // Safari's toolbars can change the viewport height while the cover is
+  // landing. A width change, unlike a toolbar adjustment, changes the crop.
+  let viewportWidth = window.innerWidth;
+  function onResize() {
+    if (window.innerWidth === viewportWidth) return;
+    viewportWidth = window.innerWidth;
+    cancel();
+  }
   const interrupts=[[window,'wheel'],[window,'pointerdown'],[window,'touchmove'],[window,'keydown'],
-    [window,'resize'],[window,'pagehide'],[document,'visibilitychange']];
+    [window,'pagehide'],[document,'visibilitychange']];
+  window.addEventListener('resize', onResize, {passive:true});
   for (const [target,type] of interrupts) target.addEventListener(type,cancel,{passive:true});
   reduced.addEventListener('change',cancel);
   return {
@@ -175,6 +191,7 @@ export function mountCaseMotion(reader) {
     },
     destroy() {
       cancel();
+      window.removeEventListener('resize', onResize);
       reduced.removeEventListener('change',cancel);
       for (const [target,type] of interrupts) target.removeEventListener(type,cancel);
     }

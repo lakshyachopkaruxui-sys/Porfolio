@@ -54,8 +54,8 @@ dialog.folio-wait::backdrop {background:transparent}
 }
 .folio-wait .wait-cancel {
   background:transparent; color:inherit; border:0;
-  font:inherit; font-size:.9rem; line-height:1.25; text-decoration:underline;
-  text-underline-offset:4px; min-height:44px; padding:8px 20px; cursor:pointer;
+  font:inherit; font-size:.9rem; line-height:1.25; text-decoration:none;
+  min-height:44px; padding:8px 20px; cursor:pointer;
 }
 .folio-wait .wait-cancel:focus-visible {outline:2px solid var(--wait-pen);outline-offset:2px}
 .folio-wait .wait-cancel:hover {color:var(--wait-pen)}

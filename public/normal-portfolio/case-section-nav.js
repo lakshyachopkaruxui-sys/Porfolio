@@ -711,9 +711,12 @@ function createChapterIndex(reader, toolbar, nav, originalIndex, entries, select
 
   let currentEntry;
   let returnTop = 0;
-  // Mobile keyboards often shrink only the visual viewport. Keep the
-  // search field, close button and results inside its visible bounds.
-  const viewport = doc.defaultView.visualViewport;
+  // In the full-screen portfolio frame, only the shell's visual viewport
+  // shrinks and pans when Safari raises the keyboard. Standalone readers
+  // and unrelated embeds should continue using their own window.
+  const view = doc.defaultView;
+  const shellViewport = view.frameElement?.id === 'portfolio-app' ? view.parent.visualViewport : null;
+  const viewport = shellViewport ?? view.visualViewport;
   function fitMenu() {
     if (!dialog.open) return;
     const height = Math.floor(viewport?.height ?? doc.defaultView.innerHeight);

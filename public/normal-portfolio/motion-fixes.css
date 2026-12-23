@@ -1,41 +1,7 @@
-.campus-controls:not([hidden]) {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:18px 0 4px;
-}
-#about .campus-controls button {
-  margin:0;
-  min-height:44px;
-  border:1px solid currentColor;
-  background:transparent;
-  border-radius:99px;
-  color:var(--studio);
-  font:600 15px/1.3 var(--body);
-  cursor:pointer;
-}
-@layer portfolio-control-geometry {
-  #about .campus-controls button {
-    padding:9px 13px!important;
-    min-height:44px!important;
-    font-size:15px!important;
-    line-height:1.3!important;
-  }
-  @media(max-width:400px) {
-    #about .campus-controls button {padding-inline:9px!important;font-size:14px!important}
-  }
-}
-#about .campus-controls button:is(:hover,:focus-visible) {color:var(--sheet);background:var(--studio)}
-#about .campus-controls .campus-step {border-color:transparent}
 .editorial-portfolio :is(a,button,summary,input,textarea,select):focus-visible {
   outline:3px solid var(--studio);
   outline-offset:3px;
   scroll-margin-block:110px 64px;
-}
-@media(prefers-reduced-motion:no-preference) {
-  #about .campus-controls button {transition:background .22s,color .22s,scale .12s}
-  #about .campus-controls button:active {scale:.97}
 }
 .case-transition-preview {
   position:absolute;

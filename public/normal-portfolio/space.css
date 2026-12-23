@@ -30,7 +30,6 @@
   padding:12px 24px 20px;background:var(--sheet);border:1px solid var(--line);
   border-radius:15px;box-shadow:0 16px 35px -15px #10244738;gap:2px;max-height:calc(100dvh - 100px);overflow:auto
  }
- .site-header .studio-nav-rule{display:none}
  .site-header.wrap #studio-nav a{display:flex;justify-content:flex-start;width:100%;justify-self:stretch;min-height:46px;align-items:center;font-size:17px}
  .site-header.wrap #studio-nav a+a{border-top:1px solid var(--line)}
 }
@@ -64,8 +63,6 @@
 }
 #top.hero #hero-title{font-size:clamp(36px,5.35vw,86px);font-weight:500;line-height:1.035;letter-spacing:-.059em;color:var(--ink);margin:0;max-width:none}
 #top #hero-title [data-sample]{color:var(--ink);transition:color .24s var(--ease)}
-#top #hero-title [data-sample]::after{background:var(--studio);bottom:-.035em;height:.058em;opacity:.96}
-#top #hero-title [data-sample=syringe]::after{clip-path:polygon(0 53%,14% 19%,47% 1%,83% 9%,100% 63%,82% 48%,62% 47%,60% 63%,42% 55%,25% 77%,1% 100%)}
 #top #hero-title [data-sample]:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--studio)}
 #top.hero .hero-copy .hero-description{font-size:clamp(17px,1.38vw,21px);line-height:1.55;max-width:39ch;color:var(--muted);margin:clamp(29px,2.65vw,42px) 0 0;text-wrap:pretty}
 #top .hero-copy .hero-actions{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:8px clamp(18px,2.1vw,32px);margin:clamp(26px,2.5vw,38px) 0 0}
@@ -136,8 +133,6 @@
 #top #studio-frame .proof-frame{transition:border-radius .48s var(--ease)}
 #top #studio-frame .grease{display:none}
 #top #hero-title [data-sample=syringe]{color:var(--studio)}
-#top #hero-title [data-sample=connectaid]::after{opacity:.6;height:.038em}
-#top #hero-title [data-sample=connectaid]:is(:hover,:focus-visible,[aria-pressed=true])::after{opacity:1}
 #top #studio-frame .paper-sliver{
  position:absolute;display:block;left:-7%;bottom:-5%;width:36%;height:auto;z-index:2;
  background:#fff;color:#1749bb;border:none;box-shadow:0 12px 25px -8px #0c1b3435;transform:rotate(-7deg);
@@ -175,10 +170,8 @@
 .work-browse{display:flex;gap:clamp(24px,3.4vw,56px);align-items:center;flex-wrap:wrap}
 #work .work-format:not([hidden]){border:0;padding:0;gap:clamp(20px,2vw,36px);justify-content:start;width:auto;align-items:center}
 #work .work-format button{position:relative;color:var(--muted);border-radius:0;font-weight:450;min-width:0}
-#work .work-format button:is([aria-pressed=true],:hover,:focus-visible){background:transparent;color:var(--ink)}
-#work .work-format button::after{position:absolute;bottom:1px;height:2px;border-radius:2px;content:'';left:0;right:0;transform:scaleX(0);transform-origin:left;background:var(--studio);transition:transform .24s var(--ease)}
-#work .work-format button[aria-pressed=true]::after{transform:scaleX(1)}
-#work .work-format button:not([aria-pressed=true]):hover::after{background:var(--muted);transform:scaleX(1)}
+#work .work-format button:is(:hover,:focus-visible){background:transparent;color:var(--ink)}
+#work .work-format button[aria-pressed=true]{color:var(--studio);font-weight:660;background:transparent}
 #work .filter-select:not([hidden]){position:relative;display:inline-flex;align-items:center;max-width:100%;justify-self:end}
 #work .filter-select::after{content:'';position:absolute;top:17px;right:17px;width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none;color:var(--ink)}
 #work .filter-select select{font:500 1rem/1.35 'DM Sans',sans-serif;border:1px solid var(--line);border-radius:32px;min-height:46px;appearance:none;background:transparent;color:var(--ink);padding:8px 38px 8px 19px;cursor:pointer;field-sizing:content;max-width:100%;transition:border-color .22s}
@@ -295,3 +288,13 @@
   #top #studio-frame .proof-caption :is(.hero-demo,[data-pick=portrait]){font-size:14px!important;padding-inline:9px!important}
  }
 }
+
+/* Underline strokes only belonged to these controls. Keep the surrounding sketches. */
+#top #hero-title button[data-sample]::after,
+#work .work-format button::after,
+#work #project-grid[data-format=index] .project-copy .card-proof .quick-evidence::after {
+ content:none!important;display:none!important
+}
+#top #hero-title button[data-sample=syringe] {color:var(--studio)}
+#top #hero-title button[data-sample]:is(:hover,:focus-visible,[aria-pressed=true]) {color:var(--studio)}
+#work .work-format button[aria-pressed=true] {font-weight:660!important;color:var(--studio)!important}

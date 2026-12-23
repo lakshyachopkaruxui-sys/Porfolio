@@ -1,33 +1,4 @@
-// The floating rule belongs to the navigation, so each link keeps a stable hit area.
-const nav = document.querySelector('.site-header nav');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-if (nav) {
-  const links = [...nav.querySelectorAll('a')];
-  const rule = document.createElement('span');
-  rule.className = 'studio-nav-rule';
-  rule.setAttribute('aria-hidden','true');
-  nav.append(rule);
-  let preview;
-  function align() {
-    const link = preview || nav.querySelector('a[aria-current]:not([aria-current="false"])');
-    rule.hidden = !link;
-    if (!link) return;
-    const box = link.getBoundingClientRect(), base = nav.getBoundingClientRect();
-    rule.style.width = Math.min(32,box.width*.7)+'px';
-    rule.style.transform = 'translateX('+(box.left-base.left+(box.width-parseFloat(rule.style.width))/2)+'px)';
-  }
-  for (const link of links) {
-    link.addEventListener('pointerenter', e=>{if(e.pointerType==='mouse'){preview=link;align();}});
-    link.addEventListener('focus',()=>{preview=link;align();});
-  }
-  function reset() {preview=null;align();}
-  nav.addEventListener('pointerleave',reset);
-  nav.addEventListener('focusout',reset);
-  new MutationObserver(align).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  new ResizeObserver(() => requestAnimationFrame(align)).observe(nav);
-  document.fonts.ready.then(align);
-  align();
-}
 
 for (const grid of document.querySelectorAll('#project-grid, .library-preview, .play-preview, .personal-photo-frame, .personal-portrait')) {
   let art, frame=0, x=0, y=0;

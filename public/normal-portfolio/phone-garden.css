@@ -1,0 +1,205 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../bicycle-world/assets/fonts/welcome-0.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../bicycle-world/assets/fonts/welcome-1.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../bicycle-world/assets/fonts/welcome-2.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../bicycle-world/assets/fonts/welcome-3.woff2") format('woff2');
+}
+:root {
+  color-scheme: light;
+  --paper: #fcfbf7;
+  --ink: #282a28;
+  --muted: #61625d;
+  --line: #d4d4cb;
+  --blue: #344cba;
+  --yellow: #ffda69;
+  --soft-yellow: #fff1bb;
+  --mint: #e6efdf;
+  --lilac: #eeebf7;
+  --pink: #f5e7e1;
+  --display: 'Mochiy Pop P One', 'Arial Rounded MT Bold', sans-serif;
+  --body: 'DM Sans', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 17px/1.6 var(--body); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+::selection { background: var(--yellow); color: var(--ink); }
+
+:root {--ink:#222725;--paper:#f7f5ef;--accent:#1958d3;--accent-dark:#1244aa;--body:'DM Sans',system-ui,sans-serif}
+:root[data-normal-theme='slate']{--ink:#f6f4ec;--paper:#1b2129;--accent:#a6c4ff;--accent-dark:#c1d5ff}
+body.reading-page {min-height:100vh;min-height:100svh;color:var(--ink);background:var(--paper)}
+body.reading-page main h1 {font-weight:500}
+body.reading-page main {padding-inline:max(24px,6vw,env(safe-area-inset-left),env(safe-area-inset-right));padding-top:max(24px,env(safe-area-inset-top))}
+@media (max-height:490px) and (min-width:630px) {
+  body.reading-page main{display:grid;grid-template-columns:minmax(190px,1fr) 1.2fr;column-gap:24px;max-width:56rem;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body.reading-page main img{grid-row:1 / span 3;align-self:center;margin:0}
+  body.reading-page main h1{font-size:1.65rem}
+  body.reading-page main p{font-size:1rem;margin-bottom:14px}
+  body.reading-page main a{justify-self:start}
+}
+/* Action buttons on the Normal portfolio follow the proportions of its two homepage actions.
+   Navigation, inline references and selector controls keep their own semantics. */
+:root {
+  --normal-cta-radius: 999px;
+  --normal-cta-height: max(48px, 3rem);
+  --normal-cta-padding: clamp(1rem, 2vw, 1.375rem);
+  --normal-cta-accent: var(--accent, #1958d3);
+  --normal-cta-hover: var(--accent-dark, #1244aa);
+  --normal-cta-on: #fff;
+}
+:root[data-normal-theme="slate"] {
+  --normal-cta-accent: var(--accent, #a6c4ff);
+  --normal-cta-hover: var(--accent-dark, #c1d5ff);
+  --normal-cta-on: #152439;
+}
+
+:root body :is(
+  .normal-cta, body[data-case-entry] main > a:last-child,
+  #work .project-grid .project-link.project-case-label, .project-cover-recovery button,
+  #resources .resources-actions a, #explore-play .portfolio-primary-action,
+  #contact .project-email-actions [data-project-email], #contact .contact-opportunities .contact-ai [data-assistant-open],
+  #case-reader .story-hero-actions a, #case-reader .reader-end-actions button,
+  #case-reader .case-image-viewer-actions button,
+  #portfolio-assistant .assistant-send, #portfolio-assistant .assistant-close, #portfolio-assistant .assistant-suggestion
+) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--normal-cta-height);
+  max-width: 100%;
+  padding: .625rem var(--normal-cta-padding);
+  border: 1px solid var(--cta-edge, var(--normal-cta-accent));
+  border-radius: var(--normal-cta-radius);
+  color: var(--cta-ink, var(--normal-cta-accent));
+  background: var(--cta-face, transparent);
+  box-shadow: none;
+  font-family: var(--body, inherit);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &[hidden] { display: none; }
+  &:disabled { cursor: default; }
+  &:focus-visible {
+    outline: 2px solid var(--normal-cta-accent);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      border-color: var(--cta-hover-edge, var(--normal-cta-accent));
+      color: var(--cta-ink, var(--normal-cta-accent));
+      background: var(--cta-hover-face, color-mix(in srgb, var(--normal-cta-accent) 8%, transparent));
+    }
+  }
+  &:active:not(:disabled) {
+    background: var(--cta-hover-face, color-mix(in srgb, var(--normal-cta-accent) 15%, transparent));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+:where(.normal-cta-primary, body[data-case-entry] main > a:last-child,
+    .resources-primary, .portfolio-primary-action, [data-project-email],
+    .case-design-jump, .case-image-viewer-close, .assistant-send) {
+  --cta-face: var(--normal-cta-accent);
+  --cta-edge: var(--normal-cta-accent);
+  --cta-ink: var(--normal-cta-on);
+  --cta-hover-face: var(--normal-cta-hover);
+  --cta-hover-edge: var(--normal-cta-hover);
+}
+
+#explore-play .play-invitation-heading > div { min-width: 0; }
+#explore-play .portfolio-primary-action { flex: none; }
+#portfolio-assistant .assistant-suggestion { --compact-height: var(--normal-cta-height); }
+:root #work #project-filters button { border-radius: var(--normal-cta-radius); }
+#case-reader .story-hero-actions { gap: var(--normal-action-gap, 12px); }
+#case-reader .case-image-viewer-actions { max-width: 100%; flex-wrap: wrap; }
+#portfolio-assistant .assistant-close { margin-inline-end: 0; }
+@media (forced-colors: active) {
+  :root { --normal-cta-accent: ButtonText; --normal-cta-on: ButtonFace; }
+}
+
+:root {
+  --entry-paper: var(--shell-normal-light, #f7f5ef);
+  --entry-ink: #26323d;
+  --entry-link: #264b78;
+}
+:root[data-normal-theme="slate"] {
+  color-scheme: dark;
+  --entry-paper: var(--shell-normal-slate, #1b2129);
+  --entry-ink: #edf2f8;
+  --entry-link: #adc9ff;
+}
+body[data-case-entry] {
+  margin: 0;
+  color: var(--entry-ink);
+  background: var(--entry-paper);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+body[data-case-entry] main { max-width: 52rem; margin: auto; padding: clamp(1rem, 5vw, 4.5rem); }
+body[data-case-entry] h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.12; margin-block: 1.25rem; }
+body[data-case-entry] p { max-width: 64ch; }
+body[data-case-entry] img { display: block; width: 100%; height: auto; border-radius: 1rem; margin: 1.25rem 0; }
+
+
+:is(body[data-case-entry], body.reading-page) a[href]:not(.identity-lockup, .skip-link) {
+  color: var(--entry-link);
+  font-weight: 600;
+  text-decoration: none;
+}
+:is(body[data-case-entry], body.reading-page) a[href]:not(.identity-lockup, .skip-link)::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: .86em;
+  height: .86em;
+  margin-inline-start: .3em;
+  vertical-align: -.04em;
+  background: currentColor;
+  --link-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10h12m-5-5 5 5-5 5'/%3E%3C/svg%3E");
+  -webkit-mask: var(--link-arrow) center / contain no-repeat;
+  mask: var(--link-arrow) center / contain no-repeat;
+  transform: rotate(var(--reading-arrow-angle, 0deg));
+}
+:is(body[data-case-entry], body.reading-page) a:is([target="_blank"],[href^="https://"]) { --reading-arrow-angle: -45deg; }
+:is(body[data-case-entry], body.reading-page) nav a[href^="#"] { --reading-arrow-angle: 90deg; }
+body[data-case-entry] main > a:first-child { --reading-arrow-angle: 180deg; }
+:is(body[data-case-entry], body.reading-page) a:focus-visible { outline: 2px solid var(--entry-link); outline-offset: 3px; }
+body[data-case-entry] main > a { display: inline-flex; align-items: center; min-height: 44px; }

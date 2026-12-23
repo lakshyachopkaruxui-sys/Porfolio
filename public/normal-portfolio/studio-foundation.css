@@ -2411,9 +2411,6 @@ html[data-welcome-state='composition']:has(#welcome-intro[open]) body { backgrou
 }
 #welcome-intro::backdrop { background: transparent; }
 .welcome-backdrop { position: absolute; inset: 0; background: var(--paper, #f4f2ed); }
-.welcome-meta { position: absolute; z-index: 3; inset: 28px 36px auto; display: flex; justify-content: flex-end; }
-.welcome-skip { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line, #d4d1c9); border-radius: 4px; background: var(--paper, #f4f2ed); color: var(--ink, #1c1d1b); font-size: 13px; display: inline-flex; align-items: center; gap: 24px; cursor: pointer; }
-.welcome-skip:focus-visible { outline: 2px solid var(--ink, #1c1d1b); outline-offset: 4px; }
 .welcome-composition { position: absolute; inset: 0; pointer-events: none; }
 .welcome-logo { position: absolute; left: 50%; top: 42%; width: min(340px, 62vw, 46vh); aspect-ratio: 1.2; transform: translate(-50%, -50%); transform-origin: 0 0; }
 .welcome-logo-plane { position: absolute; inset: 0; transform-origin: center; }
@@ -2429,11 +2426,9 @@ html[data-welcome-state='composition']:has(#welcome-intro[open]) body { backgrou
 #welcome-intro[data-reduced="true"] .welcome-slice { display: none; }
 #welcome-intro[data-reduced="true"] .welcome-assembled { opacity: 1; }
 @media (max-width: 600px) {
-  .welcome-meta { inset: 18px 20px auto; }
   .welcome-logo { width: min(260px, 62vw, 43vh); }
 }
 @media (max-height: 500px) {
-  .welcome-meta { inset: 12px 20px auto; }
   .welcome-logo { top: 38%; width: min(250px, 45vw, 40vh); }
   .welcome-caption p { font-size: 1rem; }
   .welcome-caption .welcome-name { margin-bottom: .25em; font-size: 1.625rem; }
@@ -6044,7 +6039,6 @@ a[download] { --reading-arrow-angle: 90deg; }
 
 /* Source: normal-portfolio/studio-motion.css */
 .site-header nav {position:relative}
-.studio-nav-rule {position:absolute;bottom:0;left:0;height:2px;background:var(--accent);border-radius:4px;pointer-events:none}
 .case-paper {position:fixed;inset:0;pointer-events:none;z-index:2147483600}
 .case-paper-surface {position:absolute;inset:0;background:#faf9f5}
 html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
@@ -6074,7 +6068,6 @@ html[data-normal-theme="slate"] .case-paper-surface {background:#20252d}
   #work .project-grid .project-meta{margin:0}
 }
 @media(prefers-reduced-motion:no-preference){
-  .studio-nav-rule{transition:transform .3s cubic-bezier(.2,.8,.2,1),width .24s}
   #work .project-art{transition:transform .32s cubic-bezier(.22,.8,.24,1),box-shadow .32s}
   #work .project-card:is(:hover,:focus-within) .project-art{transform:perspective(1100px) rotateX(var(--lean-x,0deg)) rotateY(var(--lean-y,0deg)) translateY(-3px);box-shadow:0 16px 32px -19px #26333499}
   #work .project-heading h3{transition:color .2s,transform .28s}
