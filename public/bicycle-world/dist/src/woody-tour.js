@@ -113,7 +113,9 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
       return speak('feedback-nearby');
     }
     if(event==='ramp-airborne'){
-      if(!enabled||!context.jumping||cheeredThisFlight||blocked('ramp-airborne')||isQuiet())return false;
+      // Stopping guidance quiets this route, not the rider's next jump.
+      // The voice switch still mutes both.
+      if(!enabled||!context.jumping||cheeredThisFlight||blocked('ramp-airborne'))return false;
       const accepted=speak('ramp-airborne',{automatic:false,interrupt:true,stuntEvent:true});
       if(accepted){cheeredThisFlight=true;lastLanding=now();}return accepted;
     }

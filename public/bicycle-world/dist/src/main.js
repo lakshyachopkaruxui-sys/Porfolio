@@ -675,6 +675,7 @@ function returnTourFocus(){
 }
 function setTourEnabled(value,{announce=true}={}){
   if(!value){pendingWelcomeLine=null;tourAudio.clearPrimed();}
+  else if(running&&!welcomeAudioPreference)tourAudio.unlockStunt(WOODY_TOUR_CLIPS['ramp-airborne']);
   welcomeAudioPreference=Boolean(value);welcomeVoice.setEnabled(value);tour.setEnabled(value,{announce:false});
   pendingTourIntro=Boolean(value&&announce);syncTourContext();if(ready)save();
 }
