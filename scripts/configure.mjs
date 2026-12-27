@@ -2,7 +2,7 @@ import {bundleStudio} from './studio-modules.mjs';
 import {bundlePlayEntry} from './bundle-play-entry.mjs';
 import {buildModelTransfers} from './build-model-transfers.mjs';
 import {buildCaseEntries} from './build-case-entries.mjs';
-import {verifyStudio} from './verify-studio.mjs';
+import {verifyStudio, buildPlayCovers} from './verify-studio.mjs';
 import {prepareResume} from './preview-resume.mjs';
 
 import {bundlePortfolioCSS, bundlePlayCSS} from './bundle-portfolio-css.mjs';
@@ -66,8 +66,9 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   const config = resolveConfiguration(JSON.parse(await fs.readFile(path.join(siteRoot,'config.json'),'utf8')),env);
   const publicRoot = path.join(siteRoot,'public');
   await buildModelTransfers(publicRoot);
-  const playEntry = await bundlePlayEntry(publicRoot);
   await verifyStudio(publicRoot);
+  await buildPlayCovers(publicRoot);
+  const playEntry = await bundlePlayEntry(publicRoot);
   const studioHTML=await bundleStudio(publicRoot);
   const caseEntries = await buildCaseEntries(publicRoot);
   let caseOrigin = config.publicOrigin;

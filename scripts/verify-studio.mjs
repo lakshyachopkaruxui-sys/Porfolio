@@ -33,3 +33,16 @@ export async function verifyStudio(publicRoot) {
     await fs.access(join(root,cover.src));
   }
 }
+
+// Keep Play independent of the case reader while using the exact Normal images.
+// Both mobile and the 3D room resolve cover paths from bicycle-world/dist/.
+export async function buildPlayCovers(publicRoot) {
+  const covers = Object.fromEntries(studioCards.map(({id, cover}) => {
+    if (!cover.src.startsWith('./assets/') || !cover.alt || !(cover.width > 0 && cover.height > 0))
+      throw Error('Invalid project thumbnail for ' + id);
+    return [id, {...cover, src: '../../normal-portfolio/' + cover.src.slice(2)}];
+  }));
+  const file = join(publicRoot, 'bicycle-world/dist/src/normal-work-covers.js');
+  await fs.writeFile(file, '// Generated from the Normal project catalogue on each build.\n' +
+    'export const NORMAL_WORK_COVERS = ' + JSON.stringify(covers, null, 2) + ';\n');
+}
