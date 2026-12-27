@@ -52,7 +52,7 @@ function copyButton(label, parent) {
 }
 
 const EXPERIENCE_SUMMARIES = {
-  'Baragaun (U.S.-based company)': 'Website and mobile app design, stakeholder reviews and development handoff.',
+  'Baragaun (U.S.-based company)': 'Designed the landing page for Baragaun. Conducted competitive and secondary research by comparing the visual styles of competitors’ websites and collecting design references and mood boards. Wrote the copy for each section, set the content hierarchy and section order, and created wireframes and layouts. Presented the design to the CEO and CTO, walked stakeholders through the user flow for review and delivered the final prototype.',
   'Novae Avenue (Delhi-based startup)': 'A dashcam data portal, app screens, landing page and brochure.',
 };
 
