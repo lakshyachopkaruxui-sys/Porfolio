@@ -15,6 +15,16 @@
 :is(#work #project-grid,.case-paper) .project-art .tile-study{width:29%;right:2.6%;top:23%;text-align:center;rotate:-6deg;color:#153e93}
 :is(#work,.case-paper) .tile-study svg{width:100%;display:block;margin:0 0 -16%}
 :is(#work,.case-paper) .tile-study span{display:block;font-size:5.1cqw}
+/* Leave the phone and tablet edges visible beside their handwritten notes. */
+#work #project-grid:not([data-format=index],[data-format=notes]) .art-connectaid>img{
+ inset:0 auto auto -23%;width:100%;height:100%;object-fit:contain;transform:none;
+ mask-image:linear-gradient(90deg,#000 64%,transparent 88%)
+}
+#work #project-grid:not([data-format=index],[data-format=notes]) .art-pixel-mania>img{
+ inset:9% auto auto -6%;width:82%;height:82%;object-fit:contain;
+ mask-image:linear-gradient(90deg,#000 89%,transparent 100%),linear-gradient(transparent,#000 6%,#000 93%,transparent);
+ mask-composite:intersect
+}
 /* Place the real receipt in the windshield sightline. */
 :is(#work #project-grid,.case-paper) .project-art .print-detail.car-study{
  top:9%;right:6%;width:45%;padding:3.15%;box-shadow:0 1cqw 4cqw #0009;rotate:3deg;border:solid .2cqw #9ac6cc8a;background:#162930;border-radius:2.1cqw;overflow:hidden;
@@ -52,7 +62,7 @@
  #work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]) .project-card:nth-child(n+4):nth-child(-n+7) .project-layout{flex:1}
  #work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]) .project-card:nth-child(n+4):nth-child(-n+7) .project-copy{flex:1;display:flex;flex-direction:column;align-items:start}
  #work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]) .project-card:nth-child(n+4):nth-child(-n+7) .project-summary{flex:1}
- :is(#work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]),.case-paper) .art-dhan-drishti>img{position:absolute;inset:0 auto auto 0;width:57%;height:100%;object-fit:cover;object-position:center}
+ :is(#work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]),.case-paper) .art-dhan-drishti>img{position:absolute;inset:0 auto auto 0;width:54.9%;height:100%;object-fit:contain;object-position:left center}
  #work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]) [data-project=dhan-drishti] .project-copy .project-heading{grid-row:1/span 2;align-self:start;margin:40px 0 0}
  #work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]) [data-project=dhan-drishti] .project-copy .project-meta{grid-row:1}
  #work #project-grid[data-filter=all]:not([data-format=index],[data-format=notes]) [data-project=dhan-drishti] .project-layout{display:flex;flex-direction:column;align-items:stretch;gap:clamp(30px,3vw,46px)}

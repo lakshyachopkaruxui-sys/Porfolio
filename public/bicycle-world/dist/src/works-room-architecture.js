@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 // An uninterrupted cover surface, with clearance above the cabinet and below
-// its picture light. The artwork supplies its own edge/background colours.
-export const WORKS_DISPLAY_APERTURE=Object.freeze({width:9.2,height:5.2});
+// its picture light. Match the landscape prints to avoid extra painted bands.
+export const WORKS_DISPLAY_APERTURE=Object.freeze({width:9.66,height:5.06});
 
 /** Original, texture-free architecture. Static detail is merged by material. */
 export function createWorksStudio(count, poseFor) {
@@ -120,12 +120,13 @@ export function createWorksStudio(count, poseFor) {
   const focusLight = new THREE.PointLight('#ffe6b4', 5, 15, 2);
   focusLight.position.set(0, 7, 5); scene.add(focusLight);
 
+  const {width: printWidth, height: printHeight} = WORKS_DISPLAY_APERTURE;
   let disposed = false;
   for (let i=0;i<3;i++){
     const root=new THREE.Group();root.visible=false;scene.add(root);
     // A shallow oak stretcher gives the print a physical edge at oblique angles.
-    box(root,[9.30,5.30,.16],[0,0,-.035],shared.wood);
-    box(root,[8.94,4.95,.48],[0,0,-.33],shared.frame);
+    box(root,[printWidth+.1,printHeight+.1,.16],[0,0,-.035],shared.wood);
+    box(root,[printWidth-.26,printHeight-.25,.48],[0,0,-.33],shared.frame);
     batch(root);
     root.traverse(item=>{if(item.isMesh)item.castShadow=false;});
     const imageMaterial = new THREE.MeshBasicMaterial({color: '#e9e5d7', toneMapped: false}); materials.add(imageMaterial);
@@ -141,7 +142,7 @@ export function createWorksStudio(count, poseFor) {
     vertexShader:'varying vec2 point;void main(){point=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:`varying vec2 point;
       void main(){
-        vec2 d=abs(point)-vec2(4.65,2.65);
+        vec2 d=abs(point)-vec2(${(printWidth+.1)/2},${(printHeight+.1)/2});
         float edge=length(max(d,0.0))+min(max(d.x,d.y),0.0);
         float softness=1.0-smoothstep(-0.05,0.32,edge);
         gl_FragColor=vec4(0.09,0.12,0.11,0.23*softness);
@@ -149,12 +150,12 @@ export function createWorksStudio(count, poseFor) {
       }`
   });
   materials.add(contactMaterial);
-  const contact=mesh(scene,new THREE.PlaneGeometry(10.4,6.55),contactMaterial);
+  const contact=mesh(scene,new THREE.PlaneGeometry(printWidth+1.2,printHeight+1.35),contactMaterial);
   contact.position.copy(mount);contact.position.add(new THREE.Vector3(.07,-.10,-.75));
   contact.receiveShadow=false;contact.castShadow=false;contact.renderOrder=-1;
   const previousMaterial=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false});
   materials.add(previousMaterial);
-  const previous=mesh(scene,new THREE.PlaneGeometry(WORKS_DISPLAY_APERTURE.width,WORKS_DISPLAY_APERTURE.height),previousMaterial);
+  const previous=mesh(scene,new THREE.PlaneGeometry(1,1),previousMaterial);
   previous.position.copy(mount);previous.position.z+=.068;
   previous.castShadow=false;previous.receiveShadow=false;previous.visible=false;
   const entrance = new THREE.Group(); entrance.visible = false; scene.add(entrance);

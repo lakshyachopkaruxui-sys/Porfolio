@@ -2,7 +2,7 @@ import {loadAssetBytes,withinDeadline} from './loading.js';
 import {roomMapButton} from './room-map-navigation.js';
 import * as THREE from 'three';
 import {createWorksStudio,WORKS_DISPLAY_APERTURE} from './works-room-architecture.js';
-import {drawWorkCoverFrame} from './work-cover-frame.js';
+import {fitWorkCover, worksPixelRatio} from './work-cover-frame.js';
 import {PLAY_WORK_PROJECTS,PLAY_WORK_OVERVIEWS,PLAY_WORK_COVERS} from './play-work-catalog.js';
 import {configureCaseStudyLink,CASE_STUDY_LINK_NOTE} from './portfolio-route.js';
 import {personalRoomContent} from './personal-room-content.js';
@@ -106,9 +106,9 @@ export function worksProjectPose(index,count,view={width:1280,height:720}){
   const top=height<520?65:width<760?135:100,bottom=height-(width<760?138:100);
   const available=Math.max(90,bottom-top);
   const tangent=2*Math.tan(THREE.MathUtils.degToRad(fov/2));
-  const distance=Math.max(5.75*height/(available*tangent),10.2*height/(width*tangent),13);
+  const distance=Math.max(5.75*height/(available*tangent),(WORKS_DISPLAY_APERTURE.width+1)*height/(width*tangent),13);
   const target=exhibit.clone();target.y-=((height-top-bottom)/2)*distance*tangent/height;
-  const position=target.clone().addScaledVector(normal,distance);position.y+=.65;
+  const position=target.clone().addScaledVector(normal,distance);
   return {exhibit,normal,angle,rotationY:-angle,position,target,distance,fov,radius};
 }
 
@@ -200,22 +200,29 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
         image.src=localURL;
         await withinDeadline(image.decode(),30000,{signal});
         signal.throwIfAborted();stampCover(index,'decoded');
-        const canvas=document.createElement('canvas');drawWorkCoverFrame(canvas,image,WORKS_DISPLAY_APERTURE);
-        const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
-        texture.anisotropy=Math.min(4,renderer.capabilities?.getMaxAnisotropy?.()||1);
+        const texture=new THREE.Texture(image);
+        texture.colorSpace=THREE.SRGBColorSpace;
+        texture.needsUpdate=true;
         if(coverTimings)texture.onUpdate=()=>{stampCover(index,'uploaded');texture.onUpdate=null;};
         return texture;
       }finally{URL.revokeObjectURL(localURL);}
     },
-    onChange(index,texture,reason){if(reason==='error')errors.add(index);else if(texture)errors.delete(index);if(room)for(const slot of room.slots)if(slot.index===index){slot.image.material.map=texture;slot.image.material.color.set(texture?'#ffffff':'#e9e5d7');slot.image.material.needsUpdate=true;}dirty=true;if(phase!=='closed')updateStatus();}
+    onChange(index,texture,reason){if(reason==='error')errors.add(index);else if(texture)errors.delete(index);if(room)for(const slot of room.slots)if(slot.index===index){setPrint(slot,texture);}dirty=true;if(phase!=='closed')updateStatus();}
   });
   function node(tag,text,parent,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;parent.append(el);return el;}
   function ensureRoom(){if(!room)room=createWorksRoomScene(projects.length);return room;}
+  function setPrint(slot,texture){
+    const cover=PLAY_WORK_COVERS[projects[slot.index].id];
+    fitWorkCover(slot.image,texture?.image||cover,WORKS_DISPLAY_APERTURE);
+    slot.image.material.map=texture;
+    slot.image.material.color.set(texture?'#ffffff':'#e9e5d7');
+    slot.image.material.needsUpdate=true;
+  }
   function windowIndexes(){return [selected,selected-1,selected+1].filter(value=>value>=0&&value<projects.length);}
   function assignSlots(outgoing=null){
     const neighbours=windowIndexes();
     const desired=[...new Set([selected,outgoing,...neighbours].filter(i=>i!==null))].slice(0,3),available=room.slots.filter(slot=>!desired.includes(slot.index));
-    for(const index of desired){let slot=room.slots.find(item=>item.index===index);if(!slot)slot=available.shift();slot.index=index;const pose=worksProjectPose(index,projects.length,viewport());slot.root.visible=index===selected;slot.root.position.copy(pose.exhibit);slot.root.rotation.y=pose.rotationY;slot.root.userData.worksIndex=index;slot.image.userData.worksIndex=index;slot.image.scale.set(WORKS_DISPLAY_APERTURE.width,WORKS_DISPLAY_APERTURE.height,1);slot.image.material.map=pool.get(index);slot.image.material.color.set(pool.get(index)?'#ffffff':'#e9e5d7');slot.image.material.needsUpdate=true;}
+    for(const index of desired){let slot=room.slots.find(item=>item.index===index);if(!slot)slot=available.shift();slot.index=index;const pose=worksProjectPose(index,projects.length,viewport());slot.root.visible=index===selected;slot.root.position.copy(pose.exhibit);slot.root.rotation.y=pose.rotationY;slot.root.userData.worksIndex=index;slot.image.userData.worksIndex=index;setPrint(slot,pool.get(index));}
     for(const slot of available){slot.root.visible=false;slot.index=null;slot.image.material.map=null;slot.image.material.needsUpdate=true;}
     pool.select(desired);dirty=true;
   }
@@ -253,6 +260,7 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     const from=selected,previousTexture=pool.get(from);
     selected=index;assignSlots(from);setCaption();arcIndex=selected;
     if(!previousTexture){settleView();return true;}
+    fitWorkCover(room.previous,previousTexture.image,WORKS_DISPLAY_APERTURE);
     room.previous.material.map=previousTexture;
     room.previous.material.needsUpdate=true;room.previous.material.opacity=1;
     room.previous.visible=true;
@@ -388,14 +396,16 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
   function close({immediate=false,notify=true}={}){
     if(phase==='closed')return false;clearDissolve();if(immediate||isReduced()){completeClose(notify);return true;}if(phase==='returning')return false;const start=phase==='entering'?thresholdProgress:1;hideSubViews();caption.hidden=true;shell.classList.add('works-transitioning');transition={kind:'exit',elapsed:0,duration:.12+.92*start,from:arcIndex,start,notify,curtainFrom:curtainOpen};setPhase('returning');return true;
   }
-  function resize(){if(!room||phase==='closed')return;const view=viewport();renderer.setSize?.(view.width,view.height,false);renderer.setViewport?.(0,0,view.width,view.height);renderer.setScissorTest?.(false);if(transition?.kind==='entry'||transition?.kind==='exit')applyEntrance(arcIndex,thresholdProgress);else applyView(arcIndex);dirty=true;}
+  function resize(){if(!room||phase==='closed')return;const view=viewport();
+    const ratio=worksPixelRatio(view);
+    if(rendererState?.ratio!==undefined && renderer.getPixelRatio()!==ratio)renderer.setPixelRatio?.(ratio);
+    renderer.setSize?.(view.width,view.height,false);renderer.setViewport?.(0,0,view.width,view.height);renderer.setScissorTest?.(false);if(transition?.kind==='entry'||transition?.kind==='exit')applyEntrance(arcIndex,thresholdProgress);else applyView(arcIndex);dirty=true;}
   function open(id){
     if(dead)return false;if(phase!=='closed'){if(id){const at=projects.findIndex(project=>project.id===id);if(phase==='index'&&at>=0){selected=at;assignSlots();setCaption();}else if(phase==='reading')overview(id);else selectProject(id);}return false;}
     previousFocus=document.activeElement;
     try{
     const index=projects.findIndex(project=>project.id===id);if(index>=0)selected=index;
     pool.select([selected]);onOpen();ensureRoom();saveRenderer();host.append(renderer.domElement);renderer.setRenderTarget?.(null);renderer.setScissorTest?.(false);renderer.autoClear=true;
-    if(rendererState.ratio!==undefined)renderer.setPixelRatio?.(Math.min(rendererState.ratio,1.5));
     queuedSelection=null;arcIndex=selected;thresholdProgress=0;errors.clear();assignSlots();setCaption();hideSubViews();caption.hidden=true;revealCurtain(0);dialog.showModal();setPhase('entering');shell.classList.add('works-transitioning');resize();applyEntrance(selected,0);
     transition={kind:'entry',elapsed:0,duration:isReduced()?0:1.42};host.focus({preventScroll:true});update(0);return true;
     }catch(error){transition=null;if(rendererState)restoreRenderer();if(dialog.open)dialog.close();setPhase('closed');pool.clear();onClose();throw error;}
