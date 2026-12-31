@@ -1085,6 +1085,7 @@ calm.addEventListener('change', stopClips);
     const task = documentWait;
     if (!task) return;
     documentWait = null;
+    if (task.underPaper) task.underPaper.style.removeProperty('opacity');
     clearTimeout(task.delay);
     clearTimeout(task.deadline);
     task.watch?.disconnect();
@@ -1784,6 +1785,13 @@ calm.addEventListener('change', stopClips);
       !!frame.contentDocument.querySelector('#ride-stops button');
     if(readyPocket)pendingPath=null;
     else waitForDocument(route, true, quiet, Boolean(changedMode || hold || fromGarden));
+    // The opaque ticket already covers this surface. Let WebKit lay out
+    // the studio without rasterising two animated full-screen layers.
+    if (staged && route==='/normal-portfolio/' && window.portfolioPlayBlocked &&
+        documentWait?.layer.isConnected && !frame.dataset.ticketReady) {
+      documentWait.underPaper=frame;
+      frame.style.opacity='0';
+    }
     // A synchronous signal from the actual controller avoids waiting for
     // pageshow, a poster, the assistant or a background-tab animation frame.
     const targetFrame=frame;
