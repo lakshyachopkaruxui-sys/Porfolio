@@ -763,6 +763,19 @@ if(invitation){
       </figure>
     </section>
 
+    <script>
+    if (window.frameElement?.id==='portfolio-app' && parent.portfolioPlayBlocked &&
+        !location.hash && !location.search && !window.studioArrival &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      import('./studio-part-23abfaeba23e.js').then(({a:welcome})=>{
+        if (document.readyState!=='loading' || window.frameElement?.id!=='portfolio-app' ||
+            document.documentElement.dataset.welcomeState || location.hash) return;
+        welcome();
+        if (document.querySelector('#welcome-intro[open]'))
+          window.frameElement.dispatchEvent(new Event('studio:welcome-visible'));
+      }).catch(()=>{}); // The deferred entry owns normal initialization.
+    }
+    </script>
     <section id="work" class="work" aria-labelledby="work-title">
       <div class="studio-heading"><h2 id="work-title" tabindex="-1">Projects</h2>
         <div class="work-browse"><div class="work-format" role="group" aria-label="Project layout" hidden>
