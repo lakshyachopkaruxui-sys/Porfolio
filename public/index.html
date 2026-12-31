@@ -1967,8 +1967,17 @@ calm.addEventListener('change', stopClips);
     queueStudioTicket();
     // Avoid two competing document loads during a fast first tap.
     // Play pointerdown and keyboard focus still start the garden immediately.
-    if(studioTicket)setTimeout(()=>preparePocket(),420);
-    else preparePocket();
+    if(studioTicket){
+      const standby=studioTicket;
+      const warmPocket=()=>{
+        if(studioTicket===standby && !frame && !entrance.hidden)preparePocket();
+      };
+      // A speculative second page should not compete with the first one.
+      // Play intent below always bypasses the background queue.
+      if(standby.contentDocument?.readyState==='complete' &&
+         standby.contentWindow?.portfolioShellNavigate)warmPocket();
+      else standby.addEventListener('load',warmPocket,{once:true});
+    }else preparePocket();
     // The ticket may be tapped while its artwork is loading, or revisited
     // via Back. A real Play intent gets a head start without blocking click.
     const playLink=entrance?.querySelector('a.play');
