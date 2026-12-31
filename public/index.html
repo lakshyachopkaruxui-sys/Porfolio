@@ -433,6 +433,20 @@ button, [role="button"], .stop > a, .stop > a .action, .note .inline-route, .pee
 .ride-stages i{width:24px;height:3px;border-radius:3px;background:currentColor;opacity:.19}
 .ride-stages i:first-child,.ride-stages[data-stage="2"] i:nth-child(2),.ride-stages[data-stage="3"] i{opacity:.95}
 @media (max-height:410px){.folio-wait .ride-stages{display:none}}
+
+.mast .visits{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:clamp(22px,3vw,48px);background:#fff4ce;color:#49391f;box-shadow:0 2px #ddc891;border-radius:10px;padding:7px 18px 7px 10px;font-size:15px;line-height:1.28}
+.visits img{width:40px;height:40px;transform:rotate(-12deg);filter:drop-shadow(1px 2px 1px #51473234)}
+.visits #guest{font-size:14px;font-variant-numeric:tabular-nums}
+.visits #guest:not([hidden]){display:block}
+.visits strong{font-weight:600;color:#733e25;font-size:1.18em}
+@media(max-width:760px) and (min-height:516px),(max-width:619px){
+ .mast{flex-wrap:wrap}
+ .mast .visits{order:1;margin:16px 0 0;gap:6px;padding:5px 10px 5px 6px;font-size:13px;max-width:100%}
+ .visits img{width:26px;height:26px}
+ .visits #guest:not([hidden]){display:inline-block;font-size:13px;padding-left:9px;margin-left:9px;border-left:1px dashed #b6a785}
+}
+@media(max-width:355px){.visits b{display:none}.visits #guest:not([hidden]){margin:0;padding:0;border:0}.mast .visits:has([hidden]){visibility:hidden}}
+@media(max-height:515px) and (min-width:620px){.mast .visits{font-size:13px;padding:3px 12px 3px 6px}.visits img{width:32px;height:32px}}
 </style><!-- portfolio-publishing:start -->
 <link rel="canonical" href="https://lakshyachopkar.com/">
 <meta property="og:url" content="https://lakshyachopkar.com/">
@@ -454,7 +468,7 @@ button, [role="button"], .stop > a, .stop > a .action, .note .inline-route, .pee
 <script defer src="/entrance/simple-analytics.js?v=20261114"></script>
 <!-- deploy:end -->
 <!-- portfolio-publishing:end -->
-</head><body><main><header class="mast"><div class="person"><img alt="" width="52" height="58" src="/entrance/5032a4c10fb1efab.webp" srcset="/entrance/5032a4c10fb1efab.webp 52w, /entrance/6b1d19dcca9dba55.webp 104w, /entrance/22c79b7bf8e0d560.webp 208w" sizes="(max-width: 700px) 36px, 52px"><div><b>Hi, I’m Lakshya Chopkar.</b><p class="role">AI-Native Experience Designer</p></div></div><img class="monogram" alt="" width="57" height="42" src="/normal-portfolio/assets/identity/shared-curve/lc-ink.svg"></header>
+</head><body><main><header class="mast"><div class="person"><img alt="" width="52" height="58" src="/entrance/5032a4c10fb1efab.webp" srcset="/entrance/5032a4c10fb1efab.webp 52w, /entrance/6b1d19dcca9dba55.webp 104w, /entrance/22c79b7bf8e0d560.webp 208w" sizes="(max-width: 700px) 36px, 52px"><div><b>Hi, I’m Lakshya Chopkar.</b><p class="role">AI-Native Experience Designer</p></div></div><aside class="visits" aria-live="polite" aria-atomic="true"><img alt="" src="/entrance/49cdd3462d2e1fe2.webp" width="40" height="40"><div><b>Glad you’re here.</b><span id="guest" hidden></span></div></aside><img class="monogram" alt="" width="57" height="42" src="/normal-portfolio/assets/identity/shared-curve/lc-ink.svg"></header>
 <section class="intro"><h1>Pick your <span>ticket.</span><svg class="flight-sketch" aria-hidden="true" viewBox="0 0 128 86" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 52C21 46 38 51 45 62C47 45 62 32 73 32M26 50Q39 53 44 59M77 13Q92 11 100 23Q102 12 120 7M95 59Q105 55 113 68Q116 61 123 60"/>
         </svg></h1>
