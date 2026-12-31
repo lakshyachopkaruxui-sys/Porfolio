@@ -1789,6 +1789,15 @@ calm.addEventListener('change', stopClips);
     // the studio without rasterising two animated full-screen layers.
     if (staged && route==='/normal-portfolio/' && window.portfolioPlayBlocked &&
         documentWait?.layer.isConnected && !frame.dataset.ticketReady) {
+      // The active frame can present the logo as soon as its modal opens.
+      // Keep the normal message path for reduced motion and older clients.
+      frame.addEventListener('studio:welcome-visible',function(){
+        if (this===frame && documentWait?.underPaper===this &&
+            this.contentDocument?.querySelector('#welcome-intro[open]') &&
+            this.contentWindow.location.pathname==='/normal-portfolio/') {
+          settleHandoff('/normal-portfolio/');
+        }
+      },{once:true});
       documentWait.underPaper=frame;
       frame.style.opacity='0';
     }
@@ -1867,6 +1876,8 @@ calm.addEventListener('change', stopClips);
       delete frame.dataset.ticketStandby;
       const doc=frame.contentDocument;
       doc?.dispatchEvent(new Event('studio:ticket-open'));
+      if (documentWait?.underPaper===frame && doc?.querySelector('#welcome-intro[open]'))
+        frame.dispatchEvent(new Event('studio:welcome-visible'));
       // A child can signal ready before the click, or still be navigating.
       if(doc?.location.pathname===path && doc.querySelector('.site-header') &&
           (frame.dataset.ticketReady || doc.readyState==='complete')){

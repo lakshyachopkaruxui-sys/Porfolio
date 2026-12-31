@@ -96,6 +96,7 @@
           CSS.supports('content-visibility','auto')) {
         const style=document.createElement('style');
         style.textContent='main > section:not(#top):not(#work),#project-grid > article,footer{content-visibility:auto;contain-intrinsic-block-size:auto 800px}';
+        style.textContent+=' #welcome-intro[open]{contain:layout paint} #welcome-intro[open] .welcome-logo-plane,#welcome-intro[open] .welcome-slice{will-change:transform}';
         document.head.append(style);
         function restore(){
           style.remove();
@@ -104,8 +105,19 @@
         }
         document.addEventListener('click',restore,true);
         window.addEventListener('hashchange',restore);
-        document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>
-          requestAnimationFrame(()=>setTimeout(restore,450))),{once:true});
+        // Keep the first offscreen layout out of the logo animation.
+        function afterPaint(){
+          if (!style.isConnected) return;
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            if (window.requestIdleCallback) window.requestIdleCallback(restore,{timeout:850});
+            else setTimeout(restore,180);
+          }));
+        }
+        document.addEventListener('DOMContentLoaded',()=>{
+          const intro=document.querySelector('#welcome-intro[open]');
+          if (intro) intro.addEventListener('close',afterPaint,{once:true});
+          else afterPaint();
+        },{once:true});
       }
       if (rideFrame?.dataset.portfolioRestore === 'true' &&
           (!location.hash || location.hash === '#work') &&
@@ -301,6 +313,9 @@
 <link rel="stylesheet" href="./portfolio-bundle.css?v=29022ea13817d927">
 
   <script type="module" data-source="studio-entry-welcome-entry-N4OZDXLP.js">import{a as o}from"./studio-part-23abfaeba23e.js";o();
+if (window.frameElement?.id==='portfolio-app' && document.querySelector('#welcome-intro[open]')) {
+  window.frameElement.dispatchEvent(new Event('studio:welcome-visible'));
+}
 </script>
   
   <script type="module" src="./studio-entry-portfolio-3e77aa0ad109.js"></script>
