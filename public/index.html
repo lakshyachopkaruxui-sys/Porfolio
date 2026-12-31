@@ -1106,8 +1106,12 @@ calm.addEventListener('change', stopClips);
     if (animate === true && !task.quiet && !reduceMotion.matches && layer.isConnected && layer.animate) {
       departing?.remove();
       departing = layer;
-      const opacity = getComputedStyle(layer).opacity;
-      layer.getAnimations?.().forEach(effect=>effect.cancel());
+      // The cold paper itself is always opaque. Only its children animate.
+      // Reading computed style here flushes both the shell and the new frame.
+      const phonePaper=task.underPaper===frame && !!frame && layer.hasAttribute('data-cold') &&
+        layer.dataset.destination==='paper' && !layer.hasAttribute('data-crossing');
+      const opacity = phonePaper ? '1' : getComputedStyle(layer).opacity;
+      if(!phonePaper)layer.getAnimations?.().forEach(effect=>effect.cancel());
       // Clear the ink and lettering while the background is still opaque.
       // Otherwise the loading caption sits over the incoming welcome text.
       // A pocket ride has already shown its sketch during navigation.
@@ -1124,7 +1128,10 @@ calm.addEventListener('change', stopClips);
       const fade = layer.animate([{opacity}, {opacity:0}], {
         delay:staged ? 66 : 0,duration:task.garden ? 120 : toWork ? 120 : pocket ? 108 : layer.hasAttribute('data-crossing') ? 165 : task.path==='/normal-portfolio/' && !task.caseId ? 145 : 210,easing:fadeEase,fill:'both'
       });
-      if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
+      // Use the current high-resolution clock on the default document timeline.
+      // Waiting for the next paint to start the fade can stall on a busy WebKit frame.
+      if(phonePaper && document.timeline?.currentTime!=null)fade.startTime=performance.now();
+      else if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
       // WebKit can delay the animation promise across a document swap.
       // Bound the fade once the new document actually accepts interaction.
       let timer;
