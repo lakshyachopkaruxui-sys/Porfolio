@@ -17,8 +17,9 @@ h1,h2,p{margin:0}
 .monogram{width:57px;height:42px;object-fit:contain}
 .intro{margin:clamp(48px,10vh,125px) 0 clamp(30px,6vh,72px)}
 h1{font-weight:400;font-size:clamp(3.7rem,6.4vw,6.15rem);line-height:1.04;letter-spacing:-.075em}
-h1 span{color:#104fe1}
-.flight-sketch{width:1.1em;stroke:#104fe1;vertical-align:top;margin:-.21em 0 0 .26em}
+main{--ticket-ink:#226553}
+h1 span{color:var(--ticket-ink)}
+.flight-sketch{width:1.1em;stroke:var(--ticket-ink);vertical-align:top;margin:-.21em 0 0 .26em}
 .note{margin-top:19px;font-size:clamp(1.05rem,1.45vw,1.3rem);letter-spacing:-.018em;color:#394348}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px)}
 .stop{min-width:0}
@@ -439,9 +440,9 @@ main .intro{position:relative;display:block;margin:clamp(58px,9.4vh,116px) 0 cla
 main h1{font-size:clamp(52px,6.85vw,100px);letter-spacing:-.078em;line-height:1.05}
 main h1 span{position:relative;display:inline-block}
 main .note{font-size:clamp(18px,1.53vw,22px);max-width:none;margin:17px 0 0}
-.welcome-print{position:absolute;right:3.7%;top:50%;transform:translateY(-50%);width:clamp(158px,14vw,206px);color:#204cb1;pointer-events:none}
+.welcome-print{position:absolute;right:3.7%;top:50%;transform:translateY(-50%);width:clamp(158px,14vw,206px);color:var(--ticket-ink);pointer-events:none}
 .airmail{position:absolute;width:154%;right:96%;top:15%;overflow:visible;stroke-linecap:round}
-.trail{stroke:#4064af}
+.trail{stroke:currentColor}
 main nav{gap:clamp(26px,3.5vw,50px)}
 main .stop>a{background-color:var(--base);box-shadow:0 2px 0 #28292813,0 9px 19px -14px #161f292a;border-radius:17px;min-height:clamp(240px,20vw,276px)}
 main .stop>a:hover,main .stop>a:focus-visible{box-shadow:0 15px 25px -12px #20325840}
@@ -607,7 +608,7 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
 <path d="M123 86C165 91 185 102 114 110S91 130 103 140H47Q7 118 108 105T123 86" fill="#fff0c5"/>
 <g id="fir"><path stroke="#744127" stroke-width="4" d="M33 65v44"/><path fill="#154c43" d="M33 26L19 60H25L12 90H54L42 60H48Z"/><path fill="#266855" d="M33 26L19 60H25L12 90H33Z"/></g>
 <use href="#fir" transform="translate(43 30) scale(.65)"/><use href="#fir" transform="translate(165 29) scale(.85)"/>
-<g class="fly" stroke="#203e4b" stroke-width="2" fill="none" stroke-linecap="round"><path d="M63 37q10 -2 16 6q2 -11 14 -13M97 24q5 -2 10 4q1 -7 10 -9"/></g>
+<g class="fly" stroke="var(--ticket-ink)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M63 37q10 -2 16 6q2 -11 14 -13M97 24q5 -2 10 4q1 -7 10 -9"/></g>
 <path d="M145 120l8 -1m15 -5 6 1m-162 -7 5 1m153 18 5 -2m39 -8 7 -1m-97 16 10 -4" stroke="#fcf5ae" stroke-width="3"/>
 </svg>
 <div>Glad you’re here!</div><div class="photo-total" aria-live="polite" aria-atomic="true"><span id="guest" hidden></span></div></div></div></section>
