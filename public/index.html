@@ -119,7 +119,7 @@ nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px)}
  .stop>a{min-height:150px}
  nav{gap:16px}
 }
-@media(max-height:515px) and (min-width:620px) and (max-width:1030px){
+@media(max-height:515px) and (min-width:560px) and (max-width:1030px){
  main{max-width:940px;padding:12px 4% 18px}
  .person img{width:38px;height:41px}
  .person b{font-size:1rem}
@@ -491,7 +491,7 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
   .stub{font-size:15px}
 }
 @media(max-width:365px){main .copy{padding:12px 9px 12px 13px}.stub{font-size:9px} main .note{max-width:23ch}}
-@media(max-height:515px) and (max-width:1030px) and (min-width:620px){
+@media(max-height:515px) and (max-width:1030px) and (min-width:560px){
  main .intro{margin:15px 0 20px}
  main h1{max-width:none;font-size:42px}
  main .note{margin-top:6px;max-width:none}
@@ -513,7 +513,7 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
 @keyframes ink{from{clip-path:inset(-22% 100% -20% -12%)}to{clip-path:inset(-22% -5% -20% -12%)}}
 @keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
 @keyframes word{from{opacity:.1;translate:0 .2em;rotate:5deg}to{opacity:1;translate:0 0;rotate:0deg}}
-@media(max-width:619px),(min-width:620px) and (max-width:760px) and (min-height:516px){
+@media(max-width:559px),(min-width:560px) and (max-width:760px) and (min-height:516px){
  html main h1{font-size:clamp(41px,11.9vw,64px);line-height:.99}
  html main h1 span{display:block;width:max-content}
  html main .note{max-width:60%;text-wrap:balance}
@@ -521,7 +521,7 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
  .airmail{top:48%;right:95%;width:86%}
   .welcome-print{width:39%}
 }
-@media(max-height:515px) and (min-width:620px) and (max-width:1030px){
+@media(max-height:515px) and (min-width:560px) and (max-width:1030px){
  main .intro{margin-top:30px}
   .welcome-print{right:1%;top:54%}
  .airmail{width:90%}
@@ -542,7 +542,7 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
   .photo-art{font-size:clamp(15px,4.3vw,21px)}
   main .intro{margin-bottom:35px}
 }
-@media(max-height:515px) and (min-width:620px) and (max-width:1030px){
+@media(max-height:515px) and (min-width:560px) and (max-width:1030px){
   .welcome-print{width:113px;right:7%}
   .photo-art{font-size:15px}
 }
@@ -564,12 +564,43 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
   main .intro{margin-bottom:156px}
 }
 @media(max-width:760px),(max-height:515px) and (max-width:1030px){ .welcome-print{top:52%}}
-@media(max-height:515px) and (min-width:620px) and (max-width:1030px){ .welcome-print{right:9%;top:55%} main .intro{margin-bottom:51px}}
+@media(max-height:515px) and (min-width:560px) and (max-width:1030px){ .welcome-print{right:9%;top:55%} main .intro{margin-bottom:51px}}
 
 .photo-total{height:1.8em;margin-top:.13em;display:grid;align-items:center;container-type:inline-size}
 #guest:not([hidden]){display:grid;grid-template-columns:auto 3.1em;gap:.55em;align-items:center;justify-content:center;text-align:left;font:600 clamp(10px,7cqi,14px)/1.06 DM,sans-serif;color:#304941}
 #guest strong{font:700 clamp(23px,24cqi,46px)/.96 DM,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#184e40}
 @media(prefers-reduced-motion:no-preference){#guest:not([hidden]){animation:point .32s ease-out backwards}}
+
+/* Short touch screens keep the choice and count in the same view. */
+@media (min-width:560px) and (max-width:1030px) and (max-height:515px) and (hover:none){
+ main{padding:8px max(4%,env(safe-area-inset-right),env(safe-area-inset-left)) 12px}
+ main .intro{margin:24px 0 43px}
+ main .welcome-print{right:10%;width:104px;top:52%}
+ main .photo-art{font-size:15px}
+ main .stop>a{min-height:150px}
+ main .copy{padding:12px 9px 12px 14px}
+ main .copy h2{font-size:clamp(19px,2.65vw,23px)}
+ main .stub{margin-bottom:8px}
+ main .copy p{margin-top:6px}
+}
+@media (min-width:560px) and (max-width:700px) and (max-height:515px) and (hover:none){
+ main h1{font-size:36px}
+ main .note{font-size:15px}
+ main .welcome-print{right:11%;width:100px}
+ main .copy{padding:12px 8px 12px 11px}
+ main .stop>a{grid-template-columns:33% 1fr}
+ main .stub{font-size:13px}
+ main .rough b{font-size:14px}
+}
+@media (min-width:560px) and (max-width:1030px) and (max-height:345px) and (hover:none){
+ main .stop>a{min-height:116px}
+ main .copy p{display:none}
+ main .scene{max-height:100px}
+ main .copy h2{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce),(hover:none){
+ main a:is(:hover,:focus-visible) .stub svg{transform:none}
+}
 </style><!-- portfolio-publishing:start -->
 <link rel="canonical" href="https://lakshyachopkar.com/">
 <meta property="og:url" content="https://lakshyachopkar.com/">
