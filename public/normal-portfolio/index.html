@@ -99,6 +99,9 @@
         const style=document.createElement('style');
         style.textContent='main > section:not(#top):not(#work),#project-grid > article,footer{content-visibility:auto;contain-intrinsic-block-size:auto 800px}';
         style.textContent+=' #welcome-intro[open]{contain:layout paint} #welcome-intro[open] .welcome-logo-plane,#welcome-intro[open] .welcome-slice{will-change:transform}';
+        // Keep layout and image decoding active under the opaque intro. The
+        // resolved phase restores paint before the backdrop starts to fade.
+        style.textContent+=' html[data-welcome-state="composition"]:has(#welcome-intro[open]) .portfolio-opening{opacity:0}';
         document.head.append(style);
         function restore(){
           style.remove();

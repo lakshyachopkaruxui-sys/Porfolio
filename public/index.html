@@ -1097,8 +1097,10 @@ calm.addEventListener('change', stopClips);
     if (animate === true && !task.quiet && !reduceMotion.matches && layer.isConnected && layer.animate) {
       departing?.remove();
       departing = layer;
-      const opacity = getComputedStyle(layer).opacity;
-      layer.getAnimations?.().forEach(effect=>effect.cancel());
+      const phoneIntro=!!frame && task.underPaper===frame && layer.hasAttribute('data-cold') &&
+        !layer.hasAttribute('data-crossing') && layer.dataset.destination==='paper';
+      const opacity=phoneIntro?'1':getComputedStyle(layer).opacity;
+      if(!phoneIntro)layer.getAnimations?.().forEach(effect=>effect.cancel());
       // Clear the ink and lettering while the background is still opaque.
       // Otherwise the loading caption sits over the incoming welcome text.
       // A pocket ride has already shown its sketch during navigation.
@@ -1115,7 +1117,8 @@ calm.addEventListener('change', stopClips);
       const fade = layer.animate([{opacity}, {opacity:0}], {
         delay:staged ? 66 : 0,duration:task.garden ? 120 : toWork ? 120 : pocket ? 108 : layer.hasAttribute('data-crossing') ? 165 : task.path==='/normal-portfolio/' && !task.caseId ? 145 : 210,easing:fadeEase,fill:'both'
       });
-      if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
+      if(phoneIntro && document.timeline?.currentTime!=null)fade.startTime=performance.now();
+      else if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
       // WebKit can delay the animation promise across a document swap.
       // Bound the fade once the new document actually accepts interaction.
       let timer;
@@ -1125,6 +1128,9 @@ calm.addEventListener('change', stopClips);
         if(departing===layer)departing=null;
       };
       if(pocket)timer=setTimeout(finish,160);
+      else if(phoneIntro)timer=setTimeout(()=>{
+        if(fade.playState==='finished' || fade.currentTime>=145)finish();
+      },175);
       fade.finished.then(finish,finish);
     } else layer.remove();
   }
