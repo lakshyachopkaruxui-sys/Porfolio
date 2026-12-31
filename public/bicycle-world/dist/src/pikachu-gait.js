@@ -179,7 +179,7 @@ export function createPikachuGait(model){
     get cycleDistance(){group.updateWorldMatrix(true,false);group.getWorldScale(scaleScratch);return Math.abs(scaleScratch.y)*stride/duty;},
     get footTargets(){return Object.fromEntries([...feet].map(([key,value])=>[key,value.clone()]));},
     get contacts(){return Object.fromEntries(limbs.map(l=>[l.id,{stance:l.stance,world:l.hasContact?l.contactWorld.clone():null,landing:l.landing}]));},
-    update({time=0,dt,speed=0,distance,turnRate=0,reduced=false,lighter=false,reaction=0}={}){
+    update({time=0,dt,speed=0,distance,turnRate=0,reduced=false,lighter=false,reaction=0,rest:sleep=0,breath=0,stir=0,wake=0}={}){
       if(disposed)return;
       const rewound=lastTime!==null&&time<lastTime;
       if(rewound){phase=0;lastDistance=null;pawContacts.reset();}
@@ -192,6 +192,11 @@ export function createPikachuGait(model){
       if(!quiet)phase+=(travel/worldUnit+Math.abs(turnRate)*elapsed*.24)/(stride/duty);
       if(Number.isFinite(distance))lastDistance=distance;
       amount=quiet?0:THREE.MathUtils.lerp(amount,moving?THREE.MathUtils.clamp(canonicalSpeed/.45,0,1):0,1-Math.exp(-14*elapsed));
+      // Let planted paws turn with the chest before the last walking
+      // contact is released. A fixed world-space foot would otherwise
+      // jerk sideways when the rider first sees the settled pose.
+      const settle=THREE.MathUtils.smoothstep(sleep,0,.26);
+      amount*=1-settle;
       const angle=phase*Math.PI*2,bound=pikachuBoundPose(phase),heave=(bound.lift+bound.compression)*amount,pitch=bound.pitch*amount,roll=Math.sin(angle+.3)*.008*amount;
       torso.position.copy(SOURCE.torso);torso.position.y+=heave-.015;torso.quaternion.setFromAxisAngle(axisX,1.12+pitch).multiply(delta.setFromAxisAngle(axisZ,roll));
       head.position.set(0,.430+heave,.355+Math.sin(angle)*.006*amount);
@@ -200,10 +205,31 @@ export function createPikachuGait(model){
       if(!quiet)head.quaternion.multiply(delta.setFromAxisAngle(axisY,attention.yaw+reaction*.08)).multiply(delta.setFromAxisAngle(axisZ,-roll*.4));
       tail.position.copy(SOURCE.tail);tail.position.y+=heave;tail.quaternion.setFromAxisAngle(axisX,-.10+Math.sin(angle-.7)*.04*amount);
       if(!quiet)tail.quaternion.multiply(delta.setFromAxisAngle(axisY,attention.tail+Math.sin(angle-.6)*.04*amount));
+      if(settle){
+        head.quaternion.slerp(delta.identity(),settle);
+        tail.quaternion.slerp(delta.setFromAxisAngle(axisX,-.1),settle);
+      }
+      // Settle onto the forepaws, then lay the ears and tail back. The
+      // forepaws extend first on waking while the chest is still low.
+      if(sleep||wake){
+        torso.position.y-=(.039-.006*breath)*sleep;
+        torso.quaternion.multiply(delta.setFromAxisAngle(axisX,.038*sleep+.066*wake));
+        head.position.x+=.033*sleep;
+        head.position.y-=(.228-.006*breath)*sleep-.017*wake;
+        head.position.z+=.041*sleep+.022*wake;
+        head.quaternion.multiply(delta.setFromAxisAngle(axisY,.22*sleep))
+          .multiply(delta.setFromAxisAngle(axisX,.599*sleep-.17*wake))
+          .multiply(delta.setFromAxisAngle(axisZ,-.071*sleep));
+        tail.position.y-=.048*sleep;
+        tail.quaternion.premultiply(delta.setFromAxisAngle(axisX,-.775*sleep+.074*wake))
+          .premultiply(delta.setFromAxisAngle(axisY,-2.11*sleep));
+      }
       for(let i=0;i<ears.length;i++){
         const ear=ears[i],side=i?1:-1,flick=quiet?0:Math.pow(Math.max(0,Math.sin(time*1.1+i*1.7)),18)*.11*(1-amount);
         ear.position.copy(earOffsets[i]).applyQuaternion(head.quaternion).add(head.position);
-        ear.quaternion.copy(head.quaternion).multiply(delta.setFromAxisAngle(axisZ,side*(flick+Math.sin(angle-.5)*.025*amount)));
+        ear.quaternion.copy(head.quaternion).multiply(delta.setFromAxisAngle(axisZ,side*(flick*(1-settle)+Math.sin(angle-.5)*.025*amount)));
+        if(sleep||wake)ear.quaternion.multiply(delta.setFromAxisAngle(axisX,-sleep*(1.85+(i?.14:0))+(i?.07:.32)*stir+.21*wake))
+          .multiply(delta.setFromAxisAngle(axisZ,side*(.21*wake-.15*sleep)));
       }
       pawContacts.update({phase,dt:elapsed,moving,quiet,amount});
       for(const limb of limbs){
@@ -211,6 +237,13 @@ export function createPikachuGait(model){
         // this actual elevated world point as the start of its landing.
         if(moving&&bound.airborne&&!limb.stance){limb.target.y+=bound.lift*amount;limb.world.copy(limb.target).applyMatrix4(group.matrixWorld);}
         const hip=limb.hip.set(limb.side*(limb.fore?.15:.14),(limb.fore?.235:.13)+heave+(limb.fore?-pitch*.08:pitch*.06),limb.fore?.21:-.055);
+        if(sleep||wake){
+          limb.target.lerp(limb.rest,settle);
+          limb.desiredRotation.slerp(limb.footRotation,settle);
+          hip.y-=(limb.fore?.092:.016)*sleep;
+          limb.target.z+=(limb.fore?.103*sleep+.073*wake:.036*sleep);
+          limb.target.x-=limb.side*(limb.fore?.049:.023)*sleep;
+        }
         solve(limb,limb.target,hip);feet.set(limb.id,limb.target);
       }
       model.updateMatrixWorld(true);skeleton.update();

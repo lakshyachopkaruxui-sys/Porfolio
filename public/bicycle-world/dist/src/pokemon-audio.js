@@ -15,6 +15,7 @@ const bounded = (value, minimum, maximum, fallback) => Number.isFinite(value) ? 
 
 /** Nearby calls load on demand and share one playback channel. */
 export function createPokemonAudio({
+  sharedContext=null,
   contextFactory = () => new (globalThis.AudioContext || globalThis.webkitAudioContext)(),
   fetcher = globalThis.fetch,
   onState,
@@ -50,8 +51,8 @@ export function createPokemonAudio({
     const request = ++intent;
     if (!value || disposed) { enabled = false; stop(); return false; }
     try {
-      context ??= contextFactory();
-      await context.resume();
+      if(!context||context.state==='closed')context=sharedContext?.state==='running'?sharedContext:contextFactory();
+      if (context.state!=='running') await context.resume();
       if (request !== intent || disposed) return false;
       enabled = context.state === 'running';
       emitState();
@@ -62,18 +63,30 @@ export function createPokemonAudio({
     }
   }
 
-  async function play(id, {gain: attenuation = 1, pan = 0} = {}) {
+  async function decode(path){
+    const response=await fetcher(new URL('../assets/'+path,import.meta.url),{signal:controller.signal});
+    if(!response.ok)throw new Error('Companion recording unavailable.');
+    return context.decodeAudioData(await response.arrayBuffer());
+  }
+  async function load(path){
+    const selected=audioFile(path,'vorbis');
+    try{return await decode(selected);}
+    catch(error){
+      // Some WebKit builds advertise Ogg playback but reject it in Web Audio.
+      if(disposed||!selected.endsWith('.ogg'))throw error;
+      return decode(selected.slice(0,-4)+'.mp3');
+    }
+  }
+
+  async function play(id, {gain: attenuation = 1, pan = 0, direct = false} = {}) {
     const file = FILES[id], level = bounded(attenuation, 0, 1, 1);
-    if (!enabled || disposed || !file || level === 0 || context?.state !== 'running' || context.currentTime - lastCry < 2) return false;
+    if (!enabled || disposed || !file || level === 0 || context?.state !== 'running' || (!direct&&(voice||context.currentTime-lastCry<2))) return false;
     const request = intent, playRequest = ++playIntent;
     lastCry = context.currentTime;
     let pending;
     try {
       if (!buffers.has(id)) {
-        buffers.set(id, Promise.resolve(fetcher(new URL(`../assets/${audioFile(file[0], 'vorbis')}`, import.meta.url), {signal: controller.signal})).then(response => {
-          if (!response.ok) throw new Error('Pokemon recording unavailable.');
-          return response.arrayBuffer();
-        }).then(bytes => context.decodeAudioData(bytes)));
+        buffers.set(id,load(file[0]));
       }
       pending = buffers.get(id);
       const buffer = await pending;
@@ -97,6 +110,7 @@ export function createPokemonAudio({
       return true;
     } catch {
       if (buffers.get(id) === pending) buffers.delete(id);
+      if(playRequest===playIntent)lastCry=-Infinity;
       if (playRequest === playIntent && playingId === null) { releaseVoice(); emitState(); }
       return false;
     }
@@ -111,7 +125,7 @@ export function createPokemonAudio({
     dispose() {
       if (disposed) return;
       disposed = true; enabled = false; intent++; stop();
-      controller.abort(); buffers.clear(); context?.close();
+      controller.abort(); buffers.clear(); if(context!==sharedContext)context?.close();
     },
   };
 }

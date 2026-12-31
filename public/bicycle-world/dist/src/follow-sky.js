@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createAurora} from './aurora.js';
 
 const CLUSTERS=24,PUFFS=5,FULL_COUNT=CLUSTERS*PUFFS,LIGHT_COUNT=12*PUFFS;
 const TAU=Math.PI*2,DRIFT_PERIOD=600;
@@ -42,6 +43,7 @@ export function createFollowSky(scene){
     }
   }
   mesh.instanceColor.needsUpdate=true;
+  let aurora=null;
   let disposed=false,activeBefore=false,lighterBefore=false,reducedBefore=false;
   let lastInputTime=null,motionTime=0,lastPaintTime=-Infinity,lastNight=-1;
 
@@ -78,6 +80,15 @@ export function createFollowSky(scene){
     if(reduced&&!reducedBefore)motionTime=lastPaintTime;
     if(!reduced)motionTime+=elapsed;
     const mix=Number.isFinite(night)?clamp(night):Math.max(0,lastNight);
+    if(mix>.55&&!aurora){
+      aurora=createAurora();root.add(aurora);
+    }
+    if(aurora){
+      aurora.visible=mix>.55;
+      aurora.material.uniforms.twilight.value=THREE.MathUtils.smoothstep(mix,.55,1);
+      aurora.material.uniforms.drift.value=motionTime;
+      root.userData.followSky.drawCalls=aurora.visible?2:1;
+    }
     if(mix!==lastNight){
       material.color.lerpColors(DAY_CLOUD,NIGHT_CLOUD,mix);lastNight=mix;
     }
@@ -88,7 +99,9 @@ export function createFollowSky(scene){
     activeBefore=true;lighterBefore=lighter;reducedBefore=reduced;
   }
   function dispose(){
-    if(disposed)return;disposed=true;root.removeFromParent();mesh.dispose();geometry.dispose();material.dispose();
+    if(disposed)return;disposed=true;root.removeFromParent();
+    if(aurora){aurora.geometry.dispose();aurora.material.dispose();aurora.removeFromParent();aurora=null;}
+    mesh.dispose();geometry.dispose();material.dispose();
   }
   return {root,update,dispose};
 }

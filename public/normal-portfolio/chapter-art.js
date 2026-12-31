@@ -365,7 +365,7 @@ function receipt(root){
     <div class="ink-line"><span class="ink-missing">ORS sachet</span><span>₹0</span></div>
     <div class="ink-scribble">${scene('49 26','<path d="M45 21Q13 25 9 3m-6 9L9 2l10 8" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>')}Still need this one</div>
     <div class="ink-paid">Paid <span>₹12</span></div>
-    </div><div class="ink-caption"><strong>What the receipt leaves out</strong>The family paid for the tablets. The ₹0 beside the sachet means they left without it. I put the sachet back in their cart so they can check another store.</div>`);
+    </div><div class="ink-caption"><strong>What the ₹12 covers</strong>You paid ₹12 for the tablets. The ₹0 means you didn’t receive the ORS. I kept the sachet in the cart so you could check another pharmacy for your mother.</div>`);
   text.replaceWith(el);
 }
 function detail(root){
@@ -689,13 +689,13 @@ function pharmacyEvidence(section){
       <div><strong>Oral rehydration salts</strong><span>1 sachet · ₹8</span></div>
       <div class="ja-outcome"><b>₹0 charged</b><span>Still needed</span></div>
     </div>
-    <div class="field-label">The missing ₹8 is a missing pack.</div>`);
-  summary.textContent='In our journey map, an empty shelf could mean waiting for a call or trying another pharmacy. I used a sample order to see how a family might spot that second trip before paying.';
+    <div class="field-label">The ₹8 sachet is still needed.</div>`);
+  summary.textContent='At Park Lane, ₹12 covers only the tablets. I showed the missing ORS beside the amount due so you can weigh the shorter walk against picking up both items at Market Road for ₹20.';
   comparison.before(el);
   const captions=comparison.querySelectorAll('figcaption');
   if(captions.length===2){
-    captions[0].textContent='Before confirmation, I show the missing sachet and its price. The family can request just the tablets at Park Lane or keep looking for both items.';
-    captions[1].textContent='I kept the sachet on the receipt and returned it to the cart. The ₹0 means the pharmacy supplied none. The family still needs to find it.';
+    captions[0].textContent='The ₹8 sachet stays under “Still needed” so you can see what you’d leave without. You can still request just the tablets or keep looking for both items.';
+    captions[1].textContent='The ₹0 beside the sachet means you didn’t receive it or pay for it. I returned it to your cart so you can check another pharmacy for ORS.';
   }
 }
 

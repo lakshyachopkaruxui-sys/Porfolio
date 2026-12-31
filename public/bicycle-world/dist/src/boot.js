@@ -4,48 +4,67 @@
 function prepareRide(){
   void Promise.all([
     import('three'),
-    import('three/addons/loaders/GLTFLoader.js'),
-    import('three/addons/geometries/RoundedBoxGeometry.js')
+    import('three/addons/loaders/GLTFLoader.js')
   ]).catch(()=>{}); // The main import owns error reporting and recovery.
 
-  // Share one transfer across the boot module and the hashed scene bundle.
-  // An HTML preload can otherwise race WebKit's XHR and download the GLB twice.
+  // The scene consumes each in-flight request once. Load the two small
+  // scenery files in parallel with the rider and reuse the decoded buffers.
   const boot=document.getElementById('play-boot');
-  if(!boot||navigator.connection?.saveData)return;
-  const controller=new AbortController();
-  let request,source,report;
+  if(!boot || navigator.connection?.saveData || boot.rideTransfer)return;
+  const inflight=new Map(), taken=new Set();
   function release(){
     delete boot.rideTransfer;
     window.removeEventListener('pagehide',onHide);
   }
-  function cancel(){release();controller.abort();}
+  function cancel(){
+    for(const item of inflight.values())item.controller.abort();
+    inflight.clear();release();
+  }
   function onHide(event){if(!event.persisted)cancel();}
   window.addEventListener('pagehide',onHide);
   const transfer=boot.rideTransfer={
     cancel,
     take(url,{signal,onProgress}){
-      release();
-      // If the scene wins the race the normal loader should start immediately.
-      if(!request||url!==source||signal?.aborted){controller.abort();return;}
-      report=onProgress;
-      const stop=()=>controller.abort();
+      taken.add(url);
+      const item=inflight.get(url);
+      if(!item)return;
+      inflight.delete(url);
+      if(!inflight.size)release();
+      const stop=()=>item.controller.abort();
+      if(signal?.aborted)stop();
       signal?.addEventListener('abort',stop,{once:true});
-      return request.finally(()=>signal?.removeEventListener('abort',stop));
+      item.report=onProgress;
+      return item.bytes.finally(()=>signal?.removeEventListener('abort',stop));
     }
   };
   void Promise.all([import('./model-files.js'),import('./loading.js')]).then(([models,loader])=>{
-    if(boot.rideTransfer!==transfer||controller.signal.aborted)return;
-    source=models.WOODY_MODEL_URL;
-    request=loader.loadAssetBytes(source,{
-      signal:controller.signal,onProgress:detail=>report?.(detail)
-    });
-    // The first attempt can finish before the scene attaches its retry UI.
-    void request.catch(()=>{});
+    if(boot.rideTransfer!==transfer)return;
+    for(const url of [models.WOODY_MODEL_URL,...models.GARDEN_MODELS]){
+      if(taken.has(url))continue;
+      const item={controller:new AbortController()};
+      inflight.set(url,item);
+      item.bytes=models.modelBytes(loader.loadAssetBytes,url,{
+        signal:item.controller.signal,onProgress:detail=>item.report?.(detail)
+      });
+      void item.bytes.catch(()=>{});
+    }
+    if(!inflight.size)release();
   }).catch(cancel);
 }
 
 async function boot(){
-  if(window.portfolioPlayBlocked)return;
+  if(window.portfolioPlayBlocked||window.portfolioPlayRedirecting)return;
+  const warm = !navigator.connection?.saveData && !legacyRoute();
+  function legacyRoute(){return /^#(?:portfolio|project-)/.test(location.hash)}
+  if(warm&&!document.getElementById('play-boot')?.rideTransfer){
+    prepareRide();
+    for (const spec of ['three','./main.js']) {
+      if (!import.meta.resolve) break;
+      const link=document.createElement('link');
+      link.rel='modulepreload';link.href=import.meta.resolve(spec);
+      document.head.append(link);
+    }
+  }
   const [{MOBILE_ENTRY_QUERIES,useMobileEntry},{normalPortfolioURL,legacyPortfolioHash,bindPortfolioLinks}]=await Promise.all([
     import('./mobile-entry-policy.js'),import('./portfolio-route.js'),
   ]);
@@ -73,19 +92,39 @@ async function boot(){
     if(document.body.dataset.startupState==='failed')return;
     module.mountMobileEntry();window.__playStartup?.finish('mobile');
   }else{
+    const owner=document.getElementById('play-boot');
+    // Let the already queued decoder submit embedded image work before the
+    // synchronous graphics-driver call. A slow request never holds the gate.
+    if(owner?.startImages){
+      await owner.startImages();
+      delete owner.startImages;
+      if(!owner.isConnected||document.body.dataset.startupState==='failed'||reloading||
+         window.portfolioPlayRedirecting)return;
+    }
+    performance.mark('garden-context-start');
     let graphics;
-    try { graphics=document.createElement('canvas').getContext('webgl2'); } catch {}
+    try { graphics=document.getElementById('play-boot')?.playContext || document.createElement('canvas').getContext('webgl2',{antialias:true,alpha:true,powerPreference:'high-performance'}); } catch {}
     if(!graphics){
+      document.getElementById('play-boot')?.rideTransfer?.cancel();
       window.__playStartup?.fail('3D graphics are unavailable in this browser. You can still explore every project and view the résumé.');
       return;
     }
-    graphics.getExtension('WEBGL_lose_context')?.loseContext();
-    prepareRide();
-    await import('./main.js');
+    // Reuse the checked context for the actual renderer, including its antialias settings.
+    performance.mark('garden-context-ready');
+    clearTimeout(owner.contextTask);
+    delete owner.contextTask;
+    owner.playContext=graphics;
+    if(!warm)prepareRide();
+    if(owner.openEntry){
+      owner.openEntry();
+      delete owner.openEntry;
+    }
+    await (owner.earlyEntry ?? import('./main.js'));
   }
 }
 boot().catch(error=>{
   document.getElementById('play-boot')?.rideTransfer?.cancel();
+  document.getElementById('play-boot')?.playContext?.getExtension('WEBGL_lose_context')?.loseContext();
   console.error('Portfolio module could not load',error);
   window.__playStartup?.fail('The interactive world could not load. Retry, or read the projects without the game.');
 });

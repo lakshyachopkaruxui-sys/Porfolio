@@ -14,10 +14,19 @@ export function createFullGardenHop({scene,world,garden,rider,state,notify,onFin
  const index=garden.nature.placements.indexOf(planting.tree);if(index>=0)garden.nature.placements.splice(index,1);
  const oldUpdate=garden.nature.update;
  garden.nature.update=options=>oldUpdate({...options,activeCulling:planting.culling});
- const secondModel=model.root.clone(true);secondModel.name='Return bridge River Hop';const secondSign=secondModel.getObjectByName('River Hop instruction sign');secondSign?.removeFromParent();transformRoot(secondModel,HOP_SITES[1]);scene.add(secondModel);
+ const secondModel=model.root.clone(true);secondModel.name='Return bridge River Hop';transformRoot(secondModel,HOP_SITES[1]);scene.add(secondModel);
  const originalRunways=scene.children.find(o=>o.name==='Optional ramp approach branches');
  const secondRunways=originalRunways.clone(true);secondRunways.name='Return bridge ramp approaches';transformRoot(secondRunways,HOP_SITES[1]);scene.add(secondRunways);
- const blockers=[];world.colliders.push(...blockers);
+ // Keep wheels out of the new posts. The corridor up the centre is clear.
+ const blockers=[];
+ for(const group of [model.root,secondModel]){
+   const panel=group.getObjectByName('River Hop instruction sign');
+   for(const offset of [-1.68,0,1.68]){
+     const {x,z}=panel.localToWorld(new THREE.Vector3(offset,0,0));
+     blockers.push({x,z,radius:.20,kind:'sign',height:2.74});
+   }
+ }
+ world.colliders.push(...blockers);
  const pivot=new THREE.Group();scene.add(pivot);
  let active=false,t=0,northbound=true,pose=null,reduced=false,returnBlend=0,inspectionPaused=false,traceCleared=false;
  const chooseStunt=createStuntPicker();let stunt='backflip';

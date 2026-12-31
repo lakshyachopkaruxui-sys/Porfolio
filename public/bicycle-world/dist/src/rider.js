@@ -169,6 +169,30 @@ export function createRider(THREE) {
   const tireGeometry = new THREE.TorusGeometry(0.365, 0.035, 8, 32);
   const sidewallGeometry = new THREE.TorusGeometry(0.365, 0.022, 6, 32);
   const rimGeometry = new THREE.TorusGeometry(0.325, 0.010, 5, 32);
+  // Both wheels use the same rigid layout. Submit all twelve spokes and
+  // the axle together, using the exact same transforms and metal surface.
+  let spokeTransforms;
+  function spokes(parent) {
+    const hubs=new THREE.InstancedMesh(cylinderGeometry,m.metal,13);
+    hubs.castShadow=hubs.receiveShadow=true;
+    if(!spokeTransforms){
+      const local=new THREE.Object3D();
+      const setTube=(i,a,b,r)=>{
+        placeTube(local,a,b,r);
+        local.updateMatrix();
+        hubs.setMatrixAt(i,local.matrix);
+      };
+      setTube(0,point(-.065,0,0),point(.065,0,0),.032);
+      for(let spoke=0;spoke<12;spoke++){
+        const angle=spoke/12*Math.PI*2;
+        setTube(spoke+1,point(spoke%2?-.023:.023,0,0),
+          point(0,Math.sin(angle)*.325,Math.cos(angle)*.325),.004);
+      }
+      spokeTransforms=hubs.instanceMatrix;
+    }else hubs.instanceMatrix=spokeTransforms;
+    hubs.computeBoundingSphere();
+    parent.add(hubs);
+  }
   function wheel(parent, position) {
     const result = new THREE.Group();
     result.position.copy(position);
@@ -183,12 +207,15 @@ export function createRider(THREE) {
       rim.rotation.y = Math.PI / 2;
       rim.position.x = side * 0.016;
     }
-    tube(point(-0.065, 0, 0), point(0.065, 0, 0), 0.032, m.metal, result);
-    for (let spoke = 0; spoke < 12; spoke++) {
-      const angle = (spoke / 12) * Math.PI * 2;
-      tube(point(spoke % 2 ? -0.023 : 0.023, 0, 0),
-        point(0, Math.sin(angle) * 0.325, Math.cos(angle) * 0.325),
-        0.004, m.metal, result);
+    if(globalThis.portfolioTouchGarden===true)spokes(result);
+    else{
+      tube(point(-0.065, 0, 0), point(0.065, 0, 0), 0.032, m.metal, result);
+      for (let spoke = 0; spoke < 12; spoke++) {
+        const angle = (spoke / 12) * Math.PI * 2;
+        tube(point(spoke % 2 ? -0.023 : 0.023, 0, 0),
+          point(0, Math.sin(angle) * 0.325, Math.cos(angle) * 0.325),
+          0.004, m.metal, result);
+      }
     }
     return result;
   }
@@ -490,7 +517,9 @@ export function createRider(THREE) {
     return character;
   }
   update({ speed: 0, steering: 0, time: 0, dt: 0 });
-  return { group, update, attachCharacter, bell, wheels: [rearWheel, frontWheel],
+  return { group, update, attachCharacter, bell,
+    get finish(){return {person:character?.group,frame:m.frame,frameLight:m.frameLight,sidewall:m.sidewall,metal:m.metal};},
+    wheels: [rearWheel, frontWheel],
     get characterMetrics(){return character?.metrics??null;},
     get characterPose(){return characterPose;},
     get readyToRide() { return plantProgress <= 0; },

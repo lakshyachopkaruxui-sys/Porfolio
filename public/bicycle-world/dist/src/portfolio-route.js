@@ -15,7 +15,9 @@ export function localCaseStudyHash(project) {
 export function configureCaseStudyLink(link,project,pageURL=globalThis.location?.href||import.meta.url){
   const hash=localCaseStudyHash(project);
   if(!hash)return false;
-  link.href=normalPortfolioURL(pageURL,hash);
+  const direct=new URL(normalPortfolioURL(pageURL,hash));
+  direct.hash='';direct.pathname+='work/'+project.id+'/';
+  link.href=direct.href;
   link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label',`Read the full ${project.title||project.id} case study in Portfolio, opens in a new tab`);
   return true;

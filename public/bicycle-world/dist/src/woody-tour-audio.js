@@ -9,13 +9,19 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
   const primed=new Map();
   // Decode the short, repeatable cheer once. On iPad a trusted touch can resume
   // Web Audio, while a fresh media element requested later at takeoff may be blocked.
-  let stuntContext=null, ownsContext=false, stuntBuffer=null, stuntRequest=null, preparingStunt=null;
+  let stuntContext=null, ownsContext=false, stuntBuffer=null, stuntRequest=null;
+  // User activation, media startup and decoding can finish in any order.
+  // Only an unstarted owner can take the decoded recording.
+  function offerStuntBuffer(){
+    if(!disposed&&stuntBuffer&&stuntContext?.state==='running')current?.acceptStunt?.(stuntBuffer);
+  }
   function unlockStunt(clip){
     if(disposed||!clip?.src)return;
     try{
       // Chrome can close a shared context while this ride is still open.
       // AudioBuffers can be reused with a new context on the next gesture.
       if(!stuntContext||stuntContext.state==='closed'){
+        stuntContext?.removeEventListener?.('statechange',offerStuntBuffer);
         ownsContext=false;
         stuntContext=sharedWelcomeContext();
         if(!stuntContext){
@@ -23,15 +29,22 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
           if(!Context)return;
           stuntContext=new Context();ownsContext=true;
         }
+        stuntContext.addEventListener?.('statechange',offerStuntBuffer);
       }
-      if(stuntContext.state!=='running')void stuntContext.resume().catch(()=>{});
-      if(stuntRequest||stuntBuffer)return;
+      if(stuntContext.state!=='running'){
+        void Promise.resolve(stuntContext.resume()).then(offerStuntBuffer,()=>{});
+      }
+      if(stuntBuffer){offerStuntBuffer();return;}
+      if(stuntRequest)return;
       stuntRequest=new AbortController();
       const context=stuntContext;
-      preparingStunt=loadAssetBytes(clip.src,{signal:stuntRequest.signal,retries:0})
-        .then(bytes=>context.decodeAudioData(bytes))
-        .then(buffer=>{if(!disposed)stuntBuffer=buffer;return buffer;})
-        .catch(()=>null).finally(()=>{stuntRequest=null;preparingStunt=null;});
+      void loadAssetBytes(clip.src,{signal:stuntRequest.signal,retries:0})
+        .then(bytes=>new Promise((resolve,reject)=>{
+          // Older WebKit uses callbacks. Modern engines also return a promise.
+          context.decodeAudioData(bytes,resolve,reject)?.then(resolve,reject);
+        }))
+        .then(buffer=>{if(!disposed){stuntBuffer=buffer;offerStuntBuffer();}})
+        .catch(()=>{}).finally(()=>{stuntRequest=null;});
     }catch{/* The native recording remains available when Web Audio is unavailable. */}
   }
   function releasePrime(src){
@@ -54,6 +67,11 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
     const token = ++generation;
     let audio, detached, stopped = false, sounding = false, buffering = false, watchdog, started = false;
     const listeners = [];
+    let retryTimer;
+    function cancelStuntWait(){
+      owner.acceptStunt=null;
+      if(retryTimer!==undefined){clearTimer(retryTimer);retryTimer=undefined;}
+    }
     const valid = () => !disposed && !stopped && generation === token;
     function releasePlayer() {
       watchdog?.stop();
@@ -69,6 +87,7 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
     function stop() {
       if (stopped) return;
       stopped = true;
+      cancelStuntWait();
       releasePlayer();
       if (current?.token === token) current = null;
     }
@@ -78,6 +97,17 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
     function attempt(buffer, canRetry) {
       if (!valid()) return;
       let retired = false;
+      if (stunt && !buffer && canRetry) {
+        owner.acceptStunt = ready => {
+          if (!valid() || started) return;
+          // A stalled play() need not reject before the recording is usable.
+          // Retire that request first, including any late playing/error event.
+          retired = true;
+          cancelStuntWait();
+          releasePlayer();
+          attempt(ready, false);
+        };
+      }
       function failed() {
         // A media error and a rejected play() can describe the same failure.
         if (retired || !valid()) return;
@@ -85,13 +115,11 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
         if (started || !canRetry) return finish(true);
         releasePlayer();
         if (buffer) return attempt(null, false);
-        // Native playback can be blocked during the initial decode. Only the
-        // same, still-airborne owner can use the buffer when it becomes ready.
-        Promise.resolve(stuntBuffer || preparingStunt).then(ready => {
-          if (!valid()) return;
-          if (ready && stuntContext?.state === 'running') attempt(ready, false);
-          else finish(true);
-        });
+        // A rejected native attempt can precede a trusted resume or decode.
+        // The tour cancels an unstarted cue on landing. Bound manual replay too.
+        if (!stuntContext && !globalThis.AudioContext && !globalThis.webkitAudioContext) return finish(true);
+        retryTimer=setTimer(()=>finish(true),startDeadlineMs);
+        offerStuntBuffer();
       }
       try {
         if (typeof AudioClass !== 'function' || !clip?.src) throw Error('Voice unavailable');
@@ -118,6 +146,7 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
           watchdog.playing();
           if (!started) {
             started = true;
+            if(stunt)cancelStuntWait();
             if(audio.dataset)audio.dataset.playingAt=String(globalThis.performance?.now?.()||0);
           }
           if (!sounding) {sounding=true; onPlaying(true);} onLinePlaying();
@@ -140,6 +169,7 @@ export function createWoodyTourAudio({AudioClass = globalThis.Audio, onPlaying =
   }
   return {prime,unlockStunt,clearPrimed,get frame(){return current?.frame||null;},play,stop:stopCurrent,dispose(){
     if(disposed)return;stopCurrent();disposed=true;generation++;clearPrimed();
+    stuntContext?.removeEventListener?.('statechange',offerStuntBuffer);
     stuntRequest?.abort();stuntBuffer=null;if(ownsContext)void stuntContext.close().catch(()=>{});
   }};
 }

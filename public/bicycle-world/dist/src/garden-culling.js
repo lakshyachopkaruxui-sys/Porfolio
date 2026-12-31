@@ -21,10 +21,18 @@ export function createGardenCulling(batches){
       mesh.boundingSphere=new THREE.Sphere().makeEmpty();
       for(const item of entries)mesh.boundingSphere.union(item.sphere);
     }
-    return {mesh,entries,current,next,count:entries.length};
+    return {mesh,entries,current,next,count:entries.length,lastWorld:new THREE.Matrix4(),shadowed:false};
   });
   const total=states.reduce((count,state)=>count+state.entries.length,0);
   let visible=total,changedBatches=0;
+  // Static instance bounds need no second pass while both views are unchanged.
+  // Exact plane comparisons preserve edge visibility, including shadow casters.
+  const previousView=new THREE.Frustum(),previousShadow=new THREE.Frustum();
+  let primed=false,hadShadow=false;
+  function samePlanes(a,b){
+    for(let i=0;i<a.planes.length;i++)if(!a.planes[i].equals(b.planes[i]))return false;
+    return true;
+  }
   return {
     get summary(){return {total,visible,changedBatches};},
     update(camera,sun){
@@ -36,10 +44,20 @@ export function createGardenCulling(batches){
         sun.updateWorldMatrix(true,false);sun.target.updateWorldMatrix(true,false);
         sun.shadow.updateMatrices(sun);shadowFrustum=sun.shadow.getFrustum();
       }
+      const sameView=primed&&samePlanes(viewFrustum,previousView);
+      const sameShadow=hadShadow&&shadowFrustum&&samePlanes(shadowFrustum,previousShadow);
+      if(!sameView)previousView.copy(viewFrustum);
+      if(shadowFrustum&&!sameShadow)previousShadow.copy(shadowFrustum);
+      primed=true;hadShadow=Boolean(shadowFrustum);
       visible=0;changedBatches=0;
       for(const state of states){
         const {mesh,entries,current,next}=state;
         mesh.updateWorldMatrix(true,false);
+        const shadowed=Boolean(shadowFrustum&&mesh.castShadow);
+        if(sameView&&state.shadowed===shadowed&&(!shadowed||sameShadow)&&state.lastWorld.equals(mesh.matrixWorld)){
+          visible+=state.count;continue;
+        }
+        state.lastWorld.copy(mesh.matrixWorld);state.shadowed=shadowed;
         let count=0,changed=false;
         for(let index=0;index<entries.length;index++){
           worldSphere.copy(entries[index].sphere).applyMatrix4(mesh.matrixWorld);

@@ -1,4 +1,41 @@
 import {createSpeechJaw} from './woody-speech.js';
+// Only the unmodified source paired with a verified welcome clone is eligible.
+// Consume the check once. Restores and other models use full calibration.
+const checkedSoles=new WeakSet();
+export function rememberSoles(model){checkedSoles.add(model);}
+// The full neutral-pose scan produces five support vertices per boot:
+// min/max X, lowest Y and min/max Z within 12 mm of the sole.
+const contactVertices=[
+  [
+    [621, -0.64042600679, 0.00741440779, -0.06887666685],
+    [608, -0.477654365, 0.00634263203, -0.10112640797],
+    [514, -0.61626601184, -0.00143521979, 0.03621797852],
+    [437, -0.54355253816, 0.01040648167, -0.26572184522],
+    [662, -0.54253933016, 0.00016373553, 0.06560147935]
+  ],
+  [
+    [1629, -0.45540835829, 0.00634104659, -0.10112631567],
+    [1647, -0.2926359066, 0.00741282252, -0.06887666656],
+    [1603, -0.31679671305, -0.00143680506, 0.03621797881],
+    [1526, -0.38951020065, 0.01040489674, -0.26572104865],
+    [1665, -0.3905226021, 0.00016215026, 0.06560147965]
+  ]
+];
+function measureContacts(THREE,meshes){
+  const boots=meshes.find(m=>m.name==='Woody_mesh_8');
+  if(!boots?.isSkinnedMesh||boots.geometry.attributes.position?.count!==2100)return;
+  const soles=[];
+  for(const foot of contactVertices){
+    const vertices=[];
+    for(const [index,x,y,z] of foot){
+      const p=boots.getVertexPosition(index,new THREE.Vector3()).applyMatrix4(boots.matrixWorld);
+      if(!(Math.max(Math.abs(p.x-x),Math.abs(p.y-y),Math.abs(p.z-z))<1e-8))return;
+      vertices.push(p);
+    }
+    soles.push({vertices,lowest:vertices[2].y});
+  }
+  return soles;
+}
 /**
  * Bone-based adaptation of the supplied TS3 Woody mesh to the existing bicycle.
  * Input contacts are in the bicycle lean rig's local coordinates. This module
@@ -72,37 +109,84 @@ export function createWoodyRig(THREE, model) {
     return Math.max(0,requested-total,Math.abs(lengths[0]-lengths[1])-requested);
   }
 
-  function calibrateSole(chain){
-    const vertices=[];let lowest=Infinity;
+  // GLTFLoader shares the skin across the rider's submeshes. Refresh
+  // every distinct skeleton once per pose even for multi-skin assets.
+  const skins=new Set(meshes.filter(m=>m.isSkinnedMesh).map(m=>m.skeleton));
+  function scanSoles(){
+    // Both boots share a skeleton. Read influences once in this neutral pose.
+    // group.updateMatrixWorld(true) above already resolved each mesh matrix.
+    const soles=chains.map(()=>({vertices:[],lowest:Infinity}));
+    const footSlots=new Map();
+    for(const skin of skins){
+      skin.update();
+      const slots=skin.bones.map(bone=>chains.findIndex(c=>bone===c.foot||bone===c.toe));
+      if(slots.some(slot=>slot>=0))footSlots.set(skin,slots);
+    }
     for(const mesh of meshes){
       if(!mesh.isSkinnedMesh)continue;
-      mesh.skeleton.update();
+      const slots=footSlots.get(mesh.skeleton);
+      if(!slots)continue;
       const positions=mesh.geometry.getAttribute('position'),weights=mesh.geometry.getAttribute('skinWeight'),indices=mesh.geometry.getAttribute('skinIndex');
       if(!weights||!indices)continue;
+      const packed=!weights.isInterleavedBufferAttribute && !indices.isInterleavedBufferAttribute &&
+        !weights.normalized && !indices.normalized && weights.itemSize===4 && indices.itemSize===4;
+      const joints=packed?indices.array:null,values=packed?weights.array:null;
       for(let i=0;i<positions.count;i++){
-        let influence=0;
+        let left=0,right=0;
         for(let channel=0;channel<4;channel++){
-          const bone=mesh.skeleton.bones[indices.getComponent(i,channel)];
-          if(bone===chain.foot||bone===chain.toe)influence+=weights.getComponent(i,channel);
+          const k=i*4+channel;
+          const slot=slots[packed?joints[k]:indices.getComponent(i,channel)];
+          if(slot===0)left+=(packed?values[k]:weights.getComponent(i,channel));
+          else if(slot===1)right+=(packed?values[k]:weights.getComponent(i,channel));
         }
-        if(influence<.65)continue;
-        const vertex=new THREE.Vector3().fromBufferAttribute(positions,i);mesh.applyBoneTransform(i,vertex);mesh.localToWorld(vertex);
-        vertices.push(vertex);lowest=Math.min(lowest,vertex.y);
+        if(left<.65&&right<.65)continue;
+        const vertex=new THREE.Vector3().fromBufferAttribute(positions,i);
+        mesh.applyBoneTransform(i,vertex);vertex.applyMatrix4(mesh.matrixWorld);
+        const sole=soles[left>=.65?0:1];
+        sole.vertices.push(vertex);sole.lowest=Math.min(sole.lowest,vertex.y);
       }
     }
-    if(!vertices.length)throw new Error(`Woody ${chain.prefix} boot has no weighted sole vertices`);
-    const soleBounds=new THREE.Box3();vertices.filter(point=>point.y<=lowest+.012).forEach(point=>soleBounds.expandByPoint(point));
-    const contact=soleBounds.getCenter(new THREE.Vector3());contact.y=lowest;
-    // Store a bone-local contact so its calibration follows scale and rotation.
-    chain.soleOffset=chain.foot.worldToLocal(contact.clone());
-    chain.neutralFoot=chain.foot.getWorldQuaternion(new THREE.Quaternion());
-    chain.soleCalibration={minimumY:lowest,point:contact.toArray(),boneLocal:chain.soleOffset.toArray()};
+    return soles;
   }
+  function calibrateSoles(){
+    const supports=checkedSoles.delete(model) && measureContacts(THREE,meshes);
+    const soles=supports || scanSoles();
+    if(supports){
+      for(const skin of skins)skin.update();
+      // The bike is never frustum culled and is picked via its accessories.
+      // Each of these opaque meshes has a unique material, so its sort centre
+      // cannot change draw order. Keep exact bounds for all other materials.
+      const one=new Set(),shared=new Set();
+      for(const {material} of meshes){
+        if(one.has(material))shared.add(material);
+        one.add(material);
+      }
+      for(const mesh of meshes){
+        const m=mesh.material;
+        if(mesh.isSkinnedMesh && !mesh.frustumCulled && !mesh.boundingSphere &&
+           mesh.geometry.boundingSphere && m && !Array.isArray(m) &&
+           !m.transparent && !m.transmission && !shared.has(m))
+          mesh.boundingSphere=mesh.geometry.boundingSphere.clone();
+      }
+      globalThis.performance?.mark?.('garden-contacts-reused');
+    }
+    for(const [index,chain] of chains.entries()){
+      const {vertices,lowest}=soles[index];
+      if(!vertices.length)throw new Error(`Woody ${chain.prefix} boot has no weighted sole vertices`);
+      const soleBounds=new THREE.Box3();
+      for(const point of vertices)if(point.y<=lowest+.012)soleBounds.expandByPoint(point);
+      const contact=soleBounds.getCenter(new THREE.Vector3());contact.y=lowest;
+      // Store a bone-local contact so its calibration follows scale and rotation.
+      chain.soleOffset=chain.foot.worldToLocal(contact.clone());
+      chain.neutralFoot=chain.foot.getWorldQuaternion(new THREE.Quaternion());
+      chain.soleCalibration={minimumY:lowest,point:contact.toArray(),boneLocal:chain.soleOffset.toArray()};
+    }
+  }
+  calibrateSoles();
 
   for(const chain of chains){
     const p=bonePosition(chain.thigh),k=bonePosition(chain.calf),f=bonePosition(chain.foot),s=bonePosition(chain.upperArm),e=bonePosition(chain.forearm),w=bonePosition(chain.hand);
     chain.legLengths=[p.distanceTo(k),k.distanceTo(f)];chain.armLengths=[s.distanceTo(e),e.distanceTo(w)];
-    calibrateSole(chain);
     chain.handContact=new THREE.Vector3(-chain.side*1.2,-.27,0);
     chain.neutralHand=new THREE.Quaternion().setFromAxisAngle(up,-chain.side*Math.PI/2);
     chain.fingers=allBones.filter(bone=>bone.name.startsWith(`ValveBipedBip01_${chain.prefix}_Finger`));
@@ -198,7 +282,7 @@ export function createWoodyRig(THREE, model) {
     // SkinnedMesh overrides updateMatrixWorld to refresh bindMatrixInverse.
     // updateWorldMatrix alone updates bones but leaves CPU vertex inspection stale.
     speechJaw.apply(pose.mouthOpen,pose.dt,pose.reduced);
-    group.updateMatrixWorld(true);for(const mesh of meshes)if(mesh.isSkinnedMesh)mesh.skeleton.update();
+    group.updateMatrixWorld(true);for(const skin of skins)skin.update();
   }
   function dispose(){
     const geometries=new Set(),materials=new Set(),textures=new Set(),skeletons=new Set();

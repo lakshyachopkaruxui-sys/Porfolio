@@ -203,3 +203,38 @@ body[data-case-entry] img { display: block; width: 100%; height: auto; border-ra
 body[data-case-entry] main > a:first-child { --reading-arrow-angle: 180deg; }
 :is(body[data-case-entry], body.reading-page) a:focus-visible { outline: 2px solid var(--entry-link); outline-offset: 3px; }
 body[data-case-entry] main > a { display: inline-flex; align-items: center; min-height: 44px; }
+
+body.reading-page main video{display:block;width:100%;aspect-ratio:1.31;object-fit:cover;border-radius:16px;margin-bottom:clamp(1.45rem,4svh,2.15rem);background:#1e3731}
+body.reading-page main video:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+body.reading-page main h1{text-wrap:balance;letter-spacing:-.047em}
+@media(max-height:520px) and (min-width:610px){
+ body.reading-page main{display:grid;grid-template-columns:37% 1fr;gap:.84rem 5%;align-items:center;max-width:52rem;padding:26px 5% 6.2rem}
+ body.reading-page main video{grid-row:1/4;aspect-ratio:1;margin:0}
+ body.reading-page main a{justify-self:start}
+ body.reading-page main :is(h1,p){margin:0}
+ body.reading-page main h1{font-size:1.75rem}
+}
+
+/* The preview has a natural end. Keep the assistant below both main actions. */
+body.reading-page:has(main video) {
+ grid-template-rows:1fr auto;
+ align-content:stretch;
+ padding-bottom:0;
+}
+body.reading-page:has(main video) main {
+ padding-bottom:clamp(1.75rem,5svh,3rem);
+}
+body.reading-page:has(main video) #portfolio-assistant {
+ position:relative;inset:auto;justify-self:end;
+ margin:0 max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) 1rem;
+}
+@media(max-height:640px) and (max-width:380px) {
+ body.reading-page:has(main video) main{padding:18px 6% 24px}
+ body.reading-page main video{margin-bottom:1.25rem;aspect-ratio:1.45}
+ body.reading-page main h1{font-size:1.875rem}
+ body.reading-page main p{font-size:1rem;line-height:1.45;margin-bottom:1.25rem}
+}
+@media(max-height:520px) and (min-width:610px){
+ body.reading-page:has(main video) main{padding-block:13px 18px}
+ body.reading-page main video{aspect-ratio:1.17}
+}

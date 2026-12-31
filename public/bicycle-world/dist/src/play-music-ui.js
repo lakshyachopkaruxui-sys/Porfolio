@@ -33,14 +33,16 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     const retry = current.status === 'error' || current.status === 'blocked';
     const text = retry ? 'Retry music' : current.enabled
       ? ['starting','buffering'].includes(current.status) ? 'Music loading…'
-        : ['paused','between-tracks'].includes(current.status) ? 'Music paused' : 'Music on'
+        : current.playing ? 'Music on' : 'Music paused'
       : 'Music off';
     for (const button of document.querySelectorAll('[data-play-music]')) {
+      const inBar=button.closest('#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header');
+      if(inBar && button.dataset.audioState!==current.status)button.dataset.audioState=current.status;
       if (button.textContent !== text) button.textContent = text;
-      const pressed = String(current.enabled);
+      const pressed = String(current.playing);
       if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
       button.setAttribute('aria-label', retry ? text : `${text}. ${current.enabled ? 'Turn off' : 'Turn on'}`);
-      const title = `${getMusicTrack(current.trackId).title} — Kevin MacLeod`;
+      const title = `${text} · ${getMusicTrack(current.trackId).title} — Kevin MacLeod`;
       if (button.title !== title) button.title = title;
     }
     for (const select of document.querySelectorAll('[data-play-music-track]')) {
@@ -78,7 +80,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     ensureLevelControl();
     const dialogs = [...document.querySelectorAll('dialog[open]')];
     const dialog = dialogs.find(node => node.id === 'visitor-board' || node.classList.contains('vb-invite')) || dialogs.at(-1);
-    const activeLayer = dialog?.querySelector('#about-journal-photo:not([hidden]),.about-places:not([hidden]),.cloud-photo-gallery:not([hidden]),#listening-photo-viewer:not([hidden]),#pokemon-viewer:not([hidden]),#pokemon-index:not([hidden]),#garba-viewer:not([hidden]),.personal-media:not([hidden]),.personal-reading:not([hidden]),.personal-places:not([hidden]),.works-reading:not([hidden]),.works-index:not([hidden]),.works-inspect:not([hidden]),.works-places:not([hidden]),.oak-places:not([hidden])');
+    const activeLayer = dialog?.querySelector('#about-journal-photo:not([hidden]),.about-places:not([hidden]),.cloud-photo-gallery:not([hidden]),#listening-photo-viewer:not([hidden]),#pokemon-viewer:not([hidden]),#pokemon-index:not([hidden]),#garba-viewer:not([hidden]),.personal-media:not([hidden]),.personal-reading:not([hidden]),.personal-places:not([hidden]),.works-reading:not([hidden]),.works-inspect:not([hidden]),.works-places:not([hidden]),.oak-places:not([hidden])');
     const childRoom = (dialog || document).querySelector('#pokemon-experience,#listening-experience,#garba-experience');
     const exhibitionLayer = childRoom?.id === 'pokemon-experience'
       ? childRoom.querySelector('#pokemon-viewer:not([hidden]),#pokemon-index:not([hidden])') : null;

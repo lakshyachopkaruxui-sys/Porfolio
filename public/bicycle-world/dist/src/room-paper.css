@@ -1,0 +1,844 @@
+/* Ride controls share feedback with the room bars. Reserve the warm highlight
+   for the current selection, an open panel or a momentary response. */
+@layer ride-presence {
+  body.hybrid-world {
+    --ride-ink:#193c35; --ride-paper:#fffaec; --ride-amber:#ffbd57;
+    --ride-hover:#ffe3b3; --ride-shadow:0 5px 18px #193b3121,0 1px 2px #1d382921;
+    --ride-label:650 14px/1.18 var(--font-body,"DM Sans",sans-serif);
+    --ride-pad:11px;
+  }
+  #world-controls[hidden],#ride-camera::before,#ride-camera::after {
+    display:none!important;
+  }
+  #world-controls {inset-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))!important;top:max(16px,env(safe-area-inset-top))!important}
+  #ride-tools {
+    display:flex!important; align-items:center!important; justify-content:center!important;
+    flex-flow:row nowrap!important; gap:2px!important; box-sizing:border-box!important;
+    inline-size:max-content!important; max-inline-size:100%!important;
+    padding:5px!important; border:0!important; border-radius:20px!important;
+    background:var(--ride-paper)!important; color:var(--ride-ink)!important;
+    box-shadow:var(--ride-shadow)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    pointer-events:auto!important;
+  }
+  #ride-tools {margin:0 auto!important}
+  #ride-actions {
+    display:flex!important;align-items:center!important; gap:2px!important;
+    margin:0!important;padding:0!important;position:static!important;
+    pointer-events:auto!important;flex:none!important;box-shadow:none!important;
+    background:transparent!important;
+  }
+  #ride-tools #ride-actions button:disabled {opacity:.57!important;pointer-events:none!important}
+  #ride-actions kbd {display:none!important}
+  :is(#ride-actions,#ride-tools) :is(button,[data-mode-link=portfolio]):not([hidden]),#quick-close {
+    box-sizing:border-box!important;display:inline-flex!important;align-items:center!important; justify-content:center!important;
+    flex:0 0 auto!important;flex-direction:row!important;gap:6px!important;min-inline-size:44px!important;inline-size:max-content!important;
+    min-block-size:44px!important;block-size:auto!important;max-block-size:none!important;
+    padding:6px var(--ride-pad)!important;margin:0!important;white-space:nowrap!important;
+    border:0!important;border-radius:13px!important; color:var(--ride-ink)!important;
+    background:transparent!important;box-shadow:none!important;
+    font:var(--ride-label)!important;letter-spacing:-.015em!important;text-decoration:none!important;
+    cursor:pointer!important;touch-action:manipulation!important;user-select:none!important;-webkit-user-select:none!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  :is(#ride-tools,#ride-actions) button svg {
+    display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+    fill:none!important;stroke:currentColor!important;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85!important;
+  }
+  #ride-camera {
+    flex:none!important;display:flex!important;align-items:center!important;
+    flex-direction:row!important;justify-content:center!important;gap:2px!important;
+    inline-size:max-content!important;max-inline-size:none!important;block-size:auto!important;
+    margin:0 4px!important;padding:0 6px!important;border-radius:0!important;
+    box-shadow:none!important;border:0!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    background:linear-gradient(#274a4030 0 0) left center/1px 22px no-repeat,
+               linear-gradient(#274a4030 0 0) right center/1px 22px no-repeat!important;
+    color:var(--ride-ink)!important;pointer-events:auto;
+  }
+  #ride-tools #ride-camera button {gap:5px!important}
+  html:not([data-controls=split]) #ride-tools #ride-camera :is(#ride-follow,#ride-overview),
+  html[data-controls=split] #ride-tools #ride-camera #ride-view {display:none!important}
+  #ride-tools #ride-camera #ride-view {min-inline-size:114px!important}
+  #ride-tools #ride-actions #ride-light {min-inline-size:102px!important}
+  #ride-tools .play-music-dock [data-play-music] {min-inline-size:114px!important}
+  #ride-tools #ride-camera [aria-disabled=true] {color:#53625b!important;cursor:help!important}
+  #ride-camera[data-view=overview] #ride-view svg {transform:rotate(90deg)}
+  /* Both perspectives keep the same footprint when selection changes. */
+  #ride-tools #ride-camera .view-accent {fill:currentColor;fill-opacity:0}
+  #ride-tools #ride-camera [aria-pressed=true] .view-accent {fill-opacity:.22}
+  @media(prefers-reduced-motion:no-preference) {
+    #ride-tools #ride-camera .view-accent {transition:fill-opacity .2s ease,transform .2s ease}
+    #ride-tools #ride-overview[aria-pressed=true] .view-accent {transform:translateY(-1px)}
+  }
+  [data-controls=split] #ride-camera {
+    background:transparent!important;padding:2px!important;border-radius:15px!important;
+  }
+  [data-controls=split] #ride-tools #ride-camera :is(#ride-follow,#ride-overview){
+    min-inline-size:105px!important;gap:4px!important;padding-inline:9px!important;
+  }
+  [data-controls=split] #ride-tools #ride-camera #ride-follow {min-inline-size:115px!important}
+  [data-controls=split] #ride-tools {padding:4px 6px!important}
+  [data-controls=split] #ride-tools #back {margin-inline-start:5px!important}
+  :is([data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header) :is(button,[data-mode-link=portfolio]) {
+    border-radius:13px!important;color:var(--ride-ink)!important;
+  }
+  :is([data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head) [data-room-map] {background:transparent!important}
+  :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header,#quick-tips) :is(button,a) {
+    transition:background-color .2s ease,box-shadow .2s ease,scale .12s ease!important;
+  }
+  @media(hover:hover) {
+    :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header,#quick-tips) :is(button,a):not([hidden]):hover {
+      background:var(--ride-hover)!important;color:var(--ride-ink)!important;
+    }
+  }
+  :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header) button:not([hidden]):is([aria-pressed=true],[aria-expanded=true],.ringing) {
+    background:var(--ride-amber)!important;color:var(--ride-ink)!important;
+    border:0!important;box-shadow:none!important;font-weight:720!important;
+  }
+  @media(hover:hover) {
+    :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.vb-header) button:not([hidden]):is([aria-pressed=true],[aria-expanded=true]):hover {background:#ffaf3e!important}
+  }
+  :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header,#quick-tips) :is(button,a):not([hidden]):active {
+    background:#f5ad42!important;box-shadow:none!important;scale:.96!important;
+  }
+  :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header,#quick-tips) :is(button,a):focus-visible {
+    outline:3px solid #245fa6!important;outline-offset:2px!important;z-index:1!important;
+  }
+  #ride-bell svg {transform-origin:center 12%}
+  #quick-tips {
+    --tip-top:calc(max(16px,env(safe-area-inset-top)) + 70px);
+    inset:var(--tip-top) auto auto max(12px,env(safe-area-inset-left),calc(50vw - 340px))!important;
+    max-block-size:calc(100dvh - var(--tip-top) - 16px - env(safe-area-inset-bottom))!important;
+    inline-size:min(354px,calc(100vw - 24px))!important;overflow-y:auto!important;overscroll-behavior:contain;
+    border:0!important;padding:12px 18px 16px!important;background:var(--ride-paper)!important;box-shadow:var(--ride-shadow)!important;
+  }
+  #quick-tips-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px -10px 0 0}
+  #quick-tips-heading strong {font:750 19px/1.2 var(--font-body,sans-serif)!important}
+  #quick-close {font-size:24px!important;padding:0!important}
+  #quick-tips p {font-size:14px!important;line-height:1.48!important;margin:0 0 12px!important}
+  /* A doorway out of the ride has a single forward arrow. */
+  body [data-mode-switch][data-mode=play] [data-mode-link=portfolio]::before {display:none!important}
+  [data-mode-switch][data-mode=play] [data-mode-link=portfolio] svg {
+    display:block!important;flex:0 0 18px!important;inline-size:18px!important;block-size:18px!important;
+    fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round;
+  }
+  #ride-tools #back [data-mode-link=portfolio]:not([hidden]) {
+    background:#21564b!important;color:#fffdf3!important;padding-inline:15px!important;
+  }
+  @media (hover:hover) {
+    #ride-tools #back [data-mode-link=portfolio]:not([hidden]):hover {background:#2e6959!important}
+  }
+  #ride-tools #back [data-mode-link=portfolio]:not([hidden]):active {background:#123c34!important}
+  @media (prefers-reduced-motion:no-preference) and (hover:hover){
+    [data-mode-switch][data-mode=play] [data-mode-link=portfolio] svg {transition:translate .2s ease}
+    [data-mode-switch][data-mode=play] [data-mode-link=portfolio]:hover svg {translate:2px 0}
+  }
+  @media (max-width:960px) {
+    body.hybrid-world {--ride-pad:7px;--ride-label:650 13px/1.18 var(--font-body,sans-serif)}
+    #ride-tools #ride-camera {margin:0 2px!important;padding-inline:3px!important}
+    #ride-tools #back [data-mode-link=portfolio]:not([hidden]) {padding-inline:10px!important}
+    #ride-tools #ride-camera #ride-view {min-inline-size:102px!important}
+    #ride-tools #ride-actions #ride-light {min-inline-size:91px!important}
+    #ride-tools .play-music-dock [data-play-music] {min-inline-size:99px!important}
+    [data-controls=split] #ride-tools #ride-camera :is(#ride-follow,#ride-overview) {padding-inline:4px!important}
+    [data-controls=split] #ride-tools #ride-camera #ride-follow {min-inline-size:95px!important}
+    [data-controls=split] #ride-tools #ride-camera #ride-overview {min-inline-size:87px!important}
+  }
+  @media(min-width:701px) and (max-width:755px) {
+    #world-controls #ride-tools :is(button,[data-mode-link=portfolio]):not([hidden]) {padding-inline:3px!important}
+    #ride-tools .play-music-dock [data-play-music]:is([data-audio-state=starting],[data-audio-state=buffering])::before {display:none!important}
+  }
+  @media (min-width:701px) {
+    [data-controls=compact] #ride-tools {--ride-pad:9px;--ride-label:650 12px/1.16 var(--font-body,sans-serif)}
+    [data-controls=compact] #ride-tools #ride-camera {background:none!important;margin:0!important;padding:0!important}
+    [data-controls=compact] #world-controls #ride-tools :is(button,[data-mode-link=portfolio]):not([hidden]) {
+      flex-direction:column!important;gap:4px!important;min-block-size:54px!important;min-inline-size:57px!important;
+    }
+    [data-controls=compact] #world-controls #ride-tools #back [data-mode-link=portfolio] {flex-direction:row!important}
+    [data-controls=compact] #world-controls #ride-tools .play-music-dock [data-play-music] {min-inline-size:79px!important}
+    [data-controls=compact] #world-controls #ride-tools #ride-view {min-inline-size:82px!important}
+    [data-controls=compact] #world-controls #ride-tools #ride-light {min-inline-size:68px!important}
+    [data-controls=compact] #quick-tips {--tip-top:calc(max(16px,env(safe-area-inset-top)) + 78px)}
+  }
+  @media(max-width:820px) {
+    #ride-tools {--ride-pad:5px}
+    #ride-tools :is(button,[data-mode-link=portfolio]) {gap:4px!important}
+    [data-controls=split] #ride-tools #ride-camera {margin:0!important}
+    [data-controls=split] #ride-tools #back {margin:0!important}
+    #ride-tools #ride-camera #ride-view {min-inline-size:97px!important}
+    #ride-tools #ride-actions #ride-light {min-inline-size:84px!important}
+    #ride-tools .play-music-dock [data-play-music] {min-inline-size:91px!important}
+  }
+  @media(max-width:790px) and (min-width:701px) {
+    [data-controls=split] #ride-tools :is(#ride-help,#ride-guide) svg {display:none!important}
+    [data-controls=split] #ride-tools #ride-camera :is(#ride-follow,#ride-overview){
+      min-inline-size:80px!important;padding-inline:2px!important;gap:3px!important;
+    }
+    [data-controls=split] #ride-tools #ride-camera button svg {flex-basis:16px!important;width:16px!important;height:16px!important}
+    [data-controls=split] #ride-tools #ride-camera #ride-follow{min-inline-size:90px!important}
+  }
+  @media(max-width:700px) {
+    #ride-tools {display:grid!important;grid-template-columns:auto auto auto auto!important;grid-template-rows:repeat(2,auto)!important;
+      column-gap:3px!important;row-gap:3px!important;justify-items:center!important;justify-content:space-evenly!important;}
+    #ride-tools #back {grid-column:3/5;grid-row:1;justify-self:center!important}
+    #ride-tools #ride-camera {grid-column:1/3;grid-row:2;margin:0!important;padding-inline:0!important;background:none!important}
+    #ride-tools #ride-actions {grid-row:2;grid-column:3/4}
+    #ride-tools .play-music-dock {grid-row:2;grid-column:4/5}
+    #world-controls #ride-tools :is(button,[data-mode-link=portfolio]):not([hidden]) {padding-inline:6px!important}
+    #quick-tips {--tip-top:calc(max(16px,env(safe-area-inset-top)) + 116px)}
+  }
+  @media(max-width:500px) {
+    #ride-tools {--ride-label:650 12px/1.15 var(--font-body,sans-serif)}
+    #world-controls #ride-tools :is(button,[data-mode-link=portfolio]):not([hidden]) {padding-inline:4px!important}
+    #world-controls #ride-tools #ride-actions button:not([hidden]),#world-controls #ride-tools button[data-play-music] {min-inline-size:46px!important;flex-direction:column!important;gap:3px!important}
+    #world-controls #ride-tools #ride-actions #ride-light {min-inline-size:58px!important}
+    #world-controls #ride-tools .play-music-dock button[data-play-music] {min-inline-size:65px!important}
+    [data-controls=split] #world-controls #ride-tools #ride-camera {padding-block:0!important}
+    [data-controls=split] #world-controls #ride-tools #ride-camera :is(#ride-follow,#ride-overview) {
+      min-inline-size:54px!important;flex-direction:column!important;gap:3px!important;padding-inline:4px!important;
+    }
+  }
+  @media(max-width:392px) {
+    #world-controls #ride-tools #ride-actions {gap:0!important}
+    #world-controls #ride-tools :is(button,[data-mode-link=portfolio]):not([hidden]) {padding-inline:2px!important}
+    #ride-tools #ride-guide svg,#ride-tools #ride-help svg {display:none!important}
+    #ride-tools .play-music-dock button[data-play-music] {max-inline-size:68px!important;white-space:normal!important}
+    #world-controls #ride-tools {gap:0!important;padding:3px!important}
+    #world-controls #ride-tools #ride-camera {gap:0!important}
+    [data-controls=split] #world-controls #ride-tools #ride-camera :is(#ride-follow,#ride-overview) {
+      min-inline-size:44px!important;padding-inline:2px!important;
+    }
+  }
+  @media(max-width:329px) {
+    [data-controls=split] #world-controls #ride-tools #ride-camera :is(#ride-follow,#ride-overview) {padding-inline:1px!important}
+    [data-controls=split] #world-controls #ride-tools #ride-actions #ride-bell {min-inline-size:44px!important}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    :is(#ride-tools,#ride-actions,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header,#quick-tips) :is(button,a):not([hidden]) {transition:none!important;scale:1!important}
+  }
+  @media(forced-colors:active) {
+    :is(#ride-tools,#ride-actions) button {outline:1px solid ButtonText!important}
+    :is(#ride-tools,#ride-actions) :is([aria-pressed=true],[aria-expanded=true]) {outline:3px solid Highlight!important;outline-offset:-3px!important}
+  }
+}
+/* A single set of roles for the garden, rooms and reading surfaces. Loaded
+   before play-material so that its legacy !important faces cannot leak in.
+   Keep all positions, hidden states and scene-specific interaction layers. */
+@layer room-paper {
+  body.hybrid-world {
+    --room-paper: #fff9ed;
+    --room-ink: #243933;
+    --room-text: #324c43;
+    --room-muted: #51665d;
+    --room-soft: #f1ecde;
+    --room-leaf: #d8ebd9;
+    --room-sun: #ffd084;
+    --room-edge: inset 0 0 0 1px #2443371a;
+    --room-lift: 0 6px 22px #12231926, 0 2px 4px #44391b16, inset 0 1px #ffffffc9;
+    --room-ui: 600 .9rem/1.26 var(--font-body,sans-serif);
+    --room-kicker: 700 .6875rem/1.42 var(--font-body,sans-serif);
+    --room-note: 500 .8125rem/1.48 var(--font-body,sans-serif);
+    --room-title: 700 clamp(1.34rem,1.66vw,1.7rem)/1.17 var(--font-body,sans-serif);
+    --room-reading: 400 clamp(.9375rem,1.12vw,1rem)/1.58 var(--font-body,sans-serif);
+    /* Defaults for auxiliary controls, including those created on demand. */
+    --play-rail: var(--room-paper);
+    --play-warm-face: var(--room-soft);
+    --play-warm-depth: none;
+    --play-green-face: var(--room-leaf);
+    --play-green-depth: none;
+    --play-warm-ink: var(--room-ink);
+    --play-green-ink: var(--room-ink);
+  }
+
+  /* Separate the reading layer from the artwork without tinting the canvas.
+     Opaque paper keeps captions legible even over changing light. */
+  :is(.oak-comic,.oak-making,.about-introduction,.personal-caption,.oak-tools,
+      .oak-zones,.woody-tour,#quick-tips,#ride-start-tip,#woody-guide,
+      #listening-experience .threshold-copy,#listening-experience .room-controls,
+      #listening-experience .item-context,#listening-experience .collection,
+      .gr-rail,.gr-context,.hobby-room-name) {
+    background:var(--room-paper)!important;
+    color:var(--room-ink)!important;
+    border:1px solid #ffffffc2!important;
+    border-radius:23px!important;
+    box-shadow:var(--room-lift)!important;
+    text-shadow:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  :is(.works-caption,.gallery-strip,.works-index,.works-reading,.personal-reading,
+      .personal-media,.cloud-photo-gallery,#listening-photo-viewer,#garba-viewer,
+      #world-map,#help,.vb-invite) {
+    background-color:var(--room-paper)!important;
+    color:var(--room-ink)!important;
+  }
+  .works-caption,.gallery-strip { background:var(--room-paper)!important; border-color:#24393326!important; }
+  :is(#world-map,#help) {
+    border:1px solid #ffffffd9!important;
+    box-shadow:var(--room-lift)!important;
+    border-radius:24px!important;
+  }
+  :is(#world-map,#help)::backdrop {
+    background:#182d2957!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+
+  /* Room names, short chapter titles and the spoken transcript share a
+     readable type family. Keep display lettering in the illustrated world. */
+  :is(.hobby-room-name,.cloud-gallery-header h1,.cloud-gallery-header h2) {
+    font:700 clamp(1.16rem,1.65vw,1.45rem)/1.2 var(--font-body,sans-serif)!important;
+    color:var(--room-ink)!important;
+    letter-spacing:-.025em!important;
+  }
+  .hobby-room-name { border-radius:19px!important; padding:10px 16px!important; }
+  :is(.oak-header,.personal-header,.about-header)>div>p,
+  :is(.oak-speaker,.oak-build-eyebrow,.about-role,
+      #listening-experience .eyebrow,.gr-eyebrow,.works-eyebrow,
+      .cloud-gallery-eyebrow,.personal-eyebrow,.map-heading .eyebrow) {
+    font:var(--room-kicker)!important;
+    color:var(--room-muted)!important;
+    letter-spacing:.085em!important;
+    text-transform:uppercase!important;
+  }
+  :is(#oak-speech-title,#oak-making-title,#personal-chapter-title,
+      .about-introduction h2,#listening-experience .room-heading h1,
+      #entry-heading,#item-title,#garba-photo-title,.works-index h2,
+      .works-index h3,.works-reading h2,.personal-reading h2,
+      #map-title,#help>h2,#garba-viewer-title,#listening-photo-title) {
+    font:var(--room-title)!important;
+    color:var(--room-ink)!important;
+    letter-spacing:-.031em!important;
+    text-shadow:none!important;
+    text-wrap:balance;
+  }
+  :is(#oak-speech-title,#oak-making-title,#personal-chapter-title,.about-introduction h2) {
+    margin:0 0 10px!important;
+  }
+  :is(.oak-speech,.oak-build-copy p,.personal-caption>[data-personal-body],
+      [data-about-intro],.entry-description,#item-description,.gr-intro>p:not(.gr-eyebrow),
+      #garba-photo-description,.woody-tour-caption) {
+    font:var(--room-reading)!important;
+    color:var(--room-text)!important;
+    letter-spacing:0!important;
+    text-align:start!important;
+    text-wrap:pretty;
+  }
+  :is(.oak-key-hint,.personal-scene-note,.about-entry-hint,.about-study,
+      .room-instruction,.player-hint,.concept-note,.works-project-type,
+      .map-keyboard-hint,.map-footer>p,.map-heading p:last-child,.cloud-gallery-help) {
+    font:var(--room-note)!important;
+    color:var(--room-muted)!important;
+    text-shadow:none!important;
+    letter-spacing:0!important;
+  }
+  :is(.oak-speaker,.oak-build-eyebrow):not([hidden]) {
+    display:flex!important; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:4px 10px!important; margin:0 0 12px!important;
+  }
+  :is([data-oak-count],[data-oak-build-count]){
+    margin:0!important; text-transform:none!important; letter-spacing:0!important;
+    color:var(--room-muted)!important; font:var(--room-note)!important;
+    font-variant-numeric:tabular-nums;
+  }
+  .oak-current-sentence,.woody-spoken-word {
+    background-color:var(--room-sun)!important;color:var(--room-ink)!important;
+    border-radius:.25em;box-shadow:none!important;
+  }
+  :is(.oak-key-hint,.personal-scene-note,.about-entry-hint) { margin-top:12px!important; }
+  :is(.oak-dialogue-nav,.oak-build-actions,.works-actions,.personal-actions,.gallery-actions) {
+    gap:8px!important;
+  }
+  .oak-dialogue-nav {margin-top:16px!important;}
+  .oak-speech {margin:0!important;}
+  .oak-dialogue-nav button,.oak-build-actions button { padding-inline:10px!important; }
+  @media(min-height:651px) and (min-width:761px) {
+    :is(.oak-comic,.personal-caption,.about-introduction) {padding:clamp(19px,1.7vw,24px)!important}
+  }
+
+  /* Controls follow the header. Amber locates the current tab or stop;
+     mint advances the story. Navigation bars retain garden-navigation rules. */
+  :where(.oak-zones,.oak-comic,.oak-making,.oak-tools,.personal-caption,
+      .about-introduction,.works-actions,.works-index,.works-reading article,
+      .gallery-actions,.cloud-gallery-rolls,.cloud-gallery-pages,
+      .gr-circle-actions,.gr-context,.gr-photo-choices,.collection-items,
+      #item-context,.map-stop-actions,.map-footer,.route-list,.pocket-tabs,
+      .pocket-footer,.practice-stops,.help-actions,.woody-tour,#ride-start-tip,
+      #woody-guide,#quick-tips,#world-bottom,.vb-invite-actions,.case-footer,
+      .about-object-prompts,.place-footer-actions,.personal-media footer)
+    :is(button:not(:has(img)),a.primary,a.text-button),
+  .oak-tools>a,.about-open-notebook {
+    --paper-face:var(--room-soft); --paper-hover:#e7e1d2;
+    background:var(--paper-face)!important;
+    color:var(--room-ink)!important;
+    border:0!important;border-radius:17px!important;
+    font:var(--room-ui)!important;
+    letter-spacing:-.012em!important;
+    text-decoration:none!important;
+    text-shadow:none!important;
+    text-transform:none!important;
+    filter:none!important;
+    box-shadow:none!important;
+    box-sizing:border-box;
+    touch-action:manipulation;
+    min-block-size:44px!important;
+    min-inline-size:0;
+    cursor:pointer;
+  }
+  :is(.works-primary,.gr-primary,.about-open-notebook,.cloud-gallery-primary,
+      [data-map-ride],[data-vb-invite-write],[data-oak-next],[data-oak-collection],
+      [data-oak-build-next],[data-about-interact],[data-personal-media],
+      [data-oak-read][aria-pressed=true],[data-oak-motion][aria-pressed=true],
+      .case-footer .primary,#woody-guide-dismiss,#dismiss-ride-tip,
+      #item-context .primary,.pocket-footer .primary) {
+    --paper-face:var(--room-leaf); --paper-hover:#c8e5cd;
+  }
+  :is(.oak-zones,.personal-chapters,.oak-build-steps,.pocket-tabs,
+       .route-list,.gr-photo-choices,.collection-items,.cloud-gallery-rolls,
+       .cloud-gallery-pages,.practice-stops)
+    button:is([aria-pressed=true],[aria-selected=true],[aria-current=true],[aria-current=page],[aria-current=step]) {
+    --paper-face:var(--room-sun);--paper-hover:#ffc670;
+    font-weight:700!important;
+  }
+  :where(.oak-comic,.oak-making,.oak-tools,.personal-caption,.works-actions,
+      .gallery-actions,.gr-circle-actions,.gr-context,.map-footer,
+      .cloud-gallery-pages,.woody-tour,.pocket-footer,#world-bottom) button:disabled {
+    background:transparent!important;
+    color:#6b746e!important;
+    opacity:1!important;
+    cursor:default!important;
+    box-shadow:none!important;
+  }
+  @media(hover:hover){
+    :where(.oak-zones,.oak-comic,.oak-making,.oak-tools,.personal-caption,.about-introduction,
+      .works-actions,.works-index,.gallery-actions,.cloud-gallery-rolls,.cloud-gallery-pages,
+      .gr-circle-actions,.gr-context,.collection-items,#item-context,.map-stop-actions,.map-footer,
+      .route-list,.pocket-tabs,.pocket-footer,.practice-stops,.help-actions,.woody-tour,
+      #ride-start-tip,#woody-guide,#quick-tips,#world-bottom,.vb-invite-actions,.case-footer)
+      :is(button:not(:has(img)),a.primary,a.text-button):hover:not(:disabled),
+    .oak-tools>a:hover {
+      background:var(--paper-hover)!important;
+      text-decoration:none!important;
+    }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    html:not(.reduce-motion) :is(.oak-zones,.oak-comic,.oak-tools,.personal-caption,.about-introduction,
+      .works-actions,.gallery-actions,.route-list,.map-stop-actions,.woody-tour) button {
+      transition:background-color .16s ease,scale .1s ease!important;
+    }
+    html:not(.reduce-motion) :is(.oak-zones,.oak-comic,.oak-tools,.personal-caption,.about-introduction,
+      .works-actions,.gallery-actions,.route-list,.map-stop-actions,.woody-tour) button:active:not(:disabled) {
+      scale:.98;
+    }
+  }
+
+  /* Each chapter chooser is one control group with a single moving accent.
+     Preserve the existing grid on Hobbies and the larger photo labels. */
+  .oak-zones {
+    width:fit-content!important; max-width:calc(100% - 32px);
+    box-sizing:border-box; padding:6px!important; gap:3px!important;
+    border-radius:24px!important;
+  }
+  .personal-chapters {
+    padding:4px!important; box-sizing:border-box;
+    gap:3px!important; border:0!important; border-radius:21px!important;
+    background:var(--room-soft)!important;
+    margin-block:17px 10px!important;
+  }
+  .personal-chapters button,.oak-zones button,.pocket-tabs button {
+    --paper-face:transparent;
+    --paper-hover:#e6e4d5;
+    justify-content:center!important;
+    gap:8px!important; padding:8px 13px!important;
+    text-align:center!important; line-height:1.22!important;
+  }
+  .oak-zones button {
+    min-block-size:46px!important; border-radius:18px!important;
+  }
+  .oak-zones button span {
+    font:700 .72rem/1.2 var(--font-body,sans-serif)!important;
+    color:var(--room-muted)!important; opacity:1!important;
+    font-variant-numeric:tabular-nums;
+  }
+  .oak-zones button[aria-pressed=true] span {color:#644216!important;}
+  .oak-build-steps button {font-size:.79rem!important;padding-inline:6px!important;}
+  .personal-actions>button,.about-open-notebook {
+    min-block-size:46px!important;
+    text-align:center!important; justify-content:center!important;
+    padding-inline:14px!important;
+  }
+  .personal-actions>button:is([data-personal-story],[data-about-interact],[data-personal-media]):enabled {
+    background:var(--room-leaf)!important;
+    --paper-face:var(--room-leaf);--paper-hover:#c8e5cd;
+  }
+  .personal-chapters + .personal-actions {margin-top:0!important;}
+  .works-actions>button,.gallery-actions>button {padding-inline:clamp(12px,1.15vw,19px)!important;}
+  .works-actions>[data-works-summary] {--paper-face:var(--room-leaf);}
+  .works-index h3 {font-size:clamp(1.05rem,1.45vw,1.3rem)!important;letter-spacing:-.02em!important;}
+  :is(.works-index,.works-reading) button:not(:has(img)) {padding-inline:14px!important}
+  :is(.works-index,.works-reading) a:not([data-mode-link]) {text-decoration:none!important;color:#205342!important}
+  .collection-items button:is([aria-pressed=true],[aria-pressed=false]) :is(strong,small,.item-number) {
+    color:var(--room-ink)!important; text-shadow:none!important;
+  }
+  .collection-items button .item-number {font-variant-numeric:tabular-nums;}
+  .collection-items button small {font:var(--room-note)!important;}
+  .gr-photo-choices button:has(img) {border-radius:14px!important;background:var(--room-soft)!important;box-shadow:none!important;color:var(--room-ink)!important}
+  .gr-photo-choices button[aria-pressed=true]:has(img) {background:var(--room-sun)!important;}
+
+  /* Keep the voice status with the corresponding controls, never behind
+     the animated host. Credits stay a link, not a second primary action. */
+  .oak-tools {
+    gap:6px!important; align-items:flex-end!important;
+    padding:7px!important;
+  }
+  .oak-tools :is(button,a) {
+    font:600 .835rem/1.25 var(--font-body,sans-serif)!important;
+    padding:8px 11px!important;
+    text-align:center!important;
+  }
+  .oak-tools>a:not([hidden]) {
+    --paper-face:transparent;
+    display:inline-flex!important; align-items:center;
+    color:var(--room-muted)!important;
+  }
+  .oak-tools .oak-narration-controls {gap:4px!important;}
+  .oak-tools [data-oak-narration-status] {
+    font:500 .78rem/1.35 var(--font-body,sans-serif)!important;
+    color:var(--room-muted)!important; margin:1px 0!important;
+  }
+  .oak-tools [data-oak-read][aria-pressed=false] {--paper-face:var(--room-soft);}
+  .woody-tour-controls button[aria-pressed=true],
+  .woody-tour-choice button:first-child {--paper-face:var(--room-leaf);--paper-hover:#c8e5cd;}
+  .woody-tour-controls button {
+    font:600 .84rem/1.25 var(--font-body,sans-serif)!important;
+    padding:6px 10px!important;
+  }
+  .woody-tour-label {font:700 .93rem/1.25 var(--font-body,sans-serif)!important;color:var(--room-ink)!important;}
+  .woody-tour-caption {font-size:.94rem!important;margin:10px 0 0!important;}
+  .woody-tour-status {font:var(--room-note)!important;color:var(--room-muted)!important;}
+  :is(.woody-tour,#quick-tips) {padding:13px 16px!important;border-radius:21px!important;}
+
+  /* The stops, keyboard guide and ride controls follow the same state
+     language. Preserve map dimensions, pin colors and pinch targets. */
+  #world-map .route-list button[data-choose-stop] {
+    --paper-face:transparent;
+    --paper-hover:var(--room-soft);
+    font-size:.96rem!important;
+    text-align:start!important;
+  }
+  #world-map .route-list button[data-choose-stop][aria-pressed=true] {
+    --paper-face:var(--room-sun);--paper-hover:#ffc670;
+  }
+  #world-map .route-list button[data-choose-stop] small {
+    color:var(--room-muted)!important; font:var(--room-note)!important;
+    text-transform:none!important;
+  }
+  #world-map .route-list button[aria-pressed=true] small {color:#59412a!important;}
+  #world-map .route-list button .route-badge {
+    font:700 .83rem/1 var(--font-body,sans-serif)!important;
+    background:var(--room-leaf)!important;color:var(--room-ink)!important;
+    font-variant-numeric:tabular-nums;
+  }
+  #world-map .route-list button[aria-pressed=true] .route-badge {
+    background:var(--room-ink)!important;color:var(--room-paper)!important;
+  }
+  #world-map .map-stop {
+    background:#fffdf7!important;border:0!important;
+    border-radius:20px!important;box-shadow:var(--room-edge)!important;
+  }
+  #world-map .map-stop h2 {font:700 1rem/1.25 var(--font-body,sans-serif)!important;color:var(--room-ink)!important;letter-spacing:-.015em!important;}
+  #world-map .map-stop p {font:var(--room-note)!important;color:var(--room-text)!important;}
+  .map-stop-actions button {text-align:center!important;min-block-size:44px!important;}
+  #world-map .map-footer button {--paper-face:transparent;--paper-hover:var(--room-soft);padding-inline:10px!important;}
+  #world-map .map-footer #map-reset {color:#794224!important;}
+  #world-map .map-footer button::after {content:none!important;}
+  :is(#ride-start-tip,#quick-tips,#woody-guide) :is(p,strong,label) {
+    color:var(--room-ink)!important;
+  }
+  :is(#ride-start-tip,#quick-tips,#woody-guide,#help,#route-hint) kbd {
+    color:var(--room-text)!important;background:var(--room-soft)!important;
+    border:0!important;box-shadow:var(--room-edge)!important;border-radius:7px!important;
+  }
+  #quick-tips button {min-block-size:44px!important;padding:8px 13px!important;}
+  :is(#ride-status,#notice:not(:empty),#route-hint){
+    color:var(--room-ink)!important;background:var(--room-paper)!important;
+    border-radius:20px!important;border:0!important;box-shadow:var(--room-lift)!important;
+  }
+  #ride-status-label,#interact-label,.stop-caption {color:var(--room-ink)!important;}
+  #world-bottom #interact {--paper-face:var(--room-sun);--paper-hover:#ffc670;box-shadow:none!important;}
+  #touch-controls button {
+    background:var(--room-paper)!important;color:var(--room-ink)!important;
+    border-radius:18px!important;box-shadow:var(--room-lift)!important;
+  }
+  #touch-controls [data-key="w"] {background:var(--room-leaf)!important;}
+  #touch-controls button:is(:active,[aria-pressed=true],.pressed) {background:var(--room-sun)!important;}
+
+  @media(min-width:761px) {
+    /* Establish one leading edge from title through tabs and dialogue. */
+    :is(.oak-header,.personal-header,.about-header,.works-header,.masthead,.gr-header) {
+      padding-inline:clamp(17px,2.5vw,36px)!important;
+    }
+    .oak-zones {left:clamp(17px,2.5vw,36px)!important;right:auto!important;}
+    :is(.oak-comic,.oak-making,.personal-caption,.about-introduction) {
+      left:clamp(17px,2.5vw,36px)!important;
+    }
+  }
+  @media(min-width:761px) and (max-width:900px) {
+    :is(.oak-header,.personal-header,.about-header)>div:first-child {max-width:36%!important;}
+    :is(.oak-header,.personal-header,.about-header)>div>p {font-size:.625rem!important;line-height:1.25!important;}
+    .oak-zones button {padding-inline:10px!important;font-size:.86rem!important;}
+    .oak-tools {max-width:calc(100% - 40px)!important;}
+  }
+  @media(min-width:761px) and (max-width:900px) and (orientation:portrait) {
+    .oak-zones,.oak-comic,.oak-making {left:auto!important; margin-left:clamp(17px,2.5vw,36px)!important;}
+  }
+  @media(max-width:1100px) {
+    .oak-tools :is(button,a) {font-size:.79rem!important;padding-inline:8px!important;}
+    .oak-build-steps button {font-size:.75rem!important;padding-inline:4px!important;gap:4px!important;}
+  }
+  @media(max-height:760px) and (min-width:761px) {
+    .oak-header {padding-top:10px!important;padding-bottom:0!important;}
+    .oak-zones {top:88px!important;}
+    .oak-zones button {min-block-size:44px!important;}
+    :is(.oak-comic,.oak-making) {max-height:calc(100dvh - 162px)!important;}
+  }
+  @media(max-width:1100px) and (max-height:760px) and (min-width:761px) {
+    :is(.oak-comic,.oak-making) {max-height:calc(100dvh - 249px)!important;}
+  }
+  @media(max-height:650px) {
+    :is(.personal-caption,.oak-comic,.oak-making) {padding:14px 16px!important;}
+    :is(.oak-speaker,.oak-build-eyebrow,#oak-speech-title,#oak-making-title,#personal-chapter-title) {margin-bottom:6px!important;}
+    .oak-dialogue-nav,.personal-chapters {margin-top:9px!important;}
+    :is(.oak-speech,.oak-build-copy p,.personal-caption>[data-personal-body]) {font-size:.92rem!important;line-height:1.45!important;}
+    .oak-tools {align-items:center!important;}
+  }
+  @media(max-width:760px) {
+    .oak-zones {margin-inline:auto!important;justify-content:center!important;}
+    .oak-zones button {font-size:.82rem!important;padding-inline:9px!important;gap:5px!important;}
+    .oak-zones,.oak-tools,.personal-caption,.oak-comic,.oak-making {border-radius:19px!important;}
+    .personal-chapters button,.gallery-actions button {font-size:.85rem!important;padding-inline:8px!important;}
+  }
+  /* Preserve the footprint of the existing direct-entry and tutorial controls. */
+  :is(.welcome-actions,.welcome-choice-actions,.pocket-recap,.practice-art,.vb-invite-actions) button:not(:has(img)),
+  #help .place-shortcuts button,.welcome-actions #read-direct {
+    background:var(--room-soft)!important;color:var(--room-ink)!important;
+    box-shadow:none!important;border-radius:17px!important;
+  }
+  #welcome #start,.welcome-actions .primary,.welcome-choice-actions .primary,
+  .vb-invite-actions [data-vb-invite-write] {
+    background:var(--room-sun)!important; color:var(--room-ink)!important;
+  }
+  @media(hover:hover) {
+    :is(.welcome-actions,.welcome-choice-actions,.pocket-recap,.practice-art,.vb-invite-actions) button:not(:has(img)):hover:not(:disabled),
+    #help .place-shortcuts button:hover,.welcome-actions #read-direct:hover {background:var(--room-leaf)!important;}
+    #welcome #start:hover:not(:disabled) {background:#ffc670!important;}
+  }
+  /* Keep the moving transcript and the narration dock in separate lanes.
+     On a portrait tablet both rows participate in the room grid. */
+  @media(min-width:761px) and (max-width:1310px) {
+    #oak-lab .oak-tools {max-width:calc(100% - 38px)!important;}
+    #oak-lab :is(.oak-comic,.oak-making) {
+      bottom:112px!important;max-height:calc(100dvh - 298px)!important;
+    }
+  }
+  @media(min-width:761px) and (max-width:900px) and (orientation:portrait) {
+    #oak-lab :is(.oak-comic,.oak-making) {
+      inset:auto!important;align-self:end!important;
+      height:fit-content!important;max-height:calc(100% - 16px)!important;
+    }
+    #oak-lab .oak-tools {left:2.5vw!important;right:2.5vw!important;width:auto!important;}
+  }
+  @media(min-width:1311px) {
+    #oak-lab .oak-tools {max-width:calc(100% - 34rem)!important;}
+  }
+  /* Use the same matte sheet for the toolbar and cards. There is no
+     backdrop readback while the camera or the map is moving. */
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions) {
+    --trail-paper:var(--room-paper,#fff9ed)!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  @media(forced-colors:active) {
+    :is(.oak-zones,.personal-chapters,.oak-tools,.route-list,.woody-tour,.map-stop-actions,.personal-actions) button {
+      outline:1px solid ButtonText;
+    }
+    :is(.oak-zones,.personal-chapters,.route-list) button[aria-pressed=true] {outline:3px solid Highlight;}
+  }
+
+  /* A single paper mount keeps the labels independent of the film colours. */
+  #personal-experience .cloud-photo-gallery {
+    background:var(--room-paper)!important;
+    box-shadow:none!important;
+    --cloud-soft:#43594e;
+    --cloud-ink:var(--room-ink);
+    --cloud-paper:var(--room-soft);
+  }
+  .cloud-photo-gallery :is(.cloud-gallery-eyebrow,[data-cloud-total],.cloud-gallery-position,[data-cloud-hint]) {
+    color:#43594e!important;
+    text-shadow:none!important;
+  }
+  .cloud-photo-gallery [data-cloud-total] {font-weight:600;letter-spacing:.025em;}
+  .cloud-photo-gallery .cloud-gallery-intro {color:var(--room-text)!important;}
+  .cloud-photo-gallery .cloud-gallery-help {flex:none;margin:8px 0 0!important;}
+  .cloud-photo-gallery [data-cloud-hint] {font:var(--room-note)!important;margin:0!important;}
+  .cloud-photo-gallery .cloud-gallery-rolls {margin:16px 0 12px!important;}
+  .cloud-photo-gallery .cloud-gallery-subjects {margin-bottom:12px!important;}
+  .cloud-photo-gallery [data-cloud-subject] {
+    color:var(--room-ink)!important;
+    background:var(--room-soft)!important;
+    border:0!important;border-radius:17px!important;
+    min-height:44px!important;padding:8px 14px!important;
+    box-shadow:none!important;font:var(--room-ui)!important;
+  }
+  .cloud-photo-gallery :is([data-cloud-roll],[data-cloud-subject])[aria-pressed=true] {
+    background:var(--room-sun)!important;
+    font-weight:700!important;
+  }
+  .cloud-photo-gallery .cloud-gallery-index {
+    background:#17282c!important;
+    border-radius:16px!important;
+    touch-action:pan-y pinch-zoom;
+  }
+  .cloud-photo-gallery .cloud-gallery-stage {
+    border-radius:16px;touch-action:pan-y pinch-zoom;
+  }
+  .cloud-photo-gallery .cloud-gallery-index-card span {
+    color:var(--room-paper)!important;
+    background:#17282c!important;text-decoration:none!important;
+  }
+  .cloud-photo-gallery .cloud-gallery-load {z-index:4;}
+  .cloud-photo-gallery [data-cloud-status]:not(:empty) {
+    background:#17282c!important;color:var(--room-paper)!important;
+  }
+  .cloud-photo-gallery [data-cloud-retry] {
+    background:var(--room-leaf)!important;color:var(--room-ink)!important;
+  }
+  .cloud-photo-gallery .gallery-actions button:disabled {
+    color:#606d64!important;background:transparent!important;
+  }
+  .cloud-photo-gallery button:focus-visible {
+    outline:3px solid var(--room-ink)!important;outline-offset:2px!important;
+  }
+  .cloud-photo-gallery button[data-cloud-pick]:focus-visible {
+    outline-color:var(--room-sun)!important;
+  }
+  @media(hover:hover) {
+    .cloud-photo-gallery [data-cloud-subject]:hover {background:#e7e1d2!important;}
+    .cloud-photo-gallery :is([data-cloud-subject],[data-cloud-roll])[aria-pressed=true]:hover {
+      background:#ffbe61!important;
+    }
+  }
+  @media(max-width:900px) {
+    #personal-experience .cloud-gallery-header {flex-wrap:wrap!important;gap:14px!important;}
+    #personal-experience .cloud-gallery-header-actions {order:-1;}
+  }
+  @media(max-height:680px) {
+    .cloud-photo-gallery .cloud-gallery-rolls {margin:9px 0 6px!important;}
+    .cloud-photo-gallery .cloud-gallery-subjects {margin-bottom:6px!important;}
+  }
+}
+
+@layer room-paper {
+  body.hybrid-world #world-map #trail-cards,body.hybrid-world #trail-album button{
+    all:unset!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    box-sizing:border-box!important;flex:none!important;min-height:44px!important;
+    background:#f1ecde!important;color:#243933!important;border-radius:14px!important;
+    font:700 15px/1.25 var(--font-body,sans-serif)!important;cursor:pointer!important;
+    padding:9px 15px!important;letter-spacing:-.015em!important;
+  }
+  body.hybrid-world #world-map #trail-cards,body.hybrid-world #trail-album #save-print{background:#ffd084!important}
+  body.hybrid-world #world-map #trail-cards[hidden],body.hybrid-world #trail-album button[hidden]{display:none!important}
+  #trail-album:not([open]){display:none!important}
+  body.hybrid-world #trail-album[open]{position:fixed!important;inset:0!important;width:min(620px,94vw,105dvh)!important;
+    box-sizing:border-box!important;margin:auto!important;padding:16px!important;max-height:94dvh!important;height:fit-content!important;
+    border:0!important;background:#fff9ed!important;color:#243933!important;border-radius:24px!important;overflow:auto!important}
+  #trail-album::backdrop{background:rgb(19 42 38 / .58)!important}
+  #trail-album img{display:block;width:100%;height:auto}
+  #trail-album h2{font:700 20px/1.2 var(--font-body,sans-serif)!important;letter-spacing:-.03em!important;margin:0!important;color:#243933!important}
+  #trail-album header,#trail-album footer{display:flex!important;justify-content:space-between!important;align-items:center;gap:6px;flex-wrap:wrap}
+  #trail-album footer{justify-content:center!important}
+  body.hybrid-world #world-map #trail-cards:is(:hover,:focus-visible),body.hybrid-world #trail-album button:is(:hover,:focus-visible){outline:3px solid #365d51!important;outline-offset:2px!important}
+}
+
+/* Keep the action aligned with the tablet controls and clear of the rider.
+   The two-button groups are square. Reserve their full width on each side.
+   Keep guided tours, jumps and route feedback in their dedicated layouts. */
+@media (pointer: coarse) and (min-width: 720px) and (min-height: 540px) {
+  html.touch-input body.hybrid-world.hybrid-touch-riding:not(.river-hop-near):not(:has(> .woody-tour:not([hidden])))
+  #world-bottom:has(> #interact:not([hidden])) {
+    --side-reserve: calc(max(var(--touch-edge-gap), env(safe-area-inset-left) + 24px, env(safe-area-inset-right) + 24px) + var(--touch-controls-height) + 18px);
+    width: min(420px, 100vw - 2 * var(--side-reserve));
+    bottom: max(24px, env(safe-area-inset-bottom) + 12px);
+  }
+}
+
+/* Weight and the view glyph mark a selection. Only keyboard focus gets a ring. */
+@layer ride-presence {
+  #ride-tools #ride-camera button[aria-pressed=true],
+  #touch-controls button:is(:active,[aria-pressed=true],.pressed),
+  #world-map .route-list button[data-choose-stop][aria-pressed=true],
+  :is(.oak-build-steps,.practice-stops,.gr-photo-choices,.collection-items,.cloud-gallery-pages)
+    button:is([aria-current=true],[aria-current=page],[aria-current=step],[aria-selected=true],[aria-pressed=true]),
+  :is(.oak-zones,.personal-chapters,.pocket-tabs,.cloud-gallery-rolls,.cloud-gallery-subjects) button[aria-pressed=true] {
+    border:0!important;box-shadow:none!important;font-weight:720!important;
+  }
+  /* Reuse the garden exit treatment in the rooms and their readers. */
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header)
+  [data-mode-switch][data-mode=play] a[data-mode-link=portfolio] {
+    background:#21564b!important;color:#fffdf3!important;
+  }
+  @media(hover:hover) {
+    :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header)
+    [data-mode-switch][data-mode=play] a[data-mode-link=portfolio]:hover {background:#2e6959!important}
+  }
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header)
+  [data-mode-switch][data-mode=play] a[data-mode-link=portfolio]:active {background:#123c34!important}
+  /* A longer audio status must not move the adjacent exit during a tap.
+     Keep the icon beside the label and allow a two-line transient status. */
+  @media(min-width:701px) {
+    html[data-controls=split] #world-controls #ride-tools .play-music-dock button[data-play-music] {
+      inline-size:var(--ride-music-slot,116px)!important;
+      white-space:normal!important;text-align:center!important;
+      padding-block:4px!important;
+    }
+  }
+  @media(min-width:821px) and (max-width:960px) {
+    #ride-tools {--ride-music-slot:106px}
+  }
+  @media(min-width:701px) and (max-width:820px) {
+    #ride-tools {--ride-music-slot:98px}
+    html[data-controls=split] #ride-tools #ride-actions #ride-light {min-inline-size:86px!important}
+  }
+  #quick-tips {
+    inline-size:min(354px,calc(100vw - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))))!important;
+    scroll-padding-block:12px;
+  }
+  #quick-tips:popover-open {display:flex!important;flex-wrap:wrap;gap:8px;}
+  #quick-tips:popover-open > :is(#quick-tips-heading,p) {flex:1 0 100%;min-inline-size:0;margin:0!important}
+  #quick-tips:popover-open > button {flex:1 0 auto;max-width:100%;white-space:normal}
+  html.touch-input.keyboard-hints #quick-tips .ride-keyboard-tip {display:block!important}
+  /* The application toggle can request quiet motion independently of the OS. */
+  :is(html.reduce-motion body,body[data-play-ui-motion=reduced])
+  :is(#ride-tools,#quick-tips,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.pgr-head,.vb-header)
+  :is(button,a):not([hidden]),
+  :is(html.reduce-motion body,body[data-play-ui-motion=reduced]) #ride-tools .view-accent,
+  :is(html.reduce-motion body,body[data-play-ui-motion=reduced]) [data-mode-switch][data-mode=play] [data-mode-link=portfolio] svg {
+    transition:none!important;scale:none!important;translate:none!important;
+  }
+  @media(forced-colors:active) {
+    :is(#ride-camera,#touch-controls,.oak-zones,.personal-chapters,.pocket-tabs,.cloud-gallery-rolls,.cloud-gallery-subjects)
+    button[aria-pressed=true] {outline:2px solid Highlight!important;outline-offset:-3px!important}
+  }
+}
+
+/* Leave a clear lane around the rider in portrait on small tablets. */
+@media (min-width:701px) and (max-width:960px) and (orientation:portrait) {
+ body.hybrid-world:has(#world-controls:not([hidden])) .woody-tour {
+   max-width:calc(50vw - 56px);
+ }
+ body.hybrid-world:has(#world-controls:not([hidden])) .woody-tour-label {
+   flex-basis:100%;
+ }
+}
+@media(min-width:754px) and (max-width:960px) {
+ #ride-tools{--ride-music-slot:122px!important}
+}

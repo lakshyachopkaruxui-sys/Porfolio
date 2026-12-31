@@ -182,7 +182,12 @@ export function createPersonalRooms({renderer,cloudVolume=null,onOpen=()=>{},onC
     aboutPrompts.querySelectorAll('button').forEach((button,index)=>{const labels=actionLabels()[index];button.hidden=!labels||index!==selected;if(!labels){button.textContent='';button.removeAttribute('aria-pressed');return;}button.textContent=labels[Number(room.interactionState(index))];if(kind==='work'||kind==='cloud')button.removeAttribute('aria-pressed');else button.setAttribute('aria-pressed',String(room.interactionState(index)));});
     syncCloudControls();
   }
+  // Keep one working Portfolio control, with its original focus,
+  // navigation and audio handlers, across both levels of the Viewfinder.
+  const portfolioSwitch=q('[data-personal-portfolio]');
+  const portfolioHome=portfolioSwitch.parentElement;
   function restoreCloudHost(){
+    if(portfolioSwitch.parentElement!==portfolioHome)portfolioHome.append(portfolioSwitch);
     shell.classList.remove('has-cloud-gallery');
     for(const [element,inert]of cloudSiblings)element.inert=inert;
     cloudSiblings=[];
@@ -205,6 +210,7 @@ export function createPersonalRooms({renderer,cloudVolume=null,onOpen=()=>{},onC
     transition=null;
     cloudGallery??=createCloudPhotoGallery({host:shell,collections:PHOTOGRAPHY_ROLLS,isReduced,onClose:returnFromPhotos});
     cloudGallery.open(undefined,{roll:selected});
+    q('.cloud-gallery-header-actions').append(portfolioSwitch);
     cloudSiblings=[...shell.children].filter(element=>!element.classList.contains('cloud-photo-gallery')).map(element=>[element,element.inert]);
     for(const [element]of cloudSiblings)element.inert=true;
     shell.classList.add('has-cloud-gallery');

@@ -108,8 +108,8 @@ export const openings = {
   },
   'jan-aushadhi': {
     "what": "I designed a bilingual health card and an Android prototype for families collecting medicines from Jan Aushadhi pharmacies.",
-    "why": "A missing pack could mean waiting for a call, visiting another store or paying more.",
-    "how": "We mapped those choices. I showed which packs each pharmacy could supply before a family chose where to go.",
+    "why": "Finding out at the counter that a medicine is out of stock can mean a second trip.",
+    "how": "We mapped a family’s options when a pack was missing. My prototype compares reported stock, cost and distance.",
     "role": "Our team studied pharmacy visits. I proposed the app and kiosk, designed the card and built the app prototype with AI assistance.",
     "time": "2025 research, 2026 prototype",
     "team": "Group project at MIT Institute of Design",

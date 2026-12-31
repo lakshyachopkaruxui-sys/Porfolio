@@ -14,6 +14,19 @@ const RAIL_VERTICAL_SCALE=1.9*1.35;
 /** Fit the supplied Japanese bridge to the existing physical crossings.
  * Source meshes are untouched. This object owns only its new mesh resources. */
 export function createGardenBridges(sourceScene) {
+  if(sourceScene.userData.fitted===1){
+    // The garden asset owner disposes these geometries and materials.
+    const root=sourceScene;
+    root.name='Japanese garden bridges';
+    for(const group of root.children){
+      group.name='Japanese bridge: '+group.userData.bridge;
+      for(const mesh of group.children){
+        mesh.name=group.userData.bridge+' imported '+mesh.userData.bridgePart;
+        mesh.castShadow=mesh.receiveShadow=true;
+      }
+    }
+    return {root,colliders:root.userData.colliders,dispose(){root.removeFromParent()}};
+  }
   sourceScene.updateMatrixWorld(true);
   const sources = PARTS.map(([name]) => {
     const mesh = sourceScene.getObjectByName(name);

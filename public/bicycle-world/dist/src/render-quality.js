@@ -25,6 +25,12 @@ export function createRenderQuality({lighter=false}={}){
       manualLight=next;resetSamples();return true;
     },
     resetSamples,
+    // A very slow portrait draw can exceed the normal sampling window.
+    // Keep native scale on 1x displays and use the existing balanced shadows.
+    observeFirstPaint(ms){
+      if(manualLight||automaticLevel!==0||!Number.isFinite(ms)||ms<450)return false;
+      automaticLevel=1;resetSamples();return true;
+    },
     sample({frameMs,active=false}={}){
       if(!active||!Number.isFinite(frameMs)||frameMs<=0||frameMs>=MAX_SAMPLE_MS){resetSamples();return false;}
       if(manualLight||automaticLevel===LEVELS.length-1)return false;

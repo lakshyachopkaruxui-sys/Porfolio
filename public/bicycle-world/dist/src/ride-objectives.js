@@ -11,10 +11,10 @@ function makeMarker(label, pointsLeft = false) {
   canvas.height = pointsLeft ? 96 : H;
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  // The cream enamel plaque and ochre pointer share the garden boards' palette.
-  ctx.fillStyle = '#fff8df';
-  ctx.strokeStyle = '#294c3d';
-  ctx.lineWidth = 7;
+  // Quiet, high-contrast prompts sit just above the lip of the ramp.
+  ctx.fillStyle = '#f5f3e5';
+  ctx.strokeStyle = '#577469';
+  ctx.lineWidth = 4;
   ctx.lineJoin = 'round';
   const left = pointsLeft ? 84 : 5;
   ctx.beginPath();
@@ -25,8 +25,8 @@ function makeMarker(label, pointsLeft = false) {
   ctx.quadraticCurveTo(left,5,left + 25,5); ctx.closePath();
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#213f34';
-  ctx.font = 'bold 45px system-ui, sans-serif';
+  ctx.fillStyle = '#102e2a';
+  ctx.font = '600 44px "DM Sans", system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(label, (left + W-5)/2, 46, W-left-26);
@@ -39,7 +39,7 @@ function makeMarker(label, pointsLeft = false) {
     else ctx.lineTo(x,y);
   }
   ctx.closePath();
-  ctx.fillStyle = '#f4bd5c';
+  ctx.fillStyle = '#efbd79';
   ctx.fill();
   ctx.stroke();
   const map = new THREE.CanvasTexture(canvas);
@@ -55,7 +55,7 @@ function makeMarker(label, pointsLeft = false) {
 
 export function createRideObjectives(scene, guide) {
   const board = makeMarker('Open riding guide', true);
-  const ramp = makeMarker('Ride up to jump');
+  const ramp = makeMarker('Ride straight to jump');
   for (const sprite of [board,ramp]) if (sprite) scene.add(sprite);
   if (board) {
     // This is an interface label anchored to a projected sign, so leaves
@@ -129,7 +129,10 @@ export function createRideObjectives(scene, guide) {
     update(state, camera, viewportHeight, time, dt, reduced) {
       camera.updateMatrixWorld();
       const distance = p => Math.hypot(p.x-state.x,p.z-state.z);
-      if (!boardRead && updateVisibility(board,distance(guide.position),35,dt,reduced)) placeBoard(camera,viewportHeight);
+      // When the contextual action is available, it already names the guide.
+      const guideDistance = distance(guide.position);
+      if (guideDistance < 12) hide(board);
+      else if (!boardRead && updateVisibility(board,guideDistance,35,dt,reduced)) placeBoard(camera,viewportHeight);
       if (jumped) return;
       // Keep one bank selected at a time, including on the rotated return bridge.
       // The margin prevents alternating lips at the midpoint.

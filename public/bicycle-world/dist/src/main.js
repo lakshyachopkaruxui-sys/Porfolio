@@ -1,5 +1,6 @@
+import {isStudy,nightKit} from './afterglow.js';
 import {mountGardenGuide} from './garden-guide.js';
-import {createWelcomeAudioClass} from './welcome-context-audio.js';
+import {createWelcomeAudioClass,sharedWelcomeContext} from './welcome-context-audio.js';
 import {createCaptionClock} from './woody-caption.js';
 import {sampleSpeechOpening} from './woody-speech.js';
 import {createVisitorBoard,VISITOR_BOARD_LOCATION} from './visitor-board.js';
@@ -9,13 +10,15 @@ import {assistAcrossRamps,supportsDeck} from './river-hop/hop-sites.js';
 import {createFullGardenHop} from './river-hop/full-garden-hop.js';
 import {HOP} from './river-hop/trajectory.js';
 import {planRampApproach} from './river-hop/approach-route.js';
-import {createAboutExperience} from './about-experience.js';
 import {destinationName} from './destination-names.js';
 import {decorateModeSelectors} from './mode-selector.js';
 import {bindRoomMapNavigation} from './room-map-navigation.js';
 import {isKeyboardShortcutBlocked,consumeNavigationKey} from './keyboard-navigation.js';
 import {mountPlayOverlayMotion} from './play-overlay-motion.js';
 import * as THREE from 'three';
+import {createSlipstream} from './slipstream.js';
+import {createMeadowButterflies} from './meadow-butterflies.js';
+import {createPaperFlight} from './paper-flight.js';
 import {createRider} from './rider.js';
 import {loadWoodyCharacter,disposeCharacterAsset} from './character-loader.js';
 import {createWoodyWelcome} from './woody-welcome.js';
@@ -32,6 +35,9 @@ import {mountWoodyTourUI} from './woody-tour-ui.js';
 import {WOODY_TOUR_CLIPS} from './woody-tour-data.js';
 import {WELCOME_AUDIO,WELCOME_TRANSCRIPTS} from './welcome-audio.js';
 import {createWorld} from './foundation-world.js';
+import {prepareInk} from './garden-signs.js';
+import {createLandmarks} from './landmarks.js';
+import {createBakedLandmarks,readEntranceMesh} from './baked-landmarks.js';
 import {loadGarden} from './garden.js';
 import {GARDEN_PALETTE} from './garden-palette.js';
 import {createRenderQuality} from './render-quality.js';
@@ -60,17 +66,20 @@ import {createTrailheadGuide} from './trailhead-guide.js';
 import {createGardenLighting} from './garden-lighting.js';
 import {createFollowSky} from './follow-sky.js';
 import {createContactMarker} from './contact-marker.js';
-import {createPokemonWorld} from './pokemon-world.js';
 import {WORLD_CAMERA_OFFSET,WORLD_CAMERA_NEAR,WORLD_CAMERA_FAR,WORLD_FOG_NEAR,WORLD_FOG_FAR} from './world-camera.js';
 import {createPokemonAudio} from './pokemon-audio.js';
 import {createPokemonProximity} from './pokemon-proximity.js';
 import {mountPokemonControls} from './pokemon-ui.js';
-import {createPersonalRooms} from './personal-rooms.js';
-import {createOakLab} from './oak-lab.js';
-import {createWorksExperience} from './works-experience.js';
 import {runLoadingStages} from './loading.js';
 import {createGuardedFrameLoop} from './startup-lifecycle.js';
 
+// The tablet parser can link dependencies while the HTML and styles are
+// arriving. The normal entry still owns routing, graphics and error recovery.
+const entryGate=document.getElementById('play-boot')?.entryGate;
+if(entryGate){
+  performance.mark('garden-entry-linked');
+  await entryGate;
+}
 const $=id=>document.getElementById(id);
 // Local composition review never changes the visitor's saved journey.
 const requestedWelcomeLayout=new URLSearchParams(location.search).get('welcome-layout');
@@ -90,7 +99,11 @@ let characterAsset,garden,companions;
 let pokemonSoundPreference=null,rideSoundPreference=null,bicycleLightPreference=false;
 const companionCallHistory=[];
 let recordedCompanionCalls=0;
-const pokemonAudio=createPokemonAudio({onState(status){
+// On tablets the ticket has usually already unlocked Web Audio. Keep
+// each volume bus independent and never dispose the parent-owned context.
+const tabletMixer=window.portfolioTouchGarden===true?sharedWelcomeContext():null;
+const sharedOutput=tabletMixer?{sharedContext:tabletMixer}:{};
+const pokemonAudio=createPokemonAudio({...sharedOutput,onState(status){
   sceneHost.dataset.companionSound=status.enabled?'on':'off';
   sceneHost.dataset.companionVoice=status.playingId||'';
   sceneHost.dataset.companionCalls=String(status.playedCount);
@@ -102,7 +115,25 @@ const pokemonAudio=createPokemonAudio({onState(status){
     sceneHost.dataset.companionHistory=JSON.stringify(companionCallHistory);
   }
 }});
-const pokemonProximity=createPokemonProximity({play:(id,options)=>pokemonAudio.enabled?pokemonAudio.play(id,options):false});
+let quietGarden=false;
+function syncCompanionNight(){
+  const resting=Boolean(gardenLighting?.night||gardenLighting?.progress>=.5);
+  if(quietGarden!==resting){
+    quietGarden=resting;
+    if(resting)pokemonAudio.stop();
+    pokemonProximity.reset();
+  }
+  return resting;
+}
+async function greetCompanion(pal){
+  if(!pal||syncCompanionNight()||companions?.isResting(pal.key)||pokemonSoundPreference===false)return;
+  // A deliberate tap or bell can resume an interrupted Safari audio context.
+  if(!pokemonAudio.enabled||pokemonAudio.needsResume)await pokemonAudio.setEnabled(true);
+  if(!syncCompanionNight()&&!companions?.isResting(pal.key)&&running&&!document.hidden&&!cloudTransition.snapshot.active&&!hasOverlay()&&!inPortfolio&&pokemonSoundPreference!==false){
+    return pokemonAudio.play(pal.id,{direct:true});
+  }
+}
+const pokemonProximity=createPokemonProximity({play:(id,options)=>pokemonAudio.enabled&&!quietGarden?pokemonAudio.play(id,options):false});
 const pokemonControls=mountPokemonControls(help,pokemonAudio,()=>notify('This browser could not enable Pokémon audio. The companions remain available.'),value=>{pokemonSoundPreference=value;pokemonProximity.reset();save();});
 const pokemonListener={x:0,y:0,z:0,heading:0,speed:0};
 const renderQuality=createRenderQuality();
@@ -116,8 +147,17 @@ let pendingWelcomeLine=null,entryGuideStopped=false;
 let tour=null,tourUI=null,tourAudio=null,tourDestination=null,tourRoom=null,pendingTourIntro=false,tourJumped=false,tourAirborne=false,tourExplored=false;
 let tourFocusOrigin=null;
 let tourFocused=true;
-const welcomeFlow=createWelcomeFlow({departureDuration:.48});
-const cloudTransition=createCloudTransition({coverDuration:.48,revealDuration:.55}),cloudCurtain=mountCloudCurtain($('welcome-handoff'));
+let handoffAt=0, paperSky=false, firstPaintMs=0;
+// Keep the tablet's visual curtain and input lock on the same clock.
+const tabletEntry=window.portfolioTouchGarden===true;
+const coverDuration=tabletEntry ? .18 : .28,revealDuration=tabletEntry ? .22 : .32;
+if(tabletEntry){
+  const curtain=$('welcome-handoff');
+  curtain.style.setProperty('--ride-cover',coverDuration+'s');
+  curtain.style.setProperty('--ride-reveal',revealDuration+'s');
+}
+const welcomeFlow=createWelcomeFlow({departureDuration:coverDuration});
+const cloudTransition=createCloudTransition({coverDuration,revealDuration}),cloudCurtain=mountCloudCurtain($('welcome-handoff'));
 let cloudVolume;
 const FIRST_STOP='about';
 const PERSONAL_ROUTES=Object.freeze({about:'#meet-lakshya',work:'#hobbies',music:'#oak-lab',cloud:'#cloud-lookout'});
@@ -154,7 +194,7 @@ if(showRideMeter){
   import('./ride-profile.js').then(({createRideProfile})=>{if(!abandoned)rideProfile=createRideProfile();}).catch(error=>console.warn('Ride profiling is unavailable:',error));
 }
 let previousBicycleError=null;
-const rideFeedback=createRideFeedback(),rideAudio=createRidingAudio({recordings:BICYCLE_SOUNDS,onState(status){
+const rideFeedback=createRideFeedback(),rideAudio=createRidingAudio({...sharedOutput,recordings:BICYCLE_SOUNDS,onState(status){
   sceneHost.dataset.bicyclePlayback=status.status;
   sceneHost.dataset.bicycleRoles=status.playingRoles.join(',');
   sceneHost.dataset.bicycleLoops=String(status.activeLoopCount);
@@ -179,6 +219,9 @@ let landmarkFramer,cameraHeight=24;
 let running=false,inPortfolio=false,ready=false,failed=false;
 let visitorBoard=null,visitorUI=null;
 const reviewProgress=createRideReviewProgress(()=>sessionStorage);
+const visitedStops=new Set();
+const trailKey='lc-garden-stops-v1';
+try{for(const id of JSON.parse(sessionStorage.getItem(trailKey)||'[]'))if(Object.hasOwn(STOPS,id))visitedStops.add(id);}catch{}
 let pauseForFeedbackAt=0,rodeThisVisit=false;
 function openVisitorBoard(event){
   if(!visitorUI)return;
@@ -217,16 +260,25 @@ window.addEventListener('play-startup-cancel',()=>{
 const playMusic=mountPlayMusic({notify});
 let target=null,guidedRide=null,nearStop=null,lastTime=0,time=0,noticeTimer,saveTime=0,blockedTime=0;
 let readerScroll=0,lastFocus=null,usedReader=false;
-let pointerDown=null;
+let pointerDown=null,brakePending=false;
+const requestedControls=new URLSearchParams(location.search).get('controls');
+const ridingControls=['compact','trail'].includes(requestedControls)?requestedControls:'split';
+document.documentElement.dataset.controls=ridingControls;
+let signCaption='';
 let placeUI,mapUI,projectUI,personalRooms,worksExperience,oakLab,aboutExperience,pendingArrival=null,hoverPointer=null;
 // World coordinates for the rider's planted shoe; reuse the same terrain as wheels.
 const riderGroundHeight=(x,z)=>Math.max(elevation(z,x),riverHop?.rampHeight(x,z)??0);
 let rideHintVisible=false;
 const rideStartTip=$('ride-start-tip'), dismissRideTip=$('dismiss-ride-tip');
 const quickTips=$('quick-tips');
+// All garden variants use one instanced vertex stream and one material.
+const meadowStyle=(()=>{
+  try {const saved=localStorage.getItem('studio.meadow');if(['petal','kite','classic'].includes(saved))return saved;}catch{}
+  return 'petal';
+})();
 let tipRemainingMs=0,tipLastVisibleAt=null,quickTipsOpen=false;
 function beginRideTips(returning){
-  tipRemainingMs=returning?5000:12000;
+  tipRemainingMs=returning?0:12000;
   tipLastVisibleAt=null;
 }
 function updateRideTips(visible,now=performance.now()){
@@ -236,11 +288,21 @@ function updateRideTips(visible,now=performance.now()){
   setHidden(rideStartTip,!show);
   tipLastVisibleAt=show?now:null;
 }
-dismissRideTip.addEventListener('click',()=>{
+function retireRideTips(){
+  if(!tipRemainingMs)return;
   tipRemainingMs=0;tipLastVisibleAt=null;rideStartTip.hidden=true;
+}
+dismissRideTip.addEventListener('click',()=>{
+  retireRideTips();
   sceneHost.focus({preventScroll:true});
 });
-quickTips.addEventListener('toggle',event=>{quickTipsOpen=event.newState==='open';syncRideUI();});
+quickTips.addEventListener('beforetoggle',event=>{
+  quickTipsOpen=event.newState==='open';
+  $('ride-help').setAttribute('aria-expanded',String(quickTipsOpen));
+  if(quickTipsOpen)retireRideTips();
+});
+quickTips.addEventListener('toggle',()=>syncRideUI());
+$('quick-close').addEventListener('click',()=>sceneHost.focus({preventScroll:true}));
 let recoveryHop=null;
 let readingBackdropDrawn=false;
 const coarsePreference=matchMedia('(pointer: coarse)');
@@ -249,16 +311,40 @@ document.documentElement.classList.toggle('touch-input',coarse);
 coarsePreference.addEventListener('change',event=>{coarse=event.matches;document.documentElement.classList.toggle('touch-input',coarse);clearInput();syncRideUI();});
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let reduced=motionPreference.matches,reducedOverride=null;
+// The calm camera is a temporary constraint, not a new camera selection.
+let preferredRidingView='follow';
 const overlayMotion=mountPlayOverlayMotion({isReduced:()=>reduced});
 const focus=new THREE.Vector3(),desired=new THREE.Vector3(),cameraOffset=WORLD_CAMERA_OFFSET.clone();
 const guideCameraUp=new THREE.Vector3().crossVectors(cameraOffset.clone().normalize(),new THREE.Vector3(cameraOffset.z,0,-cameraOffset.x).normalize()).normalize();
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
 // Leaving during preparation must not replace the last ride with startup defaults.
 // Preferences and accessible reader progress can still be saved before 3D is ready.
-const store={get(){try{return JSON.parse(localStorage.getItem('lakshya-bicycle-v1')||'null');}catch{return null;}},set(){if(welcomeLayoutReview)return;try{const previous=this.get();const checkpoint=!ready&&previous?{mapVersion:previous.mapVersion,x:previous.x,z:previous.z,heading:previous.heading,ridingView:previous.ridingView,gardenNight:previous.gardenNight,automaticDaylight:previous.automaticDaylight}:{};localStorage.setItem('lakshya-bicycle-v1',JSON.stringify({enteredGarden:enteredGarden||previous?.enteredGarden===true,mapVersion:MAP_VERSION,x:state.x,z:state.z,heading:state.heading,ridingView,bicycleLight:bicycleLightPreference,gardenNight:gardenLighting?.targetNight??previous?.gardenNight??false,riverDaylight:gardenLighting?.automatic??previous?.riverDaylight??true,automaticDaylight:gardenLighting?.automatic??false,pokemonSounds:pokemonSoundPreference,rideSounds:rideSoundPreference,tourVoice:welcomeAudioPreference,readerScroll:reader.open?reader.scrollTop:readerScroll,reducedOverride,lighterGraphics:renderQuality.lighter,placeScrolls:placeUI?.scrolls,projectProgress:projectUI?.progress,...checkpoint}));}catch{}}};
-motionPreference.addEventListener('change',e=>{if(reducedOverride===null)reduced=e.matches;if(reduced)setRidingView('overview');document.documentElement.classList.toggle('reduce-motion',reduced);});
+const lightingStudy=new URLSearchParams(location.search).get('glow');
+const comparing=isStudy(lightingStudy);
+let bikeGlow;
+function syncNightKit(){
+  const t=gardenLighting?.progress??0;
+  if(!t&&!bikeGlow)return;
+  if(!t){bikeGlow.dispose();bikeGlow=null;return;}
+  if(!bikeGlow&&!rider?.finish?.person)return;
+  if(!bikeGlow)bikeGlow=nightKit(rider,comparing?lightingStudy:'meadow');
+  bikeGlow.set(t,Boolean(riverHop?.active||recoveryHop));
+}
+const store={get(){try{return JSON.parse(localStorage.getItem('lakshya-bicycle-v1')||'null');}catch{return null;}},set(){if(welcomeLayoutReview||comparing)return;try{const previous=this.get();const checkpoint=!ready&&previous?{mapVersion:previous.mapVersion,x:previous.x,z:previous.z,heading:previous.heading,ridingView:previous.ridingView,preferredRidingView:previous.preferredRidingView,gardenNight:previous.gardenNight,automaticDaylight:previous.automaticDaylight}:{};localStorage.setItem('lakshya-bicycle-v1',JSON.stringify({enteredGarden:enteredGarden||previous?.enteredGarden===true,mapVersion:MAP_VERSION,x:state.x,z:state.z,heading:state.heading,ridingView,preferredRidingView,bicycleLight:bicycleLightPreference,gardenNight:gardenLighting?.targetNight??previous?.gardenNight??false,riverDaylight:gardenLighting?.automatic??previous?.riverDaylight??true,automaticDaylight:gardenLighting?.automatic??false,pokemonSounds:pokemonSoundPreference,rideSounds:rideSoundPreference,tourVoice:welcomeAudioPreference,readerScroll:reader.open?reader.scrollTop:readerScroll,reducedOverride,lighterGraphics:renderQuality.lighter,placeScrolls:placeUI?.scrolls,projectProgress:projectUI?.progress,...checkpoint}));}catch{}}};
+function applyMotionPreference(value){
+  if(reduced===value)return;
+  reduced=value;stillPortrait=false;portraitTracking=reduced?0:2.5;
+  $('calm-motion').checked=reduced;
+  document.documentElement.classList.toggle('reduce-motion',reduced);
+  setRidingView(preferredRidingView,{persist:false});
+}
+motionPreference.addEventListener('change',e=>{
+  if(reducedOverride===null)applyMotionPreference(e.matches);
+});
 
-function cancelRoute(){tourDestination=null;rampApproach=false;target=null;guidedRide=null;pendingArrival=null;blockedTime=0;$('ride-status').hidden=true;if(world){world.ring.visible=false;world.setRoute(introRouteVisible?introRoutePoints:null);}}
+function cancelRoute(){
+  if(guidedRide){rideLength=0;$('ride-status').style.removeProperty('--ridden');}
+  tourDestination=null;rampApproach=false;target=null;guidedRide=null;pendingArrival=null;blockedTime=0;$('ride-status').hidden=true;if(world){world.ring.visible=false;world.setRoute(introRouteVisible?introRoutePoints:null);}}
 function setRideBoost(enabled) {
   hopBoost=enabled;
   $('touch-boost').setAttribute('aria-pressed',String(enabled));
@@ -267,7 +353,7 @@ function toggleRideBoost() {
   setRideBoost(!hopBoost);
   notify(hopBoost?'Boost on.':'Normal riding speed.');
 }
-function clearInput({stop=true,keepBoost=false}={}){if(recoveryHop){Object.assign(state,recoveryHop.end);recoveryHop=null;}riverHop?.cancel();if(!keepBoost)setRideBoost(false);physicalKeys.clear();touchControlInput?.clear();keys.clear();cancelRoute();pointerDown=null;if(stop){state.speed=0;state.steering=0;}rideFeedback.reset(state);rideFeel={};contactMarker?.reset();rideAudio.stop();gardenBell.stop();pokemonAudio.stop();document.querySelectorAll('[data-key]').forEach(b=>b.classList.remove('pressed'));}
+function clearInput({stop=true,keepBoost=false}={}){if(recoveryHop){Object.assign(state,recoveryHop.end);recoveryHop=null;}riverHop?.cancel();if(!keepBoost)setRideBoost(false);physicalKeys.clear();touchControlInput?.clear();keys.clear();brakePending=false;cancelRoute();pointerDown=null;if(stop){state.speed=0;state.steering=0;}rideFeedback.reset(state);rideFeel={};contactMarker?.reset();rideAudio.stop();gardenBell.stop();pokemonAudio.stop();document.querySelectorAll('[data-key]').forEach(b=>b.classList.remove('pressed'));}
 function notify(text){
   if(!target)setHidden($('ride-status-label'),true);
   $('notice').textContent=text;$('notice').classList.add('visible');
@@ -275,6 +361,7 @@ function notify(text){
 }
 function save(){if(!riverHop?.active&&!recoveryHop)store.set();}
 function restartJourney(){
+  waitingRoom++;
   if(!ready||!rider){notify('The garden is still preparing. Restart is available once the ride is ready.');return;}
   clearInput();dismissWelcomeGuide();
   Object.assign(state,newState());pokemonProximity.reset();
@@ -291,8 +378,8 @@ function restartJourney(){
 }
 function setRidingView(value,{persist=true}={}){
   if(!overviewCamera||!followView)return;
-  const requested=value==='overview'?'overview':'follow';
-  ridingView=reduced?'overview':requested;
+  preferredRidingView=value==='overview'?'overview':'follow';
+  ridingView=reduced?'overview':preferredRidingView;
   camera=ridingView==='follow'?followView.camera:overviewCamera;
   if(ridingView==='follow'){followView.reset();followView.update(state,cameraObstacles,0,{snap:true});}
   else{camera.position.copy(focus).add(cameraOffset);camera.lookAt(focus);}
@@ -302,17 +389,43 @@ function setRidingView(value,{persist=true}={}){
   updateProjection();readingBackdropDrawn=false;
   sceneHost.dataset.ridingView=ridingView;
   $('riding-view').value=ridingView;
-  $('ride-camera').innerHTML=(ridingView==='follow'?'Overview':'Follow Woody')+' <kbd>C</kbd>';
-  $('ride-camera').setAttribute('aria-label',ridingView==='follow'?'Overview C: switch to overview camera':'Follow Woody C: switch to closer third-person camera');
-  world?.wayfinding.update(camera,{follow:ridingView==='follow',time:performance.now()/1000,reduced});
+  syncPerspective();
+  world?.wayfinding.update(camera,{night:gardenLighting?.night??false,follow:ridingView==='follow',time:performance.now()/1000,reduced});
   if(persist)save();
 }
-function toggleRidingView(){overlayMotion.feedback($('ride-camera'));if(reduced){notify('Reduced motion keeps the overview steady. Change this preference in Guide to try Follow Woody.');return;}setRidingView(ridingView==='overview'?'follow':'overview');}
+function syncPerspective(){
+  $('ride-camera').dataset.view=ridingView;
+  const current=ridingView==='follow'?'Rider view':'Sky view';
+  const next=ridingView==='follow'?'sky view':'rider view';
+  const toggle=$('ride-view');
+  $('ride-view-label').textContent=current;
+  toggle.title=reduced?'Sky view is fixed while reduced motion is on':'Switch to '+next+' (C)';
+  toggle.setAttribute('aria-label',current+'. '+toggle.title);
+  toggle.setAttribute('aria-disabled',String(reduced));
+  $('ride-follow').setAttribute('aria-pressed',String(ridingView==='follow'));
+  $('ride-overview').setAttribute('aria-pressed',String(ridingView==='overview'));
+  $('ride-follow').setAttribute('aria-disabled',String(reduced));
+  $('ride-follow').title=reduced?'Turn off Reduced motion in the riding guide to follow the rider':'Ride behind Woody (C)';
+  $('riding-view').querySelector('[value="follow"]').disabled=reduced;
+}
+function choosePerspective(view){
+  if(reduced&&view==='follow'){
+    notify('Sky view is fixed. Turn off reduced motion in the guide to use Rider view.');
+    return;
+  }
+  if(view===ridingView)return;
+  setRidingView(view);
+  const selected=ridingControls==='split'?$('ride-'+ridingView):$('ride-view');
+  overlayMotion.feedback(selected);
+  if($('ride-camera').contains(document.activeElement))selected.focus({preventScroll:true});
+  notify(ridingView==='follow'?'Rider view · Behind the bike':'Sky view · Above the garden');
+}
 function nearTrailhead(){return trailheadGuide&&Math.hypot(state.x-trailheadGuide.position.x,state.z-trailheadGuide.position.z)<12;}
-function setGardenNight(value){gardenLighting?.setNight(value,{immediate:reduced});$('night-garden').checked=Boolean(value);$('automatic-daylight').checked=false;readingBackdropDrawn=false;save();}
+function setGardenNight(value){gardenLighting?.setNight(value,{immediate:reduced});syncCompanionNight();$('night-garden').checked=Boolean(value);$('automatic-daylight').checked=false;readingBackdropDrawn=false;save();}
 function syncBicycleLight(){
   const enabled=Boolean(bicycleLight?.enabled);
   $('bicycle-light').checked=enabled;
+  $('ride-light-label').textContent=enabled?'Light on':'Light off';
   $('ride-light').setAttribute('aria-pressed',String(enabled));
   $('ride-light').title=enabled?'Turn bicycle light off (L)':'Turn bicycle light on (L)';
   sceneHost.dataset.bicycleLight=enabled?'on':'off';
@@ -328,6 +441,17 @@ function setBicycleLight(value){
 function hasOverlay(){return Boolean(visitorUI?.invitationHost||visitorUI?.isOpen||reader.open||help.open||placeUI?.isOpen||projectUI?.isOpen||mapUI?.isOpen||personalRooms?.isOpen||worksExperience?.isOpen||oakLab?.isOpen||aboutExperience?.isOpen);}
 function ridingInputBlocked(){return failed||abandoned||document.hidden||cloudTransition.snapshot.active;}
 function setHidden(element,hidden){if(element.hidden!==hidden)element.hidden=hidden;}
+const perch=new THREE.Vector3();
+function nearbyAction(){
+  if(!reduced&&garden?.ballMotion?.nearby(state))return 'ball';
+  if(!reduced&&meadow?.landed)return 'butterfly';
+  if(nearTrailhead())return 'guide';
+  for(const id in STOPS){
+    const p=STOPS[id];
+    if(Math.hypot(state.x-p.x,state.z-p.z)<p.radius+5)return id;
+  }
+  return '';
+}
 function syncRideUI(){
   playMusic.setActive(ready&&running&&!inPortfolio);
   const ui=hybridUIState({ready,inPortfolio,running,modalOpen:hasOverlay(),previewOpen:false,hasRoute:Boolean(target),speed:state.speed,nearStop,hintVisible:rideHintVisible,stopFocused:document.activeElement===$('stop-route'),coarse,inputBlocked:ridingInputBlocked()});
@@ -336,18 +460,36 @@ function syncRideUI(){
   document.body.classList.toggle('hybrid-reading',ui.reading);
   if(!ui.controls||riverHop?.active||cloudTransition.snapshot.active)rideObjectives?.hide();
   setHidden($('world-controls'),!ui.controls);
-  if(tipRemainingMs)updateRideTips(ui.controls&&!ridingInputBlocked()&&!quickTipsOpen);
+  const pauseActions=!ui.controls||ridingInputBlocked()||!!riverHop?.active||!$('woody-guide').hidden;
+  if($('ride-bell').disabled!==pauseActions)$('ride-bell').disabled=$('ride-light').disabled=pauseActions;
+  if(tipRemainingMs)updateRideTips(ui.controls&&!nearStop&&!ui.status&&!ridingInputBlocked()&&!quickTipsOpen&&!target&&$('woody-guide').hidden&&(tourUI?.element.hidden??true));
   setHidden($('world-bottom'),!ui.controls||!$('woody-guide').hidden);
   setHidden($('ride-guide'),!ui.controls);setHidden($('ride-help'),!ui.controls);setHidden($('back'),!ui.controls);
   // Compute visibility once. Hiding and revealing this button on every frame
   // removes native focus and can cancel Enter, Space or a pointer activation.
-  const guidePrompt=!nearStop&&nearTrailhead()&&ui.controls&&!target&&Math.abs(state.speed)<.05&&$('woody-guide').hidden&&(tourUI?.element.hidden??true);
-  setHidden($('interact'),!(ui.interact||guidePrompt));setHidden($('route-hint'),!ui.hint);
-  if(guidePrompt&&$('interact').querySelector('.stop-caption').textContent!=='Garden guide'){
-    $('interact').querySelector('.stop-caption').textContent='Garden guide';
-    $('interact-label').innerHTML='Open the riding guide <kbd>Enter</kbd>';
+  // Coalesce the three possible introductions into one readable prompt.
+  // Keep real stop actions available and never hide a focused control.
+  const offer=ui.controls&&rideStartTip.hidden&&!ridingInputBlocked()&&!ui.status&&!nearStop&&!target&&!visitorBoard?.near&&
+    !recoveryHop&&!riverHop?.active&&!quickTipsOpen&&$('woody-guide').hidden&&(tourUI?.element.hidden??true);
+  const action=offer?nearbyAction():'',button=$('interact');
+  setHidden(button,!(ui.interact||action));setHidden($('route-hint'),!ui.hint||!!action);
+  const key=nearStop?'enter-'+nearStop:action;
+  if(button.dataset.action!==key){
+    button.dataset.action=key;
+    if(action){
+      const [caption,label]=action==='guide'?['Garden guide','Open the riding guide']:
+        action==='ball'?['On the trail','Nudge the ball']:
+        action==='butterfly'?['On your bell','Let the butterfly fly']:
+        ['Just ahead','Ride to '+destinationName(action)];
+      button.querySelector('.stop-caption').textContent=caption;
+      $('interact-label').innerHTML=label+' <kbd>Enter</kbd>';
+    }
   }
-  setHidden($('ride-status'),!ui.status);setHidden($('stop-route'),!ui.status);
+  // Use the existing readout for distant lettering. Never cover a nearby
+  // action, interrupt a guided ride, or replace a brake or ramp warning.
+  const onward=signCaption||(ui.kind==='riding'&&!recoveryHop&&world?.wayfinding?.ahead);
+  const readSign=onward&&ui.controls&&!target&&!nearStop&&!action&&!ui.hint&&!ridingInputBlocked()&&!riverHop?.active&&!quickTipsOpen&&!$('notice').classList.contains('visible');
+  setHidden($('ride-status'),!ui.status&&!readSign);setHidden($('stop-route'),!ui.status||ui.touchControls);
   const touchControls=$('touch-controls');
   if(!ui.touchControls&&!touchControls.hidden)touchControlInput?.clear();
   setHidden(touchControls,!ui.touchControls);if(touchControls.inert!==!ui.touchControls)touchControls.inert=!ui.touchControls;
@@ -356,7 +498,7 @@ function syncRideUI(){
   if(sceneHost.tabIndex!==tabIndex)sceneHost.tabIndex=tabIndex;
   const inert=!ready||failed||cloudTransition.snapshot.active;
   if(sceneHost.inert!==inert)sceneHost.inert=inert;
-  const status=ui.kind==='riding'?(Math.abs(state.speed)<=.05?'Stopped · Ready to explore':coarse?'Riding freely':'Riding freely · Space to brake'):null;
+  const status=readSign?onward:ui.kind==='riding'?(Math.abs(state.speed)<=.05?'Stopped · Ready to explore':coarse?'Riding freely':'Riding freely · Space to brake'):null;
   if(status&&$('ride-status-label').textContent!==status)$('ride-status-label').textContent=status;
   setHidden($('ride-status-label'),ui.kind==='riding'&&$('notice').classList.contains('visible'));
   const stopLabel='Stop';
@@ -365,11 +507,17 @@ function syncRideUI(){
 function rideEntry(){return !ready?(!$('failure').hidden?$('failure-retry'):$('loading-status')):running?sceneHost:$('start');}
 function restoreRideUI(){clearInput();save();syncRideUI();if(hasOverlay()||inPortfolio)return;if(renderer)resize();if(running&&ready)sceneHost.focus({preventScroll:true});else if(lastFocus?.isConnected&&!lastFocus.closest('[hidden]')&&!lastFocus.closest('dialog')&&!lastFocus.disabled)lastFocus.focus({preventScroll:true});else rideEntry().focus({preventScroll:true});}
 function prepareOverlay(kind){
+  waitingRoom++;
   $('quick-tips').hidePopover?.();
   tourJumped=false;
   tour?.update({overlay:true});
   cancelWelcomeDeparture();dismissWelcomeGuide();
   const origin=document.activeElement;
+  if(kind==='map'){
+    pendingWelcomeLine=null;
+    if(welcomeVoice.speaking)welcomeVoice.stop();
+    if(tour?.snapshot.speaking)tour.stop();
+  }
   if(kind!=='visitor'&&visitorUI?.isOpen)visitorUI.close();
   if(kind!=='reader'&&reader.open){readerScroll=reader.scrollTop;reader.close();}
   if(kind!=='help'&&help.open){help.close();help.inert=true;}
@@ -443,7 +591,143 @@ function showWelcomeGuidance(){
   if(!welcomeFlow.consumeGuidance()||entryGuideStopped)return;
   requestWelcomeLine('arrival-guide');
 }
+const pendingBindings=new Set();
+// Share the real renderer and the maps selected by the first camera's
+// frustum. No offscreen world draw, extra scene, or new network requests.
+const entranceMaps=new Set();
+function queueRideMaps(material){
+  if(!tabletEntry)return;
+  for(const texture of [material.map,material.normalMap,material.alphaMap]){
+    if(!texture?.isTexture || texture.isRenderTargetTexture || texture.isVideoTexture ||
+       texture.isCompressedTexture || texture.isCubeTexture || !texture.version)continue;
+    const image=texture.image;
+    if(image?.width && image.height && image.complete!==false)entranceMaps.add(texture);
+  }
+}
+// Compile materials and upload visible maps while the welcome card is idle.
+// A scissored render would still draw the full shadow pass, then redraw it
+// on entry. Reserve the first complete garden render for the real camera.
+function prepareRideMaps(){
+  if(!entranceMaps.size || document.hidden || inPortfolio || abandoned || failed ||
+     running || enteredGarden || cloudTransition.snapshot.active)return;
+  // Limit uploads to one per visible welcome frame. Already resident maps
+  // need no work. A late tap simply leaves the rest to the normal draw.
+  for(const texture of entranceMaps){
+    entranceMaps.delete(texture);
+    try{
+      if(renderer.properties.get(texture).__version===texture.version)continue;
+      prepareInk(texture);
+      renderer.initTexture(texture);
+      performance.mark('garden-map-prepared');
+    }catch{ /* An unsupported map stays on the standard draw path. */ }
+    break;
+  }
+}
+let portraitFence=null;
+function releasePortraitFence(){
+  if(!portraitFence)return;
+  renderer.getContext().deleteSync(portraitFence);
+  portraitFence=null;
+}
+function nextPortrait(){
+  if(!portraitFence)return true;
+  const gl=renderer.getContext();
+  if(gl.clientWaitSync(portraitFence,0,0)===gl.TIMEOUT_EXPIRED)return false;
+  releasePortraitFence();
+  return true;
+}
+// A driver without parallel compile cannot answer isReady() usefully.
+// Wait for its post-compile fence without blocking the main thread. Only
+// then resolve one program per greeting frame, stopping on any ride intent.
+let bindingFence=null,linkedSerially=false;
+function clearBindingFence(){
+  if(bindingFence)renderer.getContext().deleteSync(bindingFence);
+  bindingFence=null;
+  linkedSerially=false;
+}
+function stageBindings(){
+  if(!tabletEntry || !pendingBindings.size || renderer.extensions.has('KHR_parallel_shader_compile'))return;
+  clearBindingFence();
+  const gl=renderer.getContext();
+  bindingFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  gl.flush();
+}
+function prepareLinkedBindings(){
+  if(!pendingBindings.size)return;
+  const parallel=renderer.extensions.has('KHR_parallel_shader_compile');
+  if(!parallel){
+    if(!tabletEntry || navigator.scheduling?.isInputPending?.())return;
+    if(bindingFence){
+      const gl=renderer.getContext();
+      const status=gl.clientWaitSync(bindingFence,0,0);
+      if(status===gl.TIMEOUT_EXPIRED)return;
+      clearBindingFence();
+      linkedSerially=status===gl.ALREADY_SIGNALED || status===gl.CONDITION_SATISFIED;
+    }
+    if(!linkedSerially)return;
+  }
+  const until=performance.now()+1.5;
+  for(const program of pendingBindings){
+    try{
+      if(!program.program){pendingBindings.delete(program);continue;}
+      if(linkedSerially || program.isReady?.()){
+        program.getUniforms();program.getAttributes();
+        pendingBindings.delete(program);
+        if(!pendingBindings.size && tabletEntry)performance.mark('garden-bindings-ready');
+      }
+    }catch{pendingBindings.delete(program);} // Draw handles a failed hint.
+    if(!parallel||performance.now()>=until)break;
+  }
+}
+function prepareRideBindings(){
+  // Resolve cached uniform and attribute locations together before the
+  // first scene draw. Otherwise the driver has to wait on preceding draws.
+  for(const program of pendingBindings){
+    try{program.getUniforms?.();program.getAttributes?.();}
+    catch{/* A lost context is handled by the renderer. */}
+  }
+  pendingBindings.clear();
+}
+function finishRideReveal(){
+  if(!running||!pendingWelcomeGuide)return;
+  pendingWelcomeGuide=false;
+  showWelcomeGuidance();
+  sceneHost.focus({preventScroll:true});
+}
+// A busy WebKit compositor may finish the CSS reveal between two widely
+// spaced simulation frames. React to its actual completion if the GPU
+// has finished the garden too. The frame loop remains the fallback for
+// cancelled animations, lost contexts and drivers without a ready fence.
+let presentedBetweenFrames=false;
+function finishPaperSky(event){
+  if(event.target!==$('welcome-handoff') || event.animationName!=='cloud-away' ||
+     !paperSky || !running || !ready || reduced || inPortfolio || document.hidden ||
+     failed || abandoned || hasOverlay() || cloudTransition.snapshot.phase!=='revealing' ||
+     event.elapsedTime+1e-5<revealDuration || !pendingDraw)return;
+  const gl=renderer.getContext();
+  if(gl.isContextLost())return;
+  const status=gl.clientWaitSync(pendingDraw,0,0);
+  if(status!==gl.ALREADY_SIGNALED && status!==gl.CONDITION_SATISFIED)return;
+  cloudTransition.cancel();
+  paintClouds();
+  finishRideReveal();
+  syncRideUI();
+  syncTourContext();
+  presentedBetweenFrames=true;
+  performance.mark('garden-curtain-complete');
+}
+if(tabletEntry)$('welcome-handoff').addEventListener('animationend',finishPaperSky);
 function completeWelcome(showGuidance=true){
+  releasePortraitFence();
+  clearBindingFence();
+  entranceMaps.clear();
+  if(tabletEntry){
+    // Three resolves any missing bindings on demand. Avoid a blocking
+    // getUniforms() for every warmed program, including the offscreen ones.
+    pendingBindings.clear();
+  }else prepareRideBindings();
+  // Only adjust the drawing buffer under cover, never over a visible portrait.
+  if(!enteredGarden&&(renderQuality.observeFirstPaint(firstPaintMs)||paperSky))applyRenderQuality();
   beginRideTips(enteredGarden);
   onboarding?.markRiding();
   running=true;inPortfolio=false;$('welcome').hidden=true;rideHintVisible=false;
@@ -452,7 +736,21 @@ function completeWelcome(showGuidance=true){
   pendingWelcomeGuide=showGuidance;
   if(cloudTransition.snapshot.active){
     // Render the prepared garden under an opaque cover before opening it.
-    renderWorld();cloudTransition.reveal({reduced});paintClouds();
+    if(tabletEntry)performance.mark('garden-first-ride-start');
+    renderWorld();
+    if(tabletEntry){
+      renderer.getContext().flush();
+      performance.mark('garden-first-ride-submitted');
+    }
+    cloudTransition.reveal({reduced});handoffAt=performance.now();paintClouds();
+  }
+  if(tabletEntry&&reduced&&!cloudTransition.snapshot.active&&renderer.domElement.parentElement===$('welcome-portrait')){
+    // There is no transition frame in reduced motion. Draw the initial
+    // garden synchronously before exposing controls or starting guidance.
+    performance.mark('garden-first-ride-start');
+    renderWorld();
+    renderer.getContext().flush();
+    performance.mark('garden-first-ride-submitted');
   }
   if(!cloudTransition.snapshot.active&&pendingWelcomeGuide){pendingWelcomeGuide=false;showWelcomeGuidance();}
   if(welcomeVoice.speaking)syncWelcomeVoice({enabled:welcomeVoice.enabled,supported:welcomeVoice.supported,speaking:true,playback:welcomeVoice.playback,kind:welcomeCurrentKind});
@@ -471,14 +769,25 @@ function start({skipWelcome=false,resuming=false}={}){
   // The explicit start gesture unlocks nearby calls. A saved mute is respected;
   // loading the page alone never requests or plays any companion recording.
   if(welcomeAudioPreference){tourAudio.prime(WOODY_TOUR_CLIPS['arrival-guide']);tourAudio.prime(WOODY_TOUR_CLIPS['ramp-airborne']);}
+  const next=skipWelcome?welcomeFlow.skip():welcomeFlow.begin({reduced});
+  if(tabletEntry)performance.mark('garden-start-intent');
+  if(!skipWelcome&&next.phase==='departing'){
+    handoffAt=performance.now();cloudTransition.cover({reduced});paintClouds();
+    // Use the first opaque cloud sweep for reflection on a slow driver.
+    // Only the compositor is moving. Never delay the user gesture or
+    // wait for shader work before the sweep has actually started.
+    if(!tabletEntry&&paperSky&&pendingBindings.size)requestAnimationFrame(()=>setTimeout(()=>{
+      if(ready&&!inPortfolio&&!abandoned&&!failed&&!running&&welcomeFlow.snapshot.phase==='departing')
+        prepareRideBindings();
+    },0));
+  }
   if(resuming)pendingRideAudio=true;else {playMusic.setActive(true);unlockRideAudio();pendingRideAudio=true;}
-  if(skipWelcome){welcomeFlow.skip();welcomeFlow.consumeGuidance();completeWelcome(false);return;}
-  const next=welcomeFlow.begin({reduced});
-  if(next.phase==='departing'){cloudTransition.cover({reduced});paintClouds();}
+  if(tabletEntry)performance.mark('garden-audio-resumed');
+  if(skipWelcome){welcomeFlow.consumeGuidance();completeWelcome(false);return;}
   $('welcome').dataset.phase=next.phase;$('welcome-dialogue').textContent='See you in the garden.';$('start').disabled=true;
   // Elevate a transparent, already-composited frame in this same task. An old
   // opaque welcome framebuffer must not briefly hide the HTML introduction.
-  if(next.phase==='departing')renderWelcome();
+  if(!paperSky&&next.phase==='departing')renderWelcome();
   // The cloud handoff is shorter than the departure recording. Starting that
   // line here cuts it off when the garden guide question begins. Keep the
   // transition quiet and let the invitation speak once the garden is visible.
@@ -490,9 +799,133 @@ function greetAtEntry(){
   // still reject autoplay; the written greeting and explicit replay survive.
   entryGreetingAttempted=true;setTourEnabled(true,{announce:false});welcomeVoice.play('welcome');
 }
-function openReader(){if(ready&&oakLab)openLandmark('music');else projectUI.open('portfolio-world');usedReader=true;}
+function openReader(){if(ready)openLandmark('music');else projectUI.open('portfolio-world');usedReader=true;}
 function closeReader(){readerScroll=reader.scrollTop;reader.close();history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
 function syncModeSwitches(){decorateModeSelectors(document,{mode:'play',pageURL:location.href,navigationHandled:true});}
+// A same-origin shell can pause a settled ride while the portfolio is in
+// front. Do not retain a partially loaded scene or a modal transition.
+let parkedView=null,rideRevision=0;
+let drawnGardenFrame=-1,parkedSun=null;
+function sunState(){
+  const light=sun.shadow, map=light.map;
+  if(!map||!sun.visible||!sun.castShadow||
+     drawnGardenFrame!==renderer.info.render.frame||renderer.getRenderTarget()||
+     !renderer.shadowMap.enabled||!renderer.shadowMap.autoUpdate||renderer.shadowMap.needsUpdate||
+     renderer.shadowMap.type!==THREE.PCFShadowMap||!light.autoUpdate||light.needsUpdate||
+     sceneHost.hasAttribute('data-flight')||renderer.getContext().isContextLost())return null;
+  // Include the inputs to the garden's foliage depth shader and the
+  // actual poses and instance buffers of the active shadow casters.
+  const key=[map,map.depthTexture,light.mapSize.x,light.mapSize.y,time,reduced,
+    renderSettings.ambientMotion,camera.layers.mask,...light.camera.projectionMatrix.elements,
+    ...light.matrix.elements,...sun.matrixWorld.elements,...sun.target.matrixWorld.elements];
+  const material=m=>key.push(m,m.version,m.visible,m.side,m.shadowSide,m.alphaTest,
+    m.alphaMap,m.alphaMap?.version,m.map,m.map?.version,m.displacementMap,m.displacementMap?.version);
+  scene.traverseVisible(node=>{
+    if(!node.castShadow||node.isLight||!node.geometry)return;
+    const g=node.geometry;
+    key.push(node,node.layers.mask,...node.matrixWorld.elements,g,g.index,g.index?.version,
+      g.attributes.position,g.attributes.position?.version,g.drawRange.start,g.drawRange.count,
+      node.instanceMatrix,node.instanceMatrix?.version,node.count);
+    if(node.customDepthMaterial)material(node.customDepthMaterial);
+    if(node.morphTargetInfluences)key.push(...node.morphTargetInfluences);
+    if(node.skeleton)for(const bone of node.skeleton.bones)key.push(...bone.matrixWorld.elements);
+    if(Array.isArray(node.material))node.material.forEach(material);
+    else if(node.material)material(node.material);
+  });
+  return key;
+}
+function rememberSun(){
+  try{return sunState();}catch{return null;}
+}
+function redrawParkedGarden(saved){
+  // Compare the matrices as drawn with newly resolved transforms.
+  // The canvas still gets a real color pass even on a match.
+  const light=sun.shadow;
+  const previous=light.autoUpdate;
+  try{
+    scene.updateMatrixWorld();
+    const current=sunState();
+    if(current&&current.length===saved.length&&current.every((v,i)=>v===saved[i]))
+      light.autoUpdate=false;
+  }catch{light.autoUpdate=previous;}
+  try{renderer.render(scene,camera);}
+  finally{light.autoUpdate=previous;}
+}
+function usableRide(){
+  return !abandoned && ready && !failed && running && !cloudTransition.snapshot.active &&
+    !riverHop?.active && !recoveryHop && !hasOverlay() && renderer?.domElement?.isConnected &&
+    !renderer.getContext().isContextLost();
+}
+window.portfolioRide={
+  sleep(){
+    if(inPortfolio||!usableRide())return false;
+    ++rideRevision;
+    parkedView=[innerWidth,innerHeight,devicePixelRatio];
+    parkedSun=rememberSun();
+    inPortfolio=true;
+    mainLoop.stop();
+    playMusic.suspend('normal-portfolio',true);
+    pendingWelcomeLine=null;pendingWelcomeGuide=false;
+    welcomeVoice.stop();tour?.stop();tour?.update({hidden:true});
+    clearInput();flight?.stop();dismissWelcomeGuide();
+    pendingRideAudio=true;
+    retireRideTips();
+    save();
+    return true;
+  },
+  valid(){return Boolean(inPortfolio&&parkedView&&usableRide());},
+  wake(){
+    if(!this.valid())return false;
+    const [w,h,scale]=parkedView;
+    inPortfolio=false;
+    parkedView=null;
+    renderQuality.resetSamples();
+    handoffAt=0;
+    const resized=w!==innerWidth||h!==innerHeight||scale!==devicePixelRatio;
+    const savedSun=resized?null:parkedSun;
+    parkedSun=null;
+    if(resized)resize(false);
+    tourFocused=true;
+    syncRideUI();
+    sceneHost.focus({preventScroll:true});
+    syncTourContext();
+    playMusic.suspend('normal-portfolio',false);
+    // Reuse the actual scene and its canvas. Present the travel ticket
+    // before a slow driver starts repainting the saved pose. Audio and input
+    // were resumed in the user gesture. No new context, download or intro.
+    const ticket=window.frameElement?.ownerDocument?.querySelector('#portfolio-handoff[data-bridge]');
+    const revision=++rideRevision;
+    const current=()=>revision===rideRevision&&!inPortfolio&&ready&&!failed&&!abandoned&&running;
+    const continueRide=()=>{
+      if(!current())return;
+      lastTime=performance.now();
+      mainLoop.start();
+    };
+    const redraw=()=>{
+      if(!current())return;
+      lastTime=performance.now();
+      try{
+        renderWorld(true,savedSun);
+      }catch(error){
+        console.error('Garden resume interrupted',error);
+        showWorldFailure('The garden was interrupted. Retry the ride or explore the projects.');
+        return;
+      }
+      requestAnimationFrame(()=>{
+        if(!current())return;
+        const fade=ticket?.isConnected&&ticket.getAnimations?.().find(a=>a.playState==='running'||a.pending);
+        // Leave a presentation frame between the restored scene and the
+        // next simulation frame, even on a tile-based touch GPU.
+        const afterFade=()=>requestAnimationFrame(continueRide);
+        if(fade)fade.finished.then(afterFade,afterFade);
+        else continueRide();
+      });
+    };
+    if(ticket&&paperSky&&!coarse&&!document.hidden)requestAnimationFrame(()=>setTimeout(redraw,0));
+    else redraw();
+    return true;
+  }
+};
 function showPortfolio(hash='',skipFeedback=false){
   tourJumped=false;
   tour?.update({riding:false,overlay:true});
@@ -514,18 +947,134 @@ function showPortfolio(hash='',skipFeedback=false){
     location.assign(destination);
   }
 }
-const resetGuidePage=mountGardenGuide(help,()=>reduced);
+// Allocate the practice canvas on the first full guide visit.
+let guideReset;
+function resetGuidePage(){
+  guideReset??=mountGardenGuide(help,()=>reduced);
+  guideReset();
+}
 $('tip-open-guide').addEventListener('click',showHelp);
 function showHelp(){if(hasOverlay()||inPortfolio)return;if(running){rideObjectives?.readBoard();pendingWelcomeLine=null;welcomeVoice.stop();}prepareOverlay('help');$('calm-motion').checked=reduced;$('lighter-graphics').checked=renderQuality.lighter;rideSoundControl.sync();pokemonControls.sync();$('help-resume').textContent=!running&&onboarding?.snapshot.phase==='guide'?'Start the ride':running?'Back to the ride':'Back to Woody';resetGuidePage();help.inert=false;help.showModal();help.scrollTop=0;$('help-close').focus({preventScroll:true});}
 function closeHelp(){if(running){dismissWelcomeGuide();onboarding?.markRiding();}else onboarding?.leaveGuide();help.close();help.inert=true;restoreRideUI();}
+// A ring is visible even with the sound turned off. It stays where the bell sounded.
+let breeze,meadow,bellEcho,flight,rideLength=0,ridePercent=-1;
+function launchPlane(){
+  retireRideTips();
+  if(reduced||!scene||!rider||!running||inPortfolio||riverHop?.active)return;
+  flight??=createPaperFlight(scene,riderGroundHeight,sceneHost);
+  flight.toss(state,guidedRide);
+}
+function routeProgress(){
+  if(!guidedRide||!rideLength)return;
+  const percent=Math.min(100,Math.max(0,Math.round(100*(1-guidedRide.remaining/rideLength))));
+  if(percent<=ridePercent)return;
+  ridePercent=percent;
+  $('ride-status').style.setProperty('--ridden',percent/100);
+}
+function showBellEcho(){
+  if(reduced||!rider||!scene||!running||inPortfolio)return;
+  if(!bellEcho){
+    const geometry=new THREE.RingGeometry(.96,1,56);
+    const circles=[0,1].map(()=>{
+      const ring=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:0xfff3ad,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+      ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);return ring;
+    });
+    bellEcho={circles,dispose(){geometry.dispose();for(const circle of circles){scene.remove(circle);circle.material.dispose();}}};
+  }
+  for(const ring of bellEcho.circles){ring.position.copy(rider.group.position);ring.position.y+=.13;}
+  bellEcho.started=performance.now();
+}
+function updateBellEcho(){
+  if(!bellEcho?.started)return;
+  const t=(performance.now()-bellEcho.started)/790;
+  bellEcho.circles.forEach((ring,index)=>{
+    const k=t-index*.2;
+    ring.visible=!reduced&&k>=0&&k<1;
+    if(!ring.visible)return;
+    ring.scale.setScalar(.7+3.8*(1-(1-k)**2));
+    ring.material.opacity=.91*(1-k);
+  });
+  if(t>=1.2||reduced)bellEcho.started=0;
+}
+let bellIndicatorTimer;
 function bell(){
+  clearTimeout(bellIndicatorTimer);
+  $('ride-bell').classList.add('ringing');
+  bellIndicatorTimer=setTimeout(()=>$('ride-bell').classList.remove('ringing'),520);
+  meadow?.release();
+  showBellEcho();
+  launchPlane();
+  if(!reduced)$('ride-bell').querySelector('svg')?.animate?.([
+    {transform:'rotate(0)'},{transform:'rotate(24deg)'},{transform:'rotate(-21deg)'},
+    {transform:'rotate(10deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}
+  ],{duration:495,easing:'ease-out'});
   overlayMotion.feedback($('ride-bell'));
   rider?.bell?.ring({reduced});
-  const pal=companions?.reactNearby(state);if(pal)pokemonAudio.play(pal.id);
+  syncCompanionNight();
+  const pal=companions?.reactNearby(state);
+  if(pal)void greetCompanion(pal);
   void gardenBell.play();
-  notify(pal?.kind==='sleep'?'Snorlax keeps snoozing.':pal?pal.name+' noticed your bell.':'A little hello.');
+  if(pal&&(quietGarden||companions.isResting(pal.key))){
+    if(reduced||!renderSettings.ambientMotion)notify(pal.name+' is sleeping.');
+  }else if(pal||reduced)notify(pal?.kind==='sleep'?'Snorlax keeps snoozing.':pal?pal.name+' noticed your bell.':'A little hello.');
+}
+// Load indoor experiences in one shared request. A deep link or a very
+// fast tap can consume that request before the idle warmup. An unavailable
+// module always leaves the existing readable route available.
+let roomsTask=null,roomAPI=null,roomFailed=false,waitingRoom=0;
+function loadRooms(){
+  return roomsTask??=import('./ride-rooms.js').then(api=>{roomAPI=api;return api;},error=>{
+    roomFailed=true;
+    console.warn('Room download unavailable. Opening the readable pages.',error);
+    return null;
+  });
+}
+function prepareRoom(id,open){
+  const ticket=++waitingRoom;
+  if(!ready||inPortfolio||roomFailed)return true;
+  if(!roomAPI){
+    notify('Opening '+destinationName(id,STOPS[id]?.title)+'…');
+    loadRooms().then(()=>{
+      if(ticket===waitingRoom&&ready&&!inPortfolio&&!failed&&!abandoned&&!hasOverlay())open();
+    });
+    return false;
+  }
+  const {createAboutExperience,createPersonalRooms,createOakLab,createWorksExperience}=roomAPI;
+  try{
+    if((id==='work'||id==='cloud')&&!personalRooms){
+      cloudVolume??=createCloudVolume();
+      personalRooms=createPersonalRooms({renderer,cloudVolume,isReduced:()=>reduced,onPortfolio:showPortfolio,onWorks:()=>rideFromRoom('projects'),onPlace:rideFromRoom,onOakLab:()=>rideFromRoom('music'),onSoundState:playing=>{playMusic.suspend('sound-sketch',playing);},
+        onOpen(kind){collectVisit(kind);prepareOverlay('personal');history.replaceState(null,'',location.pathname+location.search+(PERSONAL_ROUTES[kind]||PERSONAL_ROUTES.work));},
+        onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
+      });
+      decorateModeSwitches();
+    }
+    if(id==='projects'&&!worksExperience){
+      worksExperience=createWorksExperience({renderer,isReduced:()=>reduced,onPortfolio:showPortfolio,onPlace:rideFromRoom,
+        onOpen(){collectVisit('projects');prepareOverlay('works');history.replaceState(null,'',location.pathname+location.search+'#works-room');},
+        onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
+      });
+      decorateModeSwitches();
+    }
+    if(id==='music'&&!oakLab){
+      oakLab=createOakLab({renderer,guideSpeaking:()=>Boolean(welcomeVoice.speaking||tour?.snapshot.speaking),isReduced:()=>reduced,onPortfolio:showPortfolio,onPlace:rideFromRoom,
+        onOpen(){collectVisit('music');prepareOverlay('oak');tourRoom='music';history.replaceState(null,'',location.pathname+location.search+'#oak-lab');},
+        onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
+      });
+      decorateModeSwitches();
+    }
+    if(id==='about'&&!aboutExperience){
+      aboutExperience=createAboutExperience({renderer,isReduced:()=>reduced,onPortfolio:showPortfolio,onPlace:rideFromRoom,onProject:id=>rideFromRoom('projects',id),
+        onOpen(){collectVisit('about');prepareOverlay('about');history.replaceState(null,'',location.pathname+location.search+PERSONAL_ROUTES.about);},
+        onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
+      });
+      decorateModeSwitches();
+    }
+  }catch(error){console.warn('Unable to initialise this room, using its reading view.',error);}
+  return true;
 }
 function openWorks(projectId){
+  if(!prepareRoom('projects',()=>openWorks(projectId)))return;
   gardenLighting?.enterSection('projects');
   if(ready&&welcomeAudioPreference)tourAudio.prime(WOODY_TOUR_CLIPS['room:projects']);
   if(worksExperience&&ready&&!inPortfolio){
@@ -540,6 +1089,7 @@ function openWorks(projectId){
   if(worksExperience?.isOpen||projectUI?.isOpen)tour?.emit('works-opened');
 }
 function openLandmark(kind){
+  if(kind!=='projects'&&PERSONAL_ROUTES[kind]&&!prepareRoom(kind,()=>openLandmark(kind)))return;
   if(ready&&welcomeAudioPreference&&kind!=='music')tourAudio.prime(WOODY_TOUR_CLIPS['room:'+kind]);
   gardenLighting?.enterSection(kind);
   tour?.emit('room-enter',{stopId:kind});
@@ -566,7 +1116,17 @@ function openLandmark(kind){
   }
   if(kind==='work')placeUI.open('collection');else if(STOPS[kind]?.content)placeUI.open(STOPS[kind].content);
 }
-function interact(){if(visitorBoard?.near){openVisitorBoard();return;}if(nearStop)openLandmark(nearStop);else if(nearTrailhead())showHelp();}
+function interact(){
+  if(nearStop&&!$('interact').hidden)return openLandmark(nearStop);
+  if(visitorBoard?.near)return openVisitorBoard();
+  const button=$('interact'),action=button.dataset.action;
+  if(button.hidden||!action||action!==nearbyAction()||target||hasOverlay())return;
+  if(action==='guide')return showHelp();
+  if(action==='ball')garden.ballMotion.nudge(state);
+  else if(action==='butterfly')meadow.release();
+  else if(STOPS[action])visitPlace(action);
+  sceneHost.focus({preventScroll:true});syncRideUI();
+}
 function beginRoute(destination,preferPaths=false,onArrival=null){
   tourJumped=false;
   if(recoveryHop||riverHop?.active){notify("Let the jump finish before choosing a destination.");return false;}
@@ -576,15 +1136,17 @@ function beginRoute(destination,preferPaths=false,onArrival=null){
   const boosting=keys.has('shift');
   clearInput({stop:false,keepBoost:true});if(boosting){physicalKeys.add('shift');keys.add('shift');}pendingArrival=onArrival;target={...destination};
   guidedRide=createGuidedRide(state,route,world.colliders,{preferPaths});
+  launchPlane();
+  rideLength=guidedRide.remaining;ridePercent=-1;routeProgress();
   world.ring.position.set(destination.x,elevation(destination.z,destination.x)+.05,destination.z);world.ring.visible=true;
-  world.setRoute([{x:state.x,z:state.z},...guidedRide.points]);$('ride-status-label').textContent='Following your route';syncRideUI();return true;
+  world.setRoute([{x:state.x,z:state.z},...guidedRide.points]);$('ride-status-label').textContent=reduced?'Following your route':'Following the glider';syncRideUI();return true;
 }
 function primeDestinationVoice(kind){
   if(!welcomeAudioPreference||!kind)return;
   for(const key of [`approach:${kind}`,`room:${kind}`])tourAudio.prime(WOODY_TOUR_CLIPS[key]);
   if(kind==='cloud')tourAudio.prime(WOODY_TOUR_CLIPS['feedback-nearby']);
 }
-function visitPlace(kind,onArrival=null){const stop=STOPS[kind];if(!stop)return;if(!ready){notify('The world is still preparing. You can read every story directly.');return;}if(help.open){help.close();help.inert=true;}if(!running)start({skipWelcome:true});if(beginRoute(stop.arrival,true,onArrival)){tourDestination=kind;primeDestinationVoice(kind);syncTourContext();$('ride-status-label').textContent=`Riding to ${destinationName(kind,stop.title)}`;notify('Steer or brake to take over at any time.');}sceneHost.focus({preventScroll:true});}
+function visitPlace(kind,onArrival=null){const stop=STOPS[kind];if(!stop)return;if(!ready){notify('The world is still preparing. You can read every story directly.');return;}if(help.open){help.close();help.inert=true;}if(!running)start({skipWelcome:true});if(beginRoute(stop.arrival,true,onArrival)){tourDestination=kind;primeDestinationVoice(kind);syncTourContext();$('ride-status-label').textContent=world?.wayfinding.targets.find(item=>item.userData.stop===kind)?.userData.itinerary??`Riding to ${destinationName(kind,stop.title)}`;}sceneHost.focus({preventScroll:true});}
 function rideFromRoom(kind,projectId){
   const destination=kind==='collection'||kind==='memory'?'work':kind;
   if(!STOPS[destination])return false;
@@ -597,7 +1159,7 @@ function rideFromRoom(kind,projectId){
   // the visible ride. General destination choices stop outside for Enter.
   visitPlace(destination,projectId?()=>openWorks(projectId):null);return true;
 }
-function showMap(){if(inPortfolio||reader.open||placeUI?.isOpen||projectUI?.isOpen||personalRooms?.isOpen||worksExperience?.isOpen||oakLab?.isOpen||aboutExperience?.isOpen)return;worksExperience?.prepareCover();mapUI.open(state);}
+function showMap(){if(inPortfolio||reader.open||placeUI?.isOpen||projectUI?.isOpen||personalRooms?.isOpen||worksExperience?.isOpen||oakLab?.isOpen||aboutExperience?.isOpen)return;mapUI.open(state);}
 function activateLandmark(kind){const stop=STOPS[kind];if(!stop)return;if(Math.hypot(state.x-stop.x,state.z-stop.z)<=stop.radius+4)openLandmark(kind);else visitPlace(kind);}
 placeUI=createDestinationUI({
   onOpen(){prepareOverlay('place');},onClose:restoreRideUI,
@@ -605,7 +1167,25 @@ placeUI=createDestinationUI({
 });
 projectUI=createProjectUI({onOpen(){prepareOverlay('projects');queueMicrotask(()=>{if(projectUI?.isOpen)tour?.emit('works-opened');});},onClose:restoreRideUI,onPortfolio:showPortfolio,onContinue(){if(!running&&ready)start({skipWelcome:true});}});
 bindRoomMapNavigation(document,()=>mapUI.open(state));
-mapUI=createMapUI({onOpen(){prepareOverlay('map');},onClose:restoreRideUI,onRide:visitPlace,onRead:openLandmark,onPortfolio:showPortfolio,onHelp:showHelp,getView:()=>ridingView,onReset:restartJourney});
+mapUI=createMapUI({
+  getVisited:()=>visitedStops,
+  getRoute(id){
+    if(!world||!STOPS[id])return null;
+    const path=planRoute(state,STOPS[id].arrival,world.colliders,{preferPaths:true});
+    return path?[{x:state.x,z:state.z},...path]:null;
+  },
+  onOpen(){
+    retireRideTips();
+    prepareOverlay('map');
+    $('ride-guide').setAttribute('aria-expanded','true');
+    // No new WebGL pass behind a modal. Keep the composited scene.
+    // An actual resize still updates the backing store and projection.
+    queueMicrotask(()=>{if(mapUI?.isOpen)syncRideUI();});
+  },onClose(){
+    $('ride-guide').setAttribute('aria-expanded','false');
+    clearInput();save();syncRideUI();
+    if(!inPortfolio&&!hasOverlay())rideEntry()?.focus({preventScroll:true});
+  },onRide:visitPlace,onRead:openLandmark,onPortfolio:showPortfolio,onHelp:showHelp,getView:()=>ridingView,onReset:restartJourney});
 // One optional guide, separate from music and from Oak's existing voice owner.
 const tourPreference=document.createElement('label');tourPreference.className='check';
 tourPreference.innerHTML='<input type="checkbox" id="tour-narration"> Woody’s tour narration';
@@ -706,6 +1286,13 @@ function renderGuidePanel(state){
   if(welcomeVoice.speaking&&welcomeCurrentKind){
     tourUI?.render({...state,enabled:true,speaking:true,suspended:false,clip:WOODY_TOUR_CLIPS[welcomeCurrentKind],error:null});
   }else tourUI?.render(state);
+  // A voice can start between two paints. Clear only competing guidance in
+  // the same task so even slow WebKit frames never show a flash of all three.
+  if(tourUI&&!tourUI.element.hidden){
+    if(!rideStartTip.contains(document.activeElement))updateRideTips(false);
+    const nearby=$('interact');
+    if(nearby.dataset.action==='guide'&&nearby!==document.activeElement)setHidden(nearby,true);
+  }
 }
 function moveGuidePanel(){
   if(visitorUI?.isOpen||visitorUI?.invitationHost)return;
@@ -715,13 +1302,22 @@ function moveGuidePanel(){
 }
 function activeTourRoom(){
   const personal=personalRooms?.tourContext;
-  return aboutExperience?.phase==='studio'?'about':['viewing','index'].includes(worksExperience?.phase)?'projects':personal?.ready?personal.kind:null;
+  return aboutExperience?.phase==='studio'?'about':worksExperience?.phase==='viewing'?'projects':personal?.ready?personal.kind:null;
 }
 function observeReviewProgress(room=activeTourRoom()){
-  if(running&&!inPortfolio)reviewProgress.visit(room??(oakLab?.isOpen?'music':null));
+  if(!running||inPortfolio)return;
+  const id=room??(oakLab?.isOpen?'music':null);
+  reviewProgress.visit(id);
+  collectVisit(id);
+}
+function collectVisit(id){
+  if(id&&Object.hasOwn(STOPS,id)&&!visitedStops.has(id)){
+    visitedStops.add(id);
+    try{sessionStorage.setItem(trailKey,JSON.stringify([...visitedStops]));}catch{}
+  }
 }
 function syncTourContext(){
-  if(!tour)return;
+  if(!tour||inPortfolio)return;
   if(visitorUI?.isOpen||visitorUI?.invitationHost){tour.update({overlay:true});return;}
   const inAir=Boolean(riverHop?.active&&riverHop.pose?.air);
   const takeoff=inAir&&!tourAirborne;
@@ -734,11 +1330,16 @@ function syncTourContext(){
   const roomId=activeTourRoom();
   observeReviewProgress(roomId);
   const overlay=hasOverlay()&&!roomId;
+  if(overlay&&(worksExperience?.isOpen||personalRooms?.isOpen)){
+    pendingWelcomeLine=null;
+    if(welcomeVoice.speaking)welcomeVoice.stop();
+    if(tour.snapshot.speaking)tour.stop();
+  }
   if(roomId&&roomId!=='visitor'||state.distance>35)tourExplored=true;
   if(running&&onboarding?.snapshot.phase==='choice'&&(roomId||overlay||target||Math.abs(state.speed)>.3)){dismissWelcomeGuide();}
   tour.update({stopId:nearStop,destinationId:tourDestination,roomId,stopped:Math.abs(state.speed)<.3,
     riding:Boolean(ready&&running&&!inPortfolio),overlay:overlay||welcomeVoice.speaking,hidden:document.hidden||!tourFocused,jumping:inAir,explorationStarted:tourExplored});
-  sceneHost.dataset.tourExplored=String(tourExplored);
+  if(sceneHost.dataset.tourExplored!==String(tourExplored))sceneHost.dataset.tourExplored=String(tourExplored);
   if(!tourUI.element.hidden)moveGuidePanel();
   if(roomId){tourRoom=roomId;
     if(roomId==='projects')tour.emit('works-opened');tour.emit('room-enter',{stopId:roomId});
@@ -819,7 +1420,7 @@ renderEntryChoice(onboarding.snapshot);
 function requestEntryRide(){if(ready&&!running){if(welcomeAudioPreference!==false)setTourEnabled(true,{announce:false});start();}}
 $('start').addEventListener('click',requestEntryRide);$('back').addEventListener('click',showPortfolio);$('reader-back').addEventListener('click',showPortfolio);
 $('welcome-controls-yes').addEventListener('click',()=>onboarding.choose('yes'));
-$('welcome-controls-no').addEventListener('click',()=>onboarding.choose('no'));
+$('welcome-controls-no').addEventListener('click',()=>{retireRideTips();onboarding.choose('no');});
 $('welcome-controls-back').textContent='Keep exploring';
 $('welcome-controls-back').addEventListener('click',()=>{dismissWelcomeGuide();sceneHost.focus({preventScroll:true});});
 $('help-welcome-stop').addEventListener('click',stopGuideVoice);
@@ -828,9 +1429,13 @@ $('welcome').addEventListener('pointermove',event=>{
   if(!woodyWelcome||running||reduced)return;
   const x=event.clientX/Math.max(1,innerWidth)*2-1;
   const y=event.clientY/Math.max(1,innerHeight)*2-1;
+  portraitTracking=2.5;
   woodyWelcome.setPointer(x,y);
 },{passive:true,signal:startupController.signal});
-$('welcome').addEventListener('pointerleave',()=>woodyWelcome?.setPointer(0,0),{signal:startupController.signal});
+$('welcome').addEventListener('pointerleave',()=>{
+  if(!reduced)portraitTracking=2.5;
+  woodyWelcome?.setPointer(0,0);
+},{signal:startupController.signal});
 function toggleWelcomeVoice(){
   setTourEnabled(!welcomeVoice.enabled,{announce:false});
   if(welcomeVoice.enabled&&ready){tour.stop();welcomeVoice.play(running?'controls':onboarding.snapshot.phase==='choice'?'controls-offer':'welcome');}
@@ -868,22 +1473,44 @@ function advanceRecovery(dt){
 $('recover-bike').addEventListener('click',()=>{$('quick-tips').hidePopover?.();recoverBike();});
 function stopRide(){clearInput();syncRideUI();syncTourContext();tour?.emit('action',{clipId:'route-cancelled'});notify('Stopped. Pedal or choose another place to continue.');sceneHost.focus({preventScroll:true});}
 $('stop-route').addEventListener('click',stopRide);
+$('touch-controls').querySelector('button[data-key=" "]').addEventListener('click',event=>{
+  if(event.detail===0&&coarse&&running&&!hasOverlay()&&!ridingInputBlocked())stopRide();
+});
+// Give a real pointer or keyboard approach priority over a new draw.
+let mapInputUntil=0;
+const allowMapInput=()=>{
+  if(Math.abs(state.speed)<.05&&!target&&!riverHop?.active&&!keys.size)
+    mapInputUntil=performance.now()+280;
+};
+for(const e of ['pointerenter','pointerdown','focus'])$('ride-guide').addEventListener(e,allowMapInput,{passive:true});
 $('open-map')?.addEventListener('click',showMap);$('help-map').addEventListener('click',showMap);$('ride-guide').addEventListener('click',showMap);
 $('quick-full-guide').addEventListener('click',()=>{ $('quick-tips').hidePopover(); showHelp(); });
-$('ride-camera').addEventListener('click',()=>{toggleRidingView();if(running&&!hasOverlay())sceneHost.focus({preventScroll:true});});
-$('ride-bell').addEventListener('click',()=>{bell();if(running&&!hasOverlay())sceneHost.focus({preventScroll:true});});
-$('ride-light').addEventListener('click',()=>{setBicycleLight(!bicycleLight?.enabled);if(running&&!hasOverlay())sceneHost.focus({preventScroll:true});});
+function resumePointerRide(event){
+  if(event.detail&&running&&!hasOverlay())sceneHost.focus({preventScroll:true});
+}
+$('ride-view').addEventListener('click',event=>{
+  choosePerspective(ridingView==='overview'?'follow':'overview');
+  resumePointerRide(event);
+});
+for(const view of ['follow','overview']){
+  $('ride-'+view).addEventListener('click',event=>{choosePerspective(view);resumePointerRide(event);});
+}
+$('ride-tools').addEventListener('click',event=>{
+  if(event.target.closest('[data-play-music]'))resumePointerRide(event);
+});
+$('ride-bell').addEventListener('click',event=>{bell();resumePointerRide(event);});
+$('ride-light').addEventListener('click',event=>{setBicycleLight(!bicycleLight?.enabled);resumePointerRide(event);});
 $('bicycle-light').addEventListener('change',event=>setBicycleLight(event.target.checked));
 $('riding-view').addEventListener('change',event=>setRidingView(event.target.value));
 $('night-garden').addEventListener('change',event=>setGardenNight(event.target.checked));
 $('automatic-daylight').addEventListener('change',event=>{gardenLighting?.setAutomatic(event.target.checked);save();});
 $('read-direct').addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();showPortfolio();});$('close-reader').addEventListener('click',closeReader);$('reader-continue').addEventListener('click',()=>{closeReader();if(!running&&ready)start({skipWelcome:true});});$('interact').addEventListener('click',interact);
-$('lighter-graphics').addEventListener('change',e=>{renderQuality.setLighter(e.target.checked);applyRenderQuality();garden?.update({time,reduced,lighter:!renderSettings.ambientMotion,camera,sun,night:gardenLighting?.progress??0});readingBackdropDrawn=false;save();});
+$('lighter-graphics').addEventListener('change',e=>{renderQuality.setLighter(e.target.checked);applyRenderQuality();garden?.update({time,reduced,rider:state,lighter:!renderSettings.ambientMotion,camera,sun,night:gardenLighting?.progress??0});readingBackdropDrawn=false;save();});
 $('help-close').addEventListener('click',closeHelp);$('help-resume').addEventListener('click',()=>{
   if(onboarding.snapshot.phase==='guide'){
     help.close();help.inert=true;restoreRideUI();onboarding.continueFromGuide();
   }else closeHelp();
-});$('help-back').addEventListener('click',showPortfolio);$('calm-motion').addEventListener('change',e=>{reduced=e.target.checked;reducedOverride=reduced;if(reduced)setRidingView('overview');document.documentElement.classList.toggle('reduce-motion',reduced);save();});
+});$('help-back').addEventListener('click',showPortfolio);$('calm-motion').addEventListener('change',e=>{reducedOverride=e.target.checked;applyMotionPreference(reducedOverride);save();});
 $('help-read').addEventListener('click',openReader);$('skip-read').addEventListener('click',()=>projectUI.open());$('help-reset').addEventListener('click',()=>{closeHelp();restartJourney();});$('help-bell').addEventListener('click',bell);
 reader.addEventListener('cancel',e=>{e.preventDefault();closeReader();});help.addEventListener('cancel',e=>{e.preventDefault();closeHelp();});
 reader.querySelectorAll('.case-sections a').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();reader.querySelector(link.getAttribute('href')).scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});}));
@@ -898,31 +1525,52 @@ document.addEventListener('keydown',e=>{
   const key=e.key.toLowerCase();
   if(cloudTransition.snapshot.active){if(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright',' ','shift'].includes(key))e.preventDefault();return;}
   if(!running){if(key==='enter'&&document.activeElement===sceneHost){e.preventDefault();requestEntryRide();}return;}
+  const ridingFocus=document.activeElement===sceneHost||document.activeElement?.closest('#touch-controls');
+  const toolbarFocus=document.activeElement?.closest('#ride-tools,#ride-actions,#quick-tips');
+  // Dismiss the tips first. The same Escape key must never also stop the bike.
+  if(quickTipsOpen&&(key==='escape'||key==='?')){
+    consumeNavigationKey(e);
+    if(!e.repeat){quickTips.hidePopover();sceneHost.focus({preventScroll:true});}
+    return;
+  }
+  if((ridingFocus||toolbarFocus)&&!e.repeat&&(!e.shiftKey||key==='?')&&!ridingInputBlocked()){
+    if(key==='?'){consumeNavigationKey(e);$('ride-help').click();return;}
+    if(key==='m'){consumeNavigationKey(e);showMap();return;}
+    if(key==='h'){consumeNavigationKey(e);showHelp();return;}
+    if(key==='p'){consumeNavigationKey(e);quickTips.hidePopover?.();showPortfolio();return;}
+    if(!quickTipsOpen){
+      if(key==='c'){consumeNavigationKey(e);choosePerspective(ridingView==='overview'?'follow':'overview');return;}
+      if(!$('ride-bell').disabled){
+        if(key==='r'||key==='b'){consumeNavigationKey(e);bell();return;}
+        if(key==='l'){consumeNavigationKey(e);overlayMotion.feedback($('ride-light'));setBicycleLight(!bicycleLight?.enabled);return;}
+      }
+    }
+  }
+  if(quickTipsOpen)return;
   // The stunt owns its full trajectory; Escape resumes its normal role after landing.
   if(key==='escape'&&riverHop?.active){consumeNavigationKey(e);return;}
   if(key==='escape'&&!e.repeat){consumeNavigationKey(e);stopRide();return;}
   // Keep native button/keyboard activation. Riding input belongs to the canvas.
-  if(document.activeElement!==sceneHost&&!document.activeElement?.closest('#touch-controls')&&e.key!=='Escape')return;
+  if(!ridingFocus)return;
   if(document.activeElement===$('touch-boost')&&(key==='enter'||key===' '))return;
   if(key==='u'&&!e.repeat){e.preventDefault();recoverBike();return;}
   if(key==='q'&&!e.repeat){e.preventDefault();toggleRideBoost();return;}
-  if(key==='p'&&!e.repeat){e.preventDefault();showPortfolio();return;}
   // Shift changes pace without cancelling a click-to-ride route. Its keyup and
   // the existing blur/overlay cleanup release it just like the riding keys.
-  if(key==='shift'){e.preventDefault();physicalKeys.add(key);keys.add(key);return;}
+  if(key==='shift'){e.preventDefault();if(!e.repeat){physicalKeys.add(key);keys.add(key);}return;}
   if(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright',' '].includes(key)){
-    e.preventDefault();const takingOver=Boolean(guidedRide);cancelRoute();
-    if(takingOver&&!e.repeat){syncTourContext();tour.emit('route-cancelled');}
+    e.preventDefault();
+    // Movement is held in keys. OS repeats after a blur or map route must
+    // not take control back until the rider deliberately presses again.
+    if(e.repeat)return;
+    const takingOver=Boolean(guidedRide);cancelRoute();
+    if(key===' '&&!riverHop?.active&&!recoveryHop)brakePending=true;
+    if(takingOver){syncTourContext();tour.emit('route-cancelled');}
     physicalKeys.add(key);keys.add(key);if(e.shiftKey){physicalKeys.add('shift');keys.add('shift');}else{physicalKeys.delete('shift');keys.delete('shift');}
   }
   if(e.repeat)return;
   if(key==='enter'){e.preventDefault();interact();}
-  if(key==='?'||key==='h')showHelp();
-  if(key==='m')showMap();
-  if(key==='c')toggleRidingView();
   if(key==='n')setGardenNight(!gardenLighting?.night);
-  if(key==='r'||key==='b'){e.preventDefault();bell();}
-  if(key==='l'){e.preventDefault();overlayMotion.feedback($('ride-light'));setBicycleLight(!bicycleLight?.enabled);}
 });
 function unlockResumedAudio(event){
   if(!isRidingAudioActivation(event)||!ready||!running)return;
@@ -966,13 +1614,15 @@ document.addEventListener('keydown',event=>{
 }, {capture:true});
 window.addEventListener('pageshow',event=>{
   if(!event.persisted)return;
+  lastTime=0;stillPortrait=false;
   tourFocused=document.hasFocus();
   if(running)beginRideTips(true);
   syncRideUI();syncTourContext();
 });
-sceneHost.addEventListener('blur',e=>{if(!coarse&&!e.relatedTarget?.closest('#ride-status,#ride-camera,#ride-bell,#ride-light,.woody-tour')&&!(rideProfile&&e.relatedTarget?.closest('#ride-performance')))clearInput();});
+sceneHost.addEventListener('blur',e=>{if(!coarse&&!e.relatedTarget?.closest('#ride-status,#ride-tools,#ride-actions,.woody-tour')&&!(rideProfile&&e.relatedTarget?.closest('#ride-performance')))clearInput();});
 $('stop-route').addEventListener('blur',e=>{if(e.relatedTarget!==sceneHost)clearInput();});
 document.addEventListener('visibilitychange',()=>{
+  handoffAt=0;lastTime=0;stillPortrait=false;
   if(document.hidden)updateRideTips(false);
   syncCaptionClock();
   renderQuality.resetSamples();
@@ -989,10 +1639,14 @@ window.addEventListener('pagehide',event=>{
   const deferredGuide=running&&pendingWelcomeGuide;
   departureControlsPending=false;pendingWelcomeLine=null;welcomeVoice.stop();tour?.stop();tour?.update({hidden:true});clearInput();clearWelcomeHandoff();
   if(event.persisted){pendingWelcomeGuide=deferredGuide;return;}
-  abandoned=true;tour?.dispose();tourAudio?.dispose();tourUI?.dispose();visitorBoard?.dispose();visitorUI?.dispose();riverHop?.dispose();overlayMotion.dispose();touchControlInput?.dispose();mainLoop.stop();bicycleLight?.dispose();rider?.bell?.dispose();aboutExperience?.dispose();oakLab?.dispose();worksExperience?.dispose();personalRooms?.dispose();rideObjectives?.dispose();trailheadGuide?.dispose();gardenLighting?.dispose();followSky?.dispose();world?.wayfinding.dispose();cloudVolume?.dispose();cloudCurtain.dispose();rideProfile?.dispose();startupController.abort();pokemonControls.dispose();pokemonAudio.dispose();rideSoundControl.dispose();gardenBell.dispose();rideAudio.dispose();companions?.dispose();welcomeVoice.dispose();garden?.dispose();world?.studioDisplays.dispose();world?.landmarks.dispose();woodyWelcome?.dispose();disposeCharacterAsset(characterAsset);characterAsset=null;
+  abandoned=true;bikeGlow?.dispose();bikeGlow=null;releasePortraitFence();clearBindingFence();breeze?.dispose();meadow?.dispose();flight?.dispose();bellEcho?.dispose();tour?.dispose();tourAudio?.dispose();tourUI?.dispose();visitorBoard?.dispose();visitorUI?.dispose();riverHop?.dispose();overlayMotion.dispose();touchControlInput?.dispose();mainLoop.stop();bicycleLight?.dispose();rider?.bell?.dispose();aboutExperience?.dispose();oakLab?.dispose();worksExperience?.dispose();personalRooms?.dispose();rideObjectives?.dispose();trailheadGuide?.dispose();gardenLighting?.dispose();followSky?.dispose();world?.wayfinding.dispose();cloudVolume?.dispose();cloudCurtain.dispose();rideProfile?.dispose();startupController.abort();pokemonControls.dispose();pokemonAudio.dispose();rideSoundControl.dispose();gardenBell.dispose();rideAudio.dispose();companions?.dispose();welcomeVoice.dispose();garden?.dispose();world?.studioDisplays.dispose();world?.landmarks.dispose();woodyWelcome?.dispose();disposeCharacterAsset(characterAsset);characterAsset=null;
   renderer?.dispose();renderer?.domElement.remove();
 });
-touchControlInput=createTouchRidingInput({buttons:$('touch-controls').querySelectorAll('[data-key]'),keys,physicalKeys,releaseTarget:window,onStart:cancelRoute,isActive:()=>coarse&&ready&&running&&!inPortfolio&&!hasOverlay()&&!ridingInputBlocked()});
+touchControlInput=createTouchRidingInput({buttons:$('touch-controls').querySelectorAll('[data-key]'),keys,physicalKeys,releaseTarget:window,onStart:key=>{
+  cancelRoute();
+  // A tap can end between animation frames. Stop immediately even on a quick tap.
+  if(key===' '){state.speed=0;state.steering=0;}
+},isActive:()=>coarse&&ready&&running&&!inPortfolio&&!hasOverlay()&&!ridingInputBlocked()});
 $('touch-boost').addEventListener('click',()=>{
   if(coarse&&ready&&running&&!inPortfolio&&!hasOverlay()&&!ridingInputBlocked())toggleRideBoost();
 });
@@ -1002,7 +1656,7 @@ function selectGround(e){
   if(!ready||!running||riverHop?.active||cloudTransition.snapshot.active||hasOverlay()||inPortfolio)return;
   sceneHost.focus({preventScroll:true});const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);
   if(visitorBoard?.pick(raycaster)){openVisitorBoard();return;}
-  const landmarkHit=raycaster.intersectObjects([...world.landmarks.roots.values()],true)[0],companionHit=companions?.pick(raycaster.ray);
+  const landmarkHit=raycaster.intersectObjects([...world.landmarks.roots.values(),...world.wayfinding.targets,...world.doorSigns],true)[0],companionHit=companions?.pick(raycaster.ray);
   const guideHit=trailheadGuide&&raycaster.intersectObjects(trailheadGuide.hitMeshes,true)[0];
   const bellHit=rider.bell?.pick(raycaster.ray,camera,rect.height);
   const lightHit=bicycleLight?.pick(raycaster.ray,camera,rect.height);
@@ -1014,7 +1668,7 @@ function selectGround(e){
   }
   if(guideHit&&(!landmarkHit||guideHit.distance<landmarkHit.distance)&&(!companionHit||guideHit.distance<companionHit.distance)){showHelp();return;}
   const picked=companionHit&&(!landmarkHit||companionHit.distance<landmarkHit.distance)?companionHit:landmarkHit;
-  if(picked){let object=picked.object;while(object&&!object.userData.stop&&!object.userData.pokemon)object=object.parent;if(object){if(object.userData.pokemon){clearInput();const pal=companions.react(object.userData.pokemon);if(pal){pokemonAudio.play(pal.id);notify(pal.kind==='sleep'?'Snorlax is sound asleep.':`${pal.name} says hello.`);}}else activateLandmark(object.userData.stop);return;}}
+  if(picked){let object=picked.object;while(object&&!object.userData.stop&&!object.userData.pokemon)object=object.parent;if(object){if(object.userData.pokemon){clearInput();const pal=companions.react(object.userData.pokemon);if(pal){void greetCompanion(pal);notify(quietGarden||companions.isResting(pal.key)||pal.kind==='sleep'?`${pal.name} is sound asleep.`:`${pal.name} says hello.`);}}else {world.wayfinding.accent(object);activateLandmark(object.userData.stop);}return;}}
   if(raycaster.ray.intersectPlane(groundPlane,hit)){
     if(!ridingPickIsAllowed(hit,state,{perspective:ridingView==='follow'})){notify('Choose a nearby part of the garden path, or use Map for a distant stop.');return;}
     if(beginRoute({x:hit.x,z:hit.z})){if(e.shiftKey){physicalKeys.add('shift');keys.add('shift');}else{physicalKeys.delete('shift');keys.delete('shift');}}
@@ -1026,20 +1680,35 @@ sceneHost.addEventListener('pointercancel',()=>pointerDown=null);
 let nextHoverCheck=0;
 const HOVER_INTERVAL_MS=80;
 sceneHost.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')hoverPointer={x:e.clientX,y:e.clientY};});
-sceneHost.addEventListener('pointerleave',()=>{hoverPointer=null;nextHoverCheck=0;sceneHost.style.cursor='';sceneHost.removeAttribute('title');});
+sceneHost.addEventListener('pointerleave',()=>{world?.wayfinding?.hover(null);hoverPointer=null;if(signCaption){signCaption='';syncRideUI();}nextHoverCheck=0;sceneHost.style.cursor='';sceneHost.removeAttribute('title');});
 
 function updateProjection(){const aspect=innerWidth/innerHeight;if(camera.isPerspectiveCamera)camera.aspect=aspect;else{camera.left=-cameraHeight*aspect/2;camera.right=cameraHeight*aspect/2;camera.top=cameraHeight/2;camera.bottom=-cameraHeight/2;}camera.updateProjectionMatrix();}
-let portraitWidth=0,portraitHeight=0;
-function renderCloudEntry(){cloudVolume?.render(renderer,cloudTransition.snapshot,innerWidth,innerHeight);}
+let portraitWidth=0,portraitHeight=0,stillPortrait=false,portraitLeft=0,portraitTop=0;
+let portraitTracking=0;
+function renderCloudEntry(){
+  if(paperSky || !cloudTransition.snapshot.active)return;
+  cloudVolume??=createCloudVolume();
+  cloudVolume.render(renderer,cloudTransition.snapshot,innerWidth,innerHeight);
+}
 function renderWelcome(dt=0){
   if(!renderer||!woodyWelcome)return;
   const rect=$('welcome-portrait').getBoundingClientRect(),w=innerWidth,h=innerHeight;
   const cloudActive=cloudTransition.snapshot.active;
   // Reuse the single renderer as a transparent layer above the HTML lettering.
   // During the cloud handoff it returns to the full-screen world layer.
-  const canvasParent=cloudActive?sceneHost:$('welcome-portrait');
-  if(renderer.domElement.parentElement!==canvasParent)canvasParent.append(renderer.domElement);
-  renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);renderer.setClearColor('#ffffff',0);renderer.clear();
+  const canvasParent=cloudActive&&!paperSky?sceneHost:$('welcome-portrait');
+  if(renderer.domElement.parentElement!==canvasParent){canvasParent.append(renderer.domElement);stillPortrait=false;}
+  // The pointer eases at 4/s. Allow ten time constants before reusing the
+  // completed image. Speech and the transition always submit new poses.
+  portraitTracking=reduced?0:Math.max(0,portraitTracking-dt);
+  const quiet=!portraitTracking&&!cloudActive&&!welcomeVoice.speaking&&welcomeFlow.snapshot.phase==='welcome';
+  if(quiet&&stillPortrait&&dt&&welcomePainted&&portraitLeft===rect.left&&portraitTop===rect.top&&
+     portraitWidth===rect.width&&portraitHeight===rect.height)return;
+  stillPortrait=false;
+  const submit=!paperSky||!dt||nextPortrait();
+  if(submit){
+    renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);renderer.setClearColor('#ffffff',0);renderer.clear();
+  }
   const left=Math.max(0,rect.left),right=Math.min(w,rect.right),top=Math.max(0,rect.top),bottom=Math.min(h,rect.bottom);
   if(rect.width<1||rect.height<1||right<=left||bottom<=top){renderCloudEntry();return;}
   if(rect.width!==portraitWidth||rect.height!==portraitHeight){portraitWidth=rect.width;portraitHeight=rect.height;woodyWelcome.resize(rect.width,rect.height,{framing:'entrance'});}
@@ -1047,11 +1716,27 @@ function renderWelcome(dt=0){
   const greetingMetrics=woodyWelcome.speechFrame,greetingTime=greetingMetrics.elapsed;
   $('welcome').dataset.gesturePhase=greetingMetrics.reduced?'rest':greetingTime<.12?'rest':greetingTime<.62?'raise':greetingTime<1.87?(greetingMetrics.sweep>=0?'sweep-left':'sweep-right'):greetingTime<2.05?'hold':greetingTime<2.6?'lower':'rest';
   $('welcome').dataset.greetingTime=greetingTime.toFixed(3);$('welcome').dataset.mouthOpen=greetingMetrics.mouthOpen.toFixed(3);$('welcome').dataset.blink=greetingMetrics.blink.toFixed(3);$('welcome').dataset.explain=greetingMetrics.explain.toFixed(3);
+  if(!submit)return;
   renderer.setViewport(rect.left,h-rect.bottom,rect.width,rect.height);renderer.setScissor(left,h-bottom,right-left,bottom-top);renderer.setScissorTest(true);
   const background=woodyWelcome.scene.background;
   woodyWelcome.scene.background=null;
+  // The full transparent buffer (including the margins) is already clear.
+  const autoClear=renderer.autoClear;
+  renderer.autoClear=false;
   try{renderer.render(woodyWelcome.scene,woodyWelcome.camera);}
-  finally{woodyWelcome.scene.background=background;renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);}
+  finally{
+    renderer.autoClear=autoClear;
+    woodyWelcome.scene.background=background;
+    renderer.setScissorTest(false);renderer.setViewport(0,0,w,h);
+  }
+  if(paperSky){
+    releasePortraitFence();
+    const gl=renderer.getContext();
+    portraitFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  }
+  if(quiet&&greetingMetrics.mouthOpen<.001){
+    stillPortrait=true;portraitLeft=rect.left;portraitTop=rect.top;
+  }
   if(!welcomePainted&&ready){welcomePainted=true;requestAnimationFrame(greetAtEntry);}
   renderCloudEntry();
 }
@@ -1060,20 +1745,48 @@ function syncRiverHopUI(){
  if(riverHop?.active)$('ride-status').hidden=true;
  const phase=riverHop?.phase||'preparing';if(sceneHost.dataset.riverHop!==phase)sceneHost.dataset.riverHop=phase;
 }
-function renderWorld(){syncRiverHopUI();if(renderer.domElement.parentElement!==sceneHost)sceneHost.append(renderer.domElement);gardenLighting?.update(0,{paused:true,reduced,focus});followSky?.update({camera,focus,time,active:ridingView==='follow',reduced,lighter:!renderSettings.ambientMotion,night:gardenLighting?.progress??0});garden?.update({time,reduced,lighter:!renderSettings.ambientMotion,camera,sun,night:gardenLighting?.progress??0});companions?.update({time,reduced,lighter:!renderSettings.ambientMotion,camera,player:state,active:running&&!hasOverlay()&&!inPortfolio});renderer.render(scene,camera);renderCloudEntry();}
+function renderWorld(restoringRide=false,savedSun=null){
+  syncNightKit();
+  flight?.update(guidedRide,reduced||!running||inPortfolio||riverHop?.active||cloudTransition.snapshot.active,gardenLighting?.progress??0);
+  if(guidedRide)routeProgress();
+  updateBellEcho();syncRiverHopUI();if(renderer.domElement.parentElement!==sceneHost)sceneHost.append(renderer.domElement);gardenLighting?.update(0,{paused:true,reduced,focus});followSky?.update({camera,focus,time,active:ridingView==='follow',reduced,lighter:!renderSettings.ambientMotion,night:gardenLighting?.progress??0});garden?.update({time,reduced,rider:state,lighter:!renderSettings.ambientMotion,camera,sun,night:gardenLighting?.progress??0});companions?.update({time,reduced,night:gardenLighting?.progress??0,lighter:!renderSettings.ambientMotion,camera,player:state,active:!restoringRide&&running&&!hasOverlay()&&!inPortfolio&&!cloudTransition.snapshot.active});
+  if(savedSun)redrawParkedGarden(savedSun);
+  else renderer.render(scene,camera);
+  drawnGardenFrame=running&&!sceneHost.hasAttribute('data-flight')?renderer.info.render.frame:-1;
+  if(paperSky){
+    const gl=renderer.getContext();
+    if(pendingDraw)gl.deleteSync(pendingDraw);
+    pendingDraw=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+  }
+  renderCloudEntry();}
 function renderBackdrop(){if(aboutExperience?.isOpen){aboutExperience.update(0);return;}if(oakLab?.isOpen){oakLab.update(0);return;}if(personalRooms?.isOpen){personalRooms.update(0);return;}if(worksExperience?.isOpen){worksExperience.update(0);return;}if(!running&&!inPortfolio&&!enteredGarden&&!$('welcome').hidden&&woodyWelcome)renderWelcome();else renderWorld();}
+const canvasSize=new THREE.Vector2();
 function applyRenderQuality(){
   renderSettings=renderQuality.settings(innerWidth,innerHeight,devicePixelRatio);
   document.documentElement.dataset.graphics=renderSettings.level;
   if(!renderer)return;
-  renderer.setPixelRatio(renderSettings.pixelRatio);
-  if(sun&&sun.shadow.mapSize.x!==renderSettings.shadowSize){
+  // Both setSize and setPixelRatio allocate the full drawing buffer. Avoid
+  // resetting the WebGL canvas twice, especially on a high-DPI tablet.
+  const w=innerWidth,h=innerHeight,dpr=renderSettings.pixelRatio;
+  renderer.getSize(canvasSize);
+  if(canvasSize.x!==w||canvasSize.y!==h||renderer.getPixelRatio()!==dpr){
+    stillPortrait=false;
+    renderer.setDrawingBufferSize(w,h,dpr);
+    renderer.domElement.style.width=w+'px';
+    renderer.domElement.style.height=h+'px';
+  }
+  applyShadowQuality();
+}
+function applyShadowQuality(){
+  const shadowSize=paperSky?Math.min(1024,renderSettings.shadowSize):renderSettings.shadowSize;
+  if(sun&&sun.shadow.mapSize.x!==shadowSize){
     sun.shadow.map?.dispose();sun.shadow.map=null;
     sun.shadow.mapPass?.dispose();sun.shadow.mapPass=null;
-    sun.shadow.mapSize.setScalar(renderSettings.shadowSize);sun.shadow.needsUpdate=true;
+    sun.shadow.radius*=shadowSize/sun.shadow.mapSize.x;
+    sun.shadow.mapSize.setScalar(shadowSize);sun.shadow.needsUpdate=true;
   }
 }
-function resize(){if(!renderer)return;readingBackdropDrawn=false;const w=innerWidth,h=innerHeight;renderer.setSize(w,h);applyRenderQuality();if(aboutExperience?.isOpen){aboutExperience.resize();return;}if(oakLab?.isOpen){oakLab.resize();return;}if(worksExperience?.isOpen){worksExperience.resize();return;}if(personalRooms?.isOpen){personalRooms.resize();return;}cameraHeight=Math.max(24,16*h/w);updateProjection();if(ready)renderBackdrop();}
+function resize(repaint=true){if(!renderer||inPortfolio)return;readingBackdropDrawn=false;const w=innerWidth,h=innerHeight;applyRenderQuality();if(aboutExperience?.isOpen){aboutExperience.resize();return;}if(oakLab?.isOpen){oakLab.resize();return;}if(worksExperience?.isOpen){worksExperience.resize();return;}if(personalRooms?.isOpen){personalRooms.resize();return;}cameraHeight=Math.max(24,16*h/w);updateProjection();if(ready&&repaint!==false)renderBackdrop();}
 function showWorldFailure(message){
   $('departing-loading-cloud')?.remove();
   departureControlsPending=false;tour?.update({riding:false,overlay:true});
@@ -1104,8 +1817,9 @@ function placeRider(){
 async function initialize(){
   try{
   if(document.body.dataset.startupState==='failed'){$('play-boot')?.rideTransfer?.cancel();return;}
-  const saved=store.get();
-  enteredGarden=!welcomeLayoutReview&&hasEnteredGarden(saved,{mapVersion:MAP_VERSION,spawn:newState()});
+  const saved=comparing?{...store.get(),...newState(),mapVersion:MAP_VERSION,gardenNight:true,
+    riverDaylight:false,ridingView:'follow',preferredRidingView:'follow',tourVoice:false}:store.get();
+  enteredGarden=comparing||(!welcomeLayoutReview&&hasEnteredGarden(saved,{mapVersion:MAP_VERSION,spawn:newState()}));
   document.body.dataset.gardenEntry=enteredGarden?'resume':'preparing';
   if(enteredGarden){
     $('welcome').removeAttribute('aria-labelledby');$('welcome').setAttribute('aria-label','Returning to your ride');
@@ -1118,18 +1832,59 @@ async function initialize(){
   if(saved){renderQuality.setLighter(saved.lighterGraphics===true);readerScroll=Number.isFinite(saved.readerScroll)?Math.max(0,saved.readerScroll):0;reducedOverride=typeof saved.reducedOverride==='boolean'?saved.reducedOverride:null;reduced=reducedOverride??motionPreference.matches;placeUI.restoreScrolls(saved.placeScrolls);projectUI.restoreProgress(saved.projectProgress);}
   document.documentElement.classList.toggle('reduce-motion',reduced);
   const initialHash=location.hash;
+  const inside=[...Object.values(PERSONAL_ROUTES),'#works-room','#memory-pavilion','#music-corner','#making-of'].includes(initialHash);
+  if(inside)void loadRooms();
   if(location.hash.startsWith('#project-'))projectUI.open(location.hash.slice(9));
   
+    const touchTablet=window.portfolioTouchGarden===true;
+    if(touchTablet)performance.mark('garden-tablet-path');
+    let gardenJob,sceneryProgress,portraitFrame,stagedMaps,lateCompanions,sceneryReady=false;
+    // On touch WebKit, yield to outstanding input and decode tasks without
+    // making every stage wait for a fresh frame or a throttled background timer.
+    const yieldStage=touchTablet && typeof MessageChannel==='function' ? ()=>new Promise(resolve=>{
+      const {port1,port2}=new MessageChannel();
+      port1.onmessage=()=>{port1.close();port2.close();resolve();};
+      port2.postMessage(null);
+    }) : ()=>new Promise(resolve=>setTimeout(resolve,0));
+    // Boot has already acquired the WebGL context on eligible tablets.
+    // Begin adoption without a timer even when the decoder task hasn't
+    // prepared the wrapper yet. Keep the later input and recovery yields.
+    const graphics=$('play-boot')?.playContext;
+    let adoptNow=touchTablet && graphics && !graphics.isContextLost();
+    let viewStarted;
     await runLoadingStages([
       {id:'view',label:'Preparing the 3D view…',timeoutMs:10000,run(){
-        renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;sceneHost.append(renderer.domElement);
-        renderer.setPixelRatio(renderSettings.pixelRatio);renderer.setSize(innerWidth,innerHeight);
-        renderer.setClearColor('#ffffff',1);renderer.clear();
-        cloudVolume=createCloudVolume();
-        renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!startupComplete){failed=true;startupController.abort();}showWorldFailure('The 3D view was interrupted. Retry the world, or keep reading the projects.');});
+        const owner=$('play-boot');
+        const context=owner?.playContext;
+        const warmed=owner?.preparedRenderer;
+        stagedMaps=owner?.stagedMaps;
+        if(owner)delete owner.stagedMaps;
+        owner?.releasePreparedRenderer?.(false);
+        if(touchTablet){viewStarted=performance.now();performance.mark('garden-renderer-start');}
+        if(owner){
+          clearTimeout(owner.contextTask);
+          delete owner.contextTask;delete owner.playContext;
+        }
+        if(warmed && context && warmed.getContext()===context && !context.isContextLost()){
+          renderer=warmed;
+          performance.mark('garden-renderer-reused');
+        }else{
+          warmed?.dispose();
+          renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',...(context&&!context.isContextLost()?{context,canvas:context.canvas}:{})});
+        }
+        // Avoid serial GPU readbacks after linking each material in the release path.
+        renderer.debug.checkShaderErrors=profileRequested;
+        renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;sceneHost.append(renderer.domElement);
+        // Tablet shader compilation and texture uploads need a context,
+        // not a full-screen multisample buffer. The mandatory resize right
+        // before the portrait sets the final size, including any rotation.
+        if(!touchTablet)applyRenderQuality();
+        renderer.setClearColor('#ffffff',1);
+        if(!touchTablet)cloudVolume=createCloudVolume();
+        renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stillPortrait=false;parkedSun=null;drawnGardenFrame=-1;pendingDraw=null;portraitFence=null;bindingFence=null;linkedSerially=false;pendingBindings.clear();if(!startupComplete){failed=true;startupController.abort();}showWorldFailure('The 3D view was interrupted. Retry the world, or keep reading the projects.');});
         renderer.domElement.addEventListener('webglcontextrestored',()=>{
           if(!startupComplete||failed)return;
-          ready=true;window.__playStartup?.finish('ready');mainLoop.start();$('failure').hidden=true;$('start').disabled=false;if(!running){if(enteredGarden)start({skipWelcome:true,resuming:true});else $('welcome').hidden=false;}
+          ready=true;window.__playStartup?.finish('ready');if(!inPortfolio)mainLoop.start();$('failure').hidden=true;$('start').disabled=false;if(!running){if(enteredGarden)start({skipWelcome:true,resuming:true});else $('welcome').hidden=false;}
           $('loading-status').textContent='Ready to ride.';
           syncRideUI();notify('The view is back. Continue when you are ready.');
           if(!inPortfolio&&!hasOverlay())(running?sceneHost:$('start')).focus({preventScroll:true});
@@ -1137,67 +1892,233 @@ async function initialize(){
         scene=new THREE.Scene();scene.background=new THREE.Color(GARDEN_PALETTE.outer);scene.fog=new THREE.Fog(GARDEN_PALETTE.outer,WORLD_FOG_NEAR,WORLD_FOG_FAR);
         camera=overviewCamera=new THREE.OrthographicCamera(-15,15,10,-10,WORLD_CAMERA_NEAR,WORLD_CAMERA_FAR);
         hemisphere=new THREE.HemisphereLight('#fff6df','#a5b390',1.8);scene.add(hemisphere);
-        sun=new THREE.DirectionalLight('#fff1d5',2.5);sun.position.set(-12,25,14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:.5,far:80});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=4;scene.add(sun,sun.target);
+        sun=new THREE.DirectionalLight('#fff1d5',2.5);sun.position.set(-12,25,14);sun.castShadow=true;sun.shadow.mapSize.setScalar(renderSettings.shadowSize);Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:.5,far:80});sun.shadow.normalBias=.035;sun.shadow.bias=-.0002;sun.shadow.radius=4;scene.add(sun,sun.target);
       }},
       {id:'world',label:'Preparing Woody and the bicycle…',async run(report){
+        // Start decoding the transferred rider before building the garden.
+        // If its bytes are ready, the browser can decode its images while
+        // we construct geometry. A slower connection can keep downloading.
+        const signal=startupController.signal;
+        const characterJob=loadWoodyCharacter({signal,onProgress:report,requestRetry:window.__playStartup?.requestRetry});
+        let adopted=false,portraitMaps,entranceBuffer;
+        characterJob.then(asset=>{
+          if(signal.aborted)disposeCharacterAsset(asset);
+          else if(!adopted)signal.addEventListener('abort',()=>{
+            if(!adopted)disposeCharacterAsset(asset);
+          },{once:true});
+        },()=>{}); // The normal await below still reports loading failures.
+        // Start the portrait programs at the first decode opportunity.
+        // Only clones go into the portrait. The rig stays with the ride.
+        const portraitJob=characterJob.then(asset=>{
+          signal.throwIfAborted();
+          if(enteredGarden)return asset;
+          woodyWelcome=createWoodyWelcome(THREE,asset,()=>{
+            // World assembly can finish before the character decoder. takeLandmarks()
+            // removes the hint, so retain the shared bytes until the portrait has read them.
+            const entry=readEntranceMesh(entranceBuffer ?? $('play-boot')?.entranceBytes?.());
+            entranceBuffer=undefined;
+            if(entry)performance.mark('garden-reused-entrance');
+            return entry;
+          });
+          if(!enteredGarden&&!inPortfolio){
+            woodyWelcome.resize(420,580,{framing:'entrance'});
+            const portraitStart=performance.now();
+            performance.mark('garden-portrait-compile');
+            const portraitMaterials=renderer.compile(woodyWelcome.scene,woodyWelcome.camera);
+            const gl=renderer.getContext();
+            gl.flush();
+            performance.mark('garden-programs-submitted');
+            // Let the driver work on the programs while the trail is being
+            // built. Submitting texture copies immediately after compilation
+            // can serialize both operations on WebKit.
+            const maps=new Set();
+            for(const material of portraitMaterials){
+              if(material.map)maps.add(material.map);
+              if(material.normalMap)maps.add(material.normalMap);
+            }
+            // A failed warm-up, replaced renderer, changed texture or slow
+            // download retains the standard path, including WebGL recovery.
+            let stagedMs=0;
+            if(stagedMaps?.renderer===renderer){
+              const count=maps.size;
+              for(const texture of maps)if(stagedMaps.versions.get(texture)===texture.version)maps.delete(texture);
+              if(maps.size<count){
+                performance.mark('garden-maps-reused',{detail:count-maps.size});
+                stagedMs=stagedMaps.elapsed;
+              }
+            }
+            stagedMaps=null;
+            // A still opening has no moving crossfade. Keep its uploads
+            // ahead of the world build, leaving more time for the driver
+            // to finish before the very first visible frame.
+            if(touchTablet&&!reduced)portraitMaps=maps;
+            else{
+              performance.mark('garden-uploads-start');
+              for(const texture of maps)renderer.initTexture(texture);
+              if(maps.size)gl.flush();
+              performance.mark('garden-uploads-end');
+            }
+            performance.mark('garden-portrait-submitted');
+            firstPaintMs=stagedMs+performance.now()-portraitStart;
+          }
+          return asset;
+        });
+        // The stage awaits the job below, including any compilation error.
+        portraitJob.catch(()=>{});
+        // On tablet the portrait job is already queued. Assemble the scene
+        // while the driver and image decoder work, without a second round
+        // trip through WebKit's task queue. The asset await still yields.
+        if(!touchTablet)await yieldStage();
+        signal.throwIfAborted();
         aboutExperience?.dispose();aboutExperience=null;personalRooms?.dispose();personalRooms=null;worksExperience?.dispose();worksExperience=null;oakLab?.dispose();oakLab=null;
         bicycleLight?.dispose();rider?.bell?.dispose();
         visitorBoard?.dispose();visitorUI?.dispose();document.querySelectorAll('[data-visitor-feedback]').forEach(button=>button.remove());
-        world=createWorld(scene);visitorUI=createVisitorBoardUI({
+        // Consume a fully decoded snapshot only if it is already here. This
+        // optional optimization cannot hold up riding, recovery or a deep link.
+        const owner=$('play-boot');
+        let model=owner?.takeLandmarks?.();
+        const planting=model;
+        if(!enteredGarden&&!woodyWelcome)entranceBuffer=model;
+        const landmarkFactory=(target,colors)=>{
+          if(model){
+            try{
+              const places=createBakedLandmarks(target,colors,model);
+              performance.mark('garden-reused-buildings');
+              return places;
+            }catch{ /* Keep the exact procedural model as the recovery path. */ }
+            finally{model=null;}
+          }
+          performance.mark('garden-built-on-device');
+          return createLandmarks(target,colors);
+        };
+        world=createWorld(scene,{fallbackCrossing:false,landmarkFactory});visitorUI=createVisitorBoardUI({
           onOpen:pauseForVisitorBoard,onClose:restoreRideUI,onChange(reviews){visitorBoard?.setReviews(reviews);},
           onOffer(){reviewProgress.record('offered');tour?.emit('feedback-invited');},
           onDismissInvitation(){reviewProgress.record('dismissed');},onSubmitted(){reviewProgress.record('submitted');}
-        });visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});world.colliders.push({...VISITOR_BOARD_LOCATION.pole,radius:.65,height:9.4});const feedbackLink=document.createElement('button');feedbackLink.type='button';feedbackLink.dataset.visitorFeedback='';feedbackLink.textContent='Leave ride feedback';feedbackLink.addEventListener('click',openVisitorBoard);$('guide-page-places').querySelector('.help-actions').append(feedbackLink);
+        });
+        visitorBoard=null;
+        // The visitor sign has no place in the portrait. Keep the collider
+        // from frame one. Resume and direct arrivals need the board at once.
+        if(enteredGarden||inside)visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});
+        world.colliders.push({...VISITOR_BOARD_LOCATION.pole,radius:.65,height:9.4});const feedbackLink=document.createElement('button');feedbackLink.type='button';feedbackLink.dataset.visitorFeedback='';feedbackLink.textContent='Leave ride feedback';feedbackLink.addEventListener('click',openVisitorBoard);$('guide-page-places').querySelector('.help-actions').append(feedbackLink);
         const quickFeedback=feedbackLink.cloneNode(true);quickFeedback.addEventListener('click',openVisitorBoard);$('quick-tips').append(quickFeedback);
         trailheadGuide=createTrailheadGuide(scene);world.colliders.push(...trailheadGuide.colliders);rider=createRider(THREE);
         gardenLighting=createGardenLighting({scene,sun,hemisphere,world});gardenLighting.setNight(saved?.gardenNight===true,{immediate:true});gardenLighting.setAutomatic((saved?.riverDaylight ?? true));
         bicycleLight=createBicycleHeadlight(rider.group,{enabled:bicycleLightPreference});
         bicycleLight.update(0,{night:gardenLighting.progress,reduced});syncBicycleLight();
         followSky=createFollowSky(scene);
-        characterAsset=await loadWoodyCharacter({signal:startupController.signal,onProgress:report,requestRetry:window.__playStartup?.requestRetry});
-        if(abandoned||startupController.signal.aborted){disposeCharacterAsset(characterAsset);characterAsset=null;throw new DOMException('World loading cancelled','AbortError');}
-        woodyWelcome=createWoodyWelcome(THREE,characterAsset);rider.attachCharacter(characterAsset);
+        // Decode and instance scenery during the larger rider request. Keep one
+        // progress message at a time and transfer ownership on the assets stage.
+        gardenJob=loadGarden(scene,world,{planting,signal,onProgress:detail=>sceneryProgress?.(detail),requestRetry:window.__playStartup?.requestRetry});
+        gardenJob.then(candidate=>{
+          sceneryReady=true;
+          if(signal.aborted)candidate.dispose();
+          else signal.addEventListener('abort',()=>{if(garden!==candidate)candidate.dispose();},{once:true});
+        },()=>{}); // The assets stage below handles the error and retry UI.
+        const loadedCharacter=await portraitJob;
+        stagedMaps=null;
+        signal.throwIfAborted();
+        if(portraitMaps){
+          const uploadStart=performance.now();
+          performance.mark('garden-uploads-start');
+          for(const texture of portraitMaps)renderer.initTexture(texture);
+          if(portraitMaps.size)renderer.getContext().flush();
+          portraitMaps.clear();
+          firstPaintMs+=performance.now()-uploadStart;
+          performance.mark('garden-uploads-end');
+        }
+        adopted=true;
+        if(abandoned){disposeCharacterAsset(loadedCharacter);throw new DOMException('World loading cancelled','AbortError');}
+        characterAsset=loadedCharacter;
+        rider.attachCharacter(characterAsset);
         scene.add(rider.group);contactMarker=createContactMarker(scene,'#29433e');
         landmarkFramer=createLandmarkFramer(world.landmarks.roots,cameraOffset,{localMinHeights:{projects:18}});
-        personalRooms=createPersonalRooms({renderer,cloudVolume,isReduced:()=>reduced,onPortfolio:showPortfolio,onWorks:()=>rideFromRoom('projects'),onPlace:rideFromRoom,onOakLab:()=>rideFromRoom('music'),onSoundState:playing=>{playMusic.suspend('sound-sketch',playing);},
-          onOpen(kind){prepareOverlay('personal');history.replaceState(null,'',location.pathname+location.search+(PERSONAL_ROUTES[kind]||PERSONAL_ROUTES.work));},
-          onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
-        });
-        worksExperience=createWorksExperience({renderer,isReduced:()=>reduced,onPortfolio:showPortfolio,onPlace:rideFromRoom,
-          onOpen(){prepareOverlay('works');history.replaceState(null,'',location.pathname+location.search+'#works-room');},
-          onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
-        });
-        oakLab=createOakLab({renderer,guideSpeaking:()=>Boolean(welcomeVoice.speaking||tour?.snapshot.speaking),isReduced:()=>reduced,onPortfolio:showPortfolio,onPlace:rideFromRoom,
-          onOpen(){prepareOverlay('oak');tourRoom='music';history.replaceState(null,'',location.pathname+location.search+'#oak-lab');},
-          onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
-        });
-        aboutExperience=createAboutExperience({renderer,isReduced:()=>reduced,onPortfolio:showPortfolio,onPlace:rideFromRoom,onProject:id=>rideFromRoom('projects',id),
-          onOpen(){prepareOverlay('about');history.replaceState(null,'',location.pathname+location.search+PERSONAL_ROUTES.about);},
-          onClose(){updateProjection();readingBackdropDrawn=false;history.replaceState(null,'',location.pathname+location.search);restoreRideUI();}
-        });
-        decorateModeSwitches();
         if(saved?.mapVersion===MAP_VERSION&&Number.isFinite(saved.heading)&&positionIsClear(saved,world.colliders,supportsDeck))Object.assign(state,{x:saved.x,z:saved.z,heading:saved.heading});
-        rideFeedback.reset(state);focus.set(state.x-5,0,state.z+1);placeRider();resize();window.addEventListener('resize',resize);
-        camera.position.copy(focus).add(cameraOffset);camera.lookAt(focus);scene.updateMatrixWorld(true);renderBackdrop();
+        rideFeedback.reset(state);focus.set(state.x-5,0,state.z+1);placeRider();
+        // Use only measured CPU/driver time. A slow connection must never
+        // reduce quality. If setup alone already exceeds the usual first
+        // paint budget, avoid allocating a second, short-lived full buffer.
+        if(touchTablet){
+          if(renderQuality.observeFirstPaint(firstPaintMs))performance.mark('garden-early-balanced');
+          performance.mark('garden-buffer-start');
+        }
+        resize();window.addEventListener('resize',resize);
+        if(touchTablet)performance.mark('garden-buffer-sized');
+        camera.position.copy(focus).add(cameraOffset);camera.lookAt(focus);scene.updateMatrixWorld(true); // First paint follows final placement below.
+        // Let the GPU link the portrait while the CPU builds the trail.
+        // Draw after placement and resize, with the real asset gate below.
+        if(touchTablet && woodyWelcome && !inside && !enteredGarden && !running &&
+           !inPortfolio && !document.hidden && !$('welcome').hidden &&
+           location.hash===initialHash && !cloudTransition.snapshot.active){
+          signal.throwIfAborted();
+          const gl=renderer.getContext();
+          if(!gl.isContextLost()){
+            const start=performance.now();
+            renderWelcome(0);
+            gl.flush();
+            const box=$('welcome-portrait').getBoundingClientRect();
+            if(portraitWidth>0 && portraitHeight>0)
+              portraitFrame={x:box.left,y:box.top,w:box.width,h:box.height,
+                width:gl.drawingBufferWidth,height:gl.drawingBufferHeight,
+                frame:renderer.info.render.frame,ratio:renderer.getPixelRatio()};
+            firstPaintMs+=performance.now()-start;
+            performance.mark('garden-portrait-drawn');
+          }
+        }
       }},
       {id:'assets',label:'Preparing the garden…',async run(report){
-        garden=await loadGarden(scene,world,{signal:startupController.signal,onProgress:report,requestRetry:window.__playStartup?.requestRetry});
+        sceneryProgress=report;
+        garden=await gardenJob;
+        startupController.signal.throwIfAborted();
         riverHop=createFullGardenHop({scene,world,garden,rider,state,notify,onFinish(){if(!riverHop.manual){keys.clear();physicalKeys.clear();}rideFeedback.reset(state);contactMarker.reset();world.setRoute(null);save();tourJumped=Boolean(riverHop.pose?.done);sceneHost.dataset.riverHopResult=tourJumped?'landed':'cancelled';if(tourJumped){rideObjectives?.landed();sceneHost.dataset.riverHopLandedAt=String(performance.now());}}});
         startupController.signal.throwIfAborted();
         rideObjectives=createRideObjectives(scene,trailheadGuide);
         followView=createFollowCamera(garden.nature.placements);
-        cameraObstacles=createCameraObstacles(world,[trailheadGuide.root]);setRidingView(saved?.ridingView,{persist:false});
-        try{companions=createPokemonWorld({scene,obstacles:world.colliders,trees:garden.nature.placements,onLoadTiming:profileRequested?recordCompanionLoad:undefined});}
-        catch(error){console.warn('Optional garden companions unavailable:',error);}
+        cameraObstacles=createCameraObstacles(world,[trailheadGuide.root]);setRidingView(saved?.preferredRidingView??saved?.ridingView,{persist:false});
+        // These optional controllers first run in the garden. Start the
+        // import after the core scene is assembled, without making the
+        // welcome depend on an additional download or an abandoned visit.
+        const ownerScene=scene,ownerGarden=garden,signal=startupController.signal;
+        function prepareCompanions(){
+          if(signal.aborted||abandoned||failed||ownerScene!==scene||ownerGarden!==garden||companions)return;
+          void import('./pokemon-world.js').then(({createPokemonWorld})=>{
+          if(signal.aborted||abandoned||failed||scene!==ownerScene||garden!==ownerGarden||companions)return;
+          companions=createPokemonWorld({scene,obstacles:world.colliders,trees:garden.nature.placements,
+            onLoadTiming:profileRequested?recordCompanionLoad:undefined});
+          performance.mark('garden-companions-ready');
+          }).catch(error=>{if(!signal.aborted)console.warn('Optional garden companions unavailable:',error);});
+        }
+        // The opening card contains no companions. Keep the optional module
+        // off its first paint, but retain immediate setup for direct arrivals.
+        if(touchTablet&&!enteredGarden&&!inside)lateCompanions=prepareCompanions;
+        else prepareCompanions();
         if(!positionIsClear(state,world.colliders,supportsDeck)){Object.assign(state,newState());focus.set(state.x-5,0,state.z+1);placeRider();}
         startupController.signal.throwIfAborted();
         void world.studioDisplays.ready.catch(error=>console.warn('Optional displays unavailable:',error));
         if(renderer.getContext().isContextLost())throw new Error('The 3D context was lost during preparation');
-        renderBackdrop();
+        const firstPaint=performance.now();
+        // A resize, route change or intervening draw invalidates the first
+        // render. Keep the real readiness gate after all scenery and controls.
+        const gl=renderer.getContext(),rect=portraitFrame && $('welcome-portrait').getBoundingClientRect();
+        if(!portraitFrame || enteredGarden || inPortfolio || running || $('welcome').hidden ||
+           document.hidden || cloudTransition.snapshot.active || location.hash!==initialHash ||
+           renderer.domElement.parentElement!==$('welcome-portrait') ||
+           gl.drawingBufferWidth!==portraitFrame.width || gl.drawingBufferHeight!==portraitFrame.height ||
+           portraitFrame.ratio!==renderer.getPixelRatio() || portraitFrame.frame!==renderer.info.render.frame ||
+           rect.left!==portraitFrame.x || rect.top!==portraitFrame.y ||
+           rect.width!==portraitFrame.w || rect.height!==portraitFrame.h)renderBackdrop();
+        // Include the work moved into portrait setup when selecting the
+        // existing shadow budget. Exclude time spent fetching the garden.
+        firstPaintMs+=performance.now()-firstPaint;
+        paperSky=firstPaintMs>120||!renderSettings.ambientMotion||(touchTablet&&reduced);
+        $('welcome-handoff').classList.toggle('paper-sky',paperSky);
       }}
     ],{
       signal:startupController.signal,onTimeout:()=>startupController.abort(),
-      onStage(id,state,label){if(state==='working')window.__playStartup?.progress(label);},
+      onStage(id,state,label){
+        performance.mark('garden-'+id+'-'+state);
+        if(state==='working')window.__playStartup?.progress(label);
+      },
       onProgress(id,detail){
         const woody=id==='world';
         const message=detail.retrying?'Reconnecting to the garden…'
@@ -1206,12 +2127,23 @@ async function initialize(){
         window.__playStartup?.progress(message);
       },
       // Yield a paint opportunity between real tasks, without an artificial delay.
-      yieldControl:()=>new Promise(resolve=>setTimeout(resolve,0)),
+      yieldControl(){
+        if(adoptNow){adoptNow=false;return;}
+        if(touchTablet && viewStarted && !gardenJob && performance.now()-viewStarted<8)return;
+        // A completed scene and a submitted portrait need only the final
+        // validation and control bindings. Avoid queuing another WebKit task
+        // behind noncritical fonts. The assets stage still awaits the garden.
+        if(touchTablet && sceneryReady && portraitFrame && !startupController.signal.aborted && !document.hidden && !navigator.scheduling?.isInputPending?.()){
+          performance.mark('garden-ready-in-turn');
+          return;
+        }
+        return yieldStage();
+      },
     });
     // Carry the painted cloud across the handoff without obscuring the card or
     // the first garden frame on browsers that composite WebGL on a later tick.
     let departingCloud;
-    if(!reduced&&!document.hidden&&typeof Element.prototype.animate==='function'){
+    if(!reduced&&!document.hidden&&!$('loading-state').hasAttribute('data-covered')&&typeof Element.prototype.animate==='function'){
       const clouds=$('loading-state').querySelector('.loading-clouds');
       const rect=clouds.getBoundingClientRect();
       if(rect.width&&rect.height){
@@ -1233,6 +2165,94 @@ async function initialize(){
     syncRideUI();
     // A mode change during loading cancels a stale immersive deep link.
     if(location.hash===initialHash&&!inPortfolio){const personal=Object.keys(PERSONAL_ROUTES).find(kind=>PERSONAL_ROUTES[kind]===initialHash||(kind==='work'&&initialHash==='#memory-pavilion')||(kind==='music'&&['#music-corner','#making-of'].includes(initialHash)));if(personal)openLandmark(personal);else if(initialHash==='#works-room')openWorks();}
+    // Starting the garden shader batch on the first animation
+    // frame can hold the final crossfade under heavy driver load.
+    // Let the existing paper handoff finish, then send optional jobs
+    // in separate tasks. Input and explicit room requests never wait.
+    function afterOpeningPaint(job){
+      const embed=window.frameElement;
+      function check(){
+        if(!ready||failed||abandoned)return;
+        if(embed?.inert||embed?.ownerDocument.getElementById('portfolio-loading')||
+           embed?.ownerDocument.getElementById('portfolio-handoff')){
+          requestAnimationFrame(check);return;
+        }
+        if(touchTablet && !welcomePainted && paperSky && !enteredGarden && !inPortfolio && !running && !inside){
+          requestAnimationFrame(check);return;
+        }
+        if('requestIdleCallback' in window)window.requestIdleCallback(job,{timeout:850});
+        else setTimeout(job,0);
+      }
+      requestAnimationFrame(check);
+    }
+    if(lateCompanions)afterOpeningPaint(lateCompanions);
+    if(!visitorBoard)afterOpeningPaint(()=>{
+      if(!visitorBoard&&ready&&!abandoned&&!failed)visitorBoard=createVisitorBoard(scene,{onOpen:openVisitorBoard});
+    });
+    // Preload code after the opening frame, creating each room only on entry.
+    // A saved-data connection waits for explicit interest instead.
+    if(touchTablet&&!inside&&!navigator.connection?.saveData){
+      const hintRooms=()=>{
+        const prime=()=>{if(ready&&!inPortfolio&&!abandoned&&!failed)void loadRooms();};
+        if(window.requestIdleCallback)window.requestIdleCallback(prime);
+        else requestAnimationFrame(()=>setTimeout(prime,0));
+      };
+      $('ride-guide')?.addEventListener('click',hintRooms,{once:true,passive:true,signal:startupController.signal});
+    }
+    if(!inside&&!touchTablet&&!navigator.connection?.saveData){
+      const warmRooms=()=>{if(!abandoned&&!failed&&!inPortfolio&&ready)void loadRooms();};
+      afterOpeningPaint(warmRooms);
+    }
+    afterOpeningPaint(()=>{
+      // Start linking only the shaders in view while the portrait is on
+      // screen. The warmup pass only submits shader work to the driver.
+      if(ready&&!running&&!enteredGarden&&welcomeFlow.snapshot.phase==='welcome'&&!document.hidden&&!failed&&!inPortfolio&&!abandoned&&!hasOverlay()){
+          try{
+            camera.updateMatrixWorld();
+            scene.updateMatrixWorld();
+            const view=new THREE.Frustum().setFromProjectionMatrix(
+              new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),
+              camera.coordinateSystem,camera.reversedDepth);
+            // The opening butterfly flock uses a single extra program. Make it
+            // part of this batch instead of compiling after the clouds clear.
+            if(!reduced){
+              meadow??=createMeadowButterflies(scene,meadowStyle);
+              meadow.update(state,0);
+            }
+            const visible=new THREE.Group();
+            // compile() traverses descendants recursively, including invisible
+            // children. Use a shallow view for non-leaves. The real scene and
+            // all parent links are untouched. Only visible meshes are submitted.
+            function warm(node){
+              const view=node.children.length?Object.create(node):node;
+              if(view!==node)view.children=[];
+              visible.children.push(view);
+            }
+            scene.traverseVisible(node=>{
+              if(!(node.isMesh||node.isLine||node.isPoints||node.isSprite)||
+                  !node.layers.test(camera.layers)||node.material?.visible===false)return;
+              if(node.frustumCulled && !(node.isSprite?view.intersectsSprite(node):view.intersectsObject(node)))return;
+              warm(node);
+            });
+            // The guide marker and follow camera clouds stay hidden during the
+            // greeting and turn on at the first pedal. Include their programs
+            // here so the first control input doesn't have to compile them.
+            for(const node of scene.children){
+              if(node.isSprite && node.userData.gardenGuide && !node.visible)warm(node);
+            }
+            if(ridingView==='follow' && followSky && !followSky.root.visible)visible.children.push(followSky.root);
+            const materials=renderer.compile(visible,camera,scene);
+            renderer.getContext().flush();
+            for(const material of materials){
+              const program=renderer.properties.get(material).currentProgram;
+              if(program)pendingBindings.add(program);
+              queueRideMaps(material);
+            }
+            stageBindings();
+            if(tabletEntry)performance.mark('garden-programs-warmed');
+          }catch(error){console.warn('Optional scene warmup unavailable',error);}
+      }
+    });
     mainLoop.start();
     if(departingCloud){
       const fade=departingCloud.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-8px)'}],{duration:320,easing:'ease-out',fill:'forwards'});
@@ -1242,22 +2262,36 @@ async function initialize(){
   }catch(error){if(abandoned)return;failed=true;startupController.abort();companions?.dispose();console.error('World could not initialize',error);showWorldFailure(error.message.includes('WebGL')?'The browser lost access to 3D graphics. You can still browse the projects or try the ride again.':'The ride couldn’t finish preparing. You can open the projects now or try the ride again.');}
 }
 function frame(now){
-  if(abandoned)return;
-  const frameMs=now-lastTime;const dt=Math.min(frameMs/1000||.016,.12);lastTime=now;
+  if(abandoned||inPortfolio)return;
+  drawnGardenFrame=-1;
+  // Never integrate background time or a negative timestamp on a restored frame.
+  const frameMs=lastTime&&now>lastTime?now-lastTime:1000/60;
+  const dt=Math.min(frameMs/1000,.12);lastTime=now;
   // Reads the preceding completed frame's counters, aligned with its RAF interval.
   rideProfile?.sample({now,frameMs,renderer,settings:renderSettings,riding:running&&ready&&!cloudTransition.snapshot.active&&!document.hidden&&!inPortfolio&&!hasOverlay(),player:state,companions});
   if(renderQuality.sample({frameMs,active:running&&ready&&!cloudTransition.snapshot.active&&!document.hidden&&!inPortfolio&&!hasOverlay()}))applyRenderQuality();
   if(document.hidden||inPortfolio||!ready)return;
+  // The map drives its own SVG updates. Suspend simulation and postprocessing
+  // until the map closes. No polling of the raycaster, audio cues or HUD.
+  if(mapUI?.isOpen)return;
+  // Only the visual cover follows elapsed time. Keep riding physics bounded.
+  const nowVisual=performance.now();
+  const handoffStep=handoffAt?Math.max(0,(nowVisual-handoffAt)/1000):dt;
+  handoffAt=nowVisual;
   const wasCloudActive=cloudTransition.snapshot.active;
   if(wasCloudActive){
-    if(reduced)cloudTransition.cancel();else cloudTransition.advance(dt);
+    if(reduced)cloudTransition.cancel();else cloudTransition.advance(handoffStep);
     paintClouds();
-    if(!cloudTransition.snapshot.active&&running&&pendingWelcomeGuide){
-      pendingWelcomeGuide=false;showWelcomeGuidance();sceneHost.focus({preventScroll:true});
-    }
+    if(!cloudTransition.snapshot.active)finishRideReveal();
   }
   syncRideUI();
   syncTourContext();
+  // The compositor animates the paper sky on its own. Keep the first garden
+  // frame intact while covered. Give the uncovered frame a paint before the
+  // next simulation step so it cannot wait behind another world draw.
+  const alreadyShown=presentedBetweenFrames;
+  presentedBetweenFrames=false;
+  if(paperSky&&(wasCloudActive||alreadyShown)&&running&&!reduced&&!hasOverlay())return;
   // The review panels use the already-painted garden or room as their backdrop.
   if(visitorUI?.isOpen||visitorUI?.invitationHost){visitorBoard?.update(state,false,gardenLighting?.night);return;}
   if(aboutExperience?.isOpen){aboutExperience.update(dt);return;}
@@ -1265,14 +2299,34 @@ function frame(now){
   if(worksExperience?.isOpen){worksExperience.update(Math.max(0,frameMs)/1000);return;}
   if(personalRooms?.isOpen){personalRooms.update(dt);return;}
   visitorBoard?.update(state,running&&!inPortfolio&&!hasOverlay()&&!riverHop?.active,gardenLighting?.night);
-  gardenLighting?.update(dt,{paused:hasOverlay()||!running,reduced,focus});
-  if(gardenLighting){$('night-garden').checked=gardenLighting.night;$('automatic-daylight').checked=gardenLighting.automatic;sceneHost.dataset.daylight=gardenLighting.progress.toFixed(2);}
+  gardenLighting?.update(dt,{paused:hasOverlay()||!running,reduced,focus});syncCompanionNight();
+  if(gardenLighting){
+    const night=$('night-garden'),automatic=$('automatic-daylight'),level=gardenLighting.progress.toFixed(2);
+    if(night.checked!==gardenLighting.night)night.checked=gardenLighting.night;
+    if(automatic.checked!==gardenLighting.automatic)automatic.checked=gardenLighting.automatic;
+    if(sceneHost.dataset.daylight!==level)sceneHost.dataset.daylight=level;
+  }
   if(!running&&!hasOverlay()){
+    if(welcomeFlow.snapshot.phase==='welcome' && !window.frameElement?.inert){
+      // Both actions can make synchronous driver calls. After a costly
+      // shader reflection, leave the frame free for touch input and paint.
+      const bindingStart=performance.now();
+      prepareLinkedBindings();
+      if(!tabletEntry || (performance.now()-bindingStart<2 && !navigator.scheduling?.isInputPending?.()))
+        prepareRideMaps();
+    }
+    // The portrait was already drawn by the final load step. Use that
+    // frame to start the greeting before submitting another on slow GPUs.
+    if(portraitWidth>0&&welcomeFlow.snapshot.phase==='welcome'&&
+        (window.frameElement?.inert||window.frameElement?.ownerDocument?.getElementById('portfolio-loading')))return;
+    if(paperSky&&!welcomePainted&&portraitWidth>0&&welcomeFlow.snapshot.phase==='welcome'){
+      welcomePainted=true;requestAnimationFrame(greetAtEntry);return;
+    }
     if(reduced&&welcomeFlow.snapshot.phase==='departing'){welcomeFlow.skip();clearWelcomeHandoff();}
-    const phase=welcomeFlow.advance(dt);
-    if(phase.phase==='riding')completeWelcome();
+    const phase=welcomeFlow.advance(handoffStep);
+    if(phase.phase==='riding'){completeWelcome();return;}
     else{
-      renderWelcome(dt);return;
+      if(!paperSky||phase.phase!=='departing')renderWelcome(dt);return;
     }
   }
   if(guideRemaining>0&&!hasOverlay()){
@@ -1287,7 +2341,9 @@ function frame(now){
     let pedaling=false,movingIntent=false,turnIntent=0;
     if(recoveryHop){advanceRecovery(dt);}
     else if(riverHop?.active){riverHop.step(dt,reduced);pedaling=riverHop.active&&!riverHop.pose?.air;movingIntent=riverHop.active;}
-    else if(running){let input=cloudTransition.snapshot.active?{brake:true,turn:0}:{forward:keys.has('w')||keys.has('arrowup'),reverse:keys.has('s')||keys.has('arrowdown'),brake:keys.has(' '),boost:keys.has('shift')||hopBoost,turn:(keys.has('a')||keys.has('arrowleft')?1:0)-(keys.has('d')||keys.has('arrowright')?1:0)};
+    else if(running){let input=cloudTransition.snapshot.active?{brake:true,turn:0}:{forward:keys.has('w')||keys.has('arrowup'),reverse:keys.has('s')||keys.has('arrowdown'),brake:brakePending||keys.has(' '),boost:keys.has('shift')||hopBoost,turn:(keys.has('a')||keys.has('arrowleft')?1:0)-(keys.has('d')||keys.has('arrowright')?1:0)};
+      // A short Space press between two RAF callbacks still gets a brake step.
+      brakePending=false;
       if(guidedRide){
         input=guidedRide.update(state,dt,{boost:keys.has('shift')||hopBoost});
         if(input.blocked){cancelRoute();input={brake:true};notify('There isn’t room for this turn. Press U to hop back onto the track.');}
@@ -1297,6 +2353,7 @@ function frame(now){
       movingIntent=Boolean(input.forward)!==Boolean(input.reverse);
       movingIntent=movingIntent&&!input.brake;
       turnIntent=input.turnIntent??input.turn??0;
+      if(tipRemainingMs&&(movingIntent||turnIntent||keys.has(' ')))retireRideTips();
       // Lift the planted foot before starting either direction. This handoff
       // happens only at rest and never changes braking or a rolling trajectory.
       if(movingIntent&&Math.abs(state.speed)<.025&&!rider.readyToRide)input={...input,forward:false,reverse:false,brake:true};
@@ -1313,7 +2370,18 @@ function frame(now){
       if(state.distance>7)rideHintVisible=false;
       setNearStop(nearbyStop(state,nearStop));
     }
+    // The regular tour update precedes physics. Match takeoff and landing
+    // to the first rendered frame, including a fast crossing at low frame rates.
+    if(Boolean(riverHop?.active&&riverHop.pose?.air)!==tourAirborne)syncTourContext();
+    if(running&&!reduced&&!cloudTransition.snapshot.active)meadow??=createMeadowButterflies(scene,meadowStyle);
+
+    garden?.rollProps?.(state,dt,reduced,running&&!recoveryHop&&!riverHop?.active&&!cloudTransition.snapshot.active);
     if(riverHop?.active)riverHop.prepareRider();else placeRider();rider.update({mouthOpen:sampleSpeechOpening(welcomeVoice.frame.playing?welcomeVoice.frame:tourAudio?.frame),speed:state.speed,steering:state.steering,wheelSteering:steeringAngle(state.steering,state.speed),movingIntent,turnIntent,groundHeight:riderGroundHeight,time,dt,pedaling,reduced,feedback:rideFeel,navigationActive:Boolean(target),poseModifier:riverHop?.active?riverHop.modifyRiderPose:undefined});riverHop?.finishRider();
+    const sheltered=reduced||!running||cloudTransition.snapshot.active||!!riverHop?.active||!!recoveryHop;
+    const still=!sheltered&&!target&&Math.abs(state.speed)<.05;
+    meadow?.update(state,dt,sheltered,still||meadow?.visiting?rider.bell?.getWorldPosition(perch):null,gardenLighting?.night??false,camera);
+    if(running&&!breeze&&garden)breeze=createSlipstream(scene);
+    breeze?.update(state,dt,false,sheltered,gardenLighting?.progress??0);
     if(running)desired.set(state.x-Math.sin(state.heading)*1.0,0,state.z-Math.cos(state.heading)*1.0);else if(innerWidth<700)desired.set(state.x+.4,0,state.z+7.5);else desired.set(state.x-5,0,state.z+1);
     // Keep the complete local landmark and enlarged rider in view, even in a narrow pane.
     let framing=running?landmarkFramer(state,innerWidth,innerHeight,desired):{target:desired,height:Math.max(24,16*innerHeight/innerWidth)};
@@ -1333,14 +2401,14 @@ function frame(now){
     }
     if(running&&!riverHop?.active&&!cloudTransition.snapshot.active)rideObjectives?.update(state,camera,innerHeight,time,dt,reduced);
     else rideObjectives?.hide();
-    world.wayfinding.update(camera,{follow:ridingView==='follow',time:now/1000,reduced});
+    world.wayfinding.update(camera,{night:gardenLighting?.night??false,follow:ridingView==='follow',time:now/1000,reduced,rider:state});
     // Pointer activation still performs an immediate, independent hit test.
     if(hoverPointer&&running&&now>=nextHoverCheck){
       nextHoverCheck=now+HOVER_INTERVAL_MS;
       const rect=renderer.domElement.getBoundingClientRect();
       if(rect.width&&rect.height){
         pointer.set((hoverPointer.x-rect.left)/rect.width*2-1,-(hoverPointer.y-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);
-        const landmarkPick=raycaster.intersectObjects([...world.landmarks.roots.values(),...trailheadGuide.hitMeshes],true)[0],palPick=companions?.pick(raycaster.ray);
+        const landmarkPick=raycaster.intersectObjects([...world.landmarks.roots.values(),...world.wayfinding.targets,...world.doorSigns,...trailheadGuide.hitMeshes],true)[0],palPick=companions?.pick(raycaster.ray);
         let pick=palPick&&(!landmarkPick||palPick.distance<landmarkPick.distance)?palPick:landmarkPick;
         const bellPick=rider.bell?.pick(raycaster.ray,camera,rect.height);
         const lightPick=bicycleLight?.pick(raycaster.ray,camera,rect.height);
@@ -1348,8 +2416,11 @@ function frame(now){
         if(accessoryPick&&accessoryPick.distance<(pick?.distance??Infinity))pick=accessoryPick;
         let object=pick?.object;
         while(object&&!object.userData.stop&&!object.userData.pokemon&&!object.userData.gardenGuide&&!object.userData.bicycleBell&&!object.userData.bicycleLight)object=object.parent;
+        world.wayfinding.hover(object);
+        const caption=object?.userData.itinerary||'';
+        if(caption!==signCaption){signCaption=caption;syncRideUI();}
         sceneHost.style.cursor=object?'pointer':'';
-        if(object)sceneHost.title=object.userData.bicycleLight?(bicycleLight.enabled?'Turn bicycle light off (L)':'Turn bicycle light on (L)'):object.userData.bicycleBell?'Ring bicycle bell (R)':object.userData.gardenGuide?'Open the garden riding guide':object.userData.pokemon?'Say hello to '+object.name:`Open ${destinationName(object.userData.stop,STOPS[object.userData.stop].title)}`;
+        if(object&&!(signCaption&&!$('ride-status').hidden&&!target))sceneHost.title=object.userData.bicycleLight?(bicycleLight.enabled?'Turn bicycle light off (L)':'Turn bicycle light on (L)'):object.userData.bicycleBell?'Ring bicycle bell (R)':object.userData.gardenGuide?'Open the garden riding guide':object.userData.pokemon?(companions?.isResting(object.userData.pokemon)?object.name+' is asleep':'Say hello to '+object.name):object.userData.routeTip??`Open ${destinationName(object.userData.stop,STOPS[object.userData.stop].title)}`;
         else sceneHost.removeAttribute('title');
       }
     }
@@ -1357,12 +2428,27 @@ function frame(now){
     saveTime+=dt;if(saveTime>3){save();saveTime=0;}
   }
   bicycleLight?.update(dt,{night:gardenLighting?.progress??0,reduced});
-  if(bicycleLight)sceneHost.dataset.bicycleLightOutput=bicycleLight.output.toFixed(2);
-  renderWorld();
-  if(running&&pokemonAudio.enabled&&!cloudTransition.snapshot.active){
+  if(bicycleLight){
+    const output=bicycleLight.output.toFixed(2);
+    if(sceneHost.dataset.bicycleLightOutput!==output)sceneHost.dataset.bicycleLightOutput=output;
+  }
+  if(performance.now()>=mapInputUntil&&canSubmitScene())renderWorld();
+  if(running&&!quietGarden&&!welcomeVoice.speaking&&!tour?.snapshot.speaking&&pokemonAudio.enabled&&!pokemonAudio.needsResume&&!hasOverlay()&&!inPortfolio&&!cloudTransition.snapshot.active){
     Object.assign(pokemonListener,{x:state.x,y:elevation(state.z,state.x),z:state.z,heading:state.heading,speed:state.speed});
     pokemonProximity.update({time,player:pokemonListener,sources:companions?.audioSources??[],active:true});
   }
+}
+let pendingDraw=null;
+function canSubmitScene(){
+  // Avoid building up a queue of stale camera frames on a slow GPU.
+  if(!paperSky)return true;
+  const gl=renderer.getContext();
+  if(pendingDraw){
+    if(gl.clientWaitSync(pendingDraw,0,0)===gl.TIMEOUT_EXPIRED)return false;
+    gl.deleteSync(pendingDraw);
+    pendingDraw=null;
+  }
+  return true;
 }
 initialize();
 

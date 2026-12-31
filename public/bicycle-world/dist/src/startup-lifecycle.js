@@ -5,12 +5,18 @@ export function createGuardedFrameLoop({step,onError,requestFrame=globalThis.req
     pending=null;
     if(!active)return;
     try{step(now);}
-    catch(error){active=false;onError(error);return;}
-    if(active)pending=requestFrame(tick);
+    catch(error){stop();onError(error);return;}
+    // A transition can stop and restart the loop inside step().
+    if(active&&pending===null)pending=requestFrame(tick);
+  }
+  function stop(){
+    active=false;
+    if(pending!==null)cancelFrame(pending);
+    pending=null;
   }
   return {
     start(){if(active)return;active=true;pending=requestFrame(tick);},
-    stop(){active=false;if(pending!==null)cancelFrame(pending);pending=null;},
+    stop,
     get running(){return active;},
   };
 }

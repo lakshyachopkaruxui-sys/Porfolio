@@ -1,0 +1,97 @@
+@font-face{font-family:DM;src:url(/bicycle-world/assets/fonts/welcome-0.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(/bicycle-world/assets/fonts/welcome-2.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Notes;src:url(/normal-portfolio/caveat-latin-600-normal.woff2);font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ef;color:#171c20;font:400 1rem/1.52 DM,sans-serif}
+main{max-width:1250px;margin:auto;padding:clamp(24px,4.3vh,65px) 6% 54px;box-sizing:content-box}
+h1,h2,p{margin:0}
+.person,.mast{display:flex;align-items:center}
+.mast{justify-content:space-between}
+.person{gap:14px}
+.person img{width:52px;height:55px;border-radius:49%;object-fit:cover}
+.person b{font-size:1.28rem;letter-spacing:-.05em;font-weight:600}
+.role{font-size:.95rem;color:#505858}
+.monogram{width:57px;height:42px;object-fit:contain}
+.intro{margin:clamp(48px,10vh,125px) 0 clamp(30px,6vh,72px)}
+h1{font-weight:400;font-size:clamp(3.7rem,6.4vw,6.15rem);line-height:1.04;letter-spacing:-.075em}
+h1 span{color:#104fe1}
+.flight-sketch{width:1.1em;stroke:#104fe1;vertical-align:top;margin:-.21em 0 0 .26em}
+.note{margin-top:19px;font-size:clamp(1.05rem,1.45vw,1.3rem);letter-spacing:-.018em;color:#394348}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px)}
+.stop{min-width:0}
+.stop>a{--tone:#1248b2;--base:#e2ecfd;color:inherit;position:relative;display:grid;grid-template-columns:43% 1fr;align-items:stretch;height:100%;min-height:clamp(242px,21vw,285px);background:var(--base);text-decoration:none;border-radius:19px;transition:transform .25s,box-shadow .25s}
+.stop>.play{--base:#e0eddf;--tone:#206143}
+.scene{position:relative;margin:12px;min-height:200px;margin-right:0;overflow:hidden;border-radius:12px}
+.play .scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene video{opacity:0;transition:opacity .25s}
+.scene video.show{opacity:1}
+.work .scene{display:grid;place-items:center;overflow:visible}
+.rough{position:relative;display:block;width:88%;aspect-ratio:1.06;transform:rotate(-6deg);background:#fffefd;box-shadow:0 5px 13px #24345423;padding:9% 6% 4%;transition:transform .35s cubic-bezier(.2,.7,.22,1)}
+.rough::before,.postcard::before{content:"";position:absolute;width:44%;height:13%;left:28%;top:-5%;background:#e4d8b8ca;transform:rotate(3deg);clip-path:polygon(0 0,100% 0,97% 25%,100% 36%,97% 60%,100% 98%,0 100%,2% 83%,0 57%,3% 38%)}
+.drawing{display:block;background:white url(/normal-portfolio/assets/cases/syringe/evidence/lakshya-sketches-1600.webp) 39% 43%/527% auto;aspect-ratio:1.46;mix-blend-mode:multiply}
+.rough b{font:600 clamp(1.15rem,1.77vw,1.7rem)/1 Notes,cursive;color:#164bbe;display:block;margin:3% 3% 1%}
+.copy{position:relative;align-self:stretch;margin-left:14px;padding:clamp(19px,2.1vw,36px);padding-right:clamp(16px,1.9vw,32px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(#697a7d55 46%,transparent 46%) left top/1px 9px repeat-y}
+.copy:before,.copy:after{content:"";background:#f8f6ef;position:absolute;width:23px;height:23px;left:-11px;border-radius:50%;top:-12px}
+.copy:after{top:auto;bottom:-12px}
+.copy h2{font-size:clamp(1.48rem,2.2vw,2.14rem);font-weight:600;letter-spacing:-.06em;color:var(--tone);line-height:1.09;text-wrap:balance}
+.copy p{font-size:clamp(1rem,1.18vw,1.14rem);line-height:1.46;letter-spacing:-.01em;margin:14px 0 0;color:#34414a;text-wrap:pretty}
+.stop>a:focus-visible,.stop>a:hover{box-shadow:0 13px 25px #19293310;transform:translateY(-4px)}
+.stop>a:focus-visible{outline:3px solid var(--tone);outline-offset:6px}
+.stop>a:is(:focus-visible,:hover) .rough{transform:rotate(1deg) scale(1.05)}
+.stop>a:active{transform:scale(.987);transition:transform .12s}
+@media(min-width:761px) and (max-width:1030px){nav{gap:24px}.stop>a{grid-template-columns:1fr}.scene{height:195px;margin:12px 12px 0}.rough{width:174px;padding:17px 11px 9px}.copy{margin:13px 0 0;background:linear-gradient(90deg,#697a7d55 46%,transparent 46%) left top/9px 1px repeat-x;padding:25px}.copy:after,.copy:before{top:-11px}.copy:after{left:auto;right:-11px}}
+@media(max-width:760px){main{max-width:540px;padding:24px 5.2% 42px}.monogram{width:36px}.person img{width:41px;height:45px}.person b{font-size:1.04rem}.role{font-size:.875rem}h1{font-size:clamp(2.5rem,10.4vw,3.8rem)}.intro{margin:clamp(36px,6.5vh,68px) 0 32px}.note{max-width:30ch;margin-top:12px}.flight-sketch{width:.85em}.stop>a{min-height:180px;grid-template-columns:39% 1fr}.scene{min-height:0;margin:9px 0 9px 9px}.copy{margin-left:10px;padding:22px 14px 22px 17px}.copy h2{font-size:clamp(1.28rem,5.6vw,1.65rem)}.copy p{margin-top:10px;line-height:1.38}nav{grid-template-columns:1fr;gap:20px}.rough b{font-size:1.06rem}}
+@media(max-width:365px){.copy{padding-inline:13px 9px}.stop>a{grid-template-columns:35% 1fr}.rough b{font-size:.955rem}.flight-sketch{display:none}}
+@media(prefers-reduced-motion:reduce){.stop>a,.scene video,.rough{transition:none!important}.stop>a:is(:hover,:focus-visible,:active){transform:none}.stop>a:is(:hover,:focus-visible) .rough{transform:rotate(-6deg)}}
+
+/* Keep each pair of perforations on the same baseline. */
+.note,.person .role{text-wrap:balance}
+@media(min-width:761px) and (max-width:1030px){
+ .stop>a{grid-template-rows:auto 1fr}
+ .scene{height:auto;min-height:0;aspect-ratio:1.47;width:calc(100% - 24px)}
+ .rough{width:51%;max-width:222px}
+ .copy{justify-content:flex-start}
+ .copy h2{text-wrap:pretty}
+}
+@media(max-width:760px){
+ .intro{margin-top:clamp(30px,6.1svh,66px)}
+ .note{max-width:29ch}
+ .person{gap:10px}
+ .person b{letter-spacing:-.042em}
+ .stop>a{min-height:clamp(158px,22svh,182px)}
+ .rough{width:min(89%,155px)}
+}
+@media(max-width:365px){
+ main{padding:17px 5% 22px}
+ .person{gap:9px}
+ .person b{font-size:.95rem}
+ .person img{width:34px;height:37px}
+ .role{font-size:.79rem;letter-spacing:-.018em}
+ .monogram{width:31px}
+ .intro{margin:24px 0}
+ .note{margin-top:8px;font-size:1rem}
+ .copy{padding-block:15px}
+ .stop>a{min-height:150px}
+ nav{gap:16px}
+}
+@media(max-height:515px) and (min-width:620px) and (max-width:1030px){
+ main{max-width:940px;padding:12px 4% 18px}
+ .person img{width:38px;height:41px}
+ .person b{font-size:1rem}
+ .person .role{font-size:.85rem}
+ .monogram{width:40px}
+ .intro{margin:20px 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+ h1{font-size:4.7vw}
+ .note{margin:0;font-size:1rem;max-width:25ch}
+ nav{grid-template-columns:1fr 1fr;gap:18px}
+ .stop>a{grid-template-columns:36% 1fr;grid-template-rows:1fr;min-height:167px}
+ .scene{aspect-ratio:auto;width:auto;margin:9px 0 9px 9px;min-height:0}
+ .copy{margin:0 0 0 8px;padding:19px 11px 19px 15px;justify-content:center;background:linear-gradient(#697a7d55 46%,transparent 46%) left top/1px 9px repeat-y}
+ .copy:before{top:-12px;left:-11px}
+ .copy:after{left:-11px;right:auto;top:auto;bottom:-12px}
+ .copy h2{font-size:1.26rem}
+ .copy p{font-size:.96rem;line-height:1.32;margin-top:.6rem}
+ .rough{width:89%;padding:9% 6% 4%}
+ .rough b{font-size:1rem}
+}
+@media(hover:none){.stop>a:hover:not(:focus-visible){transform:none;box-shadow:none}.stop>a:hover:not(:focus-visible) .rough{transform:rotate(-6deg)}}

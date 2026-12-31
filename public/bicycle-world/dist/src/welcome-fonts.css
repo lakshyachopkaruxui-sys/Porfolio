@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(../assets/fonts/welcome-0.woff2?v=005c23a688a8) format('woff2');
+  src: url(/bicycle-world/assets/fonts/welcome-0.woff2) format('woff2');
 }
 @font-face {
   font-family: 'DM Sans';
@@ -17,7 +17,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(../assets/fonts/welcome-2.woff2?v=dfb97834ffca) format('woff2');
+  src: url(/bicycle-world/assets/fonts/welcome-2.woff2) format('woff2');
 }
 @font-face {
   font-family: 'DM Sans';

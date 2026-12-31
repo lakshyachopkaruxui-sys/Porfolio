@@ -2,9 +2,8 @@ import {roomMapButton} from './room-map-navigation.js';
 import {LISTENING_COLLECTION} from './listening-room-data.js';
 import {aboutJournalFallback} from './about-journal-fallback.js';
 import {createSkyCamera} from './sky-camera.js';
-import {personalRoomContent} from './personal-room-content.js';
-const hobbies=personalRoomContent('memory');
-const cloud=personalRoomContent('cloud');
+import {HOBBIES_CONTENT as hobbies} from './hobbies-content.js';
+import {VIEWFINDER_COPY as cloud} from './viewfinder-copy.js';
 const cloudFallback={title:cloud.title,eyebrow:'05 / THE VIEWFINDER',body:`<p class="place-intro">${cloud.intro}</p>${cloud.chapters.map(chapter=>`<section class="place-story"><h2>${chapter.title}</h2><p>${chapter.body}</p><p>${chapter.detail}</p></section>`).join('')}<p class="place-caption">${cloud.mediaNote}</p>`};
 
 function hobbyChapter(chapter) {

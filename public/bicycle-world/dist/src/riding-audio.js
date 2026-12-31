@@ -7,6 +7,7 @@ const bounded=(value,min,max,fallback)=>Number.isFinite(value)?Math.max(min,Math
 /** One optional owner for real bicycle recordings and short contact cues.
  * Motion uses observed travel, so a blocked or parked bicycle stays quiet. */
 export function createRidingAudio({
+  sharedContext=null,
   contextFactory=()=>new(globalThis.AudioContext||globalThis.webkitAudioContext)(),
   fetcher=globalThis.fetch,recordings={},onState,
 }={}){
@@ -65,7 +66,11 @@ export function createRidingAudio({
     const request=++intent;
     if(!value||disposed){enabled=false;if(!value)error=null;stop();return false;}
     try{
-      context??=contextFactory();await context.resume();if(request!==intent||disposed)return false;
+      if(!context||context.state==='closed'){
+        context=sharedContext?.state==='running'?sharedContext:contextFactory();
+        loopBus=cueBus=null;
+      }
+      if(context.state!=='running')await context.resume();if(request!==intent||disposed)return false;
       enabled=context.state==='running';error=enabled?null:'audio-suspended';for(const role of roles)role.failed=false;emit();return enabled;
     }catch{if(request===intent&&!disposed){enabled=false;error='audio-unavailable';stop();}return false;}
   }
@@ -143,6 +148,6 @@ export function createRidingAudio({
   return {get needsResume(){return enabled && context?.state !== "running";},setEnabled,stop,update,get enabled(){return enabled;},get diagnostics(){return snapshot();},dispose(){
     if(disposed)return;disposed=true;intent++;enabled=false;stop();buffers.clear();const closing=context;context=null;
     loopBus?.disconnect();cueBus?.disconnect();loopBus=null;cueBus=null;
-    try{closing?.close()?.catch?.(()=>{});}catch{}emit();
+    try{if(closing!==sharedContext)closing?.close()?.catch?.(()=>{});}catch{}emit();
   }};
 }

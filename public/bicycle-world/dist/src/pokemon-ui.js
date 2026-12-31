@@ -4,10 +4,10 @@ import {POKEMON} from './pokemon-habitats.js';
 export function mountPokemonControls(help,audio,onUnavailable,onPreference){
   const section=document.createElement('section');section.setAttribute('aria-label','Pokémon companions');
   section.innerHTML=`<label class="motion-option"><input type="checkbox" id="pokemon-sounds" aria-describedby="pokemon-sound-note"> Nearby Pokémon voices</label>
-    <p class="ride-sound-note" id="pokemon-sound-note">Hear nearby Pokémon call again as you ride around them.</p>
+    <p class="ride-sound-note" id="pokemon-sound-note">Ride close or tap a Pokémon to hear its daytime call. At night, ring nearby and watch for a sleepy twitch.</p>
     <section class="help-destinations"><h4>About the Pokémon companions </h4>
     <p>Pokémon was part of Lakshya’s childhood. Pokémon GO brought that wish to explore a world with Pokémon a little closer.</p>
-    <ul>${POKEMON.map(p=>`<li>${p.name} — ${p.habitat}.</li>`).join('')}</ul>
+    <ul>${POKEMON.map(p=>`<li>${p.name} · ${p.habitat}.</li>`).join('')}</ul>
     <p>Click a companion to say hello, or ring the bicycle bell with <kbd>R</kbd> nearby. Every project is available independently of the companions.</p>
     <p><a href="${new URL('../pokemon-credits.html',import.meta.url).href}" target="_blank" rel="noopener">Model and audio credits</a></p></section>`;
   const preferences = help.querySelector('.field-guide-settings');

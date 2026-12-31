@@ -1,4 +1,4 @@
-import {WOODY_MODEL_URL} from './model-files.js';
+import {WOODY_MODEL_URL,modelBytes} from './model-files.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {loadAssetBytes,withinDeadline} from './loading.js';
 
@@ -22,10 +22,13 @@ export function disposeCharacterAsset(root){
 /** All imported garden models keep their original meshes and textures. */
 export async function loadModelScene(url,{signal,onProgress,onBytes,stallMs,requestRetry}={}){
   let bytes;
-  const transfer=url===WOODY_MODEL_URL ? globalThis.document?.getElementById('play-boot')?.rideTransfer : null;
-  let started=transfer?.take(url,{signal,onProgress});
+  const transfer=globalThis.document?.getElementById('play-boot')?.rideTransfer;
+  let decoded;
+  // The early path only supplies a parse job after the bytes were recovered.
+  // Own its lifetime here, with the same deadline and cancellation cleanup.
+  let started=transfer?.take(url,{signal,onProgress,adoptDecoded:job=>{decoded=job}});
   for(;;){
-    try{bytes=await (started??loadAssetBytes(url,{signal,onProgress,stallMs}));break;}
+    try{bytes=await (started??modelBytes(loadAssetBytes,url,{signal,onProgress,stallMs}));break;}
     catch(error){
       started=null;
       if(signal?.aborted||!requestRetry)throw error;
@@ -34,10 +37,16 @@ export async function loadModelScene(url,{signal,onProgress,onBytes,stallMs,requ
       onProgress?.({waiting:false,retrying:true});
     }
   }
-  signal?.throwIfAborted();
-  onBytes?.();onProgress?.({decoding:true});
+  try {
+    signal?.throwIfAborted();
+    onBytes?.();onProgress?.({decoding:true});
+  } catch(error) {
+    decoded?.then(({scene})=>disposeCharacterAsset(scene)).catch(()=>{});
+    throw error;
+  }
   let cancelled=false;
-  const parsing=new GLTFLoader().parseAsync(bytes,new URL('.',url).href).then(({scene})=>{
+  const begin=()=>new GLTFLoader().parseAsync(bytes,new URL('.',url).href);
+  const parsing=(decoded??begin()).then(({scene})=>{
     if(cancelled||signal?.aborted){disposeCharacterAsset(scene);throw new DOMException('Model decoding cancelled','AbortError');}
     return scene;
   });

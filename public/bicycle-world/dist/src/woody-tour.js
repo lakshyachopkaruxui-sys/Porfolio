@@ -67,7 +67,12 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
     if (typeof play !== 'function' || !clip.src) { finish(token, true); return true; }
     try {
       const result = play(lastClip, {onPlaying: () => { if (token === generation && active) { active.playing = true; publish(); } }, onEnded: () => finish(token, false), onError: () => finish(token, true)});
-      Promise.resolve(result).then(owner => {
+      // The takeoff player returns an owner synchronously. Claim it before
+      // a same-frame mute, stop or landing can leave the recording orphaned.
+      if (stuntEvent && typeof result?.stop === 'function') {
+        if (disposed || token !== generation || !active) result.stop();
+        else playback = result;
+      } else Promise.resolve(result).then(owner => {
         if (disposed || token !== generation || !active) owner?.stop?.();
         else playback = owner;
       }, () => finish(token, true));

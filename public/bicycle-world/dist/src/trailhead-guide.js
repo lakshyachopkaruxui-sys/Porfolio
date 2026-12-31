@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {LOOP_POINTS,PATHS,STOPS} from './layout.js';
+import {paintGuide,inkTexture,panelGeometry} from './garden-signs.js';
 
 // A stationary trailhead object, separate from both the rider and road layout.
 // The placement is clear of the original circuit and existing arrival signs.
@@ -35,57 +35,31 @@ export function createTrailheadGuide(scene,{
     pieces.push(geometry);
   }
   // Posts, inset backboard and a weather cap form one small shared mesh.
-  timber('#7e684b',-1.55,2.08,0,.28,4.16,.32);
-  timber('#7e684b',1.55,2.08,0,.28,4.16,.32);
-  timber('#ae9270',0,3.14,.01,4.05,2.76,.22);
-  timber('#8c7151',-2.05,3.14,.12,.16,2.9,.38);
-  timber('#8c7151',2.05,3.14,.12,.16,2.9,.38);
-  timber('#b99d76',0,4.57,.13,4.45,.18,.61);
-  timber('#8c7151',0,1.72,.13,4.25,.16,.38);
+  timber('#864e32',-1.55,2.08,0,.28,4.16,.32);
+  timber('#864e32',1.55,2.08,0,.28,4.16,.32);
+  timber('#805132',0,3.14,.01,4.05,2.76,.22);
+  timber('#69402b',-2.05,3.14,.12,.16,2.9,.38);
+  timber('#69402b',2.05,3.14,.12,.16,2.9,.38);
+  timber('#bb5635',0,4.57,.13,4.45,.18,.61);
+  timber('#e6a456',0,4.48,.27,4.34,.055,.32);
+  for(const x of [-1.55,1.55]){
+    timber('#284e43',x,.23,0,.35,.46,.40);
+    timber('#efb55d',x,.48,0,.35,.075,.40);
+    timber('#efb55d',x,1.50,0,.31,.085,.35);
+  }
+  timber('#69402b',0,1.72,.13,4.25,.16,.38);
   const geometry=mergeGeometries(pieces,false);
   for(const piece of pieces)piece.dispose();
   const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
   const frame=new THREE.Mesh(geometry,material);
   frame.name='Trailhead timber frame';frame.castShadow=true;frame.receiveShadow=true;root.add(frame);
 
-  function paint() {
-    ctx.fillStyle='#faf2df';ctx.fillRect(0,0,768,512);
-    ctx.fillStyle='#d7ddbf';ctx.fillRect(0,0,768,15);
-    ctx.fillStyle='#294c3d';ctx.textAlign='center';ctx.textBaseline='middle';
-    // Leave a generous top inset: the timber cap occludes the upper face
-    // from the elevated riding camera, especially in the night garden.
-    ctx.font='400 72px "Mochiy Pop P One", sans-serif';
-    ctx.fillText('Lakshya’s',384,94);ctx.fillText('garden',384,174);
-    // The same winding circuit and spurs as the ride, not an invented flourish.
-    // Preserve world proportions; the five dots sit at their real arrivals.
-    const dots=Object.values(STOPS).map(stop=>stop.arrival);
-    const all=[...LOOP_POINTS.map(([x,z])=>({x,z})),...dots,...PATHS.flatMap(path=>path.points)];
-    const minX=Math.min(...all.map(p=>p.x)),maxX=Math.max(...all.map(p=>p.x));
-    const minZ=Math.min(...all.map(p=>p.z)),maxZ=Math.max(...all.map(p=>p.z));
-    const fit=Math.min(570/(maxX-minX),168/(maxZ-minZ));
-    const project=p=>({x:384+(p.x-(minX+maxX)/2)*fit,y:306+(p.z-(minZ+maxZ)/2)*fit});
-    ctx.strokeStyle='#a8b397';ctx.lineWidth=6;ctx.lineJoin='round';ctx.lineCap='round';
-    for(const path of PATHS){
-      ctx.beginPath();path.points.forEach((p,index)=>{const q=project(p);if(index===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});
-      if(path.closed)ctx.closePath();ctx.stroke();
-    }
-    dots.forEach((p,index)=>{const q=project(p);ctx.fillStyle=index===0?'#294c3d':'#a67c55';ctx.beginPath();ctx.arc(q.x,q.y,9,0,Math.PI*2);ctx.fill();});
-    ctx.fillStyle='#294c3d';ctx.font='600 32px "DM Sans", sans-serif';ctx.fillText('Open the garden guide',384,432);
-    ctx.fillStyle='#4c6051';ctx.font='400 28px "DM Sans", sans-serif';ctx.fillText('First stop: Meet Lakshya',384,477);
-  }
-  paint();
-
-  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
-  const fonts=canvas.ownerDocument?.fonts;
-  if(fonts?.load)Promise.all([fonts.load('400 72px "Mochiy Pop P One"'),fonts.load('600 32px "DM Sans"'),fonts.load('400 28px "DM Sans"')]).then(()=>{
-    if(disposed)return;
-    paint();texture.needsUpdate=true;
-  }).catch(()=>{});
-  const faceGeometry=new THREE.PlaneGeometry(3.91,2.61);
+  const texture=inkTexture(canvas,paintGuide);
+  const faceGeometry=panelGeometry(3.91,2.61,.35,.015);
   const faceMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});
   const face=new THREE.Mesh(faceGeometry,faceMaterial);
   face.name='Garden guide — select to open riding controls';
-  face.position.set(0,3.14,.132);root.add(face);
+  face.position.set(0,3.14,0);root.add(face);
   for(const mesh of [frame,face])mesh.userData.gardenGuide=true;
   root.updateMatrixWorld(true);
   return {

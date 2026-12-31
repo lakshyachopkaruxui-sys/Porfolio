@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="style" href="./portfolio-bundle.css?v=29022ea13817d927" fetchpriority="high">
   <meta name="description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
   <meta name="theme-color" content="#f7f5ef">
   <script>
@@ -10,15 +11,122 @@
     location.replace('/#'+new URLSearchParams({open:location.pathname+location.search+location.hash}));
   }
   </script>
-  <script src="./normal-theme.js?v=20261110-hierarchy"></script>
+  <script>/* Normal mode owns this preference; Play keeps its independent environment. */
+(() => {
+  const key = 'lakshya-normal-theme';
+  const root = document.documentElement;
+  let theme = 'light';
+  try { if (localStorage.getItem(key) === 'slate') theme = 'slate'; } catch {}
+  function apply(value) {
+    theme = value;
+    root.dataset.normalTheme = value;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const color = value === 'slate' ? '#1b2129' : '#f7f5ef';
+    if (meta) meta.content = color;
+    // Browser chrome reads the outer document, not this same-origin app frame.
+    try {
+      if (window.parent !== window) window.parent.postMessage({type: 'lakshya:theme-color', color}, location.origin);
+    } catch { /* Theme selection still works without the optional site shell. */ }
+  }
+  apply(theme);
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const existing = header.querySelector('[data-header-theme-toggle]');
+    const button = existing || document.createElement('button');
+    button.type = 'button';
+    button.className = 'normal-theme-toggle';
+    const buttons = [button, ...document.querySelectorAll('[data-normal-theme-toggle]')];
+    const sync = () => buttons.forEach(control => {
+      control.textContent = theme === 'slate' ? 'Light mode' : 'Slate mode';
+      control.title = theme === 'slate' ? 'Switch to light theme' : 'Switch to slate dark theme';
+    });
+    sync();
+    buttons.forEach(control => control.addEventListener('click', () => {
+      apply(theme === 'slate' ? 'light' : 'slate');
+      try { localStorage.setItem(key, theme); } catch {}
+      sync();
+    }));
+    // Expose the progressive control only after its action is bound.
+    button.hidden = false;
+    const mode = header.querySelector('.mode-selector');
+    if (mode && !existing) {
+      const controls = document.createElement('div');
+      controls.className = 'header-preferences';
+      mode.before(controls);
+      controls.append(mode, button);
+    } else if (!existing) header.append(button);
+    addEventListener('storage', event => {
+      if (event.key !== key) return;
+      apply(event.newValue === 'slate' ? 'slate' : 'light');
+      sync();
+    });
+  }, {once: true});
+})();
+</script>
   <script>
   // Shared study links can start the module graph and the requested
   // evidence in parallel with the homepage, without fetching other studies.
   (() => {
-    const routes = {"pixel-mania":["./reader-data/pixel-mania.json?v=823d67e948e5","assets/project-covers/evidence/pixel-mania-editorial.webp"],"syringe":["./reader-data/syringe.json?v=4545559112c1","assets/cases/syringe/evidence/syringe-studio-v2.webp"],"connectaid":["./reader-data/connectaid.json?v=c8bb0bd1c6a7","assets/android-mockup/connectaid-home.webp"],"giggles":["./reader-data/giggles.json?v=b770039535f6","assets/cases/giggles/field-visit/session-board-reader.jpg"],"workplace-mode":["./reader-data/workplace-mode.json?v=413da5f8fc07","assets/cases/workplace-mode/audio-refinement/playback-status.webp"],"jan-aushadhi":["./reader-data/jan-aushadhi.json?v=e9bd59458950","assets/cases/jan-aushadhi/patient-app/android/green-mockup.webp"],"tear":["./reader-data/tear.json?v=164ad2569e7a","assets/cases/tear/earlier-shadow-room-tear-preview.webp"],"dhan-drishti":["./reader-data/dhan-drishti.json?v=bb185193e858","assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp"]};
+    const routes = {"pixel-mania":["./reader-data/pixel-mania.json?v=acfdfa2f6662","assets/project-covers/evidence/pixel-mania-editorial.webp"],"syringe":["./reader-data/syringe.json?v=dc1c0213c5a3","assets/cases/syringe/evidence/final-concept.webp"],"connectaid":["./reader-data/connectaid.json?v=dc5724864c20","assets/android-mockup/connectaid-home.webp"],"giggles":["./reader-data/giggles.json?v=3cb692c848c7","assets/cases/giggles/field-visit/session-board-reader.jpg"],"workplace-mode":["./reader-data/workplace-mode.json?v=f546f61ab83a","assets/cases/workplace-mode/audio-refinement/playback-status.webp"],"jan-aushadhi":["./reader-data/jan-aushadhi.json?v=3e75e95892a4","assets/cases/jan-aushadhi/patient-app/android/green-mockup.webp"],"tear":["./reader-data/tear.json?v=c1252668608e","assets/cases/tear/earlier-shadow-room-tear-preview.webp"],"dhan-drishti":["./reader-data/dhan-drishti.json?v=bb185193e858","assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp"]};
     const key = location.hash.slice(9);
     if (!location.hash.startsWith('#project-') || !Object.hasOwn(routes,key)) {
-      hint('./assets/personal/carousel/n103-waterside.webp','image');
+      // Give a direct All projects arrival's first visible cover priority.
+      const atWork=location.hash==='#work' && !new URLSearchParams(location.search).has('filter');
+      hint(atWork?'./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp':'./assets/personal/carousel/n103-waterside.webp','image');
+      const rideFrame = window.frameElement;
+      if (rideFrame?.dataset.portfolioRestore === 'true' &&
+          (!location.hash || location.hash === '#work') &&
+          (rideFrame.dataset.preparedWork || rideFrame.ownerDocument.getElementById('resting-play'))) {
+        const host = rideFrame.ownerDocument;
+        const layer = rideFrame.dataset.preparedWork ? null : host.getElementById('portfolio-handoff');
+        const incoming = location.pathname + location.search + location.hash;
+        // Shipping the original portrait and building the resume can wait
+        // until after the first interactive frame of the projects section.
+        function afterEntry(action) {
+          function queue() {
+            requestAnimationFrame(() => {
+              if (rideFrame.inert) document.addEventListener('studio:resumed',()=>requestAnimationFrame(action),{once:true});
+              else action();
+            });
+          }
+          if (!layer?.isConnected) { queue(); return; }
+          const observer = new MutationObserver(() => {
+            if (layer.isConnected) return;
+            observer.disconnect();
+            queue();
+          });
+          observer.observe(layer.parentNode,{childList:true});
+        }
+        window.studioArrival = {
+          atWork, afterEntry,
+          ready() {
+            this.bound=true;
+            if (rideFrame.dataset.preparedWork) {
+              rideFrame.dispatchEvent(new Event('studio:catalogue'));
+              if(rideFrame.id==='prepared-work')return;
+            }
+            if (!(layer?.isConnected || rideFrame.dataset.preparedWork) || rideFrame.id!=='portfolio-app' ||
+                incoming !== location.pathname + location.search + location.hash ||
+                document.querySelector('dialog[open]')) return;
+            // The catalogue and all filter bindings are now installed. Resolve
+            // the anchor against the completed heading, before the cover fades.
+            if (atWork && document.activeElement===document.body)
+              document.getElementById('work')?.scrollIntoView({block:'start',behavior:'instant'});
+            parent.postMessage({type:'lakshya:surface-ready',route:incoming},location.origin);
+          }
+        };
+      }
+      if (!location.hash || location.hash === '#work' || window.studioArrival) {
+        // Load the filter catalogue while the portfolio styles arrive.
+        const catalogue = [
+          './studio-part-FNA3VQUP.js',
+          './studio-part-KSBT4YEI.js',
+          './studio-part-SHKEUDZF.js',
+          './studio-part-LODCQ6MB.js'
+        ];
+        for (const path of catalogue) import(path).catch(() => {});
+      }
       return;
     }
     const root=document.documentElement;
@@ -33,7 +141,8 @@
       if(as==='fetch') link.crossOrigin='anonymous';
       document.head.append(link);
     }
-    import('./studio-entry-case-reader-CIBEBYWY.js').catch(()=>{});
+    // Fetch the reader early. Its header bindings run with the deferred portfolio entry.
+    hint('./studio-entry-case-reader-4A11CD14.js');
     hint(routes[key][0],'fetch');
     if (!navigator.connection?.saveData && !new URLSearchParams(location.search).has('chapter')) hint(routes[key][1],'image');
   })();
@@ -42,16 +151,18 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
   <link data-studio-preload rel="modulepreload" href="./studio-part-MDJ6QLIW.js">
-<link data-studio-preload rel="modulepreload" href="./studio-part-2H7T2DCU.js">
-<link data-studio-preload rel="modulepreload" href="./studio-part-27YTNRJB.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-FYECTRWP.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-23abfaeba23e.js">
 <title>Lakshya Chopkar | AI-Native Experience Designer</title>
   <link rel="stylesheet" href="./portfolio-bundle.css?v=29022ea13817d927">
 
-  <script type="module" src="./studio-entry-welcome-entry-N4OZDXLP.js"></script>
+  <script type="module" data-source="studio-entry-welcome-entry-N4OZDXLP.js">import{a as o}from"./studio-part-23abfaeba23e.js";o();
+</script>
   <script defer src="./project-cover-recovery.js?v=20261207"></script>
-  <script type="module" src="./studio-entry-portfolio-QXGELCZC.js"></script>
+  <script type="module" src="./studio-entry-portfolio-3e77aa0ad109.js"></script>
 
-  <script type="module" src="./studio-entry-mode-entry-W45Z6WV3.js"></script>
+  <script type="module" data-source="studio-entry-mode-entry-0F56CFAB.js">var u=new WeakMap,m=new Set,g=new WeakSet;function s(e){e.view.clearTimeout(e.timer),e.timer=null,m.delete(e),e.host.dataset.visualMode=e.host.dataset.mode,delete e.host.dataset.modeMoving}function b(e){!e?.addEventListener||g.has(e)||(g.add(e),e.addEventListener("pagehide",()=>{for(let t of m)t.view===e&&s(t)}),e.addEventListener("pageshow",()=>{for(let t of e.document.querySelectorAll("[data-mode-switch]")){t.dataset.visualMode=t.dataset.mode,delete t.dataset.modeMoving;let a=u.get(t);a&&s(a)}}))}function L(e){let t=e.ownerDocument?.defaultView,a={host:e,view:t,timer:null,navigationHandled:!1};return u.set(e,a),b(t),e.addEventListener("click",o=>{let n=o.target.closest?.("[data-mode-link]");if(!n||n.parentElement!==e){o.stopImmediatePropagation();return}if(n.dataset.modeLink===e.dataset.mode){o.preventDefault(),o.stopImmediatePropagation();return}if(o.metaKey||o.ctrlKey||o.shiftKey||o.altKey||o.button>0){a.timer!==null&&s(a),o.stopImmediatePropagation();return}if(a.timer!==null){o.preventDefault(),o.stopImmediatePropagation();return}a.navigationHandled&&o.preventDefault(),!t?.matchMedia?.("(prefers-reduced-motion: reduce)").matches&&(e.dataset.visualMode=n.dataset.modeLink,m.add(a),a.timer=t.setTimeout(()=>s(a),240))},!0),a}function p(e){let t=new URL(e);if(["localhost","127.0.0.1","[::1]"].includes(t.hostname)&&["4186","4187"].includes(t.port)){let r=new URL("/normal-portfolio/",t);r.port="4187";let l=new URL("/dist/",t);return l.port="4186",{portfolio:r.href,play:l.href}}let o=t.pathname.includes("/normal-portfolio/")?"/normal-portfolio/":"/bicycle-world/",n=t.pathname.includes(o)?t.pathname.split(o)[0]:"",d=r=>{let l=new URL("/",t);return l.pathname=r,l.search="",l.hash="",l.href};return{portfolio:d(`${n}/normal-portfolio/`),play:d(globalThis.frameElement?.id==="portfolio-app"&&globalThis.parent.portfolioPlayBlocked?`${n}/normal-portfolio/play-on-desktop`:`${n}/bicycle-world/dist/`)}}function w(e,{mode:t="play",pageURL:a=globalThis.location?.href||import.meta.url,navigationHandled:o=!1}={}){let n=p(a),d=[...e.querySelectorAll("[data-mode-switch]")];for(let r of d){r.classList.add("mode-selector"),r.dataset.mode=t,r.dataset.modeMoving||(r.dataset.visualMode=t),r.setAttribute("role","group"),r.setAttribute("aria-label","Portfolio version"),r.removeAttribute("aria-checked"),r.removeAttribute("type"),r.dataset.modeReady!=="true"&&(r.innerHTML='<span class="mode-selector-plate" aria-hidden="true"></span><a data-mode-link="portfolio">Portfolio</a><a data-mode-link="play">Play</a>',r.dataset.modeReady="true");let l=u.get(r)||L(r);l.navigationHandled=o;for(let i of r.querySelectorAll("[data-mode-link]")){let y=i.dataset.modeLink===t;i.href=n[i.dataset.modeLink],y?i.setAttribute("aria-current","page"):i.removeAttribute("aria-current"),i.setAttribute("aria-label",i.textContent),i.title=y?`Current version: ${i.textContent}`:`Switch to ${i.textContent}`}}return d}w(document,{mode:"portfolio",pageURL:location.href});var h=p(location.href).play;for(let e of document.querySelectorAll("[data-play-mode-link]"))e.href=h,h.endsWith("/play-on-desktop")&&(e.matches(".portfolio-primary-action")?e.textContent="Ride through the garden":e.setAttribute("aria-label","Ride through the garden"));if(h.endsWith("/play-on-desktop")){let e=document.querySelector(".play-connection-note");e?.firstChild?.nodeType===Node.TEXT_NODE&&(e.firstChild.nodeValue="Swipe between four stops on your phone. For the full 3D ride, use an iPad or computer. ")}var f=document.querySelector(".site-header"),k=f?.querySelector(":scope > nav"),c=f?.querySelector(":scope > .header-preferences")||f?.querySelector(":scope > [data-mode-switch]");if(k&&c){let t=function(){let a=e.matches?k:null;if(c.nextElementSibling===a)return;let o=document.activeElement;f.insertBefore(c,a),c.contains(o)&&document.activeElement!==o&&o.focus({preventScroll:!0})},e=window.matchMedia("(max-width: 960px)");t(),e.addEventListener("change",t)}document.addEventListener("click",e=>{if(!e.isTrusted||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let t=e.target.closest?.("a[href]");if(t)try{let a=new URL(t.href,location.href);a.origin===location.origin&&a.pathname.startsWith("/bicycle-world/")&&window.parent.__unlockPortfolioNarration?.()}catch{}},{capture:!0});
+</script>
 
 <style>
   #about .campus-strip img.puppy-portrait {
@@ -60,7 +171,324 @@
   }
   #work .project-copy .paper-selection { color: var(--accent); font-weight: 650; margin: .65rem 0 .25rem; line-height: 1.45; }
 </style>
+<!-- portfolio-publishing:start -->
+<script>(() => {
+  'use strict';
 
+  // Local composition QA can use a complete document instead of the shell's
+  // provisional child frame. Public navigation remains unchanged.
+  const localReviewQuery=/(?:\?|&)local-review=standalone(?:&|$)/.test(location.search||'') ||
+    /(?:\?|&)welcome-layout=(?:field-guide|gallery|panorama)(?:&|$)/.test(location.search||'');
+  if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
+      (['4186','4187'].includes(location.port)||localReviewQuery)) return;
+
+  if (window.portfolioPlayRedirecting) return;
+  const route = () => location.pathname + location.search + location.hash;
+  if (self === top) {
+    // Pass the requested location to the shell without changing this document's
+    // base URL while the browser is still resolving images and module scripts.
+    const entry = new URLSearchParams({open: route()});
+    location.replace('/#' + entry);
+    return;
+  }
+
+  const replace = history.replaceState.bind(history);
+  const stored = parent.history.state;
+  if (stored?.portfolioShellRoute === route()) {
+    replace(stored.portfolioShellChildState ?? null,'',location.href);
+  }
+
+  function notify(action = 'replace') {
+    const update = {type:'lakshya:route',route:route(),state:history.state,action,title:document.title};
+    if (location.pathname.startsWith('/normal-portfolio/') && typeof parent.portfolioRecordChildRoute === 'function') {
+      parent.portfolioRecordChildRoute(window, update);
+    } else parent.postMessage(update, location.origin);
+  }
+  // The outer document owns the single history entry. This also survives a
+  // refresh, where the browser recreates the embedded browsing context.
+  history.pushState = function (...args) { replace(...args); notify('push'); };
+  history.replaceState = function (...args) { replace(...args); notify(); };
+  window.portfolioShellNavigate = url => {
+    const quiet = document.documentElement.classList.contains('reduce-motion');
+    parent.postMessage({type:'lakshya:navigate',route:new URL(url,location.href).href,quiet},location.origin);
+  };
+  addEventListener('message',event => {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'lakshya:restore') return;
+    const next = new URL(event.data.route,location.href);
+    if (next.origin !== location.origin || next.pathname !== location.pathname) return;
+    replace(event.data.state ?? null,'',next.href);
+    dispatchEvent(new PopStateEvent('popstate',{state:event.data.state ?? null}));
+  });
+  for (const event of ['popstate','hashchange','pageshow','DOMContentLoaded']) {
+    addEventListener(event,() => notify());
+  }
+  if (document.querySelector('title')) {
+    new MutationObserver(() => notify()).observe(document.querySelector('title'),{childList:true,subtree:true,characterData:true});
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const url = new URL(link.href,location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === '/' && !url.search && !url.hash && event.button === 0 &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      parent.postMessage({type:'lakshya:entrance'},location.origin);
+    } else if (link.target === '_top') {
+      link.target = '_self';
+    }
+  },true);
+  document.addEventListener('click',event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.download || link.target === '_blank') return;
+    const next = new URL(link.href,location.href);
+    if (next.origin !== location.origin ||
+        !/^\/(normal-portfolio|bicycle-world\/dist)\//.test(next.pathname) ||
+        /\.[^/]+$/.test(next.pathname) && !next.pathname.endsWith('.html') ||
+        next.pathname === location.pathname) return;
+    event.preventDefault();
+    window.portfolioShellNavigate(next.href);
+  });
+  addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => {
+      parent.postMessage({type:'lakshya:surface-ready',route:route()},location.origin);
+    });
+  }, {once:true});
+  notify();
+})();
+</script>
+<link rel="canonical" href="https://lakshyachopkar.com/normal-portfolio/">
+<meta property="og:url" content="https://lakshyachopkar.com/normal-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lakshya Chopkar | AI-Native Experience Designer">
+<meta property="og:description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
+<meta property="og:image" content="https://lakshyachopkar.com/normal-portfolio/assets/social/sketch-to-grip.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Lakshya Chopkar. A syringe grip study, from pencil sketch to the printed prototype in hand.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lakshya Chopkar | AI-Native Experience Designer">
+<meta name="twitter:description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
+<meta name="twitter:image" content="https://lakshyachopkar.com/normal-portfolio/assets/social/sketch-to-grip.jpg">
+<meta name="twitter:image:alt" content="Lakshya Chopkar. A syringe grip study, from pencil sketch to the printed prototype in hand.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://lakshyachopkar.com/normal-portfolio/","mainEntity":{"@type":"Person","name":"Lakshya Chopkar","jobTitle":"AI-Native Experience Designer","url":"https://lakshyachopkar.com/normal-portfolio/","sameAs":["https://www.linkedin.com/in/lakshyachopkar/","https://www.behance.net/lakshyachopkaruiux"]}}</script>
+<!-- deploy:start -->
+<script defer src="/entrance/visit-session.js"></script>
+<script defer src="/entrance/simple-analytics.js?v=20261114"></script>
+<meta name="google-site-verification" content="V0VfB5g6nvba-wPfJufHcsvkC3dOxJhuvvGjsuthHSE">
+<!-- deploy:end -->
+<!-- portfolio-publishing:end -->
+<style data-source="pencil.css?v=80">/* The same ring follows the finger supports in each original view. */
+#case-reader[data-project=syringe] #case-content #case-top .study-print .opening-evidence-frame{
+  aspect-ratio:16/9;background:#fff
+}
+#case-reader[data-project=syringe] #case-content #case-top .study-print img.opening-source{
+  object-fit:contain;object-position:center;scale:1
+}
+.grip-contour{position:absolute;pointer-events:none;z-index:3;width:22%;aspect-ratio:1;left:65.5%;top:47%;color:#174bd1;border:2px solid;border-radius:54% 45% 49% 51%;transform:translate(-50%,-50%) rotate(-13deg);box-shadow:0 0 0 1px #fff6}
+.grip-contour::before{content:'';position:absolute;inset:-5% -4%;border:1.4px solid currentColor;clip-path:inset(0 0 30% 9%);border-radius:49% 52% 46% 54%;transform:rotate(31deg)}
+[data-active-view="1"] .grip-contour{left:39.7%;top:57.5%;width:23%;color:#fff6c1}
+[data-active-view="2"] .grip-contour{left:42.5%;top:42%;width:18%;color:#fff6c1}
+[data-active-view="3"] .grip-contour{left:48%;top:41%;width:49%;aspect-ratio:1.68;color:#1534a8;transform:translate(-50%,-50%) rotate(-23deg)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) .grip-contour{transition:left .3s,top .3s,width .3s,color .3s,transform .3s}
+}
+#case-reader #case-content #case-top .story-hero-art:is([data-active-view="2"],[data-active-view="3"]) figcaption,
+#case-reader[data-project=syringe] #case-content #case-top .story-hero-art[data-active-view="0"] figcaption{
+ display:block;position:static;clip-path:none;overflow:visible;opacity:1;width:100%;max-width:57ch;height:auto;align-self:start;margin:.7rem 0 0;padding:0;text-align:left;color:var(--study-secondary,var(--ink));font:400 1rem/1.55 var(--body);text-wrap:pretty
+}
+#case-reader #case-content #case-top .opening-options {gap:clamp(.72rem,2vw,1.45rem);row-gap:0;max-width:100%}
+#case-reader #case-content #case-top .opening-options button{min-width:44px;min-height:44px;padding:0;font-size:1rem;letter-spacing:-.02em;text-decoration:none}
+#case-reader #case-content #case-top .opening-options button:focus-visible{outline:2px solid var(--studio);outline-offset:3px;border-radius:5px}
+#case-reader #case-content #case-top .story-hero-art[data-active-view="2"] .opening-evidence-frame:has(img[src$=".svg"]) {background:transparent;border-radius:10px}
+#case-reader[data-project=jan-aushadhi] #case-content #case-top .story-hero-art[data-active-view="2"] .opening-evidence-frame{border-radius:10px}
+#case-reader #case-content #case-top .study-print img[src*="assets/decisions/"] {object-fit:contain;object-position:center;scale:1}
+#case-reader #case-content #case-top .study-print .opening-evidence-frame:has(img[src*="assets/decisions/"])::after{display:none}
+#contact .postcard{display:block;position:relative;width:min(13.8rem,85%);padding:9px 9px 10px;transform:rotate(-4deg);margin:0 0 2.7rem .5rem;background:#fffef9;box-shadow:1px 5px 15px #1024361c}
+#contact .postcard img{width:100%;height:auto;aspect-ratio:1.81;object-fit:cover;display:block;border-radius:0}
+#contact .postcard figcaption{font:600 1.31rem/1.15 Caveat,cursive;color:#153f98;display:block;margin:8px 0 0;text-align:center}
+#contact .postcard:before{content:"";position:absolute;top:-10px;left:30%;width:40%;height:24px;background:#e6dbbcc7;rotate:4deg}
+@media(max-width:850px){
+ #case-reader #case-content #case-top .opening-options {gap:clamp(7px,2.8vw,17px);row-gap:0}
+ #case-reader #case-content #case-top .opening-options button{font-size:.94rem}
+ #case-reader:is([data-project=tear],[data-project=workplace-mode],[data-project=dhan-drishti]) #case-content #case-top .story-hero-art[data-active-view="2"] figcaption{margin-inline:var(--edge);width:calc(100% - 2 * var(--edge))}
+ #contact .postcard{width:11.6rem;margin-bottom:2rem}
+}
+
+
+#case-reader #case-content #case-top .opening-options button{box-sizing:border-box; padding-inline:0!important}
+#case-reader #case-content #case-top .opening-options{margin-top:1rem}
+#case-reader[data-project=syringe] #case-top .study-print .field-note{width:22%;top:-10%;left:-5%}
+@media(max-width:420px){#case-reader #case-content #case-top .opening-options{gap:.48rem;row-gap:0}}
+@media(max-width:365px){#case-reader #case-content #case-top .opening-options{gap:.32rem}
+#case-reader #case-content #case-top .opening-options button{font-size:.885rem}}
+
+/* The short studies read like a page of the same notebook at phone scale. */
+#case-reader #case-content #case-top .opening-evidence-frame:has(.studio-panel) {
+ container-type:inline-size;display:grid;place-items:stretch;
+ border-radius:clamp(10px,1.4vw,22px);background:none;
+}
+#case-reader #case-content #case-top .studio-panel ~ .opening-source:not(.artifact-wipe){opacity:0}
+#case-reader #case-content #case-top .opening-evidence-frame .studio-panel {
+ align-self:stretch;display:grid;align-content:center;gap:4cqw;padding:6cqw;
+ color:#172736;background:#e3edfc;
+ font:560 clamp(14px,4.45cqw,1.55rem)/1.27 var(--body);letter-spacing:-.018em;text-align:left;
+ font-variant-numeric:tabular-nums;pointer-events:none;
+}
+#case-reader #case-top .studio-panel .studio-heading{font-size:1.31em;line-height:1.15;letter-spacing:-.04em;font-weight:650}
+.studio-query,.studio-step,.studio-score{display:flex;align-items:center}
+.studio-query{gap:.85em;background:#fff;border-radius:4em;color:#415260;padding:.8em 1.1em;font-weight:440}
+.studio-query::before{content:"";width:.69em;height:.69em;border:2px solid;border-radius:50%}
+.studio-query::after{content:"";position:absolute;left:calc(6% + 1.83em);width:.44em;height:2px;transform:translateY(.423em) rotate(45deg);background:currentColor}
+.studio-step{position:relative;gap:.65em;padding:.45em 0 .45em 2.55em}
+.studio-step:before{content:"";position:absolute;width:1.05em;height:calc(100% + 4cqw);bottom:50%;left:1.49em;border:solid #1652c3;border-width:0 0 2px 2px;border-radius:0 0 0 .5em}
+.studio-query+.studio-step:before{height:calc(50% + 4cqw)}
+.studio-stage{width:4.35em;color:#405574;font-size:.93em}
+.studio-step:last-child .studio-stage{color:#154dbe}
+#case-reader[data-project=giggles] #case-content #case-top .opening-evidence-frame .studio-panel{background:#ffebcd;gap:5cqw}
+.studio-score{background:#fffdf7;gap:.6em;padding:1.05em .75em;border-radius:.72em}
+.studio-check,.studio-hint{position:relative;margin:0 .38em;flex:none}
+.studio-check{height:.68em;width:1.22em;border:solid #146745;border-width:0 0 .19em .19em;transform:translateY(-.2em) rotate(-48deg)}
+.studio-hint{width:1.22em;height:1.22em;border:2px solid;border-radius:60% 55% 45% 50%;background:#ffd16b;transform:translateY(-.21em)}
+.studio-hint:after{content:"";width:.52em;position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + .2em);border-block:2px solid;height:.13em}
+.studio-points{margin-left:auto;white-space:nowrap;color:#126142}
+#case-reader[data-project=jan-aushadhi] #case-content #case-top .opening-evidence-frame .studio-panel{
+ grid-template-columns:1fr 1fr;align-items:center;padding:4cqw;gap:3cqw 2.5cqw;
+ background:#e0f0e9;font-size:clamp(13.5px,4.34cqw,1.5rem)
+}
+.studio-example{text-align:right;color:#286249}
+.studio-pharmacy{display:grid;gap:.17em;align-content:start;padding:.7em .59em;background:#fffefa;border-radius:.6em;align-self:stretch}
+.studio-distance{font-weight:440;color:#46545b;margin-bottom:.32em}
+.studio-items{border-top:1px solid #ccd8d2;padding-top:.42em;font-weight:475}
+.studio-price{font-size:1.52em;font-weight:620;line-height:1.24}
+.studio-stock,.studio-price{color:#116342}
+.studio-pharmacy:nth-child(3) :is(.studio-stock,.studio-price){color:#9a3e14}
+#case-reader #case-top .opening-evidence-frame .artifact-wipe{z-index:1}
+#case-reader #case-content #case-top .story-hero-art[aria-busy=true] .opening-options button[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor;cursor:progress}
+#case-reader #case-content #case-top .story-hero-art figcaption.art-retry{display:block;position:static;opacity:1;clip-path:none;overflow:visible;height:auto;width:auto;margin-top:1em;color:var(--ink)}
+#case-reader #case-content #case-top .demo-open:hover,#case-reader .case-chapters .study-shortcuts button:hover{text-decoration:none;color:var(--studio)}
+@media(min-width:851px){
+ #case-reader:is([data-project=tear],[data-project=dhan-drishti]) #case-content #case-top .story-hero-art[data-active-view="2"] .study-print {background:#282040;border-radius:14px;overflow:hidden}
+ #case-reader[data-project=dhan-drishti] #case-content #case-top .story-hero-art[data-active-view="2"] .study-print {background:#e5f1df}
+ #case-reader:is([data-project=tear],[data-project=dhan-drishti]) #case-content #case-top .story-hero-art[data-active-view="2"] figcaption{margin-inline:auto;width:100%;max-width:63%;text-align:center;text-wrap:balance;font-size:1.12rem}
+}
+@media(max-width:850px){
+ #case-reader[data-project=jan-aushadhi] #case-content #case-top .story-hero-art:not([data-active-view="0"]) .study-print{rotate:none;transform:none}
+ #case-reader #case-content #case-top .study-print .field-note{max-width:34%}
+ #case-reader[data-project=syringe] #case-content #case-top .study-print .field-note{width:27%;left:-2.5%}
+}
+@media(max-width:365px){
+ #case-reader #case-content #case-top .story-hero-actions {row-gap:.7rem}
+ #case-reader[data-project=jan-aushadhi] #case-content #case-top .opening-evidence-frame .studio-panel{padding:3cqw;font-size:13.5px}
+ .studio-pharmacy{padding:.6em .42em}
+ .studio-score{padding:.8em .5em}
+}
+
+/* The diagram heading is a line of text, independent of the work index masthead. */
+#case-reader #case-top .studio-panel .studio-heading { display:block;border:0;padding:0;margin:0; }
+#case-reader #case-top .studio-panel .studio-step { padding-left:2.95em; }
+#case-reader #case-content #case-top .opening-evidence-frame:has(.studio-panel) {min-height:min-content}
+@media(max-width:365px){
+ #case-reader[data-project=jan-aushadhi] #case-content #case-top .story-hero-art .study-print .opening-evidence-frame{min-height:188px}
+ #case-reader #case-top .studio-panel .studio-heading{font-size:1.22em}
+ .studio-pharmacy{gap:.13em}
+}
+
+/* The research path belongs to the existing reading column. */
+#case-reader #case-content .reading-choice{
+ display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center;
+ padding:4px;border:1px solid var(--rule);border-radius:1.8rem;margin:0 0 clamp(2.1rem,4vw,3.6rem)
+}
+#case-reader #case-content .reading-choice button{
+ background:none;color:var(--ink);font:520 1rem/1.22 var(--body);
+ min-height:44px;letter-spacing:-.017em;border:0;border-radius:2rem;
+ padding:.6rem 1.15rem;cursor:pointer;text-decoration:none
+}
+#case-reader #case-content .reading-choice button[aria-pressed=true]{
+ background:color-mix(in srgb,var(--studio) 10%,transparent);color:var(--studio);font-weight:620
+}
+#case-reader #case-content .story-layout.short-journey .story-narrative>.detailed-record{display:none}
+#case-reader #case-content .story-layout .ink-trail {padding:0;margin:0 0 var(--study-gap);max-width:47rem}
+#case-reader #case-content .ink-trail[hidden]{display:none}
+#case-reader #case-content .ink-trail h3{
+ font:540 clamp(2rem,3.5vw,3.35rem)/1.12 var(--display);letter-spacing:-.055em;
+ margin:0 0 clamp(1.75rem,3vw,2.6rem);text-wrap:balance;color:var(--ink)
+}
+#case-reader #case-content .ink-rows{padding:0;margin:0;list-style:none}
+#case-reader #case-content .ink-point{padding:0;margin:0;border-top:1px solid var(--rule)}
+#case-reader #case-content .ink-point::marker{content:''}
+#case-reader #case-content .ink-link {
+ display:grid;align-items:start;grid-template-columns:clamp(2rem,4vw,3.4rem) 1fr;
+ width:100%;gap:0 clamp(.8rem,2.2vw,1.7rem);cursor:pointer;
+ background:none;color:var(--ink);border:0;position:relative;
+ text-align:left;text-decoration:none;padding:0
+}
+#case-reader #case-content .ink-index{font:600 clamp(1.45rem,2.5vw,2rem)/1 Caveat,cursive;color:var(--studio);text-align:center;position:relative;rotate:-7deg}
+#case-reader #case-content .ink-index::after {content:'';position:absolute;width:1.48em;height:1.25em;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);border:1.4px solid currentColor;border-radius:54% 41% 49% 46%;opacity:.74}
+#case-reader #case-content .ink-point:nth-child(2) .ink-index{rotate:5deg}
+#case-reader #case-content .ink-label{display:block;font:590 clamp(1.18rem,1.88vw,1.55rem)/1.25 var(--body);letter-spacing:-.032em;padding-right:1.65rem;text-wrap:pretty}
+#case-reader #case-content .ink-detail{display:block;font:420 clamp(1.03rem,1.26vw,1.17rem)/1.58 var(--body);color:var(--study-secondary,var(--ink));margin-top:.54rem;max-width:51ch;letter-spacing:-.013em;text-wrap:pretty}
+#case-reader #case-content .ink-arrow{grid-column:2;grid-row:1;justify-self:end;color:var(--studio);font:500 1.45rem/1 var(--body)}
+#case-reader #case-content .ink-copy{grid-column:2;grid-row:1}
+#case-reader #case-content .ink-link:is(:hover,:focus-visible) .ink-label,#case-reader #case-content .reading-choice button:hover{color:var(--studio)}
+#case-reader #case-content :is(.ink-link,.reading-choice button):focus-visible{outline:2px solid var(--studio);outline-offset:3px}
+@media(max-width:540px){
+ #case-reader #case-content .reading-choice button{font-size:.96rem;padding-inline: .8rem}
+ #case-reader #case-content .ink-detail{font-size:1rem}
+}
+@media print{#case-reader #case-content :is(.reading-choice,.ink-trail){display:none}}
+
+
+@layer portfolio-control-geometry{
+ #case-reader #case-content .ink-link{padding:clamp(1.28rem,2.18vw,1.85rem) 3px!important}
+ #case-reader #case-content .reading-choice button{padding-inline:clamp(.8rem,3vw,1.2rem)!important}
+ #case-reader #case-content .trail-return{padding-inline:0!important}
+}
+</style>
+<style data-source="fold.css?v=3bc6f520bb90">/* The film and cover share an aperture. Keep decoded pixels on a flat plane. */
+html body #explore-play .play-preview,
+html body #explore-play .play-preview:is(:hover,:focus-within){
+  isolation:isolate;transform:none!important;perspective:none;
+  aspect-ratio:1734/907;overflow:hidden;
+  transition:box-shadow 280ms ease;
+}
+html body #explore-play .play-preview img,
+html body #explore-play .play-preview video{
+  border:0;margin:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border-radius:inherit;transform:none!important;image-rendering:auto;
+}
+html body #explore-play .play-preview video{
+  pointer-events:none;opacity:0;transition:opacity .3s ease;
+}
+html body #explore-play .play-preview[data-playing] video{opacity:1;transition:none}
+#explore-play .flight-mark{position:absolute;display:block;top:50%;left:0;width:clamp(50px,8%,109px);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 3px #0a233530)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #explore-play .play-preview[data-playing] video{animation:garden-unfold .76s cubic-bezier(.45,.04,.24,1) both}
+  #explore-play .play-preview[data-playing] .flight-mark{animation:garden-letter .76s cubic-bezier(.45,.04,.24,1) both}
+  @keyframes garden-unfold{
+    from{clip-path:polygon(0 0,0 0,0 55%,0 100%,0 100%)}
+    42%{clip-path:polygon(0 0,37% 0,44% 44%,34% 100%,0 100%)}
+    to{clip-path:polygon(0 0,106% 0,111% 35%,100% 100%,0 100%)}
+  }
+  @keyframes garden-letter{
+    from{left:-10%;top:55%;transform:translate(-45%,-50%) rotate(-6deg);opacity:0}
+    9%,88%{opacity:1}
+    42%{left:44%;top:44%;transform:translate(-45%,-50%) rotate(8deg)}
+    to{left:111%;top:35%;transform:translate(-45%,-50%) rotate(-12deg);opacity:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #explore-play .play-preview video{transition:none}
+}
+
+/* Keep small type on the library screen aligned with the pixel grid too. */
+html body #resources .library-preview,
+html body #resources .library-preview video{transform:none!important;perspective:none}
+html body #work #project-grid .project-art.is-preview-playing:has(> video.project-preview){transform:none!important;perspective:none}
+</style>
 </head>
 <body class="editorial-portfolio">
   <a class="skip-link" href="#work">Skip to work</a>
@@ -81,9 +509,153 @@
     </div>
   </header>
 
-  <script type="module" src="./studio-entry-library-demo-ISYEBR66.js"></script>
-  <script type="module" src="./studio-entry-studio-motion-ZWBPGQZW.js"></script>
-  <script type="module" src="./studio-entry-section-navigation-SXZXY3YI.js"></script>
+  <script type="module" data-source="library-demo.js?v=6a14175f97c6">// Keep the stills as the default on touch screens and when data or motion is limited.
+// The library control remains usable regardless of the visitor's motion preference.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const hover = matchMedia('(hover: hover) and (pointer: fine)');
+for (const card of document.querySelectorAll('.library-preview')) {
+  const video = card.querySelector('video[data-src]');
+  if (!video) continue;
+  const button = card.querySelector('button');
+  let manual = false, pending = 0, timer;
+  function label(words) {
+    if (button) button.textContent = words;
+  }
+  function reset() {
+    clearTimeout(timer);
+    ++pending;
+    manual = false;
+    video.pause();
+    if (video.readyState) video.currentTime = 0;
+    card.removeAttribute('data-playing');
+    label('Play preview');
+  }
+  async function play(explicit) {
+    clearTimeout(timer);
+    const request = ++pending;
+    manual = explicit;
+    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    if (explicit && video.readyState < 2) label('Loading…');
+    try {
+      await video.play();
+      if (request !== pending) return;
+      card.dataset.playing = '';
+      label('Pause preview');
+    } catch {
+      if (request === pending) {
+        reset();
+        if (explicit) label('Retry preview');
+      }
+    }
+  }
+  function preview() {
+    if (manual || !video.paused || reduce.matches || navigator.connection?.saveData) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (document.hidden || document.querySelector('dialog[open]') || manual) return;
+      play(false);
+    }, 240);
+  }
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      clearTimeout(timer);
+      if (video.paused) {
+        play(true);
+      } else {
+        manual = true;
+        ++pending;
+        video.pause();
+        label(video.readyState >= 2 ? 'Resume preview' : 'Play preview');
+      }
+    });
+  }
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && hover.matches) preview();
+  });
+  card.addEventListener('pointerleave', () => { if (!manual) reset(); });
+  card.addEventListener('keydown', event => { if (event.key === 'Escape') reset(); });
+  video.addEventListener('ended', reset);
+  reduce.addEventListener('change', reset);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) reset(); }).observe(card);
+}
+
+// The invitation is a link, with a silent film on intentional desktop hover.
+// The illustrated cover stays in place until a video frame has been presented.
+const invitation=document.querySelector('#explore-play .play-preview');
+if(invitation){
+  const film=invitation.querySelector('video');
+  const line=document.querySelector('#explore-play .play-invitation-heading p');
+  if(invitation.pathname.includes('/play-on-desktop')&&line)
+    line.textContent='Tap the drawings as you ride. Send a paper plane over the studio, turn on the stage lights and collect four stars for a postcard.';
+  let delay,revision=0,ready=0,watchdog;
+  let light=false,baseline;
+  // If playback struggled, use the smaller native export on the next visit.
+  // Never replace a playing source in the middle of a shot.
+  function measure(){
+    const q=film.getVideoPlaybackQuality?.();
+    if(baseline&&q){
+      const frames=q.totalVideoFrames-baseline.totalVideoFrames;
+      if(frames>=100&&(q.droppedVideoFrames-baseline.droppedVideoFrames)/frames>.16)light=true;
+    }
+    baseline=null;
+  }
+  const eligible=()=>!document.hidden&&!reduce.matches&&!document.documentElement.classList.contains('reduce-motion')&&!navigator.connection?.saveData&&hover.matches&&!document.querySelector('dialog[open]');
+  function resetFilm(){
+    ++revision;
+    clearTimeout(delay);
+    clearTimeout(watchdog);
+    if(ready)film.cancelVideoFrameCallback?.(ready);
+    ready=0;
+    measure();
+    film.pause();
+    invitation.removeAttribute('data-playing');
+  }
+  async function playFilm(token){
+    if(token!==revision||!eligible())return;
+    const pixels=invitation.clientWidth*window.devicePixelRatio;
+    const source=light||pixels<=1140||/2g/.test(navigator.connection?.effectiveType)?film.dataset.small:film.dataset.src;
+    if(film.getAttribute('src')!==source||film.error)film.src=source;
+    baseline=film.getVideoPlaybackQuality?.();
+    if(film.ended||film.currentTime>0)film.currentTime=0;
+    film.muted=true;
+    try{
+      await film.play();
+      if(token!==revision)return;
+      function unveil(){
+        if(token!==revision||film.paused||film.ended||!eligible())return;
+        if(film.readyState<2||!film.videoWidth)return;
+        clearTimeout(watchdog);
+        invitation.dataset.playing='';
+      }
+      if(film.requestVideoFrameCallback){
+        ready=film.requestVideoFrameCallback(()=>{ready=0;unveil()});
+        watchdog=setTimeout(unveil,180);
+      }else requestAnimationFrame(unveil);
+    }catch{if(token===revision)resetFilm()}
+  }
+  function armFilm(){
+    if(!eligible()||!film.paused)return;
+    const token=++revision;
+    clearTimeout(delay);
+    delay=setTimeout(()=>playFilm(token),170);
+  }
+  invitation.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')armFilm()});
+  invitation.addEventListener('focus',()=>{if(invitation.matches(':focus-visible'))armFilm()});
+  invitation.addEventListener('keydown',e=>{if(e.key==='Escape')resetFilm()});
+  for(const type of ['pointerleave','pointercancel','click','blur'])invitation.addEventListener(type,resetFilm);
+  for(const type of ['error','ended'])film.addEventListener(type,resetFilm);
+  for(const query of [hover,reduce])query.addEventListener('change',resetFilm);
+  window.addEventListener('pagehide',resetFilm);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetFilm()});
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting)resetFilm()}).observe(invitation);
+}
+</script>
+  <script type="module" data-source="studio-entry-studio-motion-ZWBPGQZW.js">var s=matchMedia("(prefers-reduced-motion: reduce)");for(let r of document.querySelectorAll("#project-grid, .library-preview, .play-preview, .personal-photo-frame, .personal-portrait")){let n=function(){t&&cancelAnimationFrame(t),t=0,e&&(e.style.removeProperty("--lean-x"),e.style.removeProperty("--lean-y")),e=null};m=n;let e,t=0,a=0,c=0;r.addEventListener("pointermove",o=>{if(o.pointerType!=="mouse"||s.matches)return;let l=r.id==="project-grid"?o.target.closest(".project-card")?.querySelector(".project-art"):r;l!==e&&(n(),e=l),e&&(a=o.clientX,c=o.clientY,!t&&(t=requestAnimationFrame(()=>{t=0;let i=e.getBoundingClientRect(),d=p=>Math.max(-1,Math.min(1,p));e.style.setProperty("--lean-y",d((a-i.left)/i.width*2-1)*2.8+"deg"),e.style.setProperty("--lean-x",d(1-(c-i.top)/i.height*2)*2.2+"deg")})))},{passive:!0}),r.addEventListener("pointerleave",n),r.addEventListener("pointerdown",n),s.addEventListener("change",n)}var m;
+</script>
+  <script type="module" data-source="studio-entry-section-navigation-SXZXY3YI.js">function B(n,t,s=!1){if(!n.length)return null;if(s)return n.at(-1).id;let i=n[0].id;for(let h of n)h.top<=t&&(i=h.id);return i}function z(n=document,t=window){let s=null,i=null,h=null,l=!1,c=null,p=[],f=(e,r,o,d)=>{e.addEventListener(r,o,d),p.push(()=>e.removeEventListener(r,o,d))};function u(){s=null,h!==null&&t.clearTimeout(h),h=null,c!==null&&t.cancelAnimationFrame(c),c=null,i!==null&&t.cancelAnimationFrame(i),i=null}function g(e){if(!e||e.startsWith("#project-"))return null;let r;try{r=decodeURIComponent(e.slice(1))}catch{return null}let o={approach:"work",highlights:"work",life:"about",questions:"contact"},d=n.getElementById(o[r]||r);return d&&!d.closest?.("dialog")?d:null}function y(){let e=n.querySelector(".site-header"),r=e&&t.getComputedStyle(e).position==="sticky"?e.getBoundingClientRect().height+32:32;return s.target.id==="top"?0:Math.max(0,t.scrollY+s.target.getBoundingClientRect().top-r)}function a(){if(i=null,l||!s||c!==null||n.querySelector("#case-reader[open]"))return;let e=y();Math.abs(e-t.scrollY)>1&&t.scrollTo({top:e,behavior:"instant"})}function m(){!l&&s&&i===null&&c===null&&(i=t.requestAnimationFrame(a))}function E(e,r=!1){u();let o=e.matches?.("h1,h2,h3")?e:e.querySelector?.("h1,h2,h3");s={target:e,heading:o},r&&o&&(o.hasAttribute("tabindex")||o.setAttribute("tabindex","-1"),o.focus({preventScroll:!0})),h=t.setTimeout(u,r?1200:6e3);let d=r&&!t.matchMedia("(prefers-reduced-motion: reduce)").matches&&!n.documentElement.classList.contains("reduce-motion"),L=t.scrollY,b=y()-L;if(d&&Math.abs(b)>12){let C=t.performance.now(),F=180+Math.min(255,Math.abs(b)/9),R=x=>{if(!s||l)return;let k=Math.min(1,(x-C)/F);t.scrollTo({top:L+b*(1-(1-k)**3),behavior:"instant"}),k<1?c=t.requestAnimationFrame(R):(c=null,a())};c=t.requestAnimationFrame(R)}else a(),m()}f(n,"click",e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let r=e.target.closest?.("a[href]");if(!r||r.hasAttribute("download")||r.target&&r.target!=="_self")return;let o;try{o=new URL(r.href,t.location.href)}catch{return}if(o.origin!==t.location.origin||o.pathname!==t.location.pathname||o.search!==t.location.search)return;let d=g(o.hash);!d||r.closest?.("#case-reader")||(e.preventDefault(),e.stopImmediatePropagation(),t.location.hash!==o.hash&&t.history.replaceState(null,"",o.pathname+o.search+o.hash),E(d,!0))},!0);for(let e of["wheel","touchstart","pointerdown"])f(n,e,u,{capture:!0,passive:!0});f(n,"keydown",e=>{["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," ","Escape","Tab"].includes(e.key)&&u()},!0),f(n,"focusin",e=>{s&&e.target!==s.heading&&u()});let S=e=>{if(e?.type==="hashchange"&&e.oldURL?.includes("#project-")){u();return}if(n.querySelector("#case-reader[open]")){u();return}let r=g(t.location.hash);r?E(r):u()};for(let e of["hashchange","popstate","pageshow"])f(t,e,S);for(let e of["resize","scroll"])f(t,e,m,{passive:!0});f(n,"load",m,!0);let q=t.ResizeObserver?new t.ResizeObserver(m):null,A=n.querySelector("main");return A&&q?.observe(A),n.fonts?.ready.then(m,()=>{}),S(),()=>{l=!0,u(),q?.disconnect(),p.forEach(e=>e())}}function M(){z();let n=document.querySelector(".site-header"),t=n?.querySelector('nav[aria-label="Main navigation"]');if(!n||!t)return;let s=[...t.querySelectorAll('a[href^="#"]')];if(!s.length)return;let i=null;function h(){i=null;let p=getComputedStyle(n).position==="sticky"?n.getBoundingClientRect().height:0;if(document.documentElement.style.setProperty("--normal-nav-offset",`${p+32}px`),document.querySelector("#case-reader[open]"))return;let f=s.map(a=>{let m=document.getElementById(a.hash.slice(1));return a.hidden=!m,{link:a,section:m}}).filter(a=>a.section),u=p+Math.max(72,(innerHeight-p)*.5),g=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-4,y=B(f.map(({section:a})=>({id:a.id,top:a.getBoundingClientRect().top})),u,g);for(let{link:a,section:m}of f)m.id===y?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current")}function l(){i===null&&(i=requestAnimationFrame(h))}if(addEventListener("scroll",l,{passive:!0}),addEventListener("resize",l,{passive:!0}),addEventListener("pageshow",l),addEventListener("hashchange",l),document.addEventListener("load",l,!0),typeof ResizeObserver=="function"){let c=new ResizeObserver(l);c.observe(n);let p=document.querySelector("main");p&&c.observe(p)}document.fonts?.ready.then(l,()=>{}),h()}typeof document<"u"&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",M,{once:!0}):M());export{B as currentSection,z as mountDocumentAnchors};
+</script>
   <main>
     <div class="portfolio-opening wrap">
     <section id="top" class="hero" aria-labelledby="hero-title">
@@ -108,7 +680,14 @@
           // portrait on close, load cancellation or the existing timeout.
           const source = document.getElementById('portrait-source');
           const root = document.documentElement;
+          if (location.hash === '#work') {
+            source.content.querySelector('img').setAttribute('fetchpriority','low');
+          }
           const show = () => source.replaceWith(source.content);
+          if (window.studioArrival?.atWork) {
+            window.studioArrival.afterEntry(show);
+            return;
+          }
           if (!root.hasAttribute('data-study-entry')) return show();
           const observer = new MutationObserver(() => {
             if (root.hasAttribute('data-study-entry')) return;
@@ -160,12 +739,23 @@
       <article class="project-card" data-project="jan-aushadhi" data-groups="all featured research interaction">
         <div class="project-layout">
           <figure class="project-art art-jan-aushadhi is-project-cover" style="aspect-ratio: 1280 / 670">
-            <img src="./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp" alt="Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies." width="1280" height="670" loading="lazy" decoding="async">
+            <img src="./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp" alt="Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies." width="1920" height="1005" loading="lazy" decoding="async">
           </figure>
+          <script>
+          if (window.studioArrival?.atWork) {
+            const cover = document.currentScript.previousElementSibling.querySelector('img');
+            cover.fetchPriority = 'high';
+            cover.loading = 'eager';
+            window.studioArrival.coverReady = cover.decode
+              ? cover.decode().then(()=>true,()=>false)
+              : Promise.resolve(cover.complete && cover.naturalWidth>0);
+          }
+          document.currentScript.remove();
+          </script>
           <div class="project-copy">
             <p class="project-meta"><span>Service design</span><span class="visually-hidden"> · </span><span class="project-evidence-type">Academic project</span></p>
             <div class="project-heading"><h3 id="title-jan-aushadhi">Jan Aushadhi</h3></div>
-            <p class="project-summary">Would you travel 600 metres for one medicine or 1.2 kilometres for both? I designed a pickup comparison that shows what each trip would leave on the list.</p>
+            <p class="project-summary">Would you walk farther to pick up every medicine in one trip? My prototype shows each pharmacy’s distance, reported stock and the cost of the items available.</p>
             <p class="project-contribution">I proposed the app and kiosk, designed the bilingual card and built the prototype with AI assistance.</p>
             <p class="card-timeline">2025 team study, December 2026 app</p>
             <a class="project-link project-case-label" href="./#project-jan-aushadhi">Read case study<span class="visually-hidden"> for Jan Aushadhi</span></a>
@@ -385,7 +975,7 @@
 </section>
 
 <!-- portfolio-background:start -->
-<section id="background" class="resume-background wrap practice-section" data-resume-background-fallback aria-label="Experience, education and courses"><div class="resume-journey-columns"><section class="resume-journey-column" aria-labelledby="resume-static-work"><h2 class="resume-journey-heading" id="resume-static-work">Experience</h2><ol class="resume-timeline"><li class="resume-timeline-item"><h3 class="resume-entry-title">Baragaun (U.S.-based company)</h3><p class="resume-entry-place">Product Designer (Contract)</p><p class="resume-entry-date">Nov 2023 – Jan 2024</p><p class="resume-entry-description">Designed the landing page for Baragaun. Conducted competitive and secondary research by comparing the visual styles of competitors’ websites and collecting design references and mood boards.</p><p class="resume-entry-description">Wrote the copy for each section, set the content hierarchy and section order, and created wireframes and layouts. Presented the design to the CEO and CTO, walked stakeholders through the user flow for review and delivered the final prototype.</p></li><li class="resume-timeline-item"><h3 class="resume-entry-title">Novae Avenue (Delhi-based startup)</h3><p class="resume-entry-place">Product Design Intern</p><p class="resume-entry-date">Jul 2023 – Aug 2023</p><p class="resume-entry-description">Designed a data portal, landing page and brochure for customers of a 4G dashcam product.</p><p class="resume-entry-description">Redesigned the dashcam app&#39;s customer-facing core and secondary screens.</p></li></ol></section><section class="resume-journey-column" aria-labelledby="resume-static-education"><h2 class="resume-journey-heading" id="resume-static-education">Education</h2><ol class="resume-timeline"><li class="resume-timeline-item"><h3 class="resume-entry-title">M.Des in User Experience</h3><p class="resume-entry-place">MIT ADT University, Pune</p><p class="resume-entry-date">Jul 2025 – Jul 2027 (expected)</p></li><li class="resume-timeline-item"><h3 class="resume-entry-title">B.Tech in Electronics &amp; Telecommunication</h3><p class="resume-entry-place">SSIPMT Raipur</p><p class="resume-entry-date">2019 – 2022</p></li></ol></section></div><section class="resume-courses" aria-labelledby="resume-static-courses"><h2 class="resume-courses-heading" id="resume-static-courses">Courses &amp; workshops</h2><ul class="resume-course-list"><li><p class="resume-course-title">UX Design Process</p><p class="resume-course-provider">Google · Coursera</p></li><li><p class="resume-course-title">UI/UX Training</p><p class="resume-course-provider">Internshala</p></li><li><p class="resume-course-title">UX Workshop</p><p class="resume-course-provider">GrowthSchool</p></li><li><p class="resume-course-title">Graphic Design Elements for Non-Designers Specialization</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Basic Elements of Design: Design Principles and Software Overview</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Textual Elements of Design: Fonts, Typography, and Spacing</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Print and Digital Elements of Design: Branding and User Experience</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Graphic Elements of Design: Color Theory and Image Formats</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Fundamentals of Graphic Design</p><p class="resume-course-provider">California Institute of the Arts · Coursera</p></li><li><p class="resume-course-title">Introduction to Imagemaking</p><p class="resume-course-provider">California Institute of the Arts · Coursera</p></li><li><p class="resume-course-title">Ideas from the History of Graphic Design</p><p class="resume-course-provider">California Institute of the Arts · Coursera</p></li></ul></section></section>
+<section id="background" class="resume-background wrap practice-section" data-resume-background-fallback aria-label="Experience, education and courses"><div class="resume-journey-columns"><section class="resume-journey-column" aria-labelledby="resume-static-work"><h2 class="resume-journey-heading" id="resume-static-work">Experience</h2><ol class="resume-timeline"><li class="resume-timeline-item"><h3 class="resume-entry-title">Baragaun (U.S.-based company)</h3><p class="resume-entry-place">Product Designer (Contract)</p><p class="resume-entry-date">Nov 2023 – Jan 2024</p><p class="resume-entry-description">Designed the landing page for Baragaun. Conducted competitive and secondary research by comparing the visual styles of competitors’ websites and collecting design references and mood boards.</p><p class="resume-entry-description">Developed wireframes, mockups and an interactive prototype for a mobile app. Presented user flows in stakeholder reviews.</p></li><li class="resume-timeline-item"><h3 class="resume-entry-title">Novae Avenue (Delhi-based startup)</h3><p class="resume-entry-place">Product Design Intern</p><p class="resume-entry-date">Jul 2023 – Aug 2023</p><p class="resume-entry-description">Designed a data portal, landing page and brochure for customers of a 4G dashcam product.</p><p class="resume-entry-description">Redesigned the dashcam app&#39;s customer-facing core and secondary screens.</p></li></ol></section><section class="resume-journey-column" aria-labelledby="resume-static-education"><h2 class="resume-journey-heading" id="resume-static-education">Education</h2><ol class="resume-timeline"><li class="resume-timeline-item"><h3 class="resume-entry-title">M.Des in User Experience</h3><p class="resume-entry-place">MIT ADT University, Pune</p><p class="resume-entry-date">Jul 2025 – Jul 2027 (expected)</p></li><li class="resume-timeline-item"><h3 class="resume-entry-title">B.Tech in Electronics &amp; Telecommunication</h3><p class="resume-entry-place">SSIPMT Raipur</p><p class="resume-entry-date">2019 – 2022</p></li></ol></section></div><section class="resume-courses" aria-labelledby="resume-static-courses"><h2 class="resume-courses-heading" id="resume-static-courses">Courses &amp; workshops</h2><ul class="resume-course-list"><li><p class="resume-course-title">UX Design Process</p><p class="resume-course-provider">Google · Coursera</p></li><li><p class="resume-course-title">UI/UX Training</p><p class="resume-course-provider">Internshala</p></li><li><p class="resume-course-title">UX Workshop</p><p class="resume-course-provider">GrowthSchool</p></li><li><p class="resume-course-title">Graphic Design Elements for Non-Designers Specialization</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Basic Elements of Design: Design Principles and Software Overview</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Textual Elements of Design: Fonts, Typography, and Spacing</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Print and Digital Elements of Design: Branding and User Experience</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Graphic Elements of Design: Color Theory and Image Formats</p><p class="resume-course-provider">University of Colorado Boulder · Coursera</p></li><li><p class="resume-course-title">Fundamentals of Graphic Design</p><p class="resume-course-provider">California Institute of the Arts · Coursera</p></li><li><p class="resume-course-title">Introduction to Imagemaking</p><p class="resume-course-provider">California Institute of the Arts · Coursera</p></li><li><p class="resume-course-title">Ideas from the History of Graphic Design</p><p class="resume-course-provider">California Institute of the Arts · Coursera</p></li></ul></section></section>
 <!-- portfolio-background:end -->
 
 <section id="resources" class="practice-section resources-section wrap" aria-labelledby="resources-title">
@@ -407,16 +997,23 @@
   <header class="play-invitation-heading">
     <div>
     <h2 id="play-invitation-title" tabindex="-1">Explore by bicycle</h2>
-    <p>Ride through my work, music and cloud photos. A visitor lost their way, so I added a shortcut from the exhibition to Oak’s Lab.</p>
+    <p>Pick a path or a stop on the map. Follow the glider and ring the bell to see it dip its wings.</p>
     </div>
     <a class="portfolio-primary-action" href="../bicycle-world/dist/" data-play-mode-link>Enter Play mode</a>
   </header>
-  <a class="play-preview" href="../bicycle-world/dist/" data-play-mode-link aria-label="Explore the bicycle garden in Play mode"><img src="./assets/play-promo/approved-20261110/play-mode.webp" srcset="./assets/play-promo/approved-20261110/play-mode-760.webp 760w, ./assets/play-promo/approved-20261110/play-mode-1140.webp 1140w, ./assets/play-promo/approved-20261110/play-mode.webp 1734w" sizes="(max-width:700px) 90vw, 85vw" width="1734" height="907" loading="lazy" decoding="async" alt="A cyclist approaching the Viewfinder in Lakshya’s bicycle garden."><video muted playsinline preload="none" aria-hidden="true" data-src="../entrance/5571388abbcb0857.mp4"></video></a>
-  <p class="play-connection-note">Pick a stop on the map. Choose Portfolio to return here. <a class="studio-jump" href="#resources">Back to library</a></p>
+  <a class="play-preview" href="../bicycle-world/dist/" data-play-mode-link aria-label="Explore the bicycle garden in Play mode"><img src="./assets/play-promo/approved-20261110/play-mode.webp" srcset="./assets/play-promo/approved-20261110/play-mode-760.webp 760w, ./assets/play-promo/approved-20261110/play-mode-1140.webp 1140w, ./assets/play-promo/approved-20261110/play-mode.webp 1734w" sizes="(min-width: 1440px) 1380px, 95vw" width="1734" height="907" loading="lazy" decoding="async" alt="A cyclist approaching the Viewfinder in Lakshya’s bicycle garden."><video muted playsinline preload="none" aria-hidden="true" data-small="../entrance/garden-compact-886dbc6c0cd6.mp4" data-src="../entrance/garden-flight-ea5877e2e5cf.mp4"></video>
+    <svg class="flight-mark" aria-hidden="true" viewBox="0 0 84 50" fill="#fffdf1" stroke="#693d2b" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M3 8 80 9 17 45 20 27Z"/><path d="m20 27-3 18 16-13L80 9Z" fill="#ffca70"/>
+      <path d="M80 9 27 29 20 41l12-9Z" fill="#da5832"/><path d="M27 29 80 9 37 47Z"/>
+      <path d="m36 36 5 7 6-5" fill="none" stroke="#da5832" stroke-width="2.4"/>
+    </svg>
+  </a>
+  <p class="play-connection-note">Choose Portfolio to return here. <a class="studio-jump" href="#resources">Back to library</a></p>
 </section>
 
 <section id="contact" class="practice-section contact-section wrap" aria-labelledby="contact-title">
   <div class="contact-intro">
+    <figure class="postcard"><img src="/bicycle-world/dist/assets/personal/photography-library/thumbs/clouds-over-fields.webp" loading="lazy" decoding="async" width="252" height="142" alt="White clouds over an open field"><figcaption>One of my cloud photos</figcaption></figure>
     <h2 id="contact-title" tabindex="-1">Get in touch</h2>
     <p class="contact-deck">I’m open to product design roles, internships and freelance work.</p>
   </div>

@@ -26,7 +26,7 @@ export function createLandmarkFramer(roots, cameraOffset, {minHeight=24,minWidth
   const bounds = new Map();
   // Cache the actual silhouette, rather than projecting empty corners of a large
   // world-aligned box. That keeps the four studios legible on a narrow viewport.
-  for(const [id,root] of roots){
+  function measure(id,root){
     const extent={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity};
     root.updateWorldMatrix(true,true);
     root.traverse(object=>{
@@ -50,7 +50,10 @@ export function createLandmarkFramer(roots, cameraOffset, {minHeight=24,minWidth
     for (const [id, stop] of Object.entries(STOPS)) {
       const distance = Math.hypot(state.x - stop.arrival.x, state.z - stop.arrival.z);
       const influence = alwaysFit?1:1 - smoothstep(Math.max(0, Math.min(1, (distance - 3) / 13)));
-      if(!influence||!bounds.has(id))continue;
+      if(!influence || !roots.has(id))continue;
+      // Travel begins away from all destinations. Project each static landmark
+      // on entering its outer approach, before its silhouette influences framing.
+      if(!bounds.has(id))measure(id,roots.get(id));
       let {minX,maxX,minY,maxY}=bounds.get(id);
       for(const x of [state.x-riderExtent,state.x+riderExtent]){
         for(const y of [0,RIDER_HEADROOM]){

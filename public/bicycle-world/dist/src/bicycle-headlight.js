@@ -6,7 +6,7 @@ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const smooth=value=>value*value*(3-2*value);
 
 /** One non-shadowing lamp, mounted to the existing steering assembly.
- * The light stays present at zero intensity when off, preserving shader counts.
+ * Keep the lens mounted but omit a dark beam from the lighting pass.
  * The caller owns keyboard/HTML controls and scene visibility. */
 export function createBicycleHeadlight(riderRoot,{enabled:initialEnabled=false}={}){
   const lamp=riderRoot?.getObjectByName?.('Bicycle headlight');
@@ -31,6 +31,7 @@ export function createBicycleHeadlight(riderRoot,{enabled:initialEnabled=false}=
 
   function apply(){
     light.intensity=blend*(60+30*night);
+    light.visible=blend>0;
     material.emissiveIntensity=blend*(.6+1.2*night);
   }
   function setEnabled(value,{immediate=false,reduced=false}={}){

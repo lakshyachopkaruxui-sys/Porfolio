@@ -21,13 +21,205 @@
   const entranceThemeColor = entranceThemeMeta?.content;
   let themeMeta = entranceThemeMeta;
   let frame;
-  // Only keep a single, already open portfolio behind the small phone
-  // invitation. No hidden game, eager second site or detached-frame reload.
+  // Never start 3D from the ticket alone. Keep at most one
+  // portfolio and one paused Play view, whichever one is in the background.
   let resting;
   const invitation='/normal-portfolio/play-on-desktop';
+  // The phone ride has one primary exit. After the ride is interactive,
+  // prepare only that destination. Never speculate on 3D or a case study.
+  const gallery='/normal-portfolio/#work';
+  let prepared=null,prepareTimer;
+  // A decoded cover belongs to its own document. Losing the frame releases it.
+  const galleryCovers=new WeakMap();
+  // One reusable pocket document. The loader is never started on the
+  // direct portfolio route, on 3D-capable devices or in data-saving modes.
+  let pocket=null;
+  function discardPocket(){
+    if(!pocket)return;
+    pocket.remove();pocket=null;
+  }
+  function preparePocket(intent=false){
+    const net=navigator.connection;
+    if(!window.portfolioPlayBlocked||!entrance||document.body.dataset.caseEntry||
+       frame||entrance.hidden||(!intent&&lastRoute)||history.state?.[stateKey]||
+       resting||parked||prepared||pocket||document.hidden||
+       navigator.deviceMemory<=2||net?.saveData||/2g|3g/.test(net?.effectiveType||''))return;
+    const node=document.createElement('iframe');
+    node.title='Bicycle garden';
+    node.inert=true;
+    node.id='prepared-pocket';
+    node.setAttribute('aria-hidden','true');
+    node.allow='autoplay; clipboard-write; fullscreen';
+    node.allowFullscreen=true;
+    node.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;opacity:0;pointer-events:none';
+    node.src=invitation;
+    node.addEventListener('load',()=>{
+      if(pocket!==node)return;
+      if(!node.contentWindow?.portfolioRide)discardPocket();
+    },{once:true});
+    pocket=node;
+    document.body.append(node);
+  }
+  function discardGallery(){
+    clearTimeout(prepareTimer);
+    if(!prepared)return;
+    prepared.remove();prepared=null;
+  }
+  // Let WebKit present the live ride before starting any gallery work.
+  // The next task in planGallery is cancellable on Back or a fast exit.
+  function afterRidePaint(ride){
+    requestAnimationFrame(()=>{
+      if(frame===ride && ride.isConnected && !ride.inert && !document.hidden &&
+         pathOf(lastRoute)===invitation)planGallery(ride);
+    });
+  }
+  function planGallery(ride){
+    const net=navigator.connection;
+    if(!window.portfolioPlayBlocked||resting||prepared||navigator.deviceMemory<=2||
+        net?.saveData||/2g|3g/.test(net?.effectiveType||''))return;
+    clearTimeout(prepareTimer);
+    prepareTimer=setTimeout(()=>{
+      if(frame!==ride||prepared||resting||parked||document.hidden||
+        !ride?.isConnected||pathOf(lastRoute)!==invitation)return;
+      const node=document.createElement('iframe');
+      node.title='Projects';
+      node.id='prepared-work';
+      node.inert=true;
+      node.dataset.portfolioRestore='true';
+      node.dataset.preparedWork='true';
+      node.allow='autoplay; clipboard-write; fullscreen';
+      node.allowFullscreen=true;
+      // Keep the inert catalogue below the opaque ride. WebKit can now
+      // lay out and raster the real destination before the tap. No second
+      // preview image, no speculative case study or 3D page.
+      node.addEventListener('studio:catalogue',()=>{
+        if(node===frame){
+          if(documentWait?.path==='/normal-portfolio/'&&node.contentWindow.studioArrival?.bound){
+            const doc=node.contentDocument;
+            if(doc?.location.hash==='#work'&&!doc.querySelector('dialog[open]')){
+              if(frame.dataset.positioned!==innerWidth+'x'+innerHeight)
+          doc.getElementById('work')?.scrollIntoView({block:'start',behavior:'instant'});
+              document.title=node.title=doc.title;
+              // Fragment processing can move focus back to body in WebKit.
+              // Let the document commit before releasing its last guard.
+              setTimeout(()=>{
+                if(node===frame && node.contentDocument===doc && pendingPath)settleHandoff(gallery);
+              },0);
+            }
+          }
+          return;
+        }
+        if(prepared!==node||frame!==ride||!ride.isConnected||document.hidden)return;
+        const d=node.contentDocument;
+        if(!d?.getElementById('work-title'))return;
+        node.style.visibility='visible';
+        d.getElementById('work')?.scrollIntoView({block:'start',behavior:'instant'});
+        node.dataset.positioned=innerWidth+'x'+innerHeight;
+        // The catalogue already requests decode when it parses the cover.
+        // Reuse that promise and keep cold, stale, and failed images guarded.
+        const image=d.querySelector('[data-project="jan-aushadhi"] .project-art img');
+        const decoded=node.contentWindow.studioArrival?.coverReady;
+        if(image && decoded)decoded.then(ok=>{
+          if(ok && image.isConnected && node.contentDocument===d && image.naturalWidth)
+            galleryCovers.set(d,{image,src:image.currentSrc});
+        });
+      },{once:true});
+      node.src=gallery;
+      node.addEventListener('load',()=>{
+        if(node!==prepared&&node!==frame)return;
+        try {
+          const d=node.contentDocument;
+          if(!d?.querySelector('#hero-title') || !d.getElementById('work-title')) {
+            if(node===prepared)discardGallery();
+            else if(node===frame&&pendingPath){delete node.dataset.preparedWork;node.contentWindow.location.replace(gallery);}
+            return;
+          }
+          if(frame===node){
+            document.title=node.title=d.title;
+            settleHandoff(gallery);
+          }
+        } catch{ if(node===prepared)discardGallery(); }
+      });
+      prepared=node;
+      document.body.insertBefore(node,ride);
+    },0);
+  }
   function discardResting(){
     resting?.node.remove();
     resting=null;
+  }
+  // A single paused ride, created only after a visit. While reading there
+  // is no simulation, playback or interaction in the parked frame.
+  let parked;
+  const rideRoot='/bicycle-world/dist/';
+  function releaseRide(){
+    if(!parked)return;
+    const saved=parked;
+    parked=null;
+    clearTimeout(saved.expiry);
+    saved.node.remove();
+  }
+  function putRideAway(){
+    if(!frame || frame.hasAttribute('data-awaiting-case'))return false;
+    const view=frame.contentWindow;
+    try{
+      const path=pagePath(view.location.pathname);
+      if(![rideRoot,invitation].includes(path)||view.location.hash)return false;
+      // A fast tap may beat the final iframe load event. The installed
+      // phone controller is sufficient to pause and preserve the ride.
+      if(pendingPath && (pendingPath!==invitation||path!==invitation))return false;
+      if(!view.portfolioRide?.sleep())return false;
+      pendingPath=null;
+      releaseRide();
+      const node=frame;
+      const lifetime=path===rideRoot ? (navigator.deviceMemory<=4 ? 60000 : 180000) : 300000;
+      const until=Date.now()+lifetime;
+      const expiry=setTimeout(()=>{if(parked?.node===node)releaseRide()},lifetime);
+      parked={node,expiry,until,path,query:view.location.search};
+      frame=null;
+      node.inert=true;
+      node.id='resting-play';
+      return true;
+    }catch{return false;}
+  }
+  function resumeRide(route,quiet,restoring,childState){
+    if(!parked)return false;
+    const url=new URL(route,location.origin);
+    const saved=parked;
+    const node=saved.node;
+    try{
+      const view=node.contentWindow;
+      if(!node.isConnected||Date.now()>=saved.until||url.hash||
+        saved.path!==pathOf(route)||saved.query!==url.search||!view.portfolioRide?.valid()){
+        releaseRide();return false;
+      }
+      clearTimeout(saved.expiry);
+      parked=null;
+      if(frame)frame.remove();
+      frame=node;
+      frame.id='portfolio-app';
+      frame.inert=false;
+      pendingPath=null;
+      const doc=frame.contentDocument;
+      document.title=frame.title=doc.title;
+      if(!applyThemeColor(doc.querySelector('meta[name="theme-color"]')?.content))restoreEntranceTheme();
+      entrance.hidden=true;
+      document.documentElement.classList.add('portfolio-app-open');
+      bridge(route,quiet||doc.documentElement.classList.contains('reduce-motion'));
+      if(saved.path===rideRoot)unlockPlayNarration();
+      if(!view.portfolioRide.wake(restoring ? childState : null))throw new Error('View unavailable');
+      record(route,view.history.state);
+      return true;
+    }catch{
+      // Losing the graphics context, expiry or an interrupted navigation
+      // must leave the regular document loading path available.
+      clearHandoff();
+      if(frame===node)frame=null;
+      node.remove();
+      clearTimeout(saved.expiry);
+      parked=null;
+      return false;
+    }
   }
   let lastRoute;
   let documentWait;
@@ -62,17 +254,30 @@
       layer.getAnimations?.().forEach(effect=>effect.cancel());
       // Clear the ink and lettering while the background is still opaque.
       // Otherwise the loading caption sits over the incoming welcome text.
-      const staged=task.garden && Number(opacity)>.95;
+      // A pocket ride has already shown its sketch during navigation.
+      // Dissolve it in one pass, without waiting for a separate title exit.
+      const pocket=layer.hasAttribute('data-preview')||!!(parked?.path===invitation && task.path==='/normal-portfolio/');
+      const staged=!pocket && (task.garden||layer.hasAttribute('data-crossing')) && Number(opacity)>.95;
+      const toWork=!!parked && task.path==='/normal-portfolio/';
       if (staged) {
         for (const part of layer.children) {
           part.animate([{opacity:getComputedStyle(part).opacity},{opacity:0}],
-            {duration:90,easing:'ease-out',fill:'forwards'});
+            {duration:65,easing:'ease-out',fill:'forwards'});
         }
       }
       const fade = layer.animate([{opacity}, {opacity:0}], {
-        delay:staged ? 92 : 0,duration:task.garden ? 225 : 210,easing:fadeEase,fill:'both'
+        delay:staged ? 66 : 0,duration:task.garden ? 120 : toWork ? 120 : pocket ? 108 : layer.hasAttribute('data-crossing') ? 165 : task.path==='/normal-portfolio/' && !task.caseId ? 145 : 210,easing:fadeEase,fill:'both'
       });
-      const finish=()=>{layer.remove();if(departing===layer)departing=null;};
+      if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
+      // WebKit can delay the animation promise across a document swap.
+      // Bound the fade once the new document actually accepts interaction.
+      let timer;
+      const finish=()=>{
+        clearTimeout(timer);
+        layer.remove();
+        if(departing===layer)departing=null;
+      };
+      if(pocket)timer=setTimeout(finish,160);
       fade.finished.then(finish,finish);
     } else layer.remove();
   }
@@ -142,6 +347,103 @@
     figure.innerHTML='<svg viewBox="0 0 192 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path class="transfer-stroke" d="'+line+'"/>'+drawing+'</svg>';
     return figure;
   }
+  function titleFor(route){
+    const url=new URL(route,location.origin);
+    if(pathOf(route)===rideRoot||pathOf(route)===invitation)return 'Opening Play Mode…';
+    if(url.hash==='#work')return 'Opening projects…';
+    if(url.hash.startsWith('#project-'))return 'Opening case study…';
+    return 'Opening portfolio…';
+  }
+  function paintTicket(layer,garden,label) {
+    layer.dataset.destination=garden?'garden':'paper';
+    if(!garden){
+      const mark=document.createElement('span');
+      mark.className='transfer-logo';
+      mark.setAttribute('aria-hidden','true');
+      layer.append(mark);
+    }
+    const text=document.createElement('span');
+    text.className='wait-title';
+    text.textContent=label;
+    const drawing=artwork(garden);
+    if(garden && !window.portfolioPlayBlocked && !layer.hasAttribute('data-quiet') &&
+       matchMedia('(any-pointer: coarse)').matches){
+      const landscape=drawing.querySelector('svg.trail-illustration');
+      const rider=landscape?.querySelector('.trail-cycle');
+      if(rider){
+        // Match the landscape's viewBox and inheritance exactly.
+        const moving=landscape.cloneNode(false);
+        moving.classList.add('trail-overlay');
+        moving.append(rider);
+        drawing.append(moving);
+        drawing.classList.add('trail-layers');
+      }
+    }
+    layer.append(drawing,text);
+    return text;
+  }
+  function bridge(route,quiet,onShown){
+    if(document.hidden){onShown?.();return;}
+    const garden=pathOf(route)===rideRoot||pathOf(route)===invitation;
+    const still=quiet||reduceMotion.matches;
+    const cover=document.createElement('div');
+    cover.id='portfolio-handoff';
+    cover.className='folio-wait';
+    cover.dataset.bridge='';
+    if(still)cover.dataset.quiet='';
+    if(!garden&&surfaceColor(route)==='var(--shell-normal-slate)')cover.dataset.slate='';
+    cover.setAttribute('role','status');
+    cover.setAttribute('aria-live','polite');
+    cover.setAttribute('aria-atomic','true');
+    paintTicket(cover,garden,titleFor(route));
+    departing?.remove();departing=cover;
+    document.body.append(cover);
+    // Start on the input frame. A busy GPU must not restart this clock once
+    // the first restored frame arrives. Reduced motion gets a still ticket.
+    // On touch GPUs the input event can run long after the previous
+    // vsync. Never backdate the trip to an old presentation timestamp.
+    const touchRide=pathOf(route)===rideRoot && navigator.maxTouchPoints>0;
+    const phoneWork=route===gallery&&window.portfolioPlayBlocked;
+    const duration=still?120:touchRide?146:garden?(pathOf(route)===rideRoot?170:190):phoneWork?156:255;
+    let timer;
+    function finish(){
+      if(!cover.isConnected)return;
+      clearTimeout(timer);
+      cover.remove();
+      if(departing===cover)departing=null;
+      onShown?.();
+    }
+    if(still||!cover.animate){
+      if(garden&&typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{if(cover.isConnected)timer=setTimeout(finish,duration);});else timer=setTimeout(finish,duration);
+      return;
+    }
+    if(phoneWork){
+      // A single composited paper fade. The drawing is static on this
+      // short crossing so no separate animations contend with gallery paint.
+      const fade=cover.animate([{opacity:1},{opacity:1,offset:.25},{opacity:0}],
+        {duration,easing:'ease-out',fill:'both'});
+      fade.finished.then(finish,finish);
+      timer=setTimeout(finish,duration+32);
+      return;
+    }
+    function reveal(){
+      if(!cover.isConnected || departing!==cover)return;
+      const start=document.timeline?.currentTime;
+    const fade=cover.animate([{opacity:1},{opacity:1,offset:.47},{opacity:0}],
+      {duration,easing:'linear',fill:'both'});
+    // Resolve the lettering before the incoming page can show through.
+    for(const piece of cover.children){
+      const ink=piece.animate([{opacity:1},{opacity:1,offset:.33},{opacity:0,offset:.59},{opacity:0}],
+        {duration,fill:'both'});
+      if(start!=null)ink.startTime=start;
+    }
+    if(start!=null)fade.startTime=start;
+    fade.finished.then(finish,finish);
+      timer=setTimeout(finish,duration+55);
+    }
+    if(garden && typeof requestAnimationFrame==='function')requestAnimationFrame(reveal);
+    else reveal();
+  }
   function waitForDocument(route,cold,quiet=false,crossing=false) {
     const target=new URL(route,location.origin);
     const play=pageGroup(route)==='play';
@@ -153,23 +455,40 @@
     layer.className='folio-wait';
     layer.setAttribute('role','status');
     layer.setAttribute('aria-live','polite');
-    const slate=!play && surfaceColor(route)==='var(--shell-normal-slate)';
-    if (slate) layer.dataset.slate='';
+    if (!play && !phoneGarden && surfaceColor(route)==='var(--shell-normal-slate)')layer.dataset.slate='';
     if (quiet || reduceMotion.matches) layer.dataset.quiet='';
-    const text=document.createElement('span');
-    text.className='wait-title';
-    text.textContent=garden?'Opening the garden…':play?'Opening Play mode…':target.hash.startsWith('#project-')?'Opening the case study…':
-      pagePath(target.pathname).endsWith('/map')?'Opening the map…':phoneGarden?'Opening the garden preview…':'Opening the portfolio…';
-    if (!inline) {
-      layer.dataset.destination=play?'garden':'paper';
-      const brand=document.createElement('span');
-      brand.className='transfer-logo';
-      brand.setAttribute('aria-hidden','true');
-      if (!play && !phoneGarden) layer.append(brand);
-      if (phoneGarden) layer.dataset.preview='';
-      layer.append(artwork(play || phoneGarden));
-    } else layer.dataset.inline='';
-    layer.append(text);
+    const label=pagePath(target.pathname).endsWith('/map')?'Opening the map…':titleFor(route);
+    let text;
+    if(inline){
+      layer.dataset.inline='';
+      text=document.createElement('span');
+      text.className='wait-title';
+      text.textContent=label;
+      layer.append(text);
+    }else{
+      if(phoneGarden){
+        layer.dataset.preview='';
+        // The illustration is already at the bridge when the document arrives.
+        layer.dataset.crossing='';
+      }
+      text=paintTicket(layer,play||phoneGarden,label);
+    }
+    if(garden) {
+      const browse=document.createElement('button');
+      browse.type='button';
+      browse.className='wait-cancel';
+      browse.textContent=resting?'Return to portfolio':'View projects';
+      browse.addEventListener('click',()=>{
+        if(documentWait!==task)return;
+        if (!resting && frame){
+          frame.contentWindow.stop();frame.remove();frame=null;pendingPath=null;
+        }
+        const destination=resting?.route || '/normal-portfolio/#work';
+        record(destination,resting?.state||null);
+        showApp(destination,resting?.state||null,true,true);
+      });
+      layer.append(browse);
+    }
     pendingPath=pagePath(target.pathname);
     const task=documentWait={layer,garden,quiet:quiet||reduceMotion.matches,path:pendingPath,caseId:inline?document.body.dataset.caseEntry:null};
     function show() {
@@ -196,6 +515,10 @@
         layer.dataset.quiet='';
         return;
       }
+      if(garden){
+        text.textContent='The garden is taking longer to load.';
+        return;
+      }
       const exit=document.createElement('button');
       exit.type='button';
       exit.className='wait-cancel';
@@ -217,6 +540,9 @@
     const task=documentWait;
     if (!task || task.path!==pathOf(route) || (task.caseId && task.caseId!==caseId)) return;
     const doc=frame?.contentDocument;
+    if(task.path===invitation&&frame){
+      afterRidePaint(frame);
+    }
     // The Play DOM paints before the model is ready. Keep a single crossing
     // until the first frame, a retry or a failure, with no artificial hold.
     if (task.garden && doc?.body?.dataset.startupState==='loading') {
@@ -233,7 +559,10 @@
           if (doc.body.dataset.startupState!=='loading'||!problem.hidden) {
             task.watch.disconnect();
             if (doc.body.dataset.startupState==='ready' && !task.quiet) {
-              requestAnimationFrame(()=>{if(task===documentWait)clearWait(true)});
+              // The child has already submitted the real WebGL frame.
+              // Begin the lettering fade on this paint. The paper beneath it
+              // stays opaque until that frame has had a chance to composite.
+              clearWait(true);
             } else clearWait();
             return;
           }
@@ -256,15 +585,42 @@
       frame.animate([{opacity:.8},{opacity:1}],{duration:210,easing:fadeEase});
     }
     clearWait(true);
+    if(frame?.dataset.preparedWork)doc?.dispatchEvent(new CustomEvent('studio:resumed'));
+    // The mobile All projects link lands at #work. Keep the next keyboard
+    // action there, without moving the page or overriding any focused item.
+    if(parked && task.path==='/normal-portfolio/' && doc?.location.hash==='#work' &&
+       doc.activeElement===doc.body && !doc.querySelector('dialog[open]')){
+      const rendered=frame;
+      function focusHeading(){
+        if(frame!==rendered||frame.inert||frame.contentDocument!==doc||doc.activeElement!==doc.body||
+           doc.location.hash!=='#work'||doc.querySelector('dialog[open]'))return;
+        frame.focus({preventScroll:true});
+        doc.getElementById('work-title')?.focus({preventScroll:true});
+      }
+      focusHeading();
+      requestAnimationFrame(focusHeading);
+    }
   }
   function settleHandoff(route){settleDocument(route);}
   function surfaceColor(route) {
-    if (pageGroup(route)==='play') return 'var(--shell-play)';
+    if (pageGroup(route)==='play'||pathOf(route)===invitation) return 'var(--shell-play)';
     let theme = document.documentElement.dataset.normalTheme;
     try { theme = localStorage.getItem('lakshya-normal-theme') || theme; } catch {}
     return theme === 'slate' ? 'var(--shell-normal-slate)' : 'var(--shell-normal-light)';
   }
+  window.portfolioOpenWork = (source,href,quiet) => {
+    if(!window.portfolioPlayBlocked || !frame || frame.inert ||
+        source!==frame.contentWindow || pathOf(lastRoute)!==invitation ||
+        !source.portfolioRide || routeFrom(href)!==gallery)return false;
+    switchApp(gallery,quiet===true);
+    return true;
+  };
   function switchApp(route,quiet) {
+    if(resting && route==='/normal-portfolio/'){
+      record(resting.route,resting.state,'pushState');
+      showApp(resting.route,resting.state,quiet,true);
+      return;
+    }
     record(route,null,'pushState');
     showApp(route,null,quiet);
   }
@@ -317,6 +673,9 @@
   }
 
   function showEntrance() {
+    discardPocket();
+    releaseRide();
+    discardGallery();
     discardResting();
     pendingPath=null;
     clearHandoff();
@@ -345,17 +704,64 @@
     frame.contentDocument?.querySelector('#case-title')?.focus({preventScroll: true});
   }
 
-  function showApp(route, childState = null, quiet = false, restoring = false) {
+  function showApp(route, childState = null, quiet = false, restoring = false, touchEntry = false) {
     clearHandoff();
     if(!route.startsWith('/bicycle-world/'))void window.__portfolioNarrationContext?.suspend().catch(()=>{});
+    const changedMode=!!lastRoute &&
+      ((pathOf(lastRoute)===invitation||pageGroup(lastRoute)==='play') !==
+       (pathOf(route)===invitation||pageGroup(route)==='play'));
     lastRoute = route;
     const path=pathOf(route);
+    if(route!==gallery)discardGallery();
+    if(path!==invitation||restoring||route!==invitation||frame||parked||resting)discardPocket();
+    if(path==='/normal-portfolio/')putRideAway();
+    else if(path!==invitation && path!==rideRoot)releaseRide();
+    if(prepared && route===gallery && !frame && parked && prepared.isConnected){
+      frame=prepared;
+      frame.style.removeProperty('visibility');
+      prepared=null;
+      frame.id='portfolio-app';
+      frame.inert=false;
+      frame.style.backgroundColor=surfaceColor(route);
+      const doc=frame.contentDocument;
+      const ready=!!frame.contentWindow.studioArrival?.bound;
+      if(ready){
+        document.title=frame.title=doc.title;
+        applyThemeColor(doc.querySelector('meta[name="theme-color"]')?.content);
+        if(frame.dataset.positioned!==innerWidth+'x'+innerHeight)
+          doc.getElementById('work')?.scrollIntoView({block:'start',behavior:'instant'});
+        frame.focus({preventScroll:true});
+        doc.getElementById('work-title')?.focus({preventScroll:true});
+        const work=frame;
+        const resume=()=>requestAnimationFrame(()=>{
+          if(work===frame && work.contentDocument===doc)doc.dispatchEvent(new CustomEvent('studio:resumed'));
+        });
+        const cover=galleryCovers.get(doc);
+        const title=doc.getElementById('work-title');
+        if(cover && cover.image.isConnected && cover.image.complete && cover.image.naturalWidth &&
+           cover.src===cover.image.currentSrc && doc.location.hash==='#work' &&
+           frame.dataset.positioned===innerWidth+'x'+innerHeight && title &&
+           !doc.querySelector('dialog[open]')){
+          // Already drawn under the ride. A small heading entrance acknowledges
+          // the tap without putting a second full-screen panel over live work.
+          if(!quiet && !reduceMotion.matches)title.animate?.(
+            [{transform:'translateY(3px)',opacity:.9},{transform:'none',opacity:1}],
+            {duration:150,easing:fadeEase});
+          resume();
+        }else bridge(route,quiet,resume);
+      }else{
+        waitForDocument(route,true,quiet,true);
+      }
+      return;
+    }
+    discardGallery();
     if (resting && path==='/normal-portfolio/' && resting.node.isConnected) {
       // Same-document Back keeps the exact scroll position, including an
       // unanchored page. The projects action intentionally targets #work.
       const saved=resting;
       resting=null;
       pendingPath=null;
+      frame?.contentWindow?.stop();
       frame?.remove();
       frame=saved.node;
       frame.id='portfolio-app';
@@ -364,14 +770,26 @@
       document.title=frame.title=doc.title;
       applyThemeColor(doc.querySelector('meta[name="theme-color"]')?.content);
       frame.focus({preventScroll:true});
-      if (restoring && route===saved.route) saved.trigger?.focus({preventScroll:true});
-      else frame.contentWindow.postMessage({type:'lakshya:restore',route,state:childState},location.origin);
-      if (!quiet && !reduceMotion.matches && frame.animate)
-        frame.animate([{opacity:.45},{opacity:1}],{duration:210,easing:fadeEase});
+      if (restoring && route===saved.route) {
+        saved.trigger?.focus({preventScroll:true});
+        doc.dispatchEvent(new CustomEvent('studio:resumed'));
+      }
+      else {
+        frame.contentWindow.postMessage({type:'lakshya:restore',route,state:childState},location.origin);
+        if(!restoring && route===gallery && window.portfolioPlayBlocked){
+          const shown=frame;
+          requestAnimationFrame(()=>{
+            if(frame!==shown||shown.inert||shown.contentDocument!==doc||doc.querySelector('dialog[open]'))return;
+            doc.getElementById('work-title')?.focus({preventScroll:true});
+          });
+        }
+      }
+      bridge(route,quiet||doc.documentElement.classList.contains('reduce-motion'));
       return;
     }
-    if (resting && path!==invitation) discardResting();
-    const hold=frame && window.portfolioPlayBlocked && path===invitation &&
+    if (resting && path!==invitation && pageGroup(route)!=='play') discardResting();
+    const hold=frame && ((window.portfolioPlayBlocked && path===invitation) ||
+      (!window.portfolioPlayBlocked && path==='/bicycle-world/dist/')) &&
       !pendingPath && !document.body.dataset.caseEntry && !resting &&
       pagePath(frame.contentWindow.location.pathname)==='/normal-portfolio/' &&
       frame.contentDocument?.querySelector('#hero-title') &&
@@ -379,12 +797,17 @@
     if (hold) {
       const doc=frame.contentDocument;
       const url=frame.contentWindow.location;
-      resting={node:frame,route:url.pathname+url.search+url.hash,trigger:doc.activeElement};
+      const inView=[...doc.querySelectorAll('article.project-card[data-project]')].map(el=>({el,rect:el.getBoundingClientRect()}))
+        .filter(({rect})=>rect.height && rect.top<innerHeight*.8 && rect.bottom>innerHeight*.2)
+        .sort((a,b)=>Math.abs(a.rect.top+a.rect.height/2-innerHeight/2)-Math.abs(b.rect.top+b.rect.height/2-innerHeight/2))[0]?.el;
+      if(inView)try{sessionStorage.setItem('studio.selectedWork',inView.dataset.project)}catch{}
+      resting={node:frame,route:url.pathname+url.search+url.hash,state:frame.contentWindow.history.state,trigger:[...(inView?.querySelectorAll('.field-entry a, a.project-case-label, a.quick-evidence, a.project-link')||[])].find(a=>a.getClientRects().length)||doc.activeElement};
       frame.id='resting-portfolio';
       frame.inert=true;
       doc.querySelectorAll('video,audio').forEach(media=>media.pause());
       frame=null;
     }
+    if((path===invitation || path===rideRoot) && resumeRide(route,quiet,restoring,childState))return;
     if (frame) {
       if (!route.endsWith('#project-' + document.body.dataset.caseEntry)) revealCaseFrame(false);
       frame.style.backgroundColor = surfaceColor(route);
@@ -395,16 +818,18 @@
       const interrupted=superseded(route);
       if (interrupted) frame.contentWindow.stop();
       if (!interrupted && pagePath(current.pathname) === pagePath(next.pathname)) {
+        if(changedMode)bridge(route,quiet);
         frame.contentWindow.postMessage({type:'lakshya:restore',route,state:childState},location.origin);
       } else {
         const phonePreview='/normal-portfolio/play-on-desktop';
-        const crossing=pageGroup(current.pathname)!==pageGroup(next.pathname) ||
+        const crossing=changedMode || pageGroup(current.pathname)!==pageGroup(next.pathname) ||
           pagePath(current.pathname)===phonePreview || pagePath(next.pathname)===phonePreview;
         // On a quick reversal Safari can keep the old document alive.
         // Preserve its scroll position, focus and unfinished work.
         if (interrupted && pagePath(current.pathname)===pagePath(next.pathname) &&
             frame.contentDocument?.readyState==='complete' && frame.contentWindow.portfolioShellNavigate) {
           pendingPath=null;
+          if(crossing)bridge(route,quiet);
           frame.contentWindow.postMessage({type:'lakshya:restore',route,state:childState},location.origin);
           return;
         }
@@ -424,15 +849,63 @@
         video.load();
       }
     });
-    frame = document.createElement('iframe');
+    const primed=pocket?.isConnected && route===invitation;
+    frame = primed?pocket:document.createElement('iframe');
+    if(primed){
+      pocket=null;
+      frame.style.cssText='';
+      frame.removeAttribute('aria-hidden');
+      frame.inert=false;
+    }
     frame.id = 'portfolio-app';
     frame.style.backgroundColor = surfaceColor(route);
     frame.title = pageGroup(route)==='play' ? 'Lakshya’s bicycle garden' : 'Lakshya’s portfolio';
     frame.allow = 'autoplay; clipboard-write; fullscreen';
     frame.allowFullscreen = true;
-    if (restoring) frame.dataset.portfolioRestore = 'true';
-    waitForDocument(route, true, quiet, Boolean(hold));
-    frame.src = route;
+    // A parked Play view already provided the opening. The paper handoff
+    // replaces a second modal welcome only when crossing back into the studio.
+    const fromGarden=Boolean(parked && path==='/normal-portfolio/');
+    if (restoring || fromGarden) frame.dataset.portfolioRestore = 'true';
+    // The phone ticket and its ready bridge show the same illustration.
+    // When the controller has already bound the buttons, reveal that actual
+    // scene directly. Keep the loading artwork for a cold or in-flight ride.
+    const readyPocket=primed && !!frame.contentWindow.portfolioRide &&
+      !!frame.contentDocument.querySelector('#ride-stops button');
+    if(readyPocket)pendingPath=null;
+    else waitForDocument(route, true, quiet, Boolean(changedMode || hold || fromGarden));
+    // A synchronous signal from the actual controller avoids waiting for
+    // pageshow, a poster, the assistant or a background-tab animation frame.
+    const targetFrame=frame;
+    function enterPocket(){
+      if(frame!==targetFrame || !frame.contentWindow.portfolioRide ||
+          pathOf(lastRoute)!==invitation || pathOf(frame.contentWindow.location.href)!==invitation)return;
+      document.title=frame.title=frame.contentDocument.title;
+      applyThemeColor(frame.contentDocument.querySelector('meta[name="theme-color"]')?.content);
+      if(readyPocket){
+        // The controls are already wired. Let the browser present the
+        // prepared document before resuming motion and optional helpers.
+        performance.mark('pocket-controls-active');
+        afterRidePaint(targetFrame);
+        requestAnimationFrame(()=>setTimeout(()=>{
+          if(frame!==targetFrame || !targetFrame.isConnected || targetFrame.inert ||
+             lastRoute!==invitation || !targetFrame.contentWindow?.portfolioRide)return;
+          targetFrame.contentDocument.dispatchEvent(new Event('studio:pocket-visible'));
+        },0));
+      }else{
+        settleHandoff(invitation);
+        frame.contentDocument.dispatchEvent(new Event('studio:pocket-visible'));
+      }
+    }
+    targetFrame.addEventListener('studio:pocket-ready',enterPocket);
+    targetFrame.addEventListener('studio:garden-loading',()=>{
+      if(frame!==targetFrame || !documentWait?.garden || !documentWait.layer.isConnected ||
+         !targetFrame.contentWindow?.portfolioTouchGarden ||
+         targetFrame.contentDocument?.body?.dataset.startupState!=='loading' ||
+         pathOf(targetFrame.contentWindow.location.href)!==rideRoot)return;
+      settleDocument(targetFrame.contentWindow.location.href);
+      if(documentWait?.covered)targetFrame.contentWindow.performance.mark('garden-single-loader');
+    });
+    if(!primed)frame.src = route;
     frame.addEventListener('load', event => {
       if (!frame || event.currentTarget!==frame) return;
       const view = frame.contentWindow;
@@ -469,7 +942,17 @@
       entrance.hidden = true;
       document.documentElement.classList.add('portfolio-app-open');
     }
-    document.body.insertBefore(frame,resting?.node || null);
+    // Moving an existing iframe with insertBefore would restart its navigation.
+    if(!primed)document.body.insertBefore(frame,resting?.node || parked?.node || null);
+    else if(frame.contentWindow.portfolioRide){
+      enterPocket();
+      // The ticket has already pushed this route. Avoid a second state
+      // write and a forced focus layout on an ordinary touch activation.
+      const child=frame.contentWindow.history.state;
+      if(child!=null)record(route,child);
+      if(!frame.inert && (!readyPocket || !touchEntry))frame.focus({preventScroll:true});
+    }
+
   }
 
   document.addEventListener('click', event => {
@@ -479,9 +962,12 @@
     const route = routeFrom(link.href);
     if (!route) return;
     event.preventDefault();
-    if(pageGroup(route)==='play')unlockPlayNarration();
     record(route, null, 'pushState');
-    showApp(route);
+    const directTouch=event.pointerType==='touch'||(event.detail>0 && matchMedia('(pointer: coarse)').matches);
+    showApp(route,null,false,false,directTouch);
+    // Start navigation first. Narration still unlocks in the same trusted
+    // gesture. The illustrated phone ride has no narrated 3D scene.
+    if(pathOf(route)===rideRoot&&!window.portfolioPlayBlocked)unlockPlayNarration();
   });
 
   // Same-origin child history must be registered before a visitor can immediately
@@ -524,6 +1010,8 @@
       return;
     }
     if (event.data.type === 'lakshya:surface-ready') {
+      if(frame.dataset.preparedWork && frame.contentWindow.studioArrival?.bound!==true &&
+         frame.contentDocument?.readyState!=='complete')return;
       settleHandoff(route);
       return;
     }
@@ -537,6 +1025,28 @@
     else showApp(route,history.state?.[childStateKey],false,true);
   });
 
+  // The 3D frame owns its CSS, boot module and decoder hints. WebKit
+  // can dispatch parent preloads again in the child at the same time.
+  // The ticket and its real links are usable before the preview starts.
+  // The prepared document has no 3D, audio, video download or tracking.
+  if(window.portfolioPlayBlocked && location.pathname==='/' && !location.hash){
+    // Let the ticket render first. The small illustrated ride can then
+    // prepare alongside the ticket images, even if one is slow to arrive.
+    requestAnimationFrame(()=>preparePocket());
+    // The ticket may be tapped while its artwork is loading, or revisited
+    // via Back. A real Play intent gets a head start without blocking click.
+    const playLink=entrance?.querySelector('a.play');
+    playLink?.addEventListener('pointerdown',event=>{
+      if(event.isPrimary && event.button===0 && !event.ctrlKey && !event.shiftKey &&
+         !event.altKey && !event.metaKey)preparePocket(true);
+    },{passive:true});
+    playLink?.addEventListener('focus',()=>{
+      if(playLink.matches(':focus-visible'))preparePocket();
+    });
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden && document.readyState==='complete')preparePocket();
+    });
+  }
   const requested = location.pathname === '/' && routeFrom(new URLSearchParams(location.hash.slice(1)).get('open'));
   const restored = routeFrom(history.state?.[stateKey]);
   if (requested) {

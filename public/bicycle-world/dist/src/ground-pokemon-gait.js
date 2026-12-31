@@ -107,7 +107,7 @@ export function createGroundPokemonGait(id,model){
     q1.copy(torso.quaternion).multiply(leg.upper.quaternion);targetDirection.copy(leg.target).sub(knee).normalize().applyQuaternion(inverse.copy(q1).invert());leg.lower.quaternion.setFromUnitVectors(leg.d2,targetDirection);
     q2.copy(q1).multiply(leg.lower.quaternion);leg.foot.quaternion.copy(q2.invert()).multiply(leg.desiredRotation);
   }
-  function update({time=0,dt,speed=0,distance,turnRate=0,reduced=false,lighter=false,reaction=0}={}){
+  function update({time=0,dt,speed=0,distance,turnRate=0,reduced=false,lighter=false,reaction=0,rest=0,breath=0,stir=0,wake=0}={}){
     if(disposed)return;
     const rewound=lastTime!==null&&time<lastTime;if(rewound){phase=0;lastDistance=null;contacts.reset();}
     const elapsed=rewound?0:Number.isFinite(dt)?clamp(dt,0,.1):lastTime===null?0:clamp(time-lastTime,0,.1);lastTime=time;
@@ -119,13 +119,41 @@ export function createGroundPokemonGait(id,model){
     if(!quiet)phase+=(travel/scale+Math.abs(turnRate)*elapsed*.55)/(stride/duty);
     if(Number.isFinite(distance))lastDistance=distance;
     amount=quiet?0:THREE.MathUtils.lerp(amount,moving?clamp(Math.abs(speed)/.18):0,1-Math.exp(-12*elapsed));
+    // Let planted paws turn with the chest before the last walking
+    // contact is released. A fixed world-space foot would otherwise
+    // jerk sideways when the rider first sees the settled pose.
+    const settle=THREE.MathUtils.smoothstep(rest,0,.26);
+    amount*=1-settle;
     const angle=phase*Math.PI*2,roll=Math.sin(angle)*.030*amount-clamp(turnRate*.035,-.025,.025)*amount,pitch=Math.sin(angle*2+.4)*.014*amount,heave=Math.cos(angle*2)*.012*amount;
     torso.position.copy(torsoRest);torso.position.x+=Math.sin(angle)*.012*amount;torso.position.y+=heave-.05*amount;torso.quaternion.setFromAxisAngle(axisX,pitch).multiply(deltaRotation.setFromAxisAngle(axisZ,roll));
     samplePokemonAttention('bulbasaur',time,amount,turnRate,quiet,attention);
     head.position.copy(head.userData.bindLocal);head.quaternion.setFromAxisAngle(axisX,-pitch*.6+attention.pitch).multiply(deltaRotation.setFromAxisAngle(axisZ,-roll*.6));
     if(!quiet)head.quaternion.multiply(deltaRotation.setFromAxisAngle(axisY,attention.yaw+reaction*.055));
     bulb.quaternion.setFromAxisAngle(axisX,-pitch*.65+Math.sin(angle*2-.55)*.009*amount).multiply(deltaRotation.setFromAxisAngle(axisZ,-roll*.55+Math.sin(angle-.65)*.013*amount));
-    contacts.update({phase,dt:elapsed,moving,quiet,amount});for(const leg of legs){leg.upper.position.copy(leg.upper.userData.bindLocal);solve(leg);}
+    // The heavy bulb settles with the spine. Lower the muzzle between the
+    // front paws and keep the pads on the ground as the elbows flex.
+    if(rest||wake){
+      head.quaternion.slerp(deltaRotation.identity(),settle);
+      torso.position.y-=(.135-.012*breath)*rest;
+      torso.quaternion.multiply(deltaRotation.setFromAxisAngle(axisX,.031*rest+.051*wake));
+      head.position.y-=.337*rest-.088*wake;
+      head.position.z+=.064*rest+.052*wake;
+      head.quaternion.multiply(deltaRotation.setFromAxisAngle(axisX,.421*rest-.22*wake+.035*stir))
+        .multiply(deltaRotation.setFromAxisAngle(axisY,.11*rest+.071*stir))
+        .multiply(deltaRotation.setFromAxisAngle(axisZ,.041*rest));
+      bulb.quaternion.multiply(deltaRotation.setFromAxisAngle(axisX,-.147*rest+.064*wake+.032*stir));
+    }
+    contacts.update({phase,dt:elapsed,moving,quiet,amount});
+    for(const leg of legs){
+      leg.upper.position.copy(leg.upper.userData.bindLocal);
+      if(rest||wake){
+        leg.target.lerp(leg.rest,settle);
+        leg.desiredRotation.slerp(leg.footRotation,settle);
+        leg.target.z+=leg.front?.035*rest+.10*wake:-.074*rest;
+        leg.target.x-=leg.side*.042*rest;
+      }
+      solve(leg);
+    }
     model.updateMatrixWorld(true);skeleton.update();
   }
   function reset(){for(const value of bones){value.position.copy(value.userData.bindLocal);value.quaternion.identity();}contacts.reset();phase=0;amount=0;lastTime=null;lastDistance=null;model.updateMatrixWorld(true);skeleton.update();}

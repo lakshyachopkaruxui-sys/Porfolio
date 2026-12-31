@@ -17,7 +17,7 @@ export const NORMAL_PROJECT_CATEGORIES = {'jan-aushadhi': ['research', 'interact
 
 // Keep this alternate entry in sync with the same case study as the reader.
 import { NORMAL_PROJECT_CONTEXT as catalogue } from './project-catalogue.js?v=0d93db3cd989';
-import jan from './reader-data/jan-aushadhi.json?v=e9bd59458950' with {type:'json'};
+import jan from './reader-data/jan-aushadhi.json?v=30ee65577264' with {type:'json'};
 export const NORMAL_PROJECT_CONTEXT = {'jan-aushadhi':catalogue['jan-aushadhi']};
 export const NORMAL_PROJECT_PROCESS = {'jan-aushadhi':jan.process};
 export const NORMAL_PROJECT_STORIES = {'jan-aushadhi':jan.story};
@@ -30,7 +30,7 @@ export const PROJECT_COVERS = {
   'pixel-mania': {"src": "./assets/project-covers/evidence/pixel-mania-editorial.webp", "width": 1600, "height": 838, "alt": "A graphite iPad displays the Pixel Mania drawing board with a blue, pink and orange pixel heart.", "caption": "A heart drawn on the Pixel Mania board, where each tap changes a square’s colour."},
   syringe: {"src": "./assets/project-covers/evidence/syringe-studio-v2-editorial.webp", "width": 1600, "height": 838, "alt": "A 3D view of the 20 cc syringe with four curved finger rests around the black plunger.", "caption": "Four curved finger rests form a collar where the plunger enters the barrel."},
   'workplace-mode': {"src": "./assets/project-covers/evidence/workplace-drive-editorial.webp", "width": 1280, "height": 670, "alt": "From the back seat, the road ahead and the illuminated stereo are visible together.", "caption": "Road and stereo seen from the back seat. Context photograph by Eugene Krasnaok on Unsplash."},
-  'jan-aushadhi': {"src": "./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp", "width": 1280, "height": 670, "alt": "Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies.", "caption": "In this example, Park Lane has only the tablets. Market Road has both items."},
+  'jan-aushadhi': {"src": "./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp", "width": 1280, "height": 670, "alt": "Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies.", "caption": "In my prototype, you can check which items each pharmacy lists in stock."},
 };
 
 // Listing and case-opening covers share the approved composition; the original

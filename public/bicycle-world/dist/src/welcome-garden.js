@@ -1,40 +1,32 @@
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {wildflower} from './slipstream.js';
+import {mergePaintedParts} from './painted-parts.js';
 
 /** A small, owned entrance set. Static parts share one vertex-colour draw call. */
-export function createWelcomeGarden(THREE) {
+function makeGardenGeometry(THREE) {
   const pieces = [];
   const palette = {
     grass: '#a9c993', soil: '#b8936b', path: '#f9e4b0',
     leaf: '#507c68', lightLeaf: '#a8c480', shadeLeaf: '#397168',
     timber: '#aa8870', gate: '#f5ede0', stone: '#a6b2ac', water: '#96bfce',
   };
-  const transform = new THREE.Matrix4();
-  const color = new THREE.Color();
+  const cube = new THREE.BoxGeometry(1,1,1);
+  const leaf = new THREE.IcosahedronGeometry(1,0);
+  const stone = new THREE.IcosahedronGeometry(1,1);
   const translation = new THREE.Vector3();
   const rotation = new THREE.Euler();
   const quaternion = new THREE.Quaternion();
   const scale = new THREE.Vector3();
 
   function add(geometry, tint, position, size = [1, 1, 1], angles = [0, 0, 0]) {
-    const prepared = geometry.index ? geometry.toNonIndexed() : geometry.clone();
-    geometry.dispose();
-    prepared.deleteAttribute('uv');
     translation.fromArray(position);
     rotation.set(...angles);
     quaternion.setFromEuler(rotation);
     scale.fromArray(size);
-    transform.compose(translation, quaternion, scale);
-    prepared.applyMatrix4(transform);
-    color.set(tint);
-    const colors = new Float32Array(prepared.getAttribute('position').count * 3);
-    for (let i = 0; i < colors.length; i += 3) {
-      colors[i] = color.r; colors[i + 1] = color.g; colors[i + 2] = color.b;
-    }
-    prepared.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    pieces.push(prepared);
+    const matrix = new THREE.Matrix4().compose(translation,quaternion,scale);
+    pieces.push({geometry,matrix,color:new THREE.Color(tint)});
   }
   function box(tint, position, size, angles) {
-    add(new THREE.BoxGeometry(1, 1, 1), tint, position, size, angles);
+    add(cube, tint, position, size, angles);
   }
   function ribbon(points, width, tint) {
     const curve = new THREE.CatmullRomCurve3(points.map(point => new THREE.Vector3(...point)));
@@ -121,22 +113,38 @@ export function createWelcomeGarden(THREE) {
   ];
   for (const [x, z, height, tint] of trees) {
     add(new THREE.CylinderGeometry(.045, .065, height * .64, 5), palette.timber, [x, height * .32, z]);
-    add(new THREE.IcosahedronGeometry(1, 0), tint, [x, height * .76, z], [height * .32, height * .44, height * .28]);
-    add(new THREE.IcosahedronGeometry(1, 0), tint, [x - height * .16, height * .61, z + .03], [height * .27, height * .27, height * .24]);
-    add(new THREE.IcosahedronGeometry(1, 0), tint, [x + height * .17, height * .64, z + .03], [height * .25, height * .30, height * .23]);
+    add(leaf, tint, [x, height * .76, z], [height * .32, height * .44, height * .28]);
+    add(leaf, tint, [x - height * .16, height * .61, z + .03], [height * .27, height * .27, height * .24]);
+    add(leaf, tint, [x + height * .17, height * .64, z + .03], [height * .25, height * .30, height * .23]);
   }
-  const tufts = [[-1.65,.10],[-1.40,.50],[-1.02,.71],[.97,.74],[1.31,.60],[1.59,.20],[-1.69,-.33],[1.08,-.98]];
-  for (const [x, z] of tufts) {
-    for (let i = -1; i <= 1; i++) {
-      add(new THREE.ConeGeometry(.045, .19, 3), i ? palette.leaf : palette.lightLeaf, [x + i * .045, .075, z], [.7, 1, .7], [0, i, i * .22]);
+  // Two low clusters to frame the gate, clear of the path and parked bicycle.
+  const petals = [], tints = [];
+  const blooms = [wildflower(0), wildflower(1), wildflower(2)];
+  for (const [x,z,h,angle,kind] of [
+    [-1.50,.39,.25,.29,0],[-1.64,.47,.17,-.09,2],
+    [1.07,.66,.24,-.31,1],[1.23,.59,.18,.13,2],[.94,.74,.16,-.54,0],
+  ]) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    for (const v of blooms[kind]) {
+      petals.push(x + h*(c*v.x + s*v.z), h*v.y, z + h*(c*v.z - s*v.x));
+      tints.push(v.color.r, v.color.g, v.color.b);
     }
   }
+  const flowers = new THREE.BufferGeometry();
+  flowers.setAttribute('position', new THREE.Float32BufferAttribute(petals, 3));
+  flowers.setAttribute('color', new THREE.Float32BufferAttribute(tints, 3));
+  flowers.computeVertexNormals();
+  pieces.push({geometry:flowers});
   for (const [x, z, size] of [[1.63,.38,.10],[1.68,-.23,.08],[-1.68,.28,.12],[-1.43,.68,.08]]) {
-    add(new THREE.IcosahedronGeometry(1, 1), palette.stone, [x, size * .30, z], [size, size * .58, size * .75]);
+    add(stone, palette.stone, [x, size * .30, z], [size, size * .58, size * .75]);
   }
-  const geometry = mergeGeometries(pieces, false);
-  pieces.forEach(piece => piece.dispose());
+  const geometry = mergePaintedParts(pieces);
+  new Set(pieces.map(piece=>piece.geometry)).forEach(source=>source.dispose());
   geometry.computeBoundingSphere();
+  return geometry;
+}
+
+export function createWelcomeGarden(THREE,geometry=makeGardenGeometry(THREE)) {
   const material = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, metalness: 0, flatShading: true});
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'Welcome garden entrance';
@@ -144,7 +152,7 @@ export function createWelcomeGarden(THREE) {
   let disposed = false;
   return {
     group: mesh,
-    get resourceCounts() { return {geometries: 1, materials: 1, drawCalls: 1, triangles: geometry.getAttribute('position').count / 3, disposed}; },
+    get resourceCounts() { return {geometries: 1, materials: 1, drawCalls: 1, triangles: geometry.index.count / 3, disposed}; },
     dispose() {
       if (disposed) return;
       disposed = true;

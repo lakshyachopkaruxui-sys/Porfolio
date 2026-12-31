@@ -124,7 +124,7 @@ const observations = {
     'M8 9L37 6 39 50 11 53ZM13 15L32 13 33 20 14 22ZM15 29l8-1m-8 6 5-1M47 17l18-2 1 21-14 2M51 21l9-1m-9 5 6-1M28 49l-1-18q1-5 4-2l3 11 3-2 4 2 3-1 4 5q1 5-2 12m-13 1-10-9q-2-5 5-2M25 26l-4-3m12 1 3-4'
   ],
   syringe: [
-    'Room for a glove',
+    'The finger rests',
     'Varun’s model shows the curved thumb rest and four finger supports. I kept the original 74 mm of plunger travel.',
     'M17 14q-5-10 4-9l20 19 15-13q6-3 8 4l-6 7q13 7 1 13l-8-2-1 8q-3 5-8 0l1-9-21-19ZM18 5q-12 2-13 18 1 6 9 5l12-12M34 21l-8 10m18 3-9 11L24 36l7-10M16 52l20-1m-15-4-6 5 6 4m10-9 6 4-6 5M46 25l8-8'
   ],
@@ -182,12 +182,60 @@ function showObservation(figure,caption,index,view) {
   wording.append(argument);
 }
 
+// Text stays native at reading size. The linked, enlargeable illustration stays intact.
+function setStudioPanel(frame, src) {
+  frame.querySelector('.studio-panel')?.remove();
+  const key = /\/decisions\/(connectaid|giggles|jan-aushadhi)\.svg/.exec(src)?.[1];
+  if (!key) return;
+  const panel = document.createElement('span');
+  panel.className = 'studio-panel';
+  panel.setAttribute('aria-hidden', 'true');
+  const add = (el, text, cls) => {
+    const child=document.createElement('span');
+    child.className=cls;
+    if(text) child.textContent=text;
+    el.append(child);
+    return child;
+  };
+  if (key==='connectaid') {
+    add(panel,'Search by specialty','studio-heading');
+    add(panel,'Type a specialty','studio-query');
+    for(const [label, action] of [['Before','Start at the tiles'],['Revision','Book from search']]) {
+      const line=add(panel,'','studio-step');
+      add(line,label,'studio-stage');
+      add(line,action,'studio-result');
+    }
+  } else if (key==='giggles') {
+    add(panel,'Who needed a hint?','studio-heading');
+    for (const [name, kind] of [['Right on the first try','check'],['Right after a hint','hint']]) {
+      const row=add(panel,'','studio-score');
+      add(row,'','studio-'+kind);
+      add(row,name,'studio-result');
+      add(row,'1 point','studio-points');
+    }
+  } else {
+    add(panel,'Tablets + ORS','studio-heading');
+    add(panel,'Example','studio-example');
+    for(const [name, distance, items, rate, status] of [['Park Lane','600 m','Tablets','₹12','ORS missing'],['Market Road','1.2 km','Tablets + ORS','₹20','Both listed']]){
+      const stop=add(panel,'','studio-pharmacy');
+      add(stop,name,'studio-branch');
+      add(stop,distance,'studio-distance');
+      add(stop,items,'studio-items');
+      add(stop,rate,'studio-price');
+      add(stop,status,'studio-stock');
+    }
+  }
+  frame.prepend(panel);
+}
+
 function mountOpeningEvidence(figure, opening, preparedImage) {
   const views = opening.views.filter(view => contentURL(view.src, {asset: true}));
   if (!views.length) return false;
   figure.classList.add('opening-evidence');
   const frame = node('a', undefined, figure, 'opening-evidence-frame');
   frame.dataset.caseImage = '';
+  (()=>{const el=frame;if(el.closest('#case-reader')?.dataset.project!=='syringe')return;
+ const mark=document.createElement('span');mark.className='grip-contour';mark.setAttribute('aria-hidden','true');el.append(mark)})();
   frame.style.setProperty('--opening-ratio', String(views[0].width / views[0].height));
   frame.target = '_blank';
   frame.rel = 'noopener';
@@ -219,11 +267,12 @@ function mountOpeningEvidence(figure, opening, preparedImage) {
         previous.setAttribute('aria-hidden','true');
         frame.append(previous);
         const wipe = previous.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 0 100%)'}],
-          {duration:460,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
+          {duration:300,easing:'cubic-bezier(.22,.75,.2,1)',fill:'both'});
         wipe.finished.then(()=>previous.remove(),()=>previous.remove());
       }
       image = decodedImage;
     }
+    setStudioPanel(frame,src);
     image.alt = view.alt;
     image.width = view.width;
     image.height = view.height;
@@ -476,8 +525,8 @@ export function renderCaseStudy({reader, content, project, context, process, sto
   const heroArt = node('figure', undefined, hero, 'story-hero-art case-hero-visual');
   if(project.id==='dhan-drishti'){
     opening={...opening,views:[
-      {label:'Rice fields',src:'./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp',width:1280,height:670,fit:'cover',alt:'Green rice plants and grain heads in the field.',caption:'Paddy photograph by Sandhiya Rangasami (cropped).'},
-      {label:'Root study',src:'./assets/cases/dhan-drishti/visuals/roots-in-mist.webp',width:1408,height:768,fit:'contain',alt:'Concept drawing showing rice roots suspended above a nutrient mist.',caption:'A concept drawing of the pump supplying mist to exposed roots.'}
+      {label:'Paddy',src:'./assets/project-covers/evidence/dhan-drishti-paddy-editorial.webp',width:1280,height:670,fit:'cover',alt:'Green rice plants and grain heads in the field.',caption:'Paddy photograph by Sandhiya Rangasami (cropped).'},
+      {label:'Roots',src:'./assets/cases/dhan-drishti/visuals/roots-in-mist.webp',width:1408,height:768,fit:'contain',alt:'Concept drawing showing rice roots suspended above a nutrient mist.',caption:'A concept drawing of the pump supplying mist to exposed roots.'},{"label": "Failure", "src": "assets/decisions/dhan-drishti.svg", "alt": "Scenario comparison. A paddy can be irrigated manually. In the imagined mist chamber a second pump is needed.", "caption": "In my mist chamber scenario, the backup buys time for a repair. How long it must last is still an open question.", "width": 800, "height": 420, "fit": "contain"}
     ]};
   }
   const hasEvidence = opening?.views?.length && mountOpeningEvidence(heroArt, opening, preparedImage);
@@ -779,6 +828,7 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     });
   } else revealCovers();
   mountChapterArt(project.id,content);
+  mountDecisionTrail(reader,layout,project.id,entries,cleanups);
   cleanups.push(mountCaseSectionNav({scroller: reader, nav, sections: entries.map(entry => entry.section)}));
   cleanups.push(mountCaseImageViewer({root: content, reader}));
   return dispose;
@@ -786,4 +836,244 @@ export function renderCaseStudy({reader, content, project, context, process, sto
     dispose();
     throw error;
   }
+}
+
+// Present the decision trail at the boundary between the project introduction
+// and its longer record. All links reuse the chapter reader's navigation.
+function mountDecisionTrail(reader,layout,id,entries,cleanups) {
+  const trails = {
+  "jan-aushadhi": [
+    {
+      "chapter": "case-service-models",
+      "label": "From call to counter",
+      "detail": "Our flow model showed that stock could change between a family’s phone call and their visit to the pharmacy."
+    },
+    {
+      "chapter": "case-opportunity",
+      "label": "The missing sachet",
+      "detail": "In my example, ₹12 buys only the tablets, so the receipt keeps the missing ORS in view."
+    },
+    {
+      "chapter": "case-next",
+      "label": "One trip or two?",
+      "detail": "I’d ask caregivers what they expect to collect and pay, then check whether one visit actually fills the prescription."
+    }
+  ],
+  "syringe": [
+    {
+      "chapter": "case-research",
+      "label": "Pain after extended use",
+      "detail": "In our survey covering several syringe sizes, 16 of 25 people at Vishwaraj Hospital reported pain after extended use."
+    },
+    {
+      "chapter": "case-solution",
+      "label": "Reversing the grip",
+      "detail": "I curved the thumb rest for pushing and rounded the underside of the flange for drawing fluid."
+    },
+    {
+      "chapter": "case-evaluation",
+      "label": "The leaking prototype",
+      "detail": "Three practitioners rated the grip more secure but felt less precise setting a dose, and the print leaked under pressure."
+    }
+  ],
+  "giggles": [
+    {
+      "chapter": "case-feedback",
+      "label": "Two ways to score",
+      "detail": "I gave one point for a correct answer on the first try or after a hint."
+    },
+    {
+      "chapter": "case-testing",
+      "label": "Help at the table",
+      "detail": "At Vishwansh Foundation, teachers guided early attempts, so completing a turn couldn’t tell us whether a child played independently."
+    },
+    {
+      "chapter": "case-findings",
+      "label": "Where children reached",
+      "detail": "Some players reached for the phone to answer, so I’d test a matching symbol on the prompt, deck and tray."
+    }
+  ],
+  "connectaid": [
+    {
+      "chapter": "case-synthesis",
+      "label": "A return visit",
+      "detail": "We gave Records a permanent tab so patients returning for a report could skip the booking steps."
+    },
+    {
+      "chapter": "case-testing",
+      "label": "A missed tab",
+      "detail": "In sessions with six people, some missed the bottom bar, so we thickened the line above the active tab."
+    },
+    {
+      "chapter": "case-reflection",
+      "label": "Last month’s prescription",
+      "detail": "The marker points to Home at launch, so I’d test whether patients can find a prescription without naming Records."
+    }
+  ],
+  "pixel-mania": [
+    {
+      "chapter": "case-exhibition",
+      "label": "A name in blue",
+      "detail": "A visitor spelled “Payal” in blue, the first colour in the cycle, and I wondered how much the order mattered."
+    },
+    {
+      "chapter": "case-iteration",
+      "label": "The cost of magenta",
+      "detail": "I calculated that filling 18 blank squares in magenta takes 72 taps by cycling or 19 with a palette."
+    },
+    {
+      "chapter": "case-reflection",
+      "label": "A single wrong square",
+      "detail": "I’d time both filling a block and repairing one square to see when choosing a colour once helps."
+    }
+  ],
+  "workplace-mode": [
+    {
+      "chapter": "case-task",
+      "label": "Waiting for a song",
+      "detail": "One driver recalled checking the screen repeatedly during a slow song change, which gave me a specific delay to investigate."
+    },
+    {
+      "chapter": "case-constraints",
+      "label": "Avoiding a second skip",
+      "detail": "When a reply goes missing, my dashboard lets drivers check what’s playing without sending another skip."
+    },
+    {
+      "chapter": "case-reflection",
+      "label": "Does the panel help?",
+      "detail": "I’d drop the extra panel if drivers identify the last confirmed song just as accurately with the status message alone."
+    }
+  ],
+  "tear": [
+    {
+      "chapter": "case-first-feedback",
+      "label": "A spoken cue",
+      "detail": "One desktop visitor repeated the pull after a spoken cue, so I kept the gesture and added visible instructions."
+    },
+    {
+      "chapter": "case-forest",
+      "label": "Looking down in Forest",
+      "detail": "Headset visitors noticed bare ground, so I varied the grass height and filled the gaps beside the pond."
+    },
+    {
+      "chapter": "case-evaluation",
+      "label": "Turning in the headset",
+      "detail": "I checked movement on desktop, but I still need to measure frame times while turning in Forest on Quest 3S."
+    }
+  ],
+  "dhan-drishti": [
+    {
+      "chapter": "case-scenario",
+      "label": "A night without mist",
+      "detail": "I imagined a pump failing after dark to trace who could restore the spray before the backup ran out."
+    },
+    {
+      "chapter": "case-literature",
+      "label": "What the sources supported",
+      "detail": "A review flagged clogged misters, but I couldn’t verify how long rice roots tolerate a break in the spray."
+    },
+    {
+      "chapter": "case-next",
+      "label": "The repair clock",
+      "detail": "I’d compare the time a grower and technician need to restore the spray with how long the backup lasts."
+    }
+  ]
+};
+  const choices = {
+    "jan-aushadhi":["Before the second trip", "patient-app","selected-service","next"],
+    "syringe":["What changed in the hand", "prototype","reflection"],
+    "giggles":["What a point can hide", "interaction","reflection"],
+    "connectaid":["Coming back for a report", "product","reflection"],
+    "pixel-mania":["One colour, many taps", "interaction","reflection"],
+    "workplace-mode":["Did the track change?", "findings","reflection"],
+    tear:["Learning to cross", "doorway","current-result","reflection"],
+    "dhan-drishti":["Buying time for a repair", "concepts","next"]
+  };
+  const main=layout.querySelector('.story-narrative');
+  if(!main||!trails[id]||!choices[id])return;
+  const [question,...keep]=choices[id];
+  const linked=trails[id].map(step=>entries.find(e=>e.section.id===step.chapter));
+  if(linked.some(e=>!e))return;
+  const create=(parent,tag,classname,text)=>{
+    const n=document.createElement(tag);
+    n.className=classname;
+    if(tag==='button') n.type='button';
+    if(text)n.textContent=text;
+    parent.append(n);
+    return n;
+  };
+  const bar=document.createElement('div');
+  bar.className='reading-choice';
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Reading depth');
+  const short=create(bar,'button','brief-mode','Key decisions');
+  const full=create(bar,'button','full-mode','Full study');
+  main.prepend(bar);
+  const trail=document.createElement('section');
+  trail.className='ink-trail';
+  trail.setAttribute('aria-label','Key decisions with links to the evidence');
+  bar.after(trail);
+  create(trail,'h3','ink-question',question);
+  const list=create(trail,'ol','ink-rows');
+  const active=new URL(location.href).searchParams.has('chapter');
+  let compact=false, back;
+  for(const {section} of entries) {
+    if(main.contains(section)&&!keep.includes(section.id.slice(5)))section.classList.add('detailed-record');
+  }
+  function setReading(value){
+    compact=value;
+    layout.classList.toggle('short-journey',compact);
+    trail.hidden=!compact;
+    short.setAttribute('aria-pressed',String(compact));
+    full.setAttribute('aria-pressed',String(!compact));
+    back?.remove();back=null;
+    reader.dispatchEvent(new Event('scroll'));
+  }
+  function reveal(el){
+    el.focus({preventScroll:true});
+    const top=reader.scrollTop+el.getBoundingClientRect().top-reader.querySelector('.reader-portfolio-bar').getBoundingClientRect().bottom-24;
+    reader.scrollTo({top,behavior:'instant'});
+  }
+  function skim(){
+    if(!compact){
+      const u=new URL(location.href);
+      if(u.searchParams.has('chapter')){u.searchParams.delete('chapter');history.replaceState(history.state,'',u)}
+      setReading(true);
+    }
+  }
+  short.addEventListener('click',()=>{skim();reveal(short)});
+  full.addEventListener('click',()=>{setReading(false);reveal(full)});
+  // Capture before chapter geometry, focus or scroll offsets are measured.
+  for(const entry of entries){
+    entry.jump.addEventListener('click',event=>{
+      if(event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      if(compact && main.contains(entry.section))setReading(false);
+      else if(back){back.remove();back=null;}
+    },true);
+  }
+  trails[id].forEach((point,k)=>{
+    const entry=linked[k];
+    const item=create(list,'li','ink-point');
+    const link=create(item,'button','ink-link');
+    link.setAttribute('aria-controls',point.chapter);
+    create(link,'span','ink-index','0'+(k+1)).setAttribute('aria-hidden','true');
+    const copy=create(link,'span','ink-copy');
+    create(copy,'strong','ink-label',point.label);
+    create(copy,'span','ink-detail',point.detail);
+    create(link,'span','ink-arrow','↘').setAttribute('aria-hidden','true');
+    link.addEventListener('click',()=>{
+      entry.jump.click();
+      const h=entry.section.querySelector('h3');
+      back=create(entry.section,'button','evidence-return trail-return','← Back to key decisions');
+      h.after(back);
+      back.addEventListener('click',()=>{skim();reveal(link)});
+    });
+  });
+  setReading(!active);
+  // On a history restore the original scroll position belongs to a specific depth.
+  const onBeforePrint=()=>layout.classList.remove('short-journey');
+  const onAfterPrint=()=>layout.classList.toggle('short-journey',compact);
+  window.addEventListener('beforeprint',onBeforePrint);
+  window.addEventListener('afterprint',onAfterPrint);
+  cleanups.push(()=>{window.removeEventListener('beforeprint',onBeforePrint);window.removeEventListener('afterprint',onAfterPrint)});
 }

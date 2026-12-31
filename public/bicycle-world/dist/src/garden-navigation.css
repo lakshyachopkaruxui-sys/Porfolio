@@ -1,0 +1,133 @@
+/* Garden trail. All navigation, including nested readers, shares one set of tap targets.
+   Declare this layer before the older room-specific material rules. */
+@layer garden-trail {
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.vb-header,.welcome-masthead,.mobile-mode-bar) {
+    --trail-ink:#243933;--trail-paper:#fff9ed;--trail-leaf:#d8ebd9;--trail-sun:#ffd084;
+    --trail-font:600 .9rem/1.22 var(--font-body,sans-serif);
+    --trail-shadow:0 6px 22px #12231926,0 2px 4px #44391b16,inset 0 1px #ffffffc9;
+    --trail-pad:14px;
+  }
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions):not([hidden]) {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:3px!important;flex-flow:row wrap!important;width:max-content!important;
+    min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;
+    padding:6px!important;background:var(--trail-paper)!important;
+    border:1px solid #ffffffc2!important;border-radius:24px!important;
+    box-sizing:border-box!important;box-shadow:var(--trail-shadow)!important;
+    color:var(--trail-ink)!important;
+  }
+  #world-controls #ride-tools {max-width:calc(100vw - 28px)!important;margin-inline:auto!important}
+  :is(.works-header,.personal-header,.oak-header,.about-header,.masthead,.gr-header):has(> [data-trail-bar]){
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    flex-wrap:wrap!important;gap:10px!important;
+  }
+  :is(.works-header,.personal-header,.oak-header,.about-header,.masthead,.gr-header)>[data-trail-bar]{
+    margin:0 0 0 auto!important;flex:0 1 auto!important;
+  }
+  :is(.works-header,.personal-header,.oak-header,.about-header) > div:first-child{
+    width:fit-content!important;max-width:100%!important;flex:0 1 auto!important;min-width:0!important;
+    padding:10px 16px!important;border-radius:19px!important;color:var(--trail-ink,#243933)!important;
+    background:#fff9edf5!important;box-shadow:0 3px 12px #12231917!important;
+  }
+  :is(#works-room-title,#personal-room-title,#oak-lab-title,#about-experience-title){
+    font:700 clamp(1.16rem,1.65vw,1.45rem)/1.2 var(--font-body,sans-serif)!important;
+    letter-spacing:-.025em!important;color:#243933!important;margin:0!important;
+  }
+  .reader-top[data-trail-bar] {margin-inline:auto!important;justify-content:center!important}
+  @supports ((backdrop-filter:blur(10px)) or (-webkit-backdrop-filter:blur(10px))) {
+    @media not (prefers-reduced-transparency:reduce){
+      :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions){
+        --trail-paper:rgba(255,250,239,.93);
+        backdrop-filter:blur(13px) saturate(125%)!important;-webkit-backdrop-filter:blur(13px) saturate(125%)!important;
+      }
+    }
+  }
+  /* An outgoing Portfolio link occupies only its icon, label and padding. */
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header,.welcome-masthead,.mobile-mode-bar)
+   :is([data-mode-switch],.play-music-dock,.cloud-gallery-tools):not([hidden]) {
+    display:flex!important;position:relative!important;inset:auto!important;
+    padding:0!important;margin:0!important;gap:0!important;align-items:center!important;
+    border:0!important;background:none!important;box-shadow:none!important;
+    flex:0 0 auto!important;order:0!important;inline-size:max-content!important;
+    min-inline-size:0!important;max-inline-size:none!important;block-size:auto!important;
+    isolation:isolate;transform:none!important;overflow:visible!important;
+  }
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header,.welcome-masthead,.mobile-mode-bar)
+   :is(.mode-selector-plate,[data-mode-link=play],.room-map-key,[hidden],kbd,.close-button > span[aria-hidden=true]),
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header,.welcome-masthead,.mobile-mode-bar)
+   :is([data-mode-switch],.play-music-dock)::before,
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header,.welcome-masthead,.mobile-mode-bar)
+   :is([data-mode-switch],.play-music-dock,button,[data-mode-link])::after,#ride-bell::before{
+    display:none!important;content:none!important;
+  }
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.vb-header,.welcome-masthead,.mobile-mode-bar)
+   :is(button,a[data-mode-link=portfolio],a[data-personal-download]):not([hidden]){
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    font:var(--trail-font)!important;letter-spacing:-.012em!important;text-decoration:none!important;
+    white-space:nowrap!important;text-transform:none!important;line-height:1.22!important;
+    gap:7px!important;flex:0 0 auto!important;order:0!important;position:relative!important;inset:auto!important;
+    inline-size:max-content!important;min-inline-size:46px!important;max-inline-size:none!important;
+    block-size:auto!important;min-block-size:46px!important;max-block-size:none!important;
+    box-sizing:border-box!important;transform:none!important;opacity:1!important;
+    margin:0!important;padding:8px var(--trail-pad)!important;box-shadow:none!important;
+    border:0!important;border-radius:18px!important;background:transparent!important;
+    color:var(--trail-ink)!important;touch-action:manipulation;cursor:pointer!important;
+    transition:background-color .18s ease,scale .12s ease!important;
+  }
+  :is(.mobile-mode-bar,.welcome-masthead,.vb-header) :is([data-mode-link=portfolio],[data-vb-close],[data-play-music]){
+    background:var(--trail-paper)!important;box-shadow:var(--trail-shadow)!important;
+  }
+  #ride-tools button svg{width:19px!important;height:19px!important;flex:0 0 19px!important;stroke-width:1.85!important}
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.vb-header,.welcome-masthead,.mobile-mode-bar)
+   :is([data-mode-link=portfolio],button[data-room-map],[data-room-return],[data-play-music],[data-works-index],[data-works-index-close],#ride-camera,.close-button,.vb-close,.pgr-back)::before{
+    content:""!important;display:inline-block!important;position:static!important;inset:auto!important;
+    width:19px!important;height:19px!important;flex:0 0 19px!important;opacity:1!important;
+    transform:none!important;background:currentColor!important;margin:0!important;border:0!important;
+    mask:var(--glyph,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4m7-7-7 7 7 7'/%3E%3C/svg%3E")) center/contain no-repeat!important;
+    -webkit-mask:var(--glyph,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4m7-7-7 7 7 7'/%3E%3C/svg%3E")) center/contain no-repeat!important;
+  }
+  [data-mode-link=portfolio]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 2h18'/%3E%3C/svg%3E")}
+  [data-works-index]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM14 14h6v6h-6zM4 14h6v6H4z'/%3E%3C/svg%3E")}
+  [data-works-index-close]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5m-9 5v10'/%3E%3C/svg%3E")}
+  #ride-camera{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm11.6 6a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0'/%3E%3C/svg%3E")}
+  button[data-room-map]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16'/%3E%3C/svg%3E")}
+  [data-play-music]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h4l6-5v16l-6-5H3zm14 1 5 5m0-5-5 5'/%3E%3C/svg%3E")}
+  [data-play-music][aria-pressed=true]{--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h4l6-5v16l-6-5H3zm13.5 0a5 5 0 0 1 0 6m2.7-9a9.5 9.5 0 0 1 0 12'/%3E%3C/svg%3E")}
+  [data-play-music]:is([data-audio-state=paused],[data-audio-state=between-tracks]){--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h4l6-5v16l-6-5H3zm14-2v10m4-10v10'/%3E%3C/svg%3E")}
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head) :is(#ride-guide,[data-room-map]){
+    background:var(--trail-sun)!important;
+  }
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head,.vb-header) :is([data-play-music],#ride-light)[aria-pressed=true]{
+    background:var(--trail-leaf)!important;
+  }
+  @media(hover:hover) {
+    :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.vb-header,.welcome-masthead,.mobile-mode-bar)
+    :is(button,a[data-mode-link],a[data-personal-download]):not(:disabled):hover{background:#e6e6d6!important}
+    :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head) :is(#ride-guide,[data-room-map]):hover{background:#ffbc56!important}
+  }
+  :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.walk-utility,.pgr-index-actions,.vb-header,.welcome-masthead,.mobile-mode-bar)
+    :is(button,a):focus-visible {outline:3px solid #174f49!important;outline-offset:-3px!important}
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.reduce-motion) :is(#ride-tools,[data-trail-bar],.room-action-bar) :is(button,a):active{scale:.97}
+  }
+  @media(max-width:900px) {
+    :is(#ride-tools,[data-trail-bar],.room-action-bar,.cloud-gallery-header-actions,.pgr-head){--trail-pad:10px;--trail-font:600 .86rem/1.2 var(--font-body,sans-serif)}
+    :is(.works-header,.personal-header,.oak-header,.about-header) > div:first-child{padding:9px 11px!important}
+  }
+  @media(max-width:840px) {
+    #works-experience .works-header{padding-inline:14px!important}
+    #works-experience .works-header>div:first-child{padding:9px 10px!important}
+    #works-experience #works-room-title{font-size:1.05rem!important}
+    #works-experience .works-header nav{--trail-pad:8px}
+  }
+  @media(max-width:800px) {
+    :is(.works-header,.personal-header,.oak-header,.about-header,.masthead,.gr-header):has(> [data-trail-bar]){justify-content:center!important}
+    :is(.works-header,.personal-header,.oak-header,.about-header,.masthead,.gr-header) > [data-trail-bar]{margin:0!important}
+  }
+  @media(max-width:700px){
+    :is(#ride-tools,[data-trail-bar]) :is(button,[data-mode-link=portfolio]):not([hidden]){flex-direction:column!important;gap:3px!important;min-height:53px!important}
+  }
+  @media(max-width:530px){#world-controls #ride-tools{max-width:min(96vw,335px)!important}}
+  @media(prefers-reduced-motion:reduce){:is(#ride-tools,[data-trail-bar],.room-action-bar) :is(a,button){transition:none!important}}
+  @media(forced-colors:active){:is(#ride-tools,[data-trail-bar],.room-action-bar) :is(a,button){outline:1px solid ButtonText!important}}
+}

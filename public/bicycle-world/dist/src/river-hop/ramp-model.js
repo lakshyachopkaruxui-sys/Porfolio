@@ -1,3 +1,4 @@
+import {panelGeometry,paintHop,inkTexture} from '../garden-signs.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {HOP} from './trajectory.js';
@@ -14,9 +15,24 @@ function ramp(start,landing){
 ramp(HOP.launchStart,false);ramp(HOP.land,true);
 const seamGeometry=mergeGeometries(seams),seamMaterial=mat('#9b8059');seams.forEach(g=>g.dispose());extra.push(seamGeometry);rampRoot.add(new THREE.Mesh(seamGeometry,seamMaterial));
 const stripeMeshes=rampRoot.children.filter(o=>o.userData.edgeStripe),stripeCopies=stripeMeshes.map(o=>{o.updateMatrix();return o.geometry.clone().applyMatrix4(o.matrix);});const stripeGeometry=mergeGeometries(stripeCopies);stripeCopies.forEach(g=>g.dispose());stripeMeshes.forEach(o=>rampRoot.remove(o));rampRoot.add(new THREE.Mesh(stripeGeometry,edge));extra.push(stripeGeometry);
-const signAssembly=new THREE.Group();signAssembly.name='River Hop instruction sign';signAssembly.position.set(-29,0,-30);rampRoot.add(signAssembly);
-const signCanvas=document.createElement('canvas');signCanvas.width=768;signCanvas.height=384;const c=signCanvas.getContext('2d');c.fillStyle='#fffdf6';c.fillRect(0,0,768,384);c.fillStyle='#254b3b';c.font='700 75px sans-serif';c.fillText('RIVER HOP',48,112);c.font='42px sans-serif';c.fillText('Ride up - jump automatically',48,205);c.fillText('Land, then keep riding',48,283);const signTexture=new THREE.CanvasTexture(signCanvas);signTexture.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.8,2.4),new THREE.MeshBasicMaterial({map:signTexture,side:THREE.FrontSide}));sign.position.set(0,2.9,0);sign.rotation.y=.25;const back=sign.clone();back.rotation.set(0,Math.PI,0);back.position.set(0,0,-.015);sign.add(back);signAssembly.add(sign);
-const postG=new THREE.BoxGeometry(.15,1.9,.15);extra.push(postG);for(const x of [-30.7,-27.3]){const post=new THREE.Mesh(postG,edge);post.position.set(x+29,.95,0);signAssembly.add(post);}
-
+// Mount the sign on the grass beside the takeoff. Transform the timber
+// assembly as one unit so the posts meet the face on both crossings.
+const signAssembly=new THREE.Group();signAssembly.name='River Hop instruction sign';
+signAssembly.position.set(HOP.x-4.8,0,HOP.land+2);signAssembly.rotation.y=.20;
+rampRoot.add(signAssembly);
+const signCanvas=document.createElement('canvas');
+signCanvas.width=768;signCanvas.height=221;
+const signTexture=inkTexture(signCanvas,paintHop);
+const sign=new THREE.Mesh(panelGeometry(4.24,1.22,.20,.108),
+  new THREE.MeshBasicMaterial({map:signTexture,toneMapped:false}));
+sign.name='River Hop timber';sign.position.y=2.13;sign.castShadow=true;
+signAssembly.add(sign);
+const legs=[];
+for(const x of [-1.68,1.68]){
+  legs.push(new THREE.BoxGeometry(.22,1.64,.20).translate(x,.78,0));
+  legs.push(new THREE.BoxGeometry(.29,.32,.26).translate(x,.14,0));
+}
+const supports=mergeGeometries(legs);legs.forEach(g=>g.dispose());extra.push(supports);
+const posts=new THREE.Mesh(supports,seamMaterial);posts.castShadow=true;signAssembly.add(posts);
 return {root:rampRoot,dispose(){rampRoot.removeFromParent();extra.forEach(g=>g.dispose());deck.dispose();edge.dispose();seamMaterial.dispose();signTexture.dispose();sign.geometry.dispose();sign.material.dispose();}};
 }

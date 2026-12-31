@@ -70,8 +70,8 @@ export const studyPlan = {
     chapters:['findings','task','states','constraints','reflection']
   },
   'jan-aushadhi': {
-    "title": "What the ₹12 bill leaves out",
-    "headings": {"next":"Counting complete prescriptions at pickup"},
+    "title": "Can I pick it all up in one trip?",
+    "headings": {"next":"What I’d check on a visit to the pharmacy"},
     "chapters": [
       "context",
       "stakeholders",
@@ -295,8 +295,8 @@ export function installOverview({project, content, layout, heroActions, entries,
   if(tabs){
     const labels={
       'workplace-mode':['Dashboard','Study'],
-      'pixel-mania':['Drawing board','Intro'],
-      giggles:['Board','Assembly'],
+      'pixel-mania':['Board','Intro'],
+      giggles:['Board','Build'],
       'jan-aushadhi':['App','Card'],
       tear:['The seam','Ocean'],
       connectaid:['App','Sketches']
@@ -1500,12 +1500,12 @@ function showMethods(overview, id, chapters) {
 function connectPharmacyStages(chapters){
   const part=key=>chapters.get(key).section;
   const survey=part('research');
-  const note=add(survey,'p','Would a family find out about a missing pack before leaving home? We mapped who could check the prescription and when they could confirm the order.','story-body');
+  const note=add(survey,'p','Would a family find out about a missing pack before leaving home? We mapped who could check the prescription and when they could confirm stock.','story-body');
   note.classList.add('method-outcome');
   const journey=part('synthesis').querySelector(':scope > .story-body');
   journey.textContent='We grouped notes on irregular supply and recurring expenses. Some families bought extra packs to avoid running out. On the journey map, we followed the choices left to a family that reached an empty shelf.';
   const artifacts=part('artifact-model');
   artifacts.querySelector(':scope > .story-body').textContent='I used our flow model to reconstruct what a family carries in and takes home. Each item answers a different question at the counter.';
   const end=artifacts.querySelectorAll(':scope > .story-body');
-  end[end.length-1].textContent='The prescription records what was ordered. A bill usually records what was paid for. To show the gap, I kept the unfilled item on the receipt and returned it to the cart.';
+  end[end.length-1].textContent='The prescription lists both medicines. A receipt showing only the tablets could hide the fact that you still need ORS. I kept the sachet visible and put it back in the cart.';
 }

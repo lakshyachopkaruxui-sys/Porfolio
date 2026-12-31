@@ -1,0 +1,40 @@
+/* The film and cover share an aperture. Keep decoded pixels on a flat plane. */
+html body #explore-play .play-preview,
+html body #explore-play .play-preview:is(:hover,:focus-within){
+  isolation:isolate;transform:none!important;perspective:none;
+  aspect-ratio:1734/907;overflow:hidden;
+  transition:box-shadow 280ms ease;
+}
+html body #explore-play .play-preview img,
+html body #explore-play .play-preview video{
+  border:0;margin:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border-radius:inherit;transform:none!important;image-rendering:auto;
+}
+html body #explore-play .play-preview video{
+  pointer-events:none;opacity:0;transition:opacity .3s ease;
+}
+html body #explore-play .play-preview[data-playing] video{opacity:1;transition:none}
+#explore-play .flight-mark{position:absolute;display:block;top:50%;left:0;width:clamp(50px,8%,109px);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 3px #0a233530)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #explore-play .play-preview[data-playing] video{animation:garden-unfold .76s cubic-bezier(.45,.04,.24,1) both}
+  #explore-play .play-preview[data-playing] .flight-mark{animation:garden-letter .76s cubic-bezier(.45,.04,.24,1) both}
+  @keyframes garden-unfold{
+    from{clip-path:polygon(0 0,0 0,0 55%,0 100%,0 100%)}
+    42%{clip-path:polygon(0 0,37% 0,44% 44%,34% 100%,0 100%)}
+    to{clip-path:polygon(0 0,106% 0,111% 35%,100% 100%,0 100%)}
+  }
+  @keyframes garden-letter{
+    from{left:-10%;top:55%;transform:translate(-45%,-50%) rotate(-6deg);opacity:0}
+    9%,88%{opacity:1}
+    42%{left:44%;top:44%;transform:translate(-45%,-50%) rotate(8deg)}
+    to{left:111%;top:35%;transform:translate(-45%,-50%) rotate(-12deg);opacity:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #explore-play .play-preview video{transition:none}
+}
+
+/* Keep small type on the library screen aligned with the pixel grid too. */
+html body #resources .library-preview,
+html body #resources .library-preview video{transform:none!important;perspective:none}
+html body #work #project-grid .project-art.is-preview-playing:has(> video.project-preview){transform:none!important;perspective:none}

@@ -41,15 +41,17 @@ export function createVisitorBoard(scene,{onOpen=()=>{},onPass=()=>{}}={}){
   }
  }
  function draw(){
-  // A white advertising canvas, one grouped review panel and one deliberate action.
-  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,2160,790);ctx.textAlign='left';ctx.fillStyle='#243537';
+  // Paint the same roadside palette around the original notes and action.
+  ctx.fillStyle='#153f39';ctx.fillRect(0,0,2160,790);
+  ctx.strokeStyle='#ffca71';ctx.lineWidth=8;ctx.strokeRect(18,18,2124,754);
+  ctx.textAlign='left';ctx.fillStyle='#ffca71';
   for(const x of [34,2126]){ctx.beginPath();ctx.arc(x,30,6,0,Math.PI*2);ctx.fill();}
   ctx.font='700 34px "DM Sans"';ctx.fillText('LAKSHYA’S VISITOR BOARD',86,90);
-  ctx.font='400 126px "Mochiy Pop P One"';ctx.fillText('How was',78,269);ctx.fillText('your ride?',78,432);
+  ctx.fillStyle='#fff2ce';ctx.font='400 126px "Mochiy Pop P One"';ctx.fillText('How was',78,269);ctx.fillText('your ride?',78,432);
   ctx.font='400 47px "DM Sans"';ctx.fillText('A favourite moment or an idea to improve?',88,518);
-  ctx.fillStyle='#f6bd84';ctx.fillRect(86,597,920,100);ctx.fillStyle='#243537';ctx.font='700 57px "DM Sans"';ctx.fillText('Open visitor board',132,668);
-  ctx.font='500 34px "DM Sans"';ctx.fillText('Read reviews or leave yours · Click / Enter',88,747);
-  ctx.fillStyle='#d6eaf8';ctx.fillRect(1104,65,970,660);ctx.save();ctx.translate(1170,118);ctx.fillStyle='#163849';
+  ctx.fillStyle='#ffca71';ctx.fillRect(86,597,920,100);ctx.fillStyle='#102e2a';ctx.font='700 57px "DM Sans"';ctx.fillText('Open visitor board',132,668);
+  ctx.fillStyle='#c3f1db';ctx.font='500 34px "DM Sans"';ctx.fillText('Read reviews or leave yours · Click / Enter',88,747);
+  ctx.fillStyle='#c3e7c9';ctx.fillRect(1104,65,970,660);ctx.save();ctx.translate(1170,118);ctx.fillStyle='#153f39';
   ctx.font='700 39px "DM Sans"';ctx.fillText('RECENT REVIEWS',0,51);
   if(reviews.length){const r=reviews[0];ctx.font='600 52px "DM Sans"';ctx.fillText('★'.repeat(r.stars)+'☆'.repeat(5-r.stars),0,150);quote(r.feedback,0,256,825);fitLine(r.name,0,545,825,'600 44px "DM Sans"');}
   else if(loadState!=='ready'){ctx.font='600 67px "DM Sans"';ctx.fillText(loadState==='error'?'Reviews couldn’t':'Getting the latest',0,242);ctx.fillText(loadState==='error'?'load just yet.':'visitor reviews…',0,328);ctx.font='400 44px "DM Sans"';ctx.fillText('Open the board to try again.',0,468);}

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createYardLight} from './yard-light.js';
 import {GARDEN_PALETTE} from './garden-palette.js';
 
 const MANUAL_SECONDS=4,MAX_STEP=.1;
@@ -59,7 +60,7 @@ function createEntranceLenses(scene,world){
   mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
   mesh.userData.gardenLighting={instances:entries.length,triangles:entries.length*12,drawCalls:1,textures:0,additionalLights:0};
   scene.add(mesh);
-  return {mesh,material,dispose(){mesh.removeFromParent();mesh.dispose();geometry.dispose();material.dispose();}};
+  return {mesh,material,entries,dispose(){mesh.removeFromParent();mesh.dispose();geometry.dispose();material.dispose();}};
 }
 
 /** Owns outdoor colour and the existing two lights only. Automatic time freezes
@@ -76,6 +77,7 @@ export function createGardenLighting({scene,sun,hemisphere,world}={}){
   };
   const background=scene.background?.isColor?scene.background:new THREE.Color();scene.background=background;
   const lenses=createEntranceLenses(scene,world);
+  const yards=createYardLight(scene,world,lenses?.entries);
   let progress=0,target=0,automatic=false,from=0,elapsed=0,duration=0,disposed=false,lastApplied=-1;
   let focusX=0,focusZ=0,perspective=false,lastPerspective=false;
 
@@ -94,6 +96,7 @@ export function createGardenLighting({scene,sun,hemisphere,world}={}){
       blendColour(sun.color,first.sun,last.sun,mix);
       sun.intensity=THREE.MathUtils.lerp(first.sunIntensity,last.sunIntensity,mix);
       if(lenses)lenses.material.emissiveIntensity=1.25*smooth((progress-.2)/.6);
+      yards?.setLevel(smooth((progress-.23)/.71));
       lastApplied=progress;
       lastPerspective=perspective;
     }
@@ -146,7 +149,7 @@ export function createGardenLighting({scene,sun,hemisphere,world}={}){
     progress=clamp(progress);apply();
   }
   function dispose(){
-    if(disposed)return;disposed=true;lenses?.dispose();
+    if(disposed)return;disposed=true;lenses?.dispose();yards?.dispose();
     // Restore borrowed state; never dispose scene materials or either light.
     if(scene.background===background){scene.background=original.background;if(original.backgroundColor)scene.background.copy(original.backgroundColor);}
     if(scene.fog===original.fog&&original.fogColor)scene.fog.color.copy(original.fogColor);

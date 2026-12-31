@@ -44,7 +44,27 @@ function pocketCenters(stones,centerZ){
  * normal textures, transparent sorting, extra lights or geometry displacement. */
 export function createGardenWaterMaterial({width=WORLD_BOUNDS.maxX-WORLD_BOUNDS.minX,depth=RIVER.maxZ-RIVER.minZ,centerX=(WORLD_BOUNDS.maxX+WORLD_BOUNDS.minX)/2,centerZ=(RIVER.minZ+RIVER.maxZ)/2,bridges=BRIDGES}={}){
   if(![width,depth,centerX,centerZ].every(Number.isFinite)||width<=0||depth<=0||bridges.length!==2)throw new Error('Garden water needs the existing channel and its two crossings.');
+  // One disturbance at a time. Store its origin on the water, not on
+  // the bicycle, so the wake travels outwards even after a rider stops.
+  const wake=new THREE.Vector4(0,0,0,-1);
+  let bankDistance=null;
+  function approach(rider,step,night,reduced){
+    const offset=centerZ-rider?.z,dist=Math.abs(offset);
+    const edge=depth*.5+3.8;
+    if(night<=.55||reduced||!Number.isFinite(dist)||!Number.isFinite(rider.x)){
+      wake.w=-1;bankDistance=null;return;
+    }
+    if(wake.w>=0){wake.w+=step;if(wake.w>=3.2)wake.w=-1;}
+    if(bankDistance!==null&&bankDistance>edge&&dist<=edge&&bankDistance-dist<2&&Math.abs(rider.speed)>.7){
+      // Part the wave evenly around the two bridge piers. Over open
+      // water (River Hop) the whole wave spreads from one point.
+      const bridge=bridges.find(b=>Math.abs(rider.x-b.x)<b.width*.5+.5);
+      wake.set(bridge?.x??rider.x,Math.sign(offset)*(depth*.5-.88),bridge?bridge.width*.5:0,0);
+    }
+    bankDistance=dist;
+  }
   const uniforms={
+    gardenWake:{value:wake},
     gardenRiverTime:{value:0},gardenRiverNight:{value:0},gardenRiverDetail:{value:1},gardenRiverHalfDepth:{value:depth/2},gardenRiverCenterX:{value:centerX},
     gardenRiverNorthPockets:{value:new THREE.Vector3(1e4,1e4,1e4)},gardenRiverSouthPockets:{value:new THREE.Vector3(1e4,1e4,1e4)},
     gardenRiverBridgeA:{value:new THREE.Vector2(bridges[0].x,bridges[0].width/2)},gardenRiverBridgeB:{value:new THREE.Vector2(bridges[1].x,bridges[1].width/2)},
@@ -57,6 +77,7 @@ export function createGardenWaterMaterial({width=WORLD_BOUNDS.maxX-WORLD_BOUNDS.
     varying vec3 gardenRiverTangent;
     varying vec3 gardenRiverBitangent;
     uniform float gardenRiverTime, gardenRiverNight, gardenRiverDetail, gardenRiverHalfDepth, gardenRiverCenterX;
+    uniform vec4 gardenWake;
     uniform vec2 gardenRiverBridgeA, gardenRiverBridgeB;
     uniform vec3 gardenRiverNorthPockets, gardenRiverSouthPockets;
     uniform vec3 gardenRiverDayShallow, gardenRiverDayMiddle, gardenRiverDayDeep, gardenRiverDaySky, gardenRiverDayFoam;
@@ -65,6 +86,47 @@ export function createGardenWaterMaterial({width=WORLD_BOUNDS.maxX-WORLD_BOUNDS.
       float a=smoothstep(gardenRiverBridgeA.y+2.0,gardenRiverBridgeA.y+5.0,abs(x-gardenRiverBridgeA.x));
       float b=smoothstep(gardenRiverBridgeB.y+2.0,gardenRiverBridgeB.y+5.0,abs(x-gardenRiverBridgeB.x));
       return min(a,b);
+    }
+    // Bioluminescence concentrates at breaking crests. Water between
+    // them remains a quiet, deep blue. All temporal harmonics are periodic.
+    vec3 blueTide(vec2 p,float bank,float wave,float contact){
+      float t=gardenRiverTime;
+      float eddy=sin(.91*p.x+.76*p.y-3.*t);
+      float swell=sin(.45*p.x+1.7*p.y+eddy*.64+2.*t);
+      float foam=.62+.22*eddy+.16*sin(p.x*2.43-p.y*1.93+4.*t);
+      float rim=abs(bank-foam);
+      float wash=(1.-smoothstep(.0,.78,rim))*(.32+.68*smoothstep(-.68,.83,swell));
+      float crest=(1.-smoothstep(.0,.18,rim))*(.2+.8*contact);
+      float ripple=sin(2.21*p.y+.44*p.x+eddy*.67-3.*t);
+      float shear=sin(p.x*.81-2.*t+1.23*eddy);
+      float pool=smoothstep(.02,.97,swell)*smoothstep(.37,1.,ripple)*smoothstep(-.72,.73,shear);
+      float pulse=0.;
+      if(gardenWake.w>=0.){
+        float age=gardenWake.w;
+        float radius=age*3.65;
+        float r=length(vec2(abs(p.x-gardenWake.x)-gardenWake.z,p.y-gardenWake.y));
+        float delta=abs(r-radius+wave*.14);
+        pulse=(1.-smoothstep(.04,1.28,delta))*smoothstep(0.,.23,age)*(1.-smoothstep(1.5,3.2,age));
+      }
+      float bloomEnergy=.89*wash+.23*pool+.92*pulse;
+      // Uneven, tiny points of cold light. Distance filtering keeps the
+      // bank smooth at a grazing camera angle and avoids flickering.
+      vec2 grid=(p+vec2(.18*wave,.063*eddy))*vec2(2.88,3.57);
+      vec2 cell=floor(grid);
+      vec3 seed=fract(cell.xyx*vec3(.1031,.1030,.0973));
+      seed+=dot(seed,seed.yzx+33.33);
+      vec3 rnd=fract((seed.xxy+seed.yzz)*seed.zyx);
+      vec2 grain=(fract(grid)-.17-.66*rnd.xy);
+      float d=length(grain);
+      float aa=clamp(length(fwidth(grid))*.27,.01,.26);
+      float speck=1.-smoothstep(max(.0,.082-aa),.149+aa,d);
+      float flicker=smoothstep(-.38,.97,sin(9.*t+31.*rnd.z));
+      float glint=speck*(.20+.80*flicker)*smoothstep(.10,.88,rnd.z);
+      float film=.44+.56*smoothstep(-.3,.97,wave);
+      float falloff=smoothstep(.01,.24,bank)*(1.-smoothstep(.68,2.4,length(fwidth(grid))));
+      float flecks=glint*(.04+2.42*bloomEnergy+.32*contact*wash);
+      vec3 glow=vec3(.001,.123,.53)*bloomEnergy*film+vec3(.003,.134,.36)*(crest*wash+.43*pool+.83*pulse);
+      return (glow+vec3(.37,1.24,1.58)*flecks)*falloff;
     }
     vec2 gardenRiverSlope(vec2 p) {
       float phase=gardenRiverTime;
@@ -115,9 +177,17 @@ export function createGardenWaterMaterial({width=WORLD_BOUNDS.maxX-WORLD_BOUNDS.
       // A gentle sky-facing sheen, not a reflection capture or emissive body.
       float riverFresnel=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.0);
       outgoingLight=mix(outgoingLight,riverSky,riverFresnel*(.09-.035*gardenRiverNight));
+      // Pick up the aurora in short horizontal dashes, broken by the current.
+      if(gardenRiverNight>.55){
+        outgoingLight+=blueTide(vec2(riverX,riverP.y),riverDistance,riverWave,riverContact)*smoothstep(.55,1.,gardenRiverNight);
+        float veil=.5+.5*sin(.23*riverX+riverP.y*.22+riverWave*.28+gardenRiverTime);
+        vec3 tint=mix(vec3(.22,.13,.46),vec3(.08,.52,.36),veil);
+        float ripple=smoothstep(.38,.98,riverWave)*smoothstep(.65,2.8,riverDistance);
+        outgoingLight+=tint*(.014+.054*riverDash)*ripple*smoothstep(.55,1.,gardenRiverNight);
+      }
       #include <opaque_fragment>`);
   };
-  material.customProgramCacheKey=()=> 'garden-river-depth-flow-v2';
+  material.customProgramCacheKey=()=> 'garden-river-blue-tide-v4';
   return {
     material,
     setShoreContacts(stones){
@@ -125,10 +195,11 @@ export function createGardenWaterMaterial({width=WORLD_BOUNDS.maxX-WORLD_BOUNDS.
       uniforms.gardenRiverNorthPockets.value.fromArray([...pockets[0],1e4,1e4,1e4].slice(0,3));
       uniforms.gardenRiverSouthPockets.value.fromArray([...pockets[1],1e4,1e4,1e4].slice(0,3));
     },
-    update({time=0,night=0,reduced=false,lighter=false}={}){
+    update({time=0,night=0,reduced=false,lighter=false,rider=null}={}){
       if(disposed)return;
       time=Number.isFinite(time)?time:lastTime??0;
       const step=lastTime===null?0:clamp(time-lastTime,0,MAX_STEP);
+      approach(rider,step,night,reduced);
       if(!reduced&&!lighter){
         const phase=lastTime===null?((Math.max(0,time)*PHASE_RATE)%TAU):uniforms.gardenRiverTime.value+step*PHASE_RATE;
         uniforms.gardenRiverTime.value=phase%TAU;

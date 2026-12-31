@@ -47,14 +47,14 @@ export function createTouchRidingInput({buttons,keys,physicalKeys=new Set(),isAc
       if(record.pointers.has(event.pointerId))return;
       record.pointers.add(event.pointerId);
       try{button.setPointerCapture(event.pointerId);}catch{}
-      onStart();sync();
+      onStart(record.key);sync();
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture'])listen(button,type,event=>releasePointer(record,event.pointerId));
     listen(button,'keydown',event=>{
       if(!['Enter',' '].includes(event.key)||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return;
       event.preventDefault();
       if(disposed||!isActive()||event.repeat||record.keyboard.has(event.key))return;
-      record.keyboard.add(event.key);onStart();sync();
+      record.keyboard.add(event.key);onStart(record.key);sync();
     });
     listen(button,'keyup',event=>{
       if(!['Enter',' '].includes(event.key))return;

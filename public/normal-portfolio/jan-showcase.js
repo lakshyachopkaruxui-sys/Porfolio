@@ -3,14 +3,14 @@
 const folder = './assets/cases/jan-aushadhi/patient-app/';
 const screenFolder=folder+'android/';
 const frames = [
-  ['home','Open a prescription','I put the ₹20 estimate above the review button so the patient sees the likely cost before opening the list.','Home shows the latest Lake Clinic prescription and an estimated ₹20 total.','Check the list'],
-  ['cart','Check both packs','The list shows ten paracetamol tablets for ₹12 and one sachet of oral rehydration salts (ORS) for ₹8.','Medicine list showing ₹12 for the tablets and ₹8 for one ORS sachet.','Compare pharmacies'],
-  ['partial','Compare the trips','Both stores offer the same pickup hour. Park Lane is 600 metres closer. Its total is lower because it can supply only the tablets.','Complete pickup at Market Road, 1.2 km away. Partial pickup at Park Lane, 0.6 km away.','Choose Park Lane'],
-  ['partialConfirm','Check what’s missing','A patient choosing the nearest store might miss the shortage. I named the sachet again here so they can keep looking or request only the tablets.','A confirmation sheet offers partial pickup or the option to keep looking.','Review the request'],
-  ['review','Request one pack','The patient requests the tablets for ₹12. I kept the request separate from confirmation so the family knows the pharmacy still has to reply.','Review pickup at Park Lane tomorrow from 4 to 5 pm. One item selected and one still needed.','See the reply'],
-  ['waiting','Wait for the pickup time','Staff have packed the tablets. Collection starts tomorrow at 4 pm. Until then I show “Contact Kendra” so the patient can check before setting out.','One medicine ready tomorrow. The action at the bottom is Contact Kendra.','Move to 4 pm'],
-  ['ready','Collect at the counter','At 4 pm the patient can pay at the counter. The receipt will cover just the tablets they collect.','One medicine ready today, ₹12 due, At the counter action available.','View the receipt'],
-  ['receipt','Keep the sachet on the list','The ₹0 beside the sachet means the family received none. I returned it to the cart so they could look for it elsewhere without entering it again.','Collected at Park Lane. The unfilled ORS sachet was returned to the cart.','Start again']
+  ['home','Open a prescription','I showed the ₹20 estimate for one strip of tablets and one ORS sachet before asking you to choose a pharmacy.','The sample account shows a Lake Clinic prescription with a ₹20 estimate for both items.','Check the list'],
+  ['cart','Check both packs','The ₹20 estimate includes ₹12 for the tablets and ₹8 for ORS. The ₹40 figure is an example price for the same list.','The tablets and ORS add up to ₹20. A separate price comparison shows ₹40 for the same list.','Compare pharmacies'],
+  ['partial','Compare the trips','Park Lane, 600 m away, lists only the ₹12 tablets. Market Road, 1.2 km away, lists both for ₹20, including ₹8 for ORS.','Market Road, 1.2 km, both items for ₹20. Park Lane, 600 m, tablets only for ₹12. ORS is out of stock.','Choose Park Lane'],
+  ['partialConfirm','Check what’s missing','I added “Keep looking” here so you can check another pharmacy if getting everything in one trip matters more than the shorter walk.','A confirmation sheet offers partial pickup or the option to keep looking.','Review the request'],
+  ['review','Request one pack','You’re asking Park Lane to prepare just the tablets. Staff still need to confirm the request. You pay ₹12 at pickup.','Review pickup at Park Lane tomorrow from 4 to 5 pm. One item selected and one still needed.','See the reply'],
+  ['waiting','Wait for the pickup time','Park Lane has packed the tablets, but pickup starts tomorrow at 4 pm. I kept “Contact Kendra” here so you can check before you leave.','One medicine ready tomorrow. The action at the bottom is Contact Kendra.','Move to 4 pm'],
+  ['ready','Collect at the counter','At 4 pm you can collect the tablets and pay ₹12 at the counter. You still need the ORS.','Only the tablets are ready. ₹12 is due and the At the counter action is available.','View the receipt'],
+  ['receipt','Keep the sachet on the list','You paid ₹12 for the tablets. The ORS shows ₹0 because you didn’t receive it. I put it back in your cart so you can check another pharmacy.','Collected at Park Lane. The unfilled ORS sachet was returned to the cart.','Start again']
 ];
 function el(parent, tag, style, text) {
   const node = document.createElement(tag);
@@ -271,11 +271,11 @@ function evidence(entries) {
 function comparePickups(section) {
   const figure = el(section, 'figure', 'ja-options');
   section.querySelector(':scope > .story-body').before(figure);
-  el(figure, 'p', 'ja-example-list', 'My prototype uses a sample order of tablets (₹12) and a sachet of oral rehydration salts (₹8).');
+  el(figure, 'p', 'ja-example-list', 'Imagine you’re at the nearest pharmacy counter for your mother’s tablets and an ORS sachet.');
   const options = el(figure, 'ul');
   for (const [place,distance,cost,contents,route] of [
-    ['Park Lane','600 m','₹12','Tablets only. The sachet is still needed.','near'],
-    ['Market Road','1.2 km','₹20','The tablets and the sachet are both available.','far']
+    ['Park Lane','600 m','₹12','One strip of tablets. No ORS in stock.','near'],
+    ['Market Road','1.2 km','₹20','The same ₹12 tablets plus an ₹8 ORS sachet.','far']
   ]) {
     const option = el(options, 'li', 'ja-route ja-' + route);
     const line = el(option, 'div', 'ja-road');

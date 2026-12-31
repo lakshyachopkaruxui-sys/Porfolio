@@ -6,15 +6,15 @@ const playURL = portfolioModeURLs(location.href).play;
 for (const link of document.querySelectorAll('[data-play-mode-link]')) {
   link.href = playURL;
   if (playURL.endsWith('/play-on-desktop')) {
-    if (link.matches('.portfolio-primary-action')) link.textContent='Preview Play mode';
-    else link.setAttribute('aria-label','Preview Play mode');
+    if (link.matches('.portfolio-primary-action')) link.textContent='Ride through the garden';
+    else link.setAttribute('aria-label','Ride through the garden');
   }
 }
 
 if (playURL.endsWith('/play-on-desktop')) {
   const note=document.querySelector('.play-connection-note');
   if (note?.firstChild?.nodeType===Node.TEXT_NODE)
-    note.firstChild.nodeValue='For the full ride, open this site on an iPad, laptop or desktop. ';
+    note.firstChild.nodeValue='Swipe between four stops on your phone. For the full 3D ride, use an iPad or computer. ';
 }
 
 const header = document.querySelector('.site-header');

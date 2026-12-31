@@ -11,3 +11,7 @@ Future local source changes: run node production/build-cloudflare.mjs and node p
 Full owner setup, Google verification, update and rollback instructions are in docs/cloudflare-publishing-guide.md in the original workspace. Current source config is production/cloudflare.config.json. Preserve that config when changing source. The root URL redirects to /normal-portfolio/; all existing Normal and Play paths remain usable.
 
 This folder is prepared locally; no account, domain, deployment or Google indexing has been created or verified.
+
+## Ticket and garden release
+
+This release uses the reviewed static pages and fingerprinted studio modules in public. Keep the inline reader, entry scripts, preload URLs and prepared stylesheet bundles with the corresponding export. The build checks the eight studies and regenerates the Play cover list, Play modules, model transfers, script hashes, sitemap and deployment metadata. Production uses the existing assistant, guestbook, analytics and résumé files. The entrance is served at the root. Run npm ci and npm run build in a clean checkout before pushing.

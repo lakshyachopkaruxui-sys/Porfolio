@@ -19,8 +19,11 @@
   if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/') && !summaries) {
     window.portfolioPlayRedirecting = true;
     const project = /^#(?:portfolio\/)?project-([a-z0-9-]+)$/.exec(location.hash);
-    location.replace(project && project[1] !== 'portfolio-world'
+    const target=project && project[1] !== 'portfolio-world'
       ? '/normal-portfolio/#project-' + project[1]
-      : '/normal-portfolio/play-on-desktop.html');
+      : '/normal-portfolio/play-on-desktop';
+    // Go through the shell only once. Direct mobile links previously loaded
+    // the pocket page outside the shell, then loaded it again inside.
+    location.replace(self===top ? '/#'+new URLSearchParams({open:target}) : target);
   }
 })();

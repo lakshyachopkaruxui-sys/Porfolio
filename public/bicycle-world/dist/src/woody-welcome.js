@@ -1,3 +1,4 @@
+import {rememberSoles} from './woody-rig.js';
 import {createWelcomeFace,sampleWelcomeExpression} from './woody-welcome-expression.js';
 import {createSpeechJaw} from './woody-speech.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
@@ -15,8 +16,36 @@ export function sampleWoodyGreeting(time){
   return {lift,sweep,waveAngle:.50*sweep*(1-.28*ease((t-1.15)/.65))};
 }
 
+// Both supplied GLBs have the same standing rig. A full vertex sweep found
+// sole contacts 514 and 1603. Check the actual positions, joints and weights
+// before using those indices, even if a replacement keeps the mesh names.
+// A different mesh, pose or transform falls back to the exact bounds scan.
+function standingSoleHeight(model,meshes,point){
+  if(model.name!=='Sketchfab_Scene'||meshes.length!==20)return;
+  const boots=meshes.find(mesh=>mesh.name==='Woody_mesh_8');
+  if(!boots?.isSkinnedMesh||boots.skeleton.bones.length!==94||
+      boots.geometry.attributes.position?.count!==2100||boots.geometry.index?.count!==8928)return;
+  let signature=0;
+  for(const mesh of meshes){
+    if(mesh.morphTargetInfluences?.length)return;
+    const {position,skinIndex,skinWeight}=mesh.geometry.attributes;
+    for(const attr of [position,skinIndex,skinWeight]){
+      if(!attr)continue;
+      const array=attr.array;
+      if(attr.isInterleavedBufferAttribute||array.byteOffset%4||array.byteLength%4)return;
+      const words=new Uint32Array(array.buffer,array.byteOffset,array.byteLength/4);
+      for(let i=0;i<words.length;i++)signature=(Math.imul(signature,31)+words[i])|0;
+    }
+  }
+  if(signature!==1249391145)return;
+  // Use current skinning and world matrices, never a baked Y offset.
+  const right=boots.getVertexPosition(514,point).applyMatrix4(boots.matrixWorld).y;
+  const left=boots.getVertexPosition(1603,point).applyMatrix4(boots.matrixWorld).y;
+  if(Math.abs(left-right)<1e-8&&Math.abs(right+.00130535435)<1e-8)return Math.min(left,right);
+}
+
 /** A separately posed host. Geometry, materials and textures remain source-owned. */
-export function createWoodyWelcome(THREE,sourceModel){
+export function createWoodyWelcome(THREE,sourceModel,entranceGeometry){
   if(!sourceModel)throw new Error('The welcome host needs the loaded Woody model.');
   const scene=new THREE.Scene();scene.name='Woody welcome portrait';scene.background=new THREE.Color('#ffffff');
   const model=clone(sourceModel),placement=new THREE.Group();placement.name='Welcome host placement';placement.add(model);scene.add(placement);
@@ -24,8 +53,37 @@ export function createWoodyWelcome(THREE,sourceModel){
   model.traverse(object=>{
     if(object.isBone)bones.push(object);
     if(object.isMesh){meshes.push(object);object.frustumCulled=false;object.castShadow=false;object.receiveShadow=false;}
-    if(object.skeleton)skeletons.add(object.skeleton);
+    if(object.skeleton){
+      // SkeletonUtils clones one Skeleton per mesh, even for a single armature.
+      // Share the GPU bone palette only within this portrait, with the exact
+      // same cloned joints in bind order. Mesh-local bind matrices stay intact.
+      const rig=object.skeleton;
+      for(const local of skeletons){
+        if(local.boneInverses===rig.boneInverses && local.bones.length===rig.bones.length &&
+           local.bones.every((bone,i)=>bone===rig.bones[i])){
+          object.skeleton=local;break;
+        }
+      }
+      skeletons.add(object.skeleton);
+    }
   });
+  // Three computes a sort centre by skinning every vertex on the CPU,
+  // even for unculled meshes. Opaque parts with distinct materials are
+  // ordered by material before depth. Use their existing GLB centres on
+  // the non-interactive portrait only. Keep exact sorting for transparency.
+  const materials=new Set(),repeated=new Set();
+  for(const mesh of meshes){
+    const m=mesh.material;
+    if(materials.has(m))repeated.add(m);
+    materials.add(m);
+  }
+  for(const mesh of meshes){
+    const m=mesh.material,bounds=mesh.geometry.boundingSphere;
+    if(mesh.isSkinnedMesh && !mesh.frustumCulled && !mesh.boundingSphere &&
+       bounds && m && !Array.isArray(m) && !m.transparent && !m.transmission && !repeated.has(m)){
+      mesh.boundingSphere=bounds.clone();
+    }
+  }
   // The source may already be fitted to the bicycle. Restore only cloned bones
   // from inverse bind matrices before creating the independent standing pose.
   skeletons.forEach(skeleton=>skeleton.pose());scene.updateMatrixWorld(true);
@@ -152,8 +210,10 @@ export function createWoodyWelcome(THREE,sourceModel){
   // Establish grounded boots from the actual skinned geometry, not a guessed
   // pivot height. None of the greeting motions changes the leg transforms.
   pose(0,true,'welcome',false);
-  const standingBounds=new THREE.Box3().setFromObject(model,true);
-  placement.position.y-=standingBounds.min.y;scene.updateMatrixWorld(true);skeletons.forEach(skeleton=>skeleton.update());
+  const checked=standingSoleHeight(model,meshes,a);
+  if(checked!==undefined && globalThis.portfolioTouchGarden===true)rememberSoles(sourceModel);
+  const ground=checked ?? new THREE.Box3().setFromObject(model,true).min.y;
+  placement.position.y-=ground;scene.updateMatrixWorld(true);skeletons.forEach(skeleton=>skeleton.update());
 
   const shadowGeometry=new THREE.CircleGeometry(.31,48),shadowMaterial=new THREE.MeshBasicMaterial({color:'#d4d4d4',transparent:true,opacity:.23,depthWrite:false});
   const shadow=new THREE.Mesh(shadowGeometry,shadowMaterial);shadow.name='Welcome ground contact';shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.55,1);shadow.position.set(0,.001,.055);scene.add(shadow);
@@ -172,7 +232,11 @@ export function createWoodyWelcome(THREE,sourceModel){
     const aspect=Math.max(.1,Math.min(10,Math.max(1,width)/Math.max(1,height)));
     const entrance=framing==='entrance';
     gardenView=framing==='garden'||entrance;
-    if(gardenView&&!garden){garden=createWelcomeGarden(THREE);scene.add(garden.group);}
+    if(gardenView&&!garden){
+      garden=createWelcomeGarden(THREE,entranceGeometry?.());
+      entranceGeometry=null;
+      scene.add(garden.group);
+    }
     if(garden)garden.group.visible=gardenView;
     hemisphere.intensity=gardenView?1.25:1.9;
     hemisphere.color.set(gardenView?'#e5f1fa':'#ffffff');

@@ -1,37 +1,67 @@
+import {createGroundSpill} from './garden-spill.js';
+import {createBallMotion,scatterOnLoop} from './rolling-props.js';
 import {POKEBALL_MODEL_URL} from './model-files.js';
 import * as THREE from 'three';
-import {treeTransplantClearance} from './garden-nature.js';
+import {pointOnRoad} from './navigation.js';
 import {loadModelScene,disposeCharacterAsset} from './character-loader.js';
 
 export const GARDEN_POKEBALL_URL = POKEBALL_MODEL_URL;
-export const GARDEN_POKEBALL_VARIANTS = Object.freeze(['ClassicBall','UltraBall','MasterBall','GreatBall','HeavyBall','HealBall','LoveBall','DiveBall','LureBall','CherishBall']);
+// Keep the supplied enamel meshes instanced. The dark trail silhouettes now
+// use the existing red and white classic, shared with the four inner pockets.
+export const GARDEN_POKEBALL_VARIANTS = Object.freeze(['ClassicBall','MasterBall','GreatBall','HealBall','LoveBall','DiveBall','LureBall']);
 
-// Contact height and radius were measured from the final rotated model vertices.
-// Reserve these footprints before loading the optional meshes so routes stay clear.
-// Irregular riverbank pockets leave both bridge approaches and stunt runways open.
-// Original models rest at different angles; actual rotated vertices determine
-// contact height and clearance. Blue landmarks lead, pink companions follow.
+// Radius is a conservative envelope for placement, including the raised
+// button. The actual bottom of the rotated mesh sets the resting height.
+function ball(id,variant,x,z,height,yaw,pitch,roll){
+  const radius=height*(variant==='ClassicBall' ? .513 : .536);
+  return Object.freeze({id,variant,x,z,height,yaw,pitch,roll,radius,
+    kind:height>=3?'monument':height>=2?'medium':'small'});
+}
 export const GARDEN_POKEBALL_PLACEMENTS = Object.freeze([
-  {"id":"river-dive","radius":2.30063739977123,"centerY":2.1090757192807543,"top":4.193160313696179,"variant":"DiveBall","x":3,"z":-41,"height":4.2,"yaw":0.94,"pitch":0.38,"roll":-0.48,"kind":"monument"},
-  {"id":"west-master","radius":2.1222098436701198,"centerY":1.974204264541704,"top":3.9806964691769475,"variant":"MasterBall","x":-55,"z":-41,"height":4,"yaw":-0.16,"pitch":-0.22,"roll":0.31,"kind":"monument"},
-  {"id":"west-great","radius":1.9626278153140366,"centerY":1.7284873147842073,"top":3.5487384867560596,"variant":"GreatBall","x":62,"z":-61,"height":3.6,"yaw":2.5,"pitch":0.74,"roll":0.26,"kind":"monument"},
-  {"id":"lab-lure","radius":1.7188046960152228,"centerY":1.5415900339196984,"top":3.1440556422985684,"variant":"LureBall","x":20,"z":-41,"height":3.2,"yaw":-0.4,"pitch":-0.42,"roll":1.03,"kind":"monument"},
-  {"id":"north-heavy","radius":1.9154902312494075,"centerY":1.528561650969749,"top":3.3223592124220054,"variant":"HeavyBall","x":-64,"z":-61,"height":3.1,"yaw":1.62,"pitch":0.2,"roll":-0.62,"kind":"monument"},
-  {"id":"south-love","radius":1.3677609205502372,"centerY":1.2034088261433717,"top":2.494115580296403,"variant":"LoveBall","x":-50.5,"z":-41,"height":2.5,"yaw":2.66,"pitch":-0.3,"roll":0.48,"kind":"medium"},
-  {"id":"south-heal","radius":1.2776187014895966,"centerY":1.1457837982572838,"top":2.2859844859186103,"variant":"HealBall","x":7,"z":-39,"height":2.3,"yaw":1.4,"pitch":0.6,"roll":-0.27,"kind":"medium"},
-  {"id":"lab-love","radius":1.1744776475246523,"centerY":1.0514852911186183,"top":2.0613872384348664,"variant":"LoveBall","x":60,"z":-65,"height":2.1,"yaw":-0.1,"pitch":1.08,"roll":0.2,"kind":"medium"},
-  {"id":"river-heal","radius":1.1680947323413229,"centerY":1.0108718272216228,"top":2.094257124126051,"variant":"HealBall","x":17,"z":-37,"height":2.1,"yaw":0.87,"pitch":-0.51,"roll":-0.7,"kind":"medium"},
-  {"id":"arrival-ultra","radius":0.9494122185225742,"centerY":0.8055150319274642,"top":1.6651393833260613,"variant":"UltraBall","x":-58,"z":-37,"height":1.7,"yaw":-0.19,"pitch":0.44,"roll":0.63,"kind":"small"},
-  {"id":"north-cherish","radius":0.7703557451911514,"centerY":0.648484323219905,"top":1.327467664793708,"variant":"CherishBall","x":0,"z":-36.5,"height":1.35,"yaw":-2.77,"pitch":-0.24,"roll":1.22,"kind":"small"},
-  {"id":"arrival-classic","radius":0.5604785026091643,"centerY":0.43579700737418503,"top":0.9156405081988206,"variant":"ClassicBall","x":-52,"z":-37,"height":0.95,"yaw":0.05,"pitch":0.8,"roll":-0.35,"kind":"small"},
-].map(Object.freeze));
+  ball('river-dive','DiveBall',3,-41,4.2,.94,.38,-.48),
+  ball('west-master','MasterBall',-55,-41,4,-.16,-.22,.31),
+  ball('west-great','GreatBall',62,-61,3.6,2.5,.74,.26),
+  ball('lab-lure','LureBall',20,-41,3.2,-.4,-.42,1.03),
+  ball('north-heavy','ClassicBall',-64,-61,3.1,1.62,-.17,-.21),
+  ball('south-love','LoveBall',-50.5,-41,2.5,2.66,-.3,.48),
+  ball('south-heal','HealBall',7,-39,2.3,1.4,.6,-.27),
+  ball('lab-love','LoveBall',60,-65,2.1,-.1,1.08,.2),
+  ball('river-heal','HealBall',17,-37,2.1,.87,-.51,-.7),
+  ball('arrival-ultra','ClassicBall',-58,-37,1.7,1.72,-.12,.19),
+  ball('north-cherish','ClassicBall',0,-36.5,1.35,2.21,-.15,-.24),
+  ball('arrival-classic','ClassicBall',-52,-37,.95,1.38,-.16,-.35),
+  // Open shoulders inside the loop. Each can be reached from the path
+  // without putting an obstacle on the automatic ride to a destination.
+  ball('meadow-turn','ClassicBall',-11,8,2.2,1.02,-.14,-.22),
+  ball('inner-curve','ClassicBall',-20,-17,1.1,-2.46,-.27,.31),
+  ball('river-bend','ClassicBall',-8,-30,3.2,-.69,-.17,.12),
+  ball('east-sweep','ClassicBall',23,-25,1.35,1.88,-.16,-.24)
+]);
 
-function placedBounds(placement){
-  const {x,z,centerY,height,pitch,yaw,roll}=placement;
+// Evaluate the lowest vertex only on spawn and on changed instances. The
+// off-centre button and bevels roll with the model. Use one support height
+// for the initial pose and the first frame of a nudge, including the path lip.
+function groundContact(point,surfaces,matrix){
+  const e=matrix.elements;
+  let low=Infinity;
+  for(const surface of surfaces){
+    const a=(surface.batch??surface).geometry.attributes.position;
+    for(let i=0;i<a.count;i++){
+      const y=e[1]*a.getX(i)+e[5]*(a.getY(i)-.5)+e[9]*a.getZ(i);
+      if(y<low)low=y;
+    }
+  }
+  const floor=pointOnRoad(point,0) ? .022 : pointOnRoad(point,-.4) ? .012 : -.03;
+  return floor-low-.003;
+}
+function placedBounds(placement,surfaces){
+  const {x,z,height,pitch,yaw,roll}=placement;
   const rotation=new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch,yaw,roll,'YXZ'));
-  const matrix=new THREE.Matrix4().compose(new THREE.Vector3(x,centerY,z),rotation,new THREE.Vector3().setScalar(height));
+  const matrix=new THREE.Matrix4().compose(new THREE.Vector3(x,0,z),rotation,new THREE.Vector3().setScalar(height));
+  const centerY=groundContact(placement,surfaces,matrix);
+  matrix.elements[13]=centerY;
   matrix.multiply(new THREE.Matrix4().makeTranslation(0,-.5,0));
-  return {...placement,lean:roll,bottom:-.025,matrix};
+  return {...placement,centerY,matrix,batches:[]};
 }
 
 // One small shared radial mesh grounds all displays without a shadow-map pass,
@@ -43,18 +73,60 @@ function contactShadows(placements){
   const material=new THREE.MeshBasicMaterial({color:'#183020',vertexColors:true,transparent:true,depthWrite:false});
   const mesh=new THREE.InstancedMesh(geometry,material,placements.length);mesh.name='Ball ground contacts';
   const transform=new THREE.Object3D();
-  placements.forEach((p,i)=>{transform.position.set(p.x,-.023,p.z);transform.rotation.set(-Math.PI/2,0,0);transform.scale.set(p.radius*1.04,p.radius*.92,1);transform.updateMatrix();mesh.setMatrixAt(i,transform.matrix);});
-  mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.computeBoundingBox();
+  placements.forEach((p,i)=>{transform.position.set(p.x,.047,p.z);transform.rotation.set(-Math.PI/2,0,0);transform.scale.set(p.radius*1.04,p.radius*.92,1);transform.updateMatrix();mesh.setMatrixAt(i,transform.matrix);});
+  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();
   return mesh;
 }
 
-/** Transfer ownership of this dedicated source scene into a static display.
+// The supplied variants share one white enamel material. Its vertex paint
+// carries the actual shell, seams, trims and button. Lift those colours in
+// place, keeping the dark seams dark and giving the edge a little more light.
+function lightEnamel(material,night){
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.enamelNight=night;
+    shader.fragmentShader='uniform float enamelNight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      if(enamelNight>0.){
+        vec3 enamel=diffuseColor.rgb;
+        float brightest=max(enamel.r,max(enamel.g,enamel.b));
+        float chroma=brightest-min(enamel.r,min(enamel.g,enamel.b));
+        float rim=1.-clamp(dot(normal,geometryViewDir),0.,1.);
+        float glow=.095+.22*chroma+.24*rim*rim+.09*max(normal.y,0.);
+        outgoingLight+=enamelNight*glow*enamel*(1.-.62*smoothstep(14.,48.,length(vViewPosition)));
+      }
+      #include <opaque_fragment>`);
+  };
+  material.customProgramCacheKey=()=>'garden-enamel-v1';
+}
+// Softened versions of each variant's dominant enamel for reflected light.
+const reflection={ClassicBall:0xff4b36,MasterBall:0xb064ff,GreatBall:0x48acff,
+  HealBall:0xffadcf,LoveBall:0xff408a,DiveBall:0x53d6ff,LureBall:0x30d5d6};
+
+/** Transfer ownership of this dedicated source scene into a rolling display.
  * Geometry, materials and textures remain shared across instances and are
  * released once by dispose(). Callers must not reuse source after that point. */
-export function createGardenPokeballs(source, {naturePlacements=[]} = {}) {
+export function createGardenPokeballs(source, {naturePlacements=[],obstacles=[],rider,random} = {}) {
   const root = new THREE.Group(); root.name = 'Garden Pokeball displays';
-  const colliders = [], placements = [], skipped = [], batches = [];
-  let triangles = 0, disposed = false, contacts;
+  const placements = [], skipped = [], batches = [];
+  let triangles = 0, disposed = false, contacts,motion,spill;
+  const night={value:0};
+  function reflect(p,index,x,z,lift=0){
+    // As the sphere rises its reflected light spreads and dims. Contact
+    // shadows keep the opposite response and remain anchored on the ground.
+    spill.stamp(index,x,.041,z,p.radius*(3.1+.55*lift),reflection[p.variant],1/(1+1.25*lift));
+  }
+  function setNight(progress=0){
+    night.value=THREE.MathUtils.smoothstep(progress,.35,1);
+    // No daylight geometry or updates. After sunset, sample the simulation
+    // once so a ball moved earlier in the day lights the correct patch.
+    if(!disposed&&placements.length&&night.value>0&&!spill?.mesh.visible){
+      if(!spill){
+        spill=createGroundSpill('Enamel reflections',placements.length,true);
+        root.add(spill.mesh);
+      }
+      motion.bodies.forEach((b,i)=>reflect(placements[i],i,b.x,b.z,b.y/b.r));
+    }
+    spill?.show(night.value*.245);
+  }
   source.updateMatrixWorld(true);
   try {
     for (const variant of GARDEN_POKEBALL_VARIANTS) {
@@ -67,48 +139,73 @@ export function createGardenPokeballs(source, {naturePlacements=[]} = {}) {
         surfaces.push(mesh);
       });
       if (!surfaces.length) throw new Error('Invalid ball prototype geometry.');
-      const items = GARDEN_POKEBALL_PLACEMENTS.filter(p => p.variant === variant).map(placedBounds);
       const accepted = [];
-      for (const p of items) {
-        if (treeTransplantClearance(p.x, p.z, p.radius) &&
-            !naturePlacements.some(prop => Math.hypot(p.x-prop.x,p.z-prop.z) < p.radius+prop.radius+.3) &&
-            ![...placements,...accepted].some(other => Math.hypot(p.x-other.x,p.z-other.z) < p.radius+other.radius+.65)) {
-          accepted.push(p);
-        } else skipped.push({id: p.id, reason: 'Layout clearance changed'});
+      for (const p of GARDEN_POKEBALL_PLACEMENTS) {
+        if(p.variant!==variant)continue;
+        const spot=scatterOnLoop(p,obstacles,rider,random,[...placements,...accepted],naturePlacements);
+        if(spot)accepted.push(placedBounds(spot,surfaces));
+        else skipped.push({id:p.id,reason:'No clear landing spot'});
       }
       if (!accepted.length) continue;
       placements.push(...accepted);
-      colliders.push(...accepted.map(p => ({x: p.x, z: p.z, radius: p.radius, kind: 'pokeball', id: p.id})));
       for (const surface of surfaces) {
+        lightEnamel(surface.material,night);
         const batch = new THREE.InstancedMesh(surface.geometry, surface.material, accepted.length);
         batch.name = variant + ' / ' + surface.name;
         batch.castShadow = false; batch.receiveShadow = true;
-        accepted.forEach((p, i) => batch.setMatrixAt(i,p.matrix));
-        batch.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+        accepted.forEach((p, i) => {batch.setMatrixAt(i,p.matrix);p.batches.push({batch,i});});
+        batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         batch.instanceMatrix.needsUpdate = true; batch.computeBoundingSphere(); batch.computeBoundingBox();
         triangles += (surface.geometry.index?.count || surface.geometry.attributes.position.count) / 3 * accepted.length;
         batches.push(batch); root.add(batch);
       }
     }
-    if(placements.length){contacts=contactShadows(placements);root.add(contacts);triangles+=24*placements.length;}
+    if(placements.length){
+      contacts=contactShadows(placements);root.add(contacts);triangles+=24*placements.length;
+    }
+    const scratch=new THREE.Object3D(),offset=new THREE.Matrix4().makeTranslation(0,-.5,0);
+    motion=createBallMotion(placements,obstacles,(p,index,b)=>{
+      scratch.position.set(b.x,0,b.z);
+      scratch.quaternion.copy(b.yaw);
+      scratch.scale.setScalar(p.height);
+      scratch.updateMatrix();
+      scratch.matrix.elements[13]=groundContact(b,p.batches,scratch.matrix)+b.y;
+      p.matrix.multiplyMatrices(scratch.matrix,offset);
+      for(const {batch,i} of p.batches){
+        batch.setMatrixAt(i,p.matrix);
+        batch.instanceMatrix.needsUpdate=true;
+        batch.computeBoundingSphere();
+      }
+      scratch.position.set(b.x,.047,b.z);
+      scratch.rotation.set(-Math.PI/2,0,0);
+      // Keep the contact on the ground. Its footprint pulls in as the
+      // ball leaves it. Reuse the instanced mesh and its radial falloff.
+      const footprint=p.radius/(1+.48*b.y/b.r);
+      scratch.scale.set(footprint*1.04,footprint*.92,1);
+      scratch.updateMatrix();
+      contacts.setMatrixAt(index,scratch.matrix);
+      contacts.instanceMatrix.needsUpdate=true;
+      contacts.computeBoundingSphere();
+      if(spill?.mesh.visible)reflect(p,index,b.x,b.z,b.y/b.r);
+    });
     root.updateMatrixWorld(true);
   } catch (error) {
-    batches.forEach(batch => batch.dispose()); contacts?.dispose();contacts?.geometry.dispose();contacts?.material.dispose();root.clear(); disposeCharacterAsset(source); throw error;
+    batches.forEach(batch => batch.dispose()); contacts?.dispose();contacts?.geometry.dispose();contacts?.material.dispose();spill?.dispose();root.clear(); disposeCharacterAsset(source); throw error;
   }
-  const diagnostics = {assetURL: GARDEN_POKEBALL_URL, placements:placements.map(({matrix,...p})=>p), skipped, instances: placements.length, variants:GARDEN_POKEBALL_VARIANTS.length,drawCalls: batches.length+(contacts?1:0), triangles, animated: false, castsShadows: false};
-  return {root, colliders, diagnostics, update() {}, dispose() {
+  const diagnostics = {assetURL: GARDEN_POKEBALL_URL, placements:placements.map(({matrix,batches,...p})=>p), skipped, instances: placements.length, variants:GARDEN_POKEBALL_VARIANTS.length,get drawCalls(){return batches.length+(contacts?1:0)+(spill?.mesh.visible?1:0);}, get triangles(){return triangles+(spill?.mesh.visible?2*placements.length:0);}, animated: true, castsShadows: false};
+  return {root, colliders:[], diagnostics, motion, setNight, update:motion.advance, dispose() {
     if (disposed) return; disposed = true;
-    root.removeFromParent(); batches.forEach(batch => batch.dispose());contacts?.dispose();contacts?.geometry.dispose();contacts?.material.dispose(); root.clear();
+    root.removeFromParent(); batches.forEach(batch => batch.dispose());contacts?.dispose();contacts?.geometry.dispose();contacts?.material.dispose();spill?.dispose(); root.clear();
     disposeCharacterAsset(source);
   }};
 }
 
 /** Optional garden dressing. Failure can be caught without blocking the ride.
  * No character file is requested here; Oak remains a lazy interior asset. */
-export async function loadGardenPokeballs(scene, {signal,deadline=6000,naturePlacements=[]} = {}) {
+export async function loadGardenPokeballs(scene, {signal,deadline=6000,naturePlacements=[],obstacles=[],getRider} = {}) {
   const source=await loadModelScene(GARDEN_POKEBALL_URL,{signal,stallMs:deadline});
   if(signal?.aborted){disposeCharacterAsset(source);signal.throwIfAborted();}
-  const display=createGardenPokeballs(source,{naturePlacements});
+  const display=createGardenPokeballs(source,{naturePlacements,obstacles,rider:getRider?.()});
   try{scene.add(display.root);return display;}
   catch(error){display.dispose();throw error;}
 }

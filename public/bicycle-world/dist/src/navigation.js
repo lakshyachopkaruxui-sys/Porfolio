@@ -23,6 +23,23 @@ export function pointOnRoad(point,margin=RIDER_RADIUS){
   });
 }
 
+// Each cell already includes the road half-width. A planting footprint can
+// cross several neighbouring cells, so look up its full extent before applying
+// the exact segment test. Tangency is allowed for the original planting rules.
+export function overlapsRoad(x,z,padding){
+  const left=Math.floor((x-padding)/ROAD_GRID_SIZE),right=Math.floor((x+padding)/ROAD_GRID_SIZE);
+  const top=Math.floor((z-padding)/ROAD_GRID_SIZE),bottom=Math.floor((z+padding)/ROAD_GRID_SIZE);
+  for(let i=left;i<=right;i++)for(let j=top;j<=bottom;j++){
+    const segments=roadGrid.get(`${i},${j}`);
+    if(!segments)continue;
+    for(const {a,dx,dz,lengthSquared,halfWidth} of segments){
+      const u=x-a.x,v=z-a.z,t=Math.max(0,Math.min(1,(u*dx+v*dz)/(lengthSquared||1)));
+      if(Math.hypot(u-dx*t,v-dz*t)<halfWidth+padding)return true;
+    }
+  }
+  return false;
+}
+
 export function segmentFollowsRoad(start,end,margin=RIDER_RADIUS){
   const steps=Math.max(1,Math.ceil(distance(start,end)/.3));
   for(let i=0;i<=steps;i++){const t=i/steps;if(!pointOnRoad({x:start.x+(end.x-start.x)*t,z:start.z+(end.z-start.z)*t},margin))return false;}

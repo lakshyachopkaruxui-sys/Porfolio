@@ -111,9 +111,39 @@ export function decorateModeSelectors(root, {mode = 'play', pageURL = globalThis
       const selected = link.dataset.modeLink === mode;
       link.href = urls[link.dataset.modeLink];
       if (selected) link.setAttribute('aria-current', 'page');else link.removeAttribute('aria-current');
+      if(mode==='play'&&!selected){
+        const garden=host.id==='back';
+        const name=garden?'Switch to portfolio':'Open portfolio';
+        if(link.textContent!==name)link.innerHTML=garden?'<span>Switch to portfolio</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>':'<span>Open portfolio</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
+        link.setAttribute('aria-label',name+' · leave Play Mode');
+        link.title='Leave Play Mode for the standard portfolio'+(garden?' (P)':'');
+        if(garden)link.setAttribute('aria-keyshortcuts','P');
+        continue;
+      }
       link.setAttribute('aria-label', link.textContent);
       link.title = selected ? `Current version: ${link.textContent}` : `Switch to ${link.textContent}`;
     }
+  }
+  if(mode==='play')for(const bar of root.querySelectorAll('.room-action-bar,.cloud-gallery-header-actions')){
+    const map=bar.querySelector('[data-room-map]');
+    if(map&&map!==bar.firstElementChild)bar.prepend(map);
+  }
+  if(mode==='play')for(const host of hosts){
+    const rail=host.parentElement;
+    if(!rail?.matches?.('nav,.reader-top')||rail.dataset.trailBar)continue;
+    rail.dataset.trailBar='true';
+    // The map already offers both Ride there and Open now for every stop.
+    // Keep a single entry to those destinations and the selected room's exit.
+    const places=rail.querySelector('.room-places-slot,[data-works-places],[data-about-places]');
+    if(places)places.hidden=true;
+    const back=rail.querySelector('[data-room-return],.close-button');
+    const map=rail.querySelector('[data-room-map]');
+    if(back){
+      if(back.id==='help-close')back.textContent='Close guide';
+      rail.prepend(back);
+    }
+    if(map)rail.prepend(map);
+    rail.append(host);
   }
   return hosts;
 }

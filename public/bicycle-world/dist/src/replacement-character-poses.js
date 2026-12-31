@@ -150,7 +150,7 @@ function refineCharmanderArmEdges(entries,centerX,{forceAdaptive=false,onRefinem
 export function createReplacementCharacterPose(id,model,spec={},options={}){
   if(id==='snorlax')return createSnorlaxSleep(model,spec.behavior==='stand-sleep');
   if(id!=='charmander')return {supported:false,update(){},reset(){},dispose(){}};
-  return createCharmanderWalk(model,options);
+  return createCharmanderWalk(model,options,spec);
 }
 
 function createSnorlaxSleep(model,standing){
@@ -165,11 +165,40 @@ function createSnorlaxSleep(model,standing){
   const pivot=standing?sourceBox.min.y:sourceBox.min.z;
   const ear=new THREE.Vector3(sourceBox.max.x*.34,sourceBox.max.y-.24,sourceBox.getCenter(new THREE.Vector3()).z);
   let disposed=false;
-  function update({time=0,reduced=false,lighter=false}={}){
+  // A changing support point follows the heel, back and shoulders as the
+  // standing sleeper rolls down. Fit once from the actual source vertices.
+  const tiltSamples=24;
+  let support;
+  function fitSupport(){
+    support=new Float32Array(tiltSamples+1).fill(Infinity);
+    const vertex=new THREE.Vector3(),matrix=new THREE.Matrix4();
+    breath.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      matrix.multiplyMatrices(inverse,mesh.matrixWorld);
+      const attr=mesh.geometry.attributes.position;
+      for(let i=0;i<=tiltSamples;i++){
+        const a=i*Math.PI*.5/tiltSamples,c=Math.cos(a),s=Math.sin(a);
+        for(let j=0;j<attr.count;j++){
+          vertex.fromBufferAttribute(attr,j).applyMatrix4(matrix);
+          support[i]=Math.min(support[i],vertex.y*c+vertex.z*s);
+        }
+      }
+    });
+  }
+  if(standing)fitSupport();
+  function update({time=0,reduced=false,lighter=false,rest=0,breath:inhale=0,stir=0,wake=0}={}){
     if(disposed)return;
-    const pulse=reduced||lighter?1:1+Math.sin((Number.isFinite(time)?time:0)*Math.PI*2/5.6)*.0035;
+    const pulse=1+(reduced||lighter?0:Math.sin((Number.isFinite(time)?time:0)*Math.PI*2/5.6)*.0035)*(1-rest)
+      +rest*(.016*inhale+.011*stir)+.019*wake;
     breath.position.set(0,0,0);breath.scale.set(1,1,1);
-    if(standing){breath.scale.y=pulse;breath.position.y=pivot*(1-pulse);}
+    if(standing){
+      orientation.rotation.x=-rest*Math.PI*.5;
+      const a=rest*tiltSamples,i=Math.min(tiltSamples-1,Math.floor(a)),floor=THREE.MathUtils.lerp(support[i],support[i+1],a-i);
+      orientation.position.y=rest?pivot-floor:0;
+      orientation.position.z=rest?center.z*(1-Math.cos(orientation.rotation.x))-center.y*Math.sin(orientation.rotation.x):0;
+      breath.scale.y=1+(pulse-1)*(1-rest);breath.position.y=pivot*(1-breath.scale.y);
+      breath.scale.z=1+(pulse-1)*rest;breath.position.z=sourceBox.min.z*(1-breath.scale.z);
+    }
     else{breath.scale.z=pulse;breath.position.z=pivot*(1-pulse);}
     model.updateMatrixWorld(true);
   }
@@ -182,7 +211,7 @@ function createSnorlaxSleep(model,standing){
   };
 }
 
-function createCharmanderWalk(model,options){
+function createCharmanderWalk(model,options,spec){
   model.updateWorldMatrix(true,true);
   const inverseModel=model.matrixWorld.clone().invert(),sourceBox=new THREE.Box3().setFromObject(model,true).applyMatrix4(inverseModel);
   const rig=new THREE.Group();rig.name='Authored upright Charmander motion';model.add(rig);
@@ -207,6 +236,12 @@ function createCharmanderWalk(model,options){
     const upper=bone(`${side<0?'Left':'Right'} biped thigh`,hip,body),lower=bone(`${side<0?'Left':'Right'} biped calf`,knee,upper),foot=bone(`${side<0?'Left':'Right'} biped foot`,ankle,lower);
     return {side,upper,lower,foot,l1:lower.position.length(),l2:foot.position.length(),d1:lower.position.clone().normalize(),d2:foot.position.clone().normalize(),rest:new THREE.Vector3(...ankle),target:new THREE.Vector3(...ankle),last:new THREE.Vector3(...ankle),lock:new THREE.Vector3(),lockRotation:new THREE.Quaternion(),locked:false,stance:true,initialized:false,phaseOffset:side<0?0:.5};
   });
+  // Blend the shoulder into the chest while the hands turn towards the muzzle.
+  for(const arm of arms)arm.shoulder=bone(`${arm.side<0?'Left':'Right'} shoulder socket`,[arm.side*.135,.766,.194],body);
+  // Mirror the curve so the flame is visible from each garden approach.
+  const curlSide=spec?.key==='charmander-west'?1:-1;
+  const sacrum=bone('Tail socket',[0,.565,.09],body);
+  const curl=bone('Tail curve',[0,.53,-.173],tail),tip=bone('Flame support',[0,.535,-.265],curl);
   const index=b=>bones.indexOf(b);
   function weights(x,y,z){
     const back=smooth(-z,.045,.17)*(1-smooth(y,.83,.92));
@@ -223,7 +258,15 @@ function createCharmanderWalk(model,options){
     const l=Math.max((1-smooth(y,.49,.59))*smooth(Math.abs(x),.035,.09)*(1-smooth(-z,.015,.075)),contact)*(1-h-t-a);
     const distal=Math.max(1-smooth(y,.45,.52),contact),sole=Math.max(1-smooth(y,.445,.475),contact);
     const forearm=smooth(Math.abs(x),.192,.225),hand=smooth(Math.abs(x),.246,.266);
-    const list=[[index(body),Math.max(0,1-h-t-a-l)],[index(head),h],[index(tail),t],[index(arm.upper),a*(1-forearm)],[index(arm.elbow),a*forearm*(1-hand)],[index(arm.wrist),a*forearm*hand],[index(leg.upper),l*(1-distal)],[index(leg.lower),l*distal*(1-sole)],[index(leg.foot),l*distal*sole]];
+    const shoulder=smooth(Math.abs(x),.14,.2),curve=smooth(-z,.115,.227),flame=smooth(-z,.226,.294);
+    const core=Math.max(0,1-h-t-a-l),rump=(1-smooth(z,-.012,.105))*(1-smooth(y,.584,.706));
+    const list=[
+      [index(body),core*(1-rump)],[index(sacrum),core*rump],[index(head),h],
+      [index(tail),t*(1-curve)],[index(curl),t*(curve-flame)],[index(tip),t*flame],
+      [index(arm.shoulder),a*(1-forearm)*(1-shoulder)],[index(arm.upper),a*(1-forearm)*shoulder],
+      [index(arm.elbow),a*forearm*(1-hand)],[index(arm.wrist),a*forearm*hand],
+      [index(leg.upper),l*(1-distal)],[index(leg.lower),l*distal*(1-sole)],[index(leg.foot),l*distal*sole]
+    ];
     return list.filter(([,w])=>w>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
   }
   const inputs=[];model.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh)inputs.push(o);});
@@ -269,7 +312,7 @@ function createCharmanderWalk(model,options){
     q2.copy(q1).multiply(leg.lower.quaternion);leg.foot.quaternion.copy(q2.invert()).multiply(desired);
   }
   function restBones(){for(const b of bones){b.position.copy(b.userData.local);b.quaternion.identity();b.scale.set(1,1,1);}}
-  function update({time=0,dt,speed=0,distance,reduced=false,lighter=false,reaction=0,turnRate=0}={}){
+  function update({time=0,dt,speed=0,distance,reduced=false,lighter=false,reaction=0,turnRate=0,rest=0,breath=0,stir=0,wake=0}={}){
     if(disposed)return;
     const step=Number.isFinite(dt)?clamp(dt,0,.1):lastTime===null?0:clamp(time-lastTime,0,.1);lastTime=time;restBones();
     const quiet=reduced||lighter;
@@ -279,14 +322,19 @@ function createCharmanderWalk(model,options){
       const scale=Math.abs(worldScale.x)||1,stride=.07,duty=.64,cycleDistance=stride/duty,moving=Math.abs(speed)>.008;
       amount=THREE.MathUtils.lerp(amount,moving?clamp(Math.abs(speed)/.24):0,1-Math.exp(-10*step));
       if(moving){if(Number.isFinite(distance))phase=distance/scale/cycleDistance;else phase+=Math.abs(speed)/scale*step/cycleDistance;}
+      const settle=THREE.MathUtils.smoothstep(rest,0,.26);
+      amount*=1-settle;
       const beat=phase*Math.PI*2;
       body.position.y+=Math.sin(beat*2)*.001*amount;body.quaternion.setFromAxisAngle(Z,Math.sin(beat)*.008*amount);
       samplePokemonAttention('charmander',time,amount,turnRate,quiet,attention);
       head.quaternion.setFromAxisAngle(Y,attention.yaw+Math.sin(beat)*.012*amount+reaction*.06).multiply(deltaQ.setFromAxisAngle(X,attention.pitch));
       tail.quaternion.setFromAxisAngle(Y,-Math.sin(beat)*.055*amount+attention.tail);
+      if(settle)head.quaternion.slerp(deltaQ.identity(),settle);
       for(const leg of legs){
         const p=((phase+leg.phaseOffset)%1+1)%1,stance=p<duty,t=stance?p/duty:(p-duty)/(1-duty);desired.identity();
         if(!leg.initialized){leg.target.copy(leg.rest);leg.last.copy(leg.rest);leg.initialized=true;}
+        // Plant afresh as the hips turn so the toes cannot snap to an old world position.
+        if(settle)leg.locked=false;
         if(!moving){
           leg.target.copy(leg.last);leg.target.y=THREE.MathUtils.lerp(leg.target.y,leg.rest.y,1-Math.exp(-16*step));leg.stance=leg.target.y-leg.rest.y<.001;
           if(leg.locked){leg.target.copy(model.worldToLocal(scratch.copy(leg.lock)));leg.target.y=leg.rest.y;desired.copy(inverse.copy(rootRotation).invert()).multiply(leg.lockRotation);}
@@ -296,8 +344,55 @@ function createCharmanderWalk(model,options){
           if(stance){if(!leg.locked){leg.lock.copy(model.localToWorld(scratch.copy(leg.target)));leg.lockRotation.copy(rootRotation);leg.locked=true;}leg.target.copy(model.worldToLocal(scratch.copy(leg.lock)));desired.copy(inverse.copy(rootRotation).invert()).multiply(leg.lockRotation);}
           else{leg.locked=false;leg.target.lerpVectors(leg.last,leg.target,1-Math.exp(-25*step));}
         }
-        leg.last.copy(leg.target);solve(leg);
+        leg.last.copy(leg.target);
+        // Release planted feet progressively before the belly meets the ground.
+        if(settle){
+          leg.target.lerp(leg.foot.userData.bind,settle);
+          desired.slerp(deltaQ.identity(),settle);
+        }
+        solve(leg);
+        if(settle)for(const b of [leg.upper,leg.lower,leg.foot])b.quaternion.slerp(deltaQ.identity(),settle);
       }
+    }
+    if(rest||wake){
+      // Sink forward onto tucked hind legs, with the jaw nestled between the forepaws.
+      body.quaternion.multiply(deltaQ.setFromAxisAngle(X,1.42*rest));
+      // Match the changing reach of the folded knees to keep both soles planted.
+      body.position.y+=rest*(.079+.002*breath)+(.006+.010*rest)*Math.sin(Math.PI*rest);
+      body.position.z-=.061*rest;
+      head.quaternion.multiply(deltaQ.setFromAxisAngle(X,-.94*rest-.12*wake))
+        .multiply(deltaQ.setFromAxisAngle(Y,.19*rest+.046*stir))
+        .multiply(deltaQ.setFromAxisAngle(Z,-.10*rest));
+      head.position.y-=.117*rest;
+      head.position.z+=.108*rest;
+      for(const arm of arms){
+        arm.shoulder.quaternion.setFromAxisAngle(X,-.99*rest);
+        arm.shoulder.position.z+=.030*rest;
+        arm.shoulder.position.y+=.033*rest;
+        arm.upper.position.y+=.061*rest;
+        arm.upper.position.x+=arm.side*.012*rest;
+        arm.upper.position.z+=.049*rest;
+        arm.upper.quaternion.multiply(deltaQ.setFromAxisAngle(X,-(2.07*rest+.36*wake)));
+        arm.elbow.quaternion.multiply(deltaQ.setFromAxisAngle(X,-.41*rest)).multiply(deltaQ.setFromAxisAngle(Z,-arm.side*.32*rest));
+      }
+      for(const leg of legs){
+        leg.upper.position.z+=.020*rest;
+        leg.upper.quaternion.multiply(deltaQ.setFromAxisAngle(X,-.82*rest));
+        leg.lower.quaternion.multiply(deltaQ.setFromAxisAngle(X,.13*rest));
+        leg.foot.quaternion.multiply(deltaQ.setFromAxisAngle(X,-.73*rest));
+      }
+      // Counter the chest pitch before bending the tail in plan. The tip stays upright.
+      sacrum.quaternion.setFromAxisAngle(X,-1.39*rest);
+      sacrum.position.z+=.094*rest;
+      sacrum.position.y-=.036*rest;
+      tail.quaternion.copy(body.quaternion).invert();
+      tail.position.y-=.126*rest;
+      tail.position.z+=.025*rest;
+      tail.position.applyQuaternion(tail.quaternion);
+      tail.quaternion.multiply(deltaQ.setFromAxisAngle(Y,curlSide*(.91*rest+.07*stir)+
+        (quiet?0:attention.tail*(1-smooth(rest,0,.26)))));
+      curl.quaternion.setFromAxisAngle(Y,curlSide*1.05*rest);
+      tip.quaternion.setFromAxisAngle(Y,curlSide*.74*rest).multiply(deltaQ.setFromAxisAngle(X,.11*wake+.039*stir));
     }
     // The generated GPU blend shapes follow actual foot travel, including the
     // longer planted phase. Keep the arm bones at rest so their old collar

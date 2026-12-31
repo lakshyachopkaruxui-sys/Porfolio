@@ -1,39 +1,650 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/entrance/play-device.js?v=626aebafe731"></script>
+<head><script>// Desktop-site mode can widen the viewport and replace the Android user agent.
+(() => {
+  const {userAgent, platform, userAgentData, maxTouchPoints} = navigator;
+  const shortEdge = Math.min(screen.width, screen.height);
+  // Desktop-site mode can change the UA and layout width; the physical screen
+  // and input capabilities also remain available before 3D starts loading.
+  const touch = maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches;
+  const applePhone = /iPhone|iPod/i.test(userAgent) || /iPhone|iPod/i.test(platform);
+  const ipad = /iPad/i.test(userAgent) || /^iPad/i.test(platform) ||
+    (touch && /Mac/i.test(platform) && shortEdge >= 600);
+  const android = /Android/i.test(userAgent) || /Android/i.test(userAgentData?.platform || '') ||
+    (touch && /Linux (?:arm|aarch)/i.test(platform) && !/CrOS/.test(userAgent));
+  const phone = /Windows Phone|Mobi/i.test(userAgent) ||
+    userAgentData?.mobile || (touch && shortEdge > 0 && shortEdge < 600);
+  window.portfolioPlayBlocked = applePhone || (!ipad && Boolean(phone || android));
+  // Tablet browsers can expose a coarse pointer while reporting zero touch
+  // points. Keep startup, decoding and GPU scheduling on the same device test.
+  window.portfolioTouchGarden = !window.portfolioPlayBlocked && (ipad || (touch && shortEdge>=600));
+  // The lightweight HTML project summaries must still work on phones
+  // when the interactive reader fails. They never start the 3D scene.
+  const summaries = /^\/bicycle-world\/dist\/projects(?:\.html)?\/?$/.test(location.pathname);
+  if (window.portfolioPlayBlocked && location.pathname.startsWith('/bicycle-world/') && !summaries) {
+    window.portfolioPlayRedirecting = true;
+    const project = /^#(?:portfolio\/)?project-([a-z0-9-]+)$/.exec(location.hash);
+    const target=project && project[1] !== 'portfolio-world'
+      ? '/normal-portfolio/#project-' + project[1]
+      : '/normal-portfolio/play-on-desktop';
+    // Go through the shell only once. Direct mobile links previously loaded
+    // the pocket page outside the shell, then loaded it again inside.
+    location.replace(self===top ? '/#'+new URLSearchParams({open:target}) : target);
+  }
+})();
+</script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#dce6cc">
   <title>Lakshya — Work, songs & a little wandering</title>
-  <meta name="description" content="A bicycle journey through Lakshya's world. An early playable portfolio prototype.">
-  <link rel="stylesheet" href="./play-bundle.css?v=27d1cc369ea234e9">
-  <script type="importmap">{"imports":{"three":"./vendor/three.module.js?v=bbf5ed13fe43","three/addons/":"./vendor/addons/","/bicycle-world/dist/src/about-content.js":"/bicycle-world/dist/src/about-content.js?v=bd2ca1ab185c","/bicycle-world/dist/src/about-experience.js":"/bicycle-world/dist/src/about-experience.js?v=a5627c6b2754","/bicycle-world/dist/src/about-exterior.js":"/bicycle-world/dist/src/about-exterior.js?v=71b51a06a07b","/bicycle-world/dist/src/about-journal-camera.js":"/bicycle-world/dist/src/about-journal-camera.js?v=bd2f09adff58","/bicycle-world/dist/src/about-journal-content.js":"/bicycle-world/dist/src/about-journal-content.js?v=4b630e57ba6a","/bicycle-world/dist/src/about-journal-fallback.js":"/bicycle-world/dist/src/about-journal-fallback.js?v=38a1a4a46b0b","/bicycle-world/dist/src/about-journal-pagination.js":"/bicycle-world/dist/src/about-journal-pagination.js?v=ac85ce864617","/bicycle-world/dist/src/about-journal-photo-data.js":"/bicycle-world/dist/src/about-journal-photo-data.js?v=219b3ccf1a53","/bicycle-world/dist/src/about-journal-reader.js":"/bicycle-world/dist/src/about-journal-reader.js?v=b76d7fce2160","/bicycle-world/dist/src/about-journal-scene.js":"/bicycle-world/dist/src/about-journal-scene.js?v=7e7f6b643ec6","/bicycle-world/dist/src/about-room-architecture.js":"/bicycle-world/dist/src/about-room-architecture.js?v=98b66da14ebc","/bicycle-world/dist/src/about-room-camera.js":"/bicycle-world/dist/src/about-room-camera.js?v=1d97e51aebea","/bicycle-world/dist/src/about-story-reader.js":"/bicycle-world/dist/src/about-story-reader.js?v=e8ac060f2c42","/bicycle-world/dist/src/ambient-music.js":"/bicycle-world/dist/src/ambient-music.js?v=8f6fa0b567ed","/bicycle-world/dist/src/articuno-pose.js":"/bicycle-world/dist/src/articuno-pose.js?v=63b3266aa5c1","/bicycle-world/dist/src/audio-mix.js":"/bicycle-world/dist/src/audio-mix.js?v=b7fd0f5d85cf","/bicycle-world/dist/src/bicycle-headlight.js":"/bicycle-world/dist/src/bicycle-headlight.js?v=e1ba2fdc43c1","/bicycle-world/dist/src/bicycle-sound-catalog.js":"/bicycle-world/dist/src/bicycle-sound-catalog.js?v=e74f88159769","/bicycle-world/dist/src/boot.js":"/bicycle-world/dist/src/boot.js?v=2f9c10fa458f","/bicycle-world/dist/src/bridge-decks.js":"/bicycle-world/dist/src/bridge-decks.js?v=d06a45f0ff73","/bicycle-world/dist/src/bridge-surface.js":"/bicycle-world/dist/src/bridge-surface.js?v=ae73be1fd708","/bicycle-world/dist/src/camera-framing.js":"/bicycle-world/dist/src/camera-framing.js?v=9d1e76258c23","/bicycle-world/dist/src/character-loader.js":"/bicycle-world/dist/src/character-loader.js?v=6c7c5bca3739","/bicycle-world/dist/src/charizard-colour.js":"/bicycle-world/dist/src/charizard-colour.js?v=05070e384c63","/bicycle-world/dist/src/charmander-arm-morphs.js":"/bicycle-world/dist/src/charmander-arm-morphs.js?v=6f2e259c4a61","/bicycle-world/dist/src/charmander-arm-refinement-plan.js":"/bicycle-world/dist/src/charmander-arm-refinement-plan.js?v=c91d40324765","/bicycle-world/dist/src/cloud-curtain.js":"/bicycle-world/dist/src/cloud-curtain.js?v=35d9e2591d76","/bicycle-world/dist/src/cloud-exterior.js":"/bicycle-world/dist/src/cloud-exterior.js?v=dbb65f867fe0","/bicycle-world/dist/src/cloud-photo-gallery.js":"/bicycle-world/dist/src/cloud-photo-gallery.js?v=729956f1ac9f","/bicycle-world/dist/src/cloud-room-architecture.js":"/bicycle-world/dist/src/cloud-room-architecture.js?v=0896fc07a30d","/bicycle-world/dist/src/cloud-room-camera.js":"/bicycle-world/dist/src/cloud-room-camera.js?v=8bf5b7f16b32","/bicycle-world/dist/src/cloud-transition.js":"/bicycle-world/dist/src/cloud-transition.js?v=49602a670adf","/bicycle-world/dist/src/cloud-volume.js":"/bicycle-world/dist/src/cloud-volume.js?v=f7eb36945b68","/bicycle-world/dist/src/contact-marker.js":"/bicycle-world/dist/src/contact-marker.js?v=ba91881685e0","/bicycle-world/dist/src/destination-names.js":"/bicycle-world/dist/src/destination-names.js?v=1f2dae60292b","/bicycle-world/dist/src/destination-ui.js":"/bicycle-world/dist/src/destination-ui.js?v=1f3c97807f40","/bicycle-world/dist/src/follow-camera.js":"/bicycle-world/dist/src/follow-camera.js?v=e3dc967dc7b1","/bicycle-world/dist/src/follow-sky.js":"/bicycle-world/dist/src/follow-sky.js?v=eae4ec346a9c","/bicycle-world/dist/src/foundation-world.js":"/bicycle-world/dist/src/foundation-world.js?v=d89b16f5cdcd","/bicycle-world/dist/src/garba-room-data.js":"/bicycle-world/dist/src/garba-room-data.js?v=ad0cf45de727","/bicycle-world/dist/src/garba-room.js":"/bicycle-world/dist/src/garba-room.js?v=d2d24c30e179","/bicycle-world/dist/src/garden-bell.js":"/bicycle-world/dist/src/garden-bell.js?v=86adda662085","/bicycle-world/dist/src/garden-bridge.js":"/bicycle-world/dist/src/garden-bridge.js?v=1221ff0bba8e","/bicycle-world/dist/src/garden-culling.js":"/bicycle-world/dist/src/garden-culling.js?v=f4def97a96a8","/bicycle-world/dist/src/garden-lighting.js":"/bicycle-world/dist/src/garden-lighting.js?v=e28d9fc159fe","/bicycle-world/dist/src/garden-nature.js":"/bicycle-world/dist/src/garden-nature.js?v=80e9f6af5daf","/bicycle-world/dist/src/garden-palette.js":"/bicycle-world/dist/src/garden-palette.js?v=0759501b9ce5","/bicycle-world/dist/src/garden-pokeballs.js":"/bicycle-world/dist/src/garden-pokeballs.js?v=19f6e33e4743","/bicycle-world/dist/src/garden-river.js":"/bicycle-world/dist/src/garden-river.js?v=c02e128f2d8c","/bicycle-world/dist/src/garden-stones.js":"/bicycle-world/dist/src/garden-stones.js?v=0f0e65d256b2","/bicycle-world/dist/src/garden-water-material.js":"/bicycle-world/dist/src/garden-water-material.js?v=bb082df7b1dd","/bicycle-world/dist/src/garden.js":"/bicycle-world/dist/src/garden.js?v=37be081d1574","/bicycle-world/dist/src/ground-pokemon-gait.js":"/bicycle-world/dist/src/ground-pokemon-gait.js?v=349a1fdea9c5","/bicycle-world/dist/src/guided-ride.js":"/bicycle-world/dist/src/guided-ride.js?v=958ede9ae759","/bicycle-world/dist/src/hobbies-content.js":"/bicycle-world/dist/src/hobbies-content.js?v=06798ed91477","/bicycle-world/dist/src/hobbies-exterior.js":"/bicycle-world/dist/src/hobbies-exterior.js?v=337ca2c9867c","/bicycle-world/dist/src/hobbies-room-architecture.js":"/bicycle-world/dist/src/hobbies-room-architecture.js?v=fa9d6b5bcb41","/bicycle-world/dist/src/hobbies-room-camera.js":"/bicycle-world/dist/src/hobbies-room-camera.js?v=e5be836bf710","/bicycle-world/dist/src/hybrid-ui-state.js":"/bicycle-world/dist/src/hybrid-ui-state.js?v=63c589d37ebb","/bicycle-world/dist/src/keyboard-navigation.js":"/bicycle-world/dist/src/keyboard-navigation.js?v=93e6e740be2e","/bicycle-world/dist/src/landmark-proportions.js":"/bicycle-world/dist/src/landmark-proportions.js?v=32e9f6509803","/bicycle-world/dist/src/landmarks.js":"/bicycle-world/dist/src/landmarks.js?v=14e8f98c48a9","/bicycle-world/dist/src/layout.js":"/bicycle-world/dist/src/layout.js?v=b8c0f07e969c","/bicycle-world/dist/src/listening-room-data.js":"/bicycle-world/dist/src/listening-room-data.js?v=ba00363bfd5b","/bicycle-world/dist/src/listening-room.js":"/bicycle-world/dist/src/listening-room.js?v=291203eba417","/bicycle-world/dist/src/loading.js":"/bicycle-world/dist/src/loading.js?v=2339f996c540","/bicycle-world/dist/src/main.js":"/bicycle-world/dist/src/garden-bundle-entry-DOZMO62D.js","/bicycle-world/dist/src/map-ui.js":"/bicycle-world/dist/src/map-ui.js?v=36d216160020","/bicycle-world/dist/src/mobile-entry-policy.js":"/bicycle-world/dist/src/mobile-entry-policy.js?v=2435d4d2f264","/bicycle-world/dist/src/mobile-entry.js":"/bicycle-world/dist/src/mobile-entry.js?v=a144c050d1f3","/bicycle-world/dist/src/mode-selector.js":"/bicycle-world/dist/src/mode-selector.js?v=27b1799deece","/bicycle-world/dist/src/motion.js":"/bicycle-world/dist/src/motion.js?v=74b8f60fa937","/bicycle-world/dist/src/music-catalog.js":"/bicycle-world/dist/src/music-catalog.js?v=dcc54e9d50b8","/bicycle-world/dist/src/navigation.js":"/bicycle-world/dist/src/navigation.js?v=84d48f3aa883","/bicycle-world/dist/src/normal-work-source.js":"/bicycle-world/dist/src/normal-work-source.js?v=1acd5c7646de","/bicycle-world/dist/src/oak-lab-content.js":"/bicycle-world/dist/src/oak-lab-content.js?v=4a61252e730a","/bicycle-world/dist/src/oak-lab-exterior.js":"/bicycle-world/dist/src/oak-lab-exterior.js?v=9f91f47543b4","/bicycle-world/dist/src/oak-lab-scene.js":"/bicycle-world/dist/src/oak-lab-scene.js?v=719f33e79d4a","/bicycle-world/dist/src/oak-lab.js":"/bicycle-world/dist/src/oak-lab.js?v=4bc1e6327df6","/bicycle-world/dist/src/oak-narration.js":"/bicycle-world/dist/src/oak-narration.js?v=fbd7ba058722","/bicycle-world/dist/src/personal-photo-data.js":"/bicycle-world/dist/src/personal-photo-data.js?v=364f7f841735","/bicycle-world/dist/src/personal-recording-data.js":"/bicycle-world/dist/src/personal-recording-data.js?v=d97362930e22","/bicycle-world/dist/src/personal-room-content.js":"/bicycle-world/dist/src/personal-room-content.js?v=b972e6cf08db","/bicycle-world/dist/src/personal-rooms.js":"/bicycle-world/dist/src/personal-rooms.js?v=dd957b00ecdf","/bicycle-world/dist/src/photography-browse.js":"/bicycle-world/dist/src/photography-browse.js?v=eaf1ba4d3f88","/bicycle-world/dist/src/photography-library-data.js":"/bicycle-world/dist/src/photography-library-data.js?v=8922519648bb","/bicycle-world/dist/src/photography-rolls.js":"/bicycle-world/dist/src/photography-rolls.js?v=1cade6b37d4c","/bicycle-world/dist/src/pikachu-gait.js":"/bicycle-world/dist/src/pikachu-gait.js?v=2287dae8680b","/bicycle-world/dist/src/play-music-ui.js":"/bicycle-world/dist/src/play-music-ui.js?v=e7942f590f57","/bicycle-world/dist/src/play-work-catalog.js":"/bicycle-world/dist/src/play-work-catalog.js?v=c36f062c183f","/bicycle-world/dist/src/pokemon-attention.js":"/bicycle-world/dist/src/pokemon-attention.js?v=c0e071777557","/bicycle-world/dist/src/pokemon-audio.js":"/bicycle-world/dist/src/pokemon-audio.js?v=eca57f449e75","/bicycle-world/dist/src/pokemon-collection-data.js":"/bicycle-world/dist/src/pokemon-collection-data.js?v=b8c82cc1e755","/bicycle-world/dist/src/pokemon-flight.js":"/bicycle-world/dist/src/pokemon-flight.js?v=8cbd6ef17e93","/bicycle-world/dist/src/pokemon-habitats.js":"/bicycle-world/dist/src/pokemon-habitats.js?v=972cc887ed34","/bicycle-world/dist/src/pokemon-locomotion.js":"/bicycle-world/dist/src/pokemon-locomotion.js?v=fca38b6badb1","/bicycle-world/dist/src/pokemon-paw-contacts.js":"/bicycle-world/dist/src/pokemon-paw-contacts.js?v=762e453536c7","/bicycle-world/dist/src/pokemon-pose.js":"/bicycle-world/dist/src/pokemon-pose.js?v=ef2119dd5e7b","/bicycle-world/dist/src/pokemon-proximity.js":"/bicycle-world/dist/src/pokemon-proximity.js?v=8e4e456bbda6","/bicycle-world/dist/src/pokemon-room-data.js":"/bicycle-world/dist/src/pokemon-room-data.js?v=d907302728b3","/bicycle-world/dist/src/pokemon-room.js":"/bicycle-world/dist/src/pokemon-room.js?v=e77209404ec2","/bicycle-world/dist/src/pokemon-sleep-cues.js":"/bicycle-world/dist/src/pokemon-sleep-cues.js?v=19a8aec707fa","/bicycle-world/dist/src/pokemon-ui.js":"/bicycle-world/dist/src/pokemon-ui.js?v=fc7241f74af4","/bicycle-world/dist/src/pokemon-world.js":"/bicycle-world/dist/src/pokemon-world.js?v=fb6fc23ad9b0","/bicycle-world/dist/src/portfolio-route.js":"/bicycle-world/dist/src/portfolio-route.js?v=dd98d85ce881","/bicycle-world/dist/src/project-catalog.js":"/bicycle-world/dist/src/project-catalog.js?v=67a508b9dad6","/bicycle-world/dist/src/project-data.js":"/bicycle-world/dist/src/project-data.js?v=05774f9ac5e0","/bicycle-world/dist/src/project-ui.js":"/bicycle-world/dist/src/project-ui.js?v=d9203f09cee1","/bicycle-world/dist/src/render-quality.js":"/bicycle-world/dist/src/render-quality.js?v=45f76e44fde1","/bicycle-world/dist/src/replacement-character-poses.js":"/bicycle-world/dist/src/replacement-character-poses.js?v=8e987fd1c1a5","/bicycle-world/dist/src/ride-feedback.js":"/bicycle-world/dist/src/ride-feedback.js?v=015f5bfa7dc6","/bicycle-world/dist/src/rider-accessory-picking.js":"/bicycle-world/dist/src/rider-accessory-picking.js?v=ba5f513275d7","/bicycle-world/dist/src/rider.js":"/bicycle-world/dist/src/rider.js?v=6189b5db7f3e","/bicycle-world/dist/src/riding-audio-ui.js":"/bicycle-world/dist/src/riding-audio-ui.js?v=e1899a2b90f3","/bicycle-world/dist/src/riding-audio.js":"/bicycle-world/dist/src/riding-audio.js?v=20b9b65a088b","/bicycle-world/dist/src/sky-camera.js":"/bicycle-world/dist/src/sky-camera.js?v=c5db91af7827","/bicycle-world/dist/src/startup-lifecycle.js":"/bicycle-world/dist/src/startup-lifecycle.js?v=60b523471770","/bicycle-world/dist/src/studio-displays.js":"/bicycle-world/dist/src/studio-displays.js?v=5a2e1c457697","/bicycle-world/dist/src/trailhead-guide.js":"/bicycle-world/dist/src/trailhead-guide.js?v=6e0adddb80b2","/bicycle-world/dist/src/wayfinding-config.js":"/bicycle-world/dist/src/wayfinding-config.js?v=9e03810beba6","/bicycle-world/dist/src/wayfinding.js":"/bicycle-world/dist/src/wayfinding.js?v=3ff5b7f7448f","/bicycle-world/dist/src/welcome-audio.js":"/bicycle-world/dist/src/welcome-audio.js?v=610634bda249","/bicycle-world/dist/src/welcome-flow.js":"/bicycle-world/dist/src/welcome-flow.js?v=4fcfac9b9391","/bicycle-world/dist/src/welcome-garden.js":"/bicycle-world/dist/src/welcome-garden.js?v=6aca584a4f36","/bicycle-world/dist/src/welcome-recordings.js":"/bicycle-world/dist/src/welcome-recordings.js?v=d7904a9db618","/bicycle-world/dist/src/welcome-resume.js":"/bicycle-world/dist/src/welcome-resume.js?v=d86e1143b649","/bicycle-world/dist/src/woody-rig.js":"/bicycle-world/dist/src/woody-rig.js?v=39e4eabaf8a0","/bicycle-world/dist/src/woody-welcome.js":"/bicycle-world/dist/src/woody-welcome.js?v=f71f4568a40d","/bicycle-world/dist/src/work-cover-frame.js":"/bicycle-world/dist/src/work-cover-frame.js?v=66c6829cc796","/bicycle-world/dist/src/work-overview-content.js":"/bicycle-world/dist/src/work-overview-content.js?v=6dcadd6290d6","/bicycle-world/dist/src/works-experience.js":"/bicycle-world/dist/src/works-experience.js?v=12339fa511c6","/bicycle-world/dist/src/works-exterior.js":"/bicycle-world/dist/src/works-exterior.js?v=b2e9e6a4f964","/bicycle-world/dist/src/works-room-architecture.js":"/bicycle-world/dist/src/works-room-architecture.js?v=a69e247d21c1","/bicycle-world/dist/src/world-camera.js":"/bicycle-world/dist/src/world-camera.js?v=a234d21bfc4a","/bicycle-world/dist/vendor/addons/geometries/RoundedBoxGeometry.js":"/bicycle-world/dist/vendor/addons/geometries/RoundedBoxGeometry.js?v=c1b7c9bd2cdd","three/addons/geometries/RoundedBoxGeometry.js":"/bicycle-world/dist/vendor/addons/geometries/RoundedBoxGeometry.js?v=c1b7c9bd2cdd","/bicycle-world/dist/vendor/addons/loaders/GLTFLoader.js":"/bicycle-world/dist/vendor/addons/loaders/GLTFLoader.js?v=97642d720f16","three/addons/loaders/GLTFLoader.js":"/bicycle-world/dist/vendor/addons/loaders/GLTFLoader.js?v=97642d720f16","/bicycle-world/dist/vendor/addons/utils/BufferGeometryUtils.js":"/bicycle-world/dist/vendor/addons/utils/BufferGeometryUtils.js?v=5c552223a930","three/addons/utils/BufferGeometryUtils.js":"/bicycle-world/dist/vendor/addons/utils/BufferGeometryUtils.js?v=5c552223a930","/bicycle-world/dist/vendor/addons/utils/SkeletonUtils.js":"/bicycle-world/dist/vendor/addons/utils/SkeletonUtils.js?v=b1632a703206","three/addons/utils/SkeletonUtils.js":"/bicycle-world/dist/vendor/addons/utils/SkeletonUtils.js?v=b1632a703206","/bicycle-world/dist/vendor/three.core.js":"/bicycle-world/dist/vendor/three.core.js?v=3718df126d69","/bicycle-world/dist/vendor/three.module.js":"/bicycle-world/dist/vendor/three.module.js?v=bbf5ed13fe43","/bicycle-world/dist/src/garden-accents.js":"/bicycle-world/dist/src/garden-accents.js?v=a5fd4493ebbc","/bicycle-world/dist/src/play-overlay-motion.js":"/bicycle-world/dist/src/play-overlay-motion.js?v=ccf05811f9d6","/bicycle-world/dist/src/river-hop/approach-route.js":"/bicycle-world/dist/src/river-hop/approach-route.js?v=daa711b7cf28","/bicycle-world/dist/src/river-hop/approaches.js":"/bicycle-world/dist/src/river-hop/approaches.js?v=ac6cbcc716ce","/bicycle-world/dist/src/river-hop/full-garden-hop.js":"/bicycle-world/dist/src/river-hop/full-garden-hop.js?v=e2930bdee9f4","/bicycle-world/dist/src/river-hop/planting.js":"/bicycle-world/dist/src/river-hop/planting.js?v=c30c86480454","/bicycle-world/dist/src/river-hop/ramp-model.js":"/bicycle-world/dist/src/river-hop/ramp-model.js?v=50ebe9d98f5d","/bicycle-world/dist/src/river-hop/run-up.js":"/bicycle-world/dist/src/river-hop/run-up.js?v=e24d10bd8394","/bicycle-world/dist/src/river-hop/stunts.js":"/bicycle-world/dist/src/river-hop/stunts.js?v=2e33e502c972","/bicycle-world/dist/src/river-hop/trajectory.js":"/bicycle-world/dist/src/river-hop/trajectory.js?v=bcdced3f8686","/bicycle-world/dist/src/river-hop/manual-flight.js":"/bicycle-world/dist/src/river-hop/manual-flight.js?v=38fb1bfc38de","/bicycle-world/dist/src/river-hop/hop-sites.js":"/bicycle-world/dist/src/river-hop/hop-sites.js?v=f5cc8871702b","/bicycle-world/dist/src/visitor-board-ui.js":"/bicycle-world/dist/src/visitor-board-ui.js?v=987817dca5ca","/bicycle-world/dist/src/visitor-board.js":"/bicycle-world/dist/src/visitor-board.js?v=eca84439bbb8","/bicycle-world/dist/src/oak-recorded-narration.js":"/bicycle-world/dist/src/oak-recorded-narration.js?v=a8c8e7f3944d","/bicycle-world/dist/src/oak-voice-clips.js":"/bicycle-world/dist/src/oak-voice-clips.js?v=2d63999d9892","/bicycle-world/dist/src/landmark-art-direction.js":"/bicycle-world/dist/src/landmark-art-direction.js?v=4ffa18e5c3bc","/bicycle-world/dist/src/woody-tour-audio.js":"/bicycle-world/dist/src/woody-tour-audio.js?v=a12276448881","/bicycle-world/dist/src/woody-tour-data.js":"/bicycle-world/dist/src/woody-tour-data.js?v=f2b6f0e8f1e8","/bicycle-world/dist/src/woody-tour-ui.js":"/bicycle-world/dist/src/woody-tour-ui.js?v=57bbb539a462","/bicycle-world/dist/src/woody-tour.js":"/bicycle-world/dist/src/woody-tour.js?v=09f7c6406dd0","/bicycle-world/dist/src/woody-onboarding.js":"/bicycle-world/dist/src/woody-onboarding.js?v=4f20c15ce2d1","/bicycle-world/dist/src/woody-speech-envelope.js":"/bicycle-world/dist/src/woody-speech-envelope.js?v=8fa7e58ff6cf","/bicycle-world/dist/src/woody-speech.js":"/bicycle-world/dist/src/woody-speech.js?v=363a955e432d","/bicycle-world/dist/src/woody-welcome-expression.js":"/bicycle-world/dist/src/woody-welcome-expression.js?v=7544c0a1119d","/bicycle-world/dist/src/welcome-context-audio.js":"/bicycle-world/dist/src/welcome-context-audio.js?v=cb9c2d5154b4","/bicycle-world/dist/src/oak-performance.js":"/bicycle-world/dist/src/oak-performance.js?v=f1bbfbee4b26","/bicycle-world/dist/src/oak-voice-energy.js":"/bicycle-world/dist/src/oak-voice-energy.js?v=7089f2a0bb82","/bicycle-world/dist/src/oak-articulation.js":"/bicycle-world/dist/src/oak-articulation.js?v=5dff20e68410","/bicycle-world/dist/src/ride-objectives.js":"/bicycle-world/dist/src/ride-objectives.js?v=e092ca431821","/bicycle-world/dist/src/visitor-reviews.js":"/bicycle-world/dist/src/visitor-reviews.js?v=1ac9b0b7e3a7","/bicycle-world/dist/src/ride-profile.js":"/bicycle-world/dist/src/ride-profile.js?v=b596bddbe8f0","/bicycle-world/dist/src/woody-caption.js":"/bicycle-world/dist/src/woody-caption.js?v=4457ee19a3c9","/bicycle-world/dist/src/woody-word-times.js":"/bicycle-world/dist/src/woody-word-times.js?v=889459a3a2b4","/bicycle-world/dist/src/ride-review-progress.js":"/bicycle-world/dist/src/ride-review-progress.js?v=f53b4c256eb7","/bicycle-world/dist/src/room-map-navigation.js":"/bicycle-world/dist/src/room-map-navigation.js?v=a3bcd7ad779d","/bicycle-world/dist/src/pokemon-room-backdrop.js":"/bicycle-world/dist/src/pokemon-room-backdrop.js?v=bf00318c498c","/bicycle-world/dist/src/ride-recovery.js":"/bicycle-world/dist/src/ride-recovery.js?v=1dd2c7d4b895","/bicycle-world/dist/src/audio-format.js":"/bicycle-world/dist/src/audio-format.js?v=706de6a9455a","/bicycle-world/dist/src/media-progress.js":"/bicycle-world/dist/src/media-progress.js?v=5c1a85d48e0f","/bicycle-world/dist/src/model-files.js":"/bicycle-world/dist/src/model-files.js?v=74b3fba0abde","/bicycle-world/dist/src/garden-guide.js":"/bicycle-world/dist/src/garden-guide.js?v=d31de33f5f78"}}</script>
-  <link rel="modulepreload" href="/bicycle-world/dist/src/mobile-entry-policy.js?v=2435d4d2f264">
-  <link rel="modulepreload" href="/bicycle-world/dist/src/portfolio-route.js?v=dd98d85ce881">
-  <link rel="modulepreload" href="/bicycle-world/dist/src/model-files.js?v=74b3fba0abde">
-  <link rel="modulepreload" href="/bicycle-world/dist/src/loading.js?v=2339f996c540">
+  <meta name="description" content="A bicycle journey through Lakshya's world. Explore design projects, music and photographs in a garden built from childhood memories.">
+<!-- portfolio-publishing:start -->
+<script>(() => {
+  'use strict';
+
+  // Local composition QA can use a complete document instead of the shell's
+  // provisional child frame. Public navigation remains unchanged.
+  const localReviewQuery=/(?:\?|&)local-review=standalone(?:&|$)/.test(location.search||'') ||
+    /(?:\?|&)welcome-layout=(?:field-guide|gallery|panorama)(?:&|$)/.test(location.search||'');
+  if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
+      (['4186','4187'].includes(location.port)||localReviewQuery)) return;
+
+  if (window.portfolioPlayRedirecting) return;
+  const route = () => location.pathname + location.search + location.hash;
+  if (self === top) {
+    // Pass the requested location to the shell without changing this document's
+    // base URL while the browser is still resolving images and module scripts.
+    window.portfolioPlayRedirecting=true;
+    const entry = new URLSearchParams({open: route()});
+    location.replace('/#' + entry);
+    return;
+  }
+
+  if(window.portfolioTouchGarden && !navigator.connection?.saveData && !/^#(?:portfolio|project-)/.test(location.hash)){
+    const engine=document.createElement('link');
+    engine.id='garden-engine-hint';engine.rel='preload';engine.as='script';
+    engine.crossOrigin='anonymous';engine.fetchPriority='high';
+    engine.href='/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js';
+    document.head.append(engine);
+  }
+  const replace = history.replaceState.bind(history);
+  const stored = parent.history.state;
+  if (stored?.portfolioShellRoute === route()) {
+    replace(stored.portfolioShellChildState ?? null,'',location.href);
+  }
+
+  function notify(action = 'replace') {
+    const update = {type:'lakshya:route',route:route(),state:history.state,action,title:document.title};
+    if (location.pathname.startsWith('/normal-portfolio/') && typeof parent.portfolioRecordChildRoute === 'function') {
+      parent.portfolioRecordChildRoute(window, update);
+    } else parent.postMessage(update, location.origin);
+  }
+  // The outer document owns the single history entry. This also survives a
+  // refresh, where the browser recreates the embedded browsing context.
+  history.pushState = function (...args) { replace(...args); notify('push'); };
+  history.replaceState = function (...args) { replace(...args); notify(); };
+  window.portfolioShellNavigate = url => {
+    const quiet = document.documentElement.classList.contains('reduce-motion');
+    parent.postMessage({type:'lakshya:navigate',route:new URL(url,location.href).href,quiet},location.origin);
+  };
+  addEventListener('message',event => {
+    if (event.origin !== location.origin || event.source !== parent || event.data?.type !== 'lakshya:restore') return;
+    const next = new URL(event.data.route,location.href);
+    if (next.origin !== location.origin || next.pathname !== location.pathname) return;
+    replace(event.data.state ?? null,'',next.href);
+    dispatchEvent(new PopStateEvent('popstate',{state:event.data.state ?? null}));
+  });
+  for (const event of ['popstate','hashchange','pageshow','DOMContentLoaded']) {
+    addEventListener(event,() => notify());
+  }
+  if (document.querySelector('title')) {
+    new MutationObserver(() => notify()).observe(document.querySelector('title'),{childList:true,subtree:true,characterData:true});
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const url = new URL(link.href,location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === '/' && !url.search && !url.hash && event.button === 0 &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      parent.postMessage({type:'lakshya:entrance'},location.origin);
+    } else if (link.target === '_top') {
+      link.target = '_self';
+    }
+  },true);
+  document.addEventListener('click',event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.download || link.target === '_blank') return;
+    const next = new URL(link.href,location.href);
+    if (next.origin !== location.origin ||
+        !/^\/(normal-portfolio|bicycle-world\/dist)\//.test(next.pathname) ||
+        /\.[^/]+$/.test(next.pathname) && !next.pathname.endsWith('.html') ||
+        next.pathname === location.pathname) return;
+    event.preventDefault();
+    window.portfolioShellNavigate(next.href);
+  });
+  addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => {
+      parent.postMessage({type:'lakshya:surface-ready',route:route()},location.origin);
+    });
+  }, {once:true});
+  notify();
+})();
+</script>
+  <script type="importmap">{"imports":{"three":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","three/addons/":"./vendor/addons/","/bicycle-world/dist/src/about-content.js":"/bicycle-world/dist/src/about-content.js?v=bd2ca1ab185c","/bicycle-world/dist/src/about-experience.js":"/bicycle-world/dist/src/about-experience.js?v=a5627c6b2754","/bicycle-world/dist/src/about-exterior.js":"/bicycle-world/dist/src/about-exterior.js?v=71b51a06a07b","/bicycle-world/dist/src/about-journal-camera.js":"/bicycle-world/dist/src/about-journal-camera.js?v=bd2f09adff58","/bicycle-world/dist/src/about-journal-content.js":"/bicycle-world/dist/src/about-journal-content.js?v=4b630e57ba6a","/bicycle-world/dist/src/about-journal-fallback.js":"/bicycle-world/dist/src/about-journal-fallback.js?v=38a1a4a46b0b","/bicycle-world/dist/src/about-journal-pagination.js":"/bicycle-world/dist/src/about-journal-pagination.js?v=ac85ce864617","/bicycle-world/dist/src/about-journal-photo-data.js":"/bicycle-world/dist/src/about-journal-photo-data.js?v=219b3ccf1a53","/bicycle-world/dist/src/about-journal-reader.js":"/bicycle-world/dist/src/about-journal-reader.js?v=b76d7fce2160","/bicycle-world/dist/src/about-journal-scene.js":"/bicycle-world/dist/src/about-journal-scene.js?v=7e7f6b643ec6","/bicycle-world/dist/src/about-room-architecture.js":"/bicycle-world/dist/src/about-room-architecture.js?v=98b66da14ebc","/bicycle-world/dist/src/about-room-camera.js":"/bicycle-world/dist/src/about-room-camera.js?v=1d97e51aebea","/bicycle-world/dist/src/about-story-reader.js":"/bicycle-world/dist/src/about-story-reader.js?v=e8ac060f2c42","/bicycle-world/dist/src/ambient-music.js":"/bicycle-world/dist/src/ambient-music.js?v=4745cd0be309","/bicycle-world/dist/src/articuno-pose.js":"/bicycle-world/dist/src/articuno-pose.js?v=8837b26fa952","/bicycle-world/dist/src/audio-mix.js":"/bicycle-world/dist/src/audio-mix.js?v=b7fd0f5d85cf","/bicycle-world/dist/src/bicycle-headlight.js":"/bicycle-world/dist/src/bicycle-headlight.js?v=16da1213d02a","/bicycle-world/dist/src/bicycle-sound-catalog.js":"/bicycle-world/dist/src/bicycle-sound-catalog.js?v=e74f88159769","/bicycle-world/dist/src/boot.js":"/bicycle-world/dist/src/boot.js?v=b8c618e5a2f6","/bicycle-world/dist/src/bridge-decks.js":"/bicycle-world/dist/src/bridge-decks.js?v=d06a45f0ff73","/bicycle-world/dist/src/bridge-surface.js":"/bicycle-world/dist/src/bridge-surface.js?v=ae73be1fd708","/bicycle-world/dist/src/camera-framing.js":"/bicycle-world/dist/src/camera-framing.js?v=73865b2b43e7","/bicycle-world/dist/src/character-loader.js":"/bicycle-world/dist/src/character-loader.js?v=40c1c2366341","/bicycle-world/dist/src/charizard-colour.js":"/bicycle-world/dist/src/charizard-colour.js?v=05070e384c63","/bicycle-world/dist/src/charmander-arm-morphs.js":"/bicycle-world/dist/src/charmander-arm-morphs.js?v=6f2e259c4a61","/bicycle-world/dist/src/charmander-arm-refinement-plan.js":"/bicycle-world/dist/src/charmander-arm-refinement-plan.js?v=c91d40324765","/bicycle-world/dist/src/cloud-curtain.js":"/bicycle-world/dist/src/cloud-curtain.js?v=35d9e2591d76","/bicycle-world/dist/src/cloud-exterior.js":"/bicycle-world/dist/src/cloud-exterior.js?v=dbb65f867fe0","/bicycle-world/dist/src/cloud-photo-gallery.js":"/bicycle-world/dist/src/cloud-photo-gallery.js?v=ff5e095e6752","/bicycle-world/dist/src/cloud-room-architecture.js":"/bicycle-world/dist/src/cloud-room-architecture.js?v=0896fc07a30d","/bicycle-world/dist/src/cloud-room-camera.js":"/bicycle-world/dist/src/cloud-room-camera.js?v=8bf5b7f16b32","/bicycle-world/dist/src/cloud-transition.js":"/bicycle-world/dist/src/cloud-transition.js?v=49602a670adf","/bicycle-world/dist/src/cloud-volume.js":"/bicycle-world/dist/src/cloud-volume.js?v=f7eb36945b68","/bicycle-world/dist/src/contact-marker.js":"/bicycle-world/dist/src/contact-marker.js?v=ba91881685e0","/bicycle-world/dist/src/destination-names.js":"/bicycle-world/dist/src/destination-names.js?v=1f2dae60292b","/bicycle-world/dist/src/destination-ui.js":"/bicycle-world/dist/src/destination-ui.js?v=1f3c97807f40","/bicycle-world/dist/src/follow-camera.js":"/bicycle-world/dist/src/follow-camera.js?v=e3dc967dc7b1","/bicycle-world/dist/src/follow-sky.js":"/bicycle-world/dist/src/follow-sky.js?v=310a795bd7d4","/bicycle-world/dist/src/foundation-world.js":"/bicycle-world/dist/src/foundation-world.js?v=8328accfe2f3","/bicycle-world/dist/src/garba-room-data.js":"/bicycle-world/dist/src/garba-room-data.js?v=ad0cf45de727","/bicycle-world/dist/src/garba-room.js":"/bicycle-world/dist/src/garba-room.js?v=d2d24c30e179","/bicycle-world/dist/src/garden-bell.js":"/bicycle-world/dist/src/garden-bell.js?v=86adda662085","/bicycle-world/dist/src/garden-bridge.js":"/bicycle-world/dist/src/garden-bridge.js?v=2e3198b05e24","/bicycle-world/dist/src/garden-culling.js":"/bicycle-world/dist/src/garden-culling.js?v=4eeb9af2ccd9","/bicycle-world/dist/src/garden-lighting.js":"/bicycle-world/dist/src/garden-lighting.js?v=f2977aa34db0","/bicycle-world/dist/src/garden-nature.js":"/bicycle-world/dist/src/garden-nature.js?v=19411b2d6893","/bicycle-world/dist/src/garden-palette.js":"/bicycle-world/dist/src/garden-palette.js?v=0759501b9ce5","/bicycle-world/dist/src/garden-pokeballs.js":"/bicycle-world/dist/src/garden-pokeballs.js?v=37f642e07586","/bicycle-world/dist/src/garden-river.js":"/bicycle-world/dist/src/garden-river.js?v=c02e128f2d8c","/bicycle-world/dist/src/garden-stones.js":"/bicycle-world/dist/src/garden-stones.js?v=0f0e65d256b2","/bicycle-world/dist/src/garden-water-material.js":"/bicycle-world/dist/src/garden-water-material.js?v=29526eb65fe9","/bicycle-world/dist/src/garden.js":"/bicycle-world/dist/src/garden.js?v=6875abecd45c","/bicycle-world/dist/src/ground-pokemon-gait.js":"/bicycle-world/dist/src/ground-pokemon-gait.js?v=c6456db6160a","/bicycle-world/dist/src/guided-ride.js":"/bicycle-world/dist/src/guided-ride.js?v=ec20826c71f4","/bicycle-world/dist/src/hobbies-content.js":"/bicycle-world/dist/src/hobbies-content.js?v=06798ed91477","/bicycle-world/dist/src/hobbies-exterior.js":"/bicycle-world/dist/src/hobbies-exterior.js?v=337ca2c9867c","/bicycle-world/dist/src/hobbies-room-architecture.js":"/bicycle-world/dist/src/hobbies-room-architecture.js?v=fa9d6b5bcb41","/bicycle-world/dist/src/hobbies-room-camera.js":"/bicycle-world/dist/src/hobbies-room-camera.js?v=e5be836bf710","/bicycle-world/dist/src/hybrid-ui-state.js":"/bicycle-world/dist/src/hybrid-ui-state.js?v=49d07154fccc","/bicycle-world/dist/src/keyboard-navigation.js":"/bicycle-world/dist/src/keyboard-navigation.js?v=93e6e740be2e","/bicycle-world/dist/src/landmark-proportions.js":"/bicycle-world/dist/src/landmark-proportions.js?v=32e9f6509803","/bicycle-world/dist/src/landmarks.js":"/bicycle-world/dist/src/landmarks.js?v=14e8f98c48a9","/bicycle-world/dist/src/layout.js":"/bicycle-world/dist/src/layout.js?v=b8c0f07e969c","/bicycle-world/dist/src/listening-room-data.js":"/bicycle-world/dist/src/listening-room-data.js?v=ba00363bfd5b","/bicycle-world/dist/src/listening-room.js":"/bicycle-world/dist/src/listening-room.js?v=291203eba417","/bicycle-world/dist/src/loading.js":"/bicycle-world/dist/src/loading.js?v=2339f996c540","/bicycle-world/dist/src/main.js":"/bicycle-world/dist/src/garden-bundle-entry-XXRDQKWM.js","/bicycle-world/dist/src/map-ui.js":"/bicycle-world/dist/src/map-ui.js?v=7d940ea03868","/bicycle-world/dist/src/mobile-entry-policy.js":"/bicycle-world/dist/src/mobile-entry-policy.js?v=2435d4d2f264","/bicycle-world/dist/src/mobile-entry.js":"/bicycle-world/dist/src/mobile-entry.js?v=a144c050d1f3","/bicycle-world/dist/src/mode-selector.js":"/bicycle-world/dist/src/mode-selector.js?v=bfcaa88d89e9","/bicycle-world/dist/src/motion.js":"/bicycle-world/dist/src/motion.js?v=74b8f60fa937","/bicycle-world/dist/src/music-catalog.js":"/bicycle-world/dist/src/music-catalog.js?v=dcc54e9d50b8","/bicycle-world/dist/src/navigation.js":"/bicycle-world/dist/src/navigation.js?v=84d48f3aa883","/bicycle-world/dist/src/normal-work-source.js":"/bicycle-world/dist/src/normal-work-source.js?v=fb93ee204c39","/bicycle-world/dist/src/oak-lab-content.js":"/bicycle-world/dist/src/oak-lab-content.js?v=4a61252e730a","/bicycle-world/dist/src/oak-lab-exterior.js":"/bicycle-world/dist/src/oak-lab-exterior.js?v=9f91f47543b4","/bicycle-world/dist/src/oak-lab-scene.js":"/bicycle-world/dist/src/oak-lab-scene.js?v=719f33e79d4a","/bicycle-world/dist/src/oak-lab.js":"/bicycle-world/dist/src/oak-lab.js?v=4bc1e6327df6","/bicycle-world/dist/src/oak-narration.js":"/bicycle-world/dist/src/oak-narration.js?v=fbd7ba058722","/bicycle-world/dist/src/personal-photo-data.js":"/bicycle-world/dist/src/personal-photo-data.js?v=364f7f841735","/bicycle-world/dist/src/personal-recording-data.js":"/bicycle-world/dist/src/personal-recording-data.js?v=d97362930e22","/bicycle-world/dist/src/personal-room-content.js":"/bicycle-world/dist/src/personal-room-content.js?v=b972e6cf08db","/bicycle-world/dist/src/personal-rooms.js":"/bicycle-world/dist/src/personal-rooms.js?v=35187645f927","/bicycle-world/dist/src/photography-browse.js":"/bicycle-world/dist/src/photography-browse.js?v=eaf1ba4d3f88","/bicycle-world/dist/src/photography-library-data.js":"/bicycle-world/dist/src/photography-library-data.js?v=8922519648bb","/bicycle-world/dist/src/photography-rolls.js":"/bicycle-world/dist/src/photography-rolls.js?v=1cade6b37d4c","/bicycle-world/dist/src/pikachu-gait.js":"/bicycle-world/dist/src/pikachu-gait.js?v=8a5670d1c39b","/bicycle-world/dist/src/play-music-ui.js":"/bicycle-world/dist/src/play-music-ui.js?v=eab042a804c7","/bicycle-world/dist/src/play-work-catalog.js":"/bicycle-world/dist/src/play-work-catalog.js?v=757e2033b9a2","/bicycle-world/dist/src/pokemon-attention.js":"/bicycle-world/dist/src/pokemon-attention.js?v=c0e071777557","/bicycle-world/dist/src/pokemon-audio.js":"/bicycle-world/dist/src/pokemon-audio.js?v=58f3736384f4","/bicycle-world/dist/src/pokemon-collection-data.js":"/bicycle-world/dist/src/pokemon-collection-data.js?v=b8c82cc1e755","/bicycle-world/dist/src/pokemon-flight.js":"/bicycle-world/dist/src/pokemon-flight.js?v=8cbd6ef17e93","/bicycle-world/dist/src/pokemon-habitats.js":"/bicycle-world/dist/src/pokemon-habitats.js?v=009d041660cc","/bicycle-world/dist/src/pokemon-locomotion.js":"/bicycle-world/dist/src/pokemon-locomotion.js?v=fca38b6badb1","/bicycle-world/dist/src/pokemon-paw-contacts.js":"/bicycle-world/dist/src/pokemon-paw-contacts.js?v=762e453536c7","/bicycle-world/dist/src/pokemon-pose.js":"/bicycle-world/dist/src/pokemon-pose.js?v=93aa2d954a5b","/bicycle-world/dist/src/pokemon-proximity.js":"/bicycle-world/dist/src/pokemon-proximity.js?v=e3191391ed88","/bicycle-world/dist/src/pokemon-room-data.js":"/bicycle-world/dist/src/pokemon-room-data.js?v=d907302728b3","/bicycle-world/dist/src/pokemon-room.js":"/bicycle-world/dist/src/pokemon-room.js?v=e77209404ec2","/bicycle-world/dist/src/pokemon-sleep-cues.js":"/bicycle-world/dist/src/pokemon-sleep-cues.js?v=19a8aec707fa","/bicycle-world/dist/src/pokemon-ui.js":"/bicycle-world/dist/src/pokemon-ui.js?v=66848c7c63db","/bicycle-world/dist/src/pokemon-world.js":"/bicycle-world/dist/src/pokemon-world.js?v=405b5a679c15","/bicycle-world/dist/src/portfolio-route.js":"/bicycle-world/dist/src/portfolio-route.js?v=205444b8005f","/bicycle-world/dist/src/project-catalog.js":"/bicycle-world/dist/src/project-catalog.js?v=67a508b9dad6","/bicycle-world/dist/src/project-data.js":"/bicycle-world/dist/src/project-data.js?v=05774f9ac5e0","/bicycle-world/dist/src/project-ui.js":"/bicycle-world/dist/src/project-ui.js?v=d9203f09cee1","/bicycle-world/dist/src/render-quality.js":"/bicycle-world/dist/src/render-quality.js?v=2b8278f0458c","/bicycle-world/dist/src/replacement-character-poses.js":"/bicycle-world/dist/src/replacement-character-poses.js?v=cc6a403d35ad","/bicycle-world/dist/src/ride-feedback.js":"/bicycle-world/dist/src/ride-feedback.js?v=015f5bfa7dc6","/bicycle-world/dist/src/rider-accessory-picking.js":"/bicycle-world/dist/src/rider-accessory-picking.js?v=ba5f513275d7","/bicycle-world/dist/src/rider.js":"/bicycle-world/dist/src/rider.js?v=6189b5db7f3e","/bicycle-world/dist/src/riding-audio-ui.js":"/bicycle-world/dist/src/riding-audio-ui.js?v=e1899a2b90f3","/bicycle-world/dist/src/riding-audio.js":"/bicycle-world/dist/src/riding-audio.js?v=20b9b65a088b","/bicycle-world/dist/src/sky-camera.js":"/bicycle-world/dist/src/sky-camera.js?v=c5db91af7827","/bicycle-world/dist/src/startup-lifecycle.js":"/bicycle-world/dist/src/startup-lifecycle.js?v=870157af48e5","/bicycle-world/dist/src/studio-displays.js":"/bicycle-world/dist/src/studio-displays.js?v=5a2e1c457697","/bicycle-world/dist/src/trailhead-guide.js":"/bicycle-world/dist/src/trailhead-guide.js?v=ada0fd5e260d","/bicycle-world/dist/src/wayfinding-config.js":"/bicycle-world/dist/src/wayfinding-config.js?v=c0964306de03","/bicycle-world/dist/src/wayfinding.js":"/bicycle-world/dist/src/wayfinding.js?v=a0fd030a5f62","/bicycle-world/dist/src/welcome-audio.js":"/bicycle-world/dist/src/welcome-audio.js?v=610634bda249","/bicycle-world/dist/src/welcome-flow.js":"/bicycle-world/dist/src/welcome-flow.js?v=4fcfac9b9391","/bicycle-world/dist/src/welcome-garden.js":"/bicycle-world/dist/src/welcome-garden.js?v=b336701c5d56","/bicycle-world/dist/src/welcome-recordings.js":"/bicycle-world/dist/src/welcome-recordings.js?v=d7904a9db618","/bicycle-world/dist/src/welcome-resume.js":"/bicycle-world/dist/src/welcome-resume.js?v=d86e1143b649","/bicycle-world/dist/src/woody-rig.js":"/bicycle-world/dist/src/woody-rig.js?v=39e4eabaf8a0","/bicycle-world/dist/src/woody-welcome.js":"/bicycle-world/dist/src/woody-welcome.js?v=e59896a87a72","/bicycle-world/dist/src/work-cover-frame.js":"/bicycle-world/dist/src/work-cover-frame.js?v=b32301ec2056","/bicycle-world/dist/src/work-overview-content.js":"/bicycle-world/dist/src/work-overview-content.js?v=6dcadd6290d6","/bicycle-world/dist/src/works-experience.js":"/bicycle-world/dist/src/works-experience.js?v=ee283e8f43ff","/bicycle-world/dist/src/works-exterior.js":"/bicycle-world/dist/src/works-exterior.js?v=b2e9e6a4f964","/bicycle-world/dist/src/works-room-architecture.js":"/bicycle-world/dist/src/works-room-architecture.js?v=f5017b2e9212","/bicycle-world/dist/src/world-camera.js":"/bicycle-world/dist/src/world-camera.js?v=a234d21bfc4a","/bicycle-world/dist/vendor/addons/geometries/RoundedBoxGeometry.js":"/bicycle-world/dist/vendor/addons/geometries/RoundedBoxGeometry.js?v=c1b7c9bd2cdd","three/addons/geometries/RoundedBoxGeometry.js":"/bicycle-world/dist/vendor/addons/geometries/RoundedBoxGeometry.js?v=c1b7c9bd2cdd","/bicycle-world/dist/vendor/addons/loaders/GLTFLoader.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","three/addons/loaders/GLTFLoader.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","/bicycle-world/dist/vendor/addons/utils/BufferGeometryUtils.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","three/addons/utils/BufferGeometryUtils.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","/bicycle-world/dist/vendor/addons/utils/SkeletonUtils.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","three/addons/utils/SkeletonUtils.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","/bicycle-world/dist/vendor/three.core.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","/bicycle-world/dist/vendor/three.module.js":"/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js","/bicycle-world/dist/src/garden-accents.js":"/bicycle-world/dist/src/garden-accents.js?v=a5fd4493ebbc","/bicycle-world/dist/src/play-overlay-motion.js":"/bicycle-world/dist/src/play-overlay-motion.js?v=ccf05811f9d6","/bicycle-world/dist/src/river-hop/approach-route.js":"/bicycle-world/dist/src/river-hop/approach-route.js?v=daa711b7cf28","/bicycle-world/dist/src/river-hop/approaches.js":"/bicycle-world/dist/src/river-hop/approaches.js?v=ac6cbcc716ce","/bicycle-world/dist/src/river-hop/full-garden-hop.js":"/bicycle-world/dist/src/river-hop/full-garden-hop.js?v=673fe1206252","/bicycle-world/dist/src/river-hop/planting.js":"/bicycle-world/dist/src/river-hop/planting.js?v=fe8b1eece4ad","/bicycle-world/dist/src/river-hop/ramp-model.js":"/bicycle-world/dist/src/river-hop/ramp-model.js?v=238cc81c02d4","/bicycle-world/dist/src/river-hop/run-up.js":"/bicycle-world/dist/src/river-hop/run-up.js?v=e24d10bd8394","/bicycle-world/dist/src/river-hop/stunts.js":"/bicycle-world/dist/src/river-hop/stunts.js?v=2e33e502c972","/bicycle-world/dist/src/river-hop/trajectory.js":"/bicycle-world/dist/src/river-hop/trajectory.js?v=bcdced3f8686","/bicycle-world/dist/src/river-hop/manual-flight.js":"/bicycle-world/dist/src/river-hop/manual-flight.js?v=38fb1bfc38de","/bicycle-world/dist/src/river-hop/hop-sites.js":"/bicycle-world/dist/src/river-hop/hop-sites.js?v=f5cc8871702b","/bicycle-world/dist/src/visitor-board-ui.js":"/bicycle-world/dist/src/visitor-board-ui.js?v=987817dca5ca","/bicycle-world/dist/src/visitor-board.js":"/bicycle-world/dist/src/visitor-board.js?v=5601f49fd851","/bicycle-world/dist/src/oak-recorded-narration.js":"/bicycle-world/dist/src/oak-recorded-narration.js?v=a8c8e7f3944d","/bicycle-world/dist/src/oak-voice-clips.js":"/bicycle-world/dist/src/oak-voice-clips.js?v=2d63999d9892","/bicycle-world/dist/src/landmark-art-direction.js":"/bicycle-world/dist/src/landmark-art-direction.js?v=4ffa18e5c3bc","/bicycle-world/dist/src/woody-tour-audio.js":"/bicycle-world/dist/src/woody-tour-audio.js?v=a97214135ef1","/bicycle-world/dist/src/woody-tour-data.js":"/bicycle-world/dist/src/woody-tour-data.js?v=f2b6f0e8f1e8","/bicycle-world/dist/src/woody-tour-ui.js":"/bicycle-world/dist/src/woody-tour-ui.js?v=57bbb539a462","/bicycle-world/dist/src/woody-tour.js":"/bicycle-world/dist/src/woody-tour.js?v=4c03e034f733","/bicycle-world/dist/src/woody-onboarding.js":"/bicycle-world/dist/src/woody-onboarding.js?v=4f20c15ce2d1","/bicycle-world/dist/src/woody-speech-envelope.js":"/bicycle-world/dist/src/woody-speech-envelope.js?v=8fa7e58ff6cf","/bicycle-world/dist/src/woody-speech.js":"/bicycle-world/dist/src/woody-speech.js?v=363a955e432d","/bicycle-world/dist/src/woody-welcome-expression.js":"/bicycle-world/dist/src/woody-welcome-expression.js?v=7544c0a1119d","/bicycle-world/dist/src/welcome-context-audio.js":"/bicycle-world/dist/src/welcome-context-audio.js?v=cb9c2d5154b4","/bicycle-world/dist/src/oak-performance.js":"/bicycle-world/dist/src/oak-performance.js?v=f1bbfbee4b26","/bicycle-world/dist/src/oak-voice-energy.js":"/bicycle-world/dist/src/oak-voice-energy.js?v=7089f2a0bb82","/bicycle-world/dist/src/oak-articulation.js":"/bicycle-world/dist/src/oak-articulation.js?v=5dff20e68410","/bicycle-world/dist/src/ride-objectives.js":"/bicycle-world/dist/src/ride-objectives.js?v=8a308e575169","/bicycle-world/dist/src/visitor-reviews.js":"/bicycle-world/dist/src/visitor-reviews.js?v=1ac9b0b7e3a7","/bicycle-world/dist/src/ride-profile.js":"/bicycle-world/dist/src/ride-profile.js?v=b596bddbe8f0","/bicycle-world/dist/src/woody-caption.js":"/bicycle-world/dist/src/woody-caption.js?v=4457ee19a3c9","/bicycle-world/dist/src/woody-word-times.js":"/bicycle-world/dist/src/woody-word-times.js?v=889459a3a2b4","/bicycle-world/dist/src/ride-review-progress.js":"/bicycle-world/dist/src/ride-review-progress.js?v=f53b4c256eb7","/bicycle-world/dist/src/room-map-navigation.js":"/bicycle-world/dist/src/room-map-navigation.js?v=a7292ac05ba7","/bicycle-world/dist/src/pokemon-room-backdrop.js":"/bicycle-world/dist/src/pokemon-room-backdrop.js?v=bf00318c498c","/bicycle-world/dist/src/ride-recovery.js":"/bicycle-world/dist/src/ride-recovery.js?v=1dd2c7d4b895","/bicycle-world/dist/src/audio-format.js":"/bicycle-world/dist/src/audio-format.js?v=706de6a9455a","/bicycle-world/dist/src/media-progress.js":"/bicycle-world/dist/src/media-progress.js?v=5c1a85d48e0f","/bicycle-world/dist/src/model-files.js":"/bicycle-world/dist/src/model-files.js?v=9622d5b37373","/bicycle-world/dist/src/garden-guide.js":"/bicycle-world/dist/src/garden-guide.js?v=d31de33f5f78","/bicycle-world/dist/src/normal-work-covers.js":"/bicycle-world/dist/src/normal-work-covers.js?v=a8959f0b561a","/bicycle-world/dist/src/paper-flight.js":"/bicycle-world/dist/src/paper-flight.js?v=5ac9d7d12ac9","/bicycle-world/dist/src/rolling-props.js":"/bicycle-world/dist/src/rolling-props.js?v=9783b9df50e7","/bicycle-world/dist/src/meadow-butterflies.js":"/bicycle-world/dist/src/meadow-butterflies.js?v=d729da8cbe6a","/bicycle-world/dist/src/slipstream.js":"/bicycle-world/dist/src/slipstream.js?v=3cc614948dd2","/bicycle-world/dist/src/trail-prints.js":"/bicycle-world/dist/src/trail-prints.js?v=dfdef5ab7e73","/bicycle-world/dist/src/garden-signs.js":"/bicycle-world/dist/src/garden-signs.js?v=f58a350908e2","/bicycle-world/dist/src/garden-perch.js":"/bicycle-world/dist/src/garden-perch.js?v=0ef9b55ab5f9","/bicycle-world/dist/src/ride-rooms.js":"/bicycle-world/dist/src/ride-rooms.js?v=4723f20be4c2","/bicycle-world/dist/src/aurora.js":"/bicycle-world/dist/src/aurora.js?v=51122dc78b00","/bicycle-world/dist/src/companion-dusk.js":"/bicycle-world/dist/src/companion-dusk.js?v=2f2e6705dad3","/bicycle-world/dist/src/dawn-review-5PMTTNJN.js":"/bicycle-world/dist/src/dawn-review-5PMTTNJN.js?v=d00b5d51aeb9","/bicycle-world/dist/src/dawn-review-KTC2UXWE.js":"/bicycle-world/dist/src/dawn-review-KTC2UXWE.js?v=214b9fbfa812","/bicycle-world/dist/src/flower-beds.js":"/bicycle-world/dist/src/flower-beds.js?v=931f24fd4292","/bicycle-world/dist/src/folded-rest.js":"/bicycle-world/dist/src/folded-rest.js?v=acc2d002d855","/bicycle-world/dist/src/garden-sleep.js":"/bicycle-world/dist/src/garden-sleep.js?v=b8fba8ec5386","/bicycle-world/dist/src/garden-spill.js":"/bicycle-world/dist/src/garden-spill.js?v=aa5e1b43fe78","/bicycle-world/dist/src/sleeping-eyes.js":"/bicycle-world/dist/src/sleeping-eyes.js?v=230786f66db0","/bicycle-world/dist/src/verge-base.js":"/bicycle-world/dist/src/verge-base.js?v=dd89a63ab456","/bicycle-world/dist/src/yard-light.js":"/bicycle-world/dist/src/yard-light.js?v=ff33b06fedd9"}}</script>
+
+  <link rel="preload" href="./play-bundle.css?v=8cb3005ba5cf" as="style">
+  <script id="play-boot" type="module" src="./src/ride-init-T7EJBUXB.js"></script>
+  <script>
+(() => {
+  if(self===top || window.portfolioPlayBlocked || window.portfolioPlayRedirecting || navigator.connection?.saveData || /^#(?:portfolio|project-)/.test(location.hash))return;
+  // Start the same cancellable transfers before the deferred entry runs.
+  // The module retains its own fallback if the hint was not used.
+  {
+  // The scene consumes each in-flight request once. Load the two small
+  // scenery files in parallel with the rider and reuse the decoded buffers.
+  const boot=document.getElementById('play-boot');
+  if(!boot || boot.rideTransfer)return;
+  const {imports}=JSON.parse(document.querySelector('script[type="importmap"]').textContent);
+  const tablet=window.portfolioTouchGarden===true;
+  function hintModule(url,priority){
+    if(!url)return;
+    const hint=document.createElement('link');
+    hint.rel='modulepreload';hint.href=url;
+    if(priority)hint.fetchPriority=priority;
+    document.head.append(hint);
+  }
+  // One ES module supplies the renderer, loader and shared utilities.
+  // The import map sends every consumer to the same module instance.
+  if(!document.getElementById('garden-engine-hint'))hintModule(imports.three,'high');
+  const decoder=Promise.all([
+    import('three/addons/loaders/GLTFLoader.js'),import('three')
+  ]).catch(()=>null);
+  // The GLB images are already local. Decode their byte views directly on
+  // supporting tablets instead of fetching thirteen temporary blob URLs.
+  // Leave sampler configuration, colour space and textures to GLTFLoader.
+  // Start immutable embedded images when the model arrives. No dependency
+  // on downloading or evaluating the engine. Never fetch a second copy.
+  function startBitmaps(bytes,item,packed){
+    // Limit WebKit to two simultaneous decodes. Each available slot
+    // takes the next map so one delayed texture cannot hold up its own
+    // queue of smaller images. The two 1024px maps head the manifest.
+    const early=new Map(),jobs=[];
+    let closed=false;
+    item.releaseImages=()=>{
+      closed=true;
+      for(const bitmap of early.values())bitmap.then(b=>b.close(),()=>{});
+      early.clear();
+    };
+    try{
+      const images=packed||[];
+      if(!packed){
+        const view=new DataView(bytes);
+        const start=20+view.getUint32(12,true);
+        if(start+8>bytes.byteLength || view.getUint32(start+4,true)!==0x004e4942)return;
+        const json=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,start-20)));
+        for(const texture of json.textures??[]){
+          const index=texture.extensions?.EXT_texture_webp?.source??texture.source;
+          const def=json.images?.[index],v=json.bufferViews?.[def?.bufferView];
+          if(!v||v.buffer!==0||v.extensions||def.uri||def.extras||def.extensions||!def.mimeType)continue;
+          images.push([index,start+8+(v.byteOffset??0),v.byteLength,def.mimeType]);
+        }
+      }
+      for(const [index,offset,length,mime] of images){
+        if(early.has(index)||item.controller.signal.aborted||offset<0||!length||
+           offset+length>bytes.byteLength)continue;
+        const bitmap=new Promise((resolve,reject)=>{
+          jobs.push({offset,length,mime,resolve,reject});
+        });
+        bitmap.catch(()=>{}); // A per-image error takes the standard loader path.
+        early.set(index,bitmap);
+      }
+      async function decodeNext(){
+        while(jobs.length){
+          const {offset,length,mime,resolve,reject}=jobs.shift();
+          try{
+            if(closed||item.controller.signal.aborted)throw new DOMException('Ride closed','AbortError');
+            const source=new Blob([new Uint8Array(bytes,offset,length)],{type:mime});
+            resolve(await createImageBitmap(source,{premultiplyAlpha:'none',colorSpaceConversion:'none'}));
+          }catch(error){reject(error);}
+        }
+      }
+      void decodeNext();
+      void decodeNext();
+      if(early.size)performance.mark('garden-images-submitted');
+    }catch{item.releaseImages();}
+    item.images=early;
+  }
+  function embeddedImages(parser,Texture,item){
+    const early=item.images||new Map();
+    const release=item.releaseImages||(()=>{});
+    const read=parser.loadImageSource;
+    if(typeof read==='function' && parser.sourceCache){
+      parser.loadImageSource=function(index,reader){
+        const def=parser.json.images?.[index];
+        if(!reader?.isImageBitmapLoader || def?.bufferView==null || def.uri ||
+           def.extras || def.extensions || !def.mimeType || parser.sourceCache[index])
+          return read.call(parser,index,reader);
+        const prepared=early.get(index);
+        early.delete(index);
+        const pending=(prepared??parser.getDependency('bufferView',def.bufferView)
+          .then(bytes=>createImageBitmap(new Blob([bytes],{type:def.mimeType}),
+            {...reader.options,colorSpaceConversion:'none'})))
+          .then(bitmap=>{
+            const texture=new Texture(bitmap);
+            texture.needsUpdate=true;
+            texture.userData.mimeType=def.mimeType;
+            return texture;
+          })
+          .catch(()=>{
+            // Older WebKit builds can reject individual formats. Only
+            // that image goes back to the ordinary loader.
+            delete parser.sourceCache[index];
+            return read.call(parser,index,reader);
+          });
+        parser.sourceCache[index]=pending;
+        return pending;
+      };
+    }
+    return {name:'GardenEmbeddedImages',release};
+  }
+  // Submit a single renderer while the browser decodes the rider's images.
+  // Scene setup can always take over directly. It never waits for this task.
+  function overlapRenderer(THREE){
+    const context=boot.playContext;
+    if(!tablet || !context || boot.releasePreparedRenderer || document.hidden)return;
+    const dispose=()=>release(true);
+    const release=(drop)=>{
+      clearTimeout(task);
+      window.removeEventListener('pagehide',dispose);
+      if(drop){
+        delete boot.stagedMaps;
+        boot.preparedRenderer?.dispose();
+      }
+      delete boot.preparedRenderer;
+      delete boot.releasePreparedRenderer;
+    };
+    const task=setTimeout(()=>{
+      if(boot.playContext!==context || !boot.isConnected || document.hidden ||
+         document.body?.dataset.startupState==='failed' || window.portfolioPlayRedirecting ||
+         context.isContextLost()){dispose();return;}
+      try{
+        performance.mark('garden-renderer-preparing');
+        boot.preparedRenderer=new THREE.WebGLRenderer({canvas:context.canvas,context,
+          antialias:true,alpha:true,powerPreference:'high-performance'});
+        performance.mark('garden-renderer-prepared');
+      }catch{dispose();} // Let the normal path handle unsupported graphics.
+    },0);
+    boot.releasePreparedRenderer=release;
+    window.addEventListener('pagehide',dispose,{once:true});
+  }
+  // The portrait and the ride use the same texture objects. Fill the
+  // already-owned context while the main module is evaluating. Never
+  // create a second renderer or wait for it to take this optional path.
+  function stageRiderMaps(scene,item){
+    const renderer=boot.preparedRenderer;
+    if(!tablet || !renderer || !boot.isConnected || document.hidden ||
+       document.body?.dataset.startupState==='failed' || window.portfolioPlayRedirecting ||
+       item.controller.signal.aborted || renderer.getContext()!==boot.playContext ||
+       boot.playContext.isContextLost())return;
+    const maps=new Set();
+    scene.traverse(node=>{
+      if(!node.isMesh)return;
+      for(const m of Array.isArray(node.material)?node.material:[node.material]){
+        if(m?.map)maps.add(m.map);
+        if(m?.normalMap)maps.add(m.normalMap);
+      }
+    });
+    const versions=new WeakMap();
+    const start=performance.now();
+    performance.mark('garden-stage-start');
+    for(const t of maps){
+      if(!t.image?.width || !t.image.height || t.image.complete===false)continue;
+      renderer.initTexture(t);
+      versions.set(t,t.version);
+      // Don't serialize every large upload before shader compilation.
+      // main.js uploads only the remaining maps after program submission.
+      if(performance.now()-start>12)break;
+    }
+    renderer.getContext().flush();
+    boot.stagedMaps={renderer,versions,elapsed:performance.now()-start};
+    performance.mark('garden-stage-end');
+  }
+  if(tablet)void decoder.then(module=>{
+    if(module&&boot.isConnected&&boot.playContext&&boot.rideTransfer)overlapRenderer(module[1]);
+  }).catch(()=>{});
+  let imagesQueued=false;
+  const inflight=new Map(), taken=new Set();
+  // Reuse the app's existing decoder and import map. Kick off parsing only
+  // for complete GLBs still held by the loader when the modules arrive.
+  // If the scene wins the race, it instead parses the bytes itself.
+  const agent=navigator.userAgent;
+  const bitmapRide=tablet && typeof createImageBitmap==='function' &&
+    (!/^((?!chrome|android).)*safari/i.test(agent) || Number(agent.match(/Version\/(\d+)/)?.[1])>=17) &&
+    !(/Firefox\//i.test(agent) && Number(agent.match(/Firefox\/(\d+)/)?.[1])<98);
+  function decodeEarly(url,item) {
+    if(bitmapRide && url===files.WOODY_MODEL_URL){
+      void item.bytes.then(bytes=>{
+        if(!item.images&&(inflight.get(url)===item||item.adopt)&&!item.controller.signal.aborted)startBitmaps(bytes,item);
+      }).catch(()=>{});
+    }
+    item.beginParse=Promise.all([decoder,item.bytes]).then(([module,bytes])=>{
+      if(!module||(inflight.get(url)!==item&&!item.adopt)||item.controller.signal.aborted){
+        item.releaseImages?.();return;
+      }
+      const loader=new module[0].GLTFLoader();
+      if(bitmapRide && url===files.WOODY_MODEL_URL){
+        loader.register(parser=>{
+          const plugin=embeddedImages(parser,module[1].Texture,item);
+          item.releaseImages=plugin.release;
+          return plugin;
+        });
+      }
+      const request=loader.parseAsync(bytes,new URL('.',url).href);
+      if(item.releaseImages)request.then(item.releaseImages,item.releaseImages);
+      item.decoded=request;
+      if(url===files.WOODY_MODEL_URL){
+        imagesQueued=true;
+        performance.mark('garden-rider-parsing');
+        if(tablet)overlapRenderer(module[1]);
+        request.then(({scene})=>{
+          performance.mark('garden-rider-decoded');
+          try{stageRiderMaps(scene,item);}catch{} // Normal preparation retries unstaged textures.
+        },()=>{});
+      }
+      // Suppress unhandled rejection while admission to the scene is pending.
+      // On parse failure the normal GLTF parser still gets the original bytes.
+      request.catch(()=>{ if(item.decoded===request)item.decoded=null; });
+    }).catch(()=>item.releaseImages?.()); // The scene owns retries.
+  }
+  function discard(item){
+    if(!item.decoded){item.releaseImages?.();return;}
+    const job=item.decoded;
+    item.decoded=null;
+    job.then(({scene})=>disposeCharacterAsset(scene)).catch(()=>{});
+  }
+  function disposeCharacterAsset(root){
+  const geometries=new Set(),materials=new Set(),textures=new Set(),images=new Set(),skeletons=new Set();
+  root?.traverse(object=>{
+    if(object.geometry)geometries.add(object.geometry);
+    if(object.skeleton)skeletons.add(object.skeleton);
+    if(object.material)for(const material of Array.isArray(object.material)?object.material:[object.material]){
+      materials.add(material);
+      for(const value of Object.values(material))if(value?.isTexture){textures.add(value);if(value.source?.data)images.add(value.source.data);}
+    }
+  });
+  root?.removeFromParent();
+  skeletons.forEach(resource=>resource.dispose());geometries.forEach(resource=>resource.dispose());
+  materials.forEach(resource=>resource.dispose());textures.forEach(resource=>resource.dispose());
+  images.forEach(image=>image.close?.());
+}
+
+/** All imported garden models keep their original meshes and textures. */
+  function release(){
+    delete boot.rideTransfer;
+    window.removeEventListener('pagehide',onHide);
+  }
+  function cancel(){
+    for(const item of inflight.values()){item.controller.abort();discard(item);}
+    inflight.clear();release();
+  }
+  function onHide(event){if(!event.persisted)cancel();}
+  window.addEventListener('pagehide',onHide);
+  const transfer=boot.rideTransfer={
+    cancel,
+    take(url,{signal,onProgress,adoptDecoded}){
+      taken.add(url);
+      const item=inflight.get(url);
+      if(!item)return;
+      inflight.delete(url);
+      if(!inflight.size)release();
+      const stop=()=>item.controller.abort();
+      if(signal?.aborted)stop();
+      signal?.addEventListener('abort',stop,{once:true});
+      item.report=onProgress;
+      if(item.decoded){
+        if(adoptDecoded)adoptDecoded(item.decoded);
+        else discard(item);
+      }
+      // If the scene asks first, finish registering its parse promise before
+      // handing over the bytes. A failed byte request still reaches retry.
+      if(bitmapRide&&url===files.WOODY_MODEL_URL&&adoptDecoded&&!item.decoded&&item.beginParse){
+        item.adopt=true;
+        return item.bytes.then(async bytes=>{
+          await item.beginParse;
+          if(item.decoded)adoptDecoded(item.decoded);
+          return bytes;
+        }).finally(()=>signal?.removeEventListener('abort',stop));
+      }
+      return item.bytes.finally(()=>signal?.removeEventListener('abort',stop));
+    }
+  };
+  // Built from src/model-files.js and src/loading.js, with the same URL base.
+  const modelBase=new URL("./src/model-files.js",document.baseURI).href;
+  const files=(()=>{var h=Object.defineProperty;var x=Object.getOwnPropertyDescriptor;var O=Object.getOwnPropertyNames;var U=Object.prototype.hasOwnProperty;var I=(r,e)=>{for(var t in e)h(r,t,{get:e[t],enumerable:!0})},P=(r,e,t,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let o of O(e))!U.call(r,o)&&o!==t&&h(r,o,{get:()=>e[o],enumerable:!(a=x(e,o))||a.enumerable});return r};var R=r=>P(h({},"__esModule",{value:!0}),r);var G={};I(G,{GARDEN_MODELS:()=>T,WOODY_MODEL_URL:()=>D,loadAssetBytes:()=>v,modelBytes:()=>A});var D=new URL("/garden-models/woody.69291bb05a62f14e.glb",modelBase).href,M=new URL("/garden-models/pokeballs-variety.2b5720e7a8af35b6.glb",modelBase).href,T=["nature-pack-runtime.glb?v=e35521829b9b","japanese-bridge-runtime.glb"].map(r=>new URL("../assets/garden/"+r,modelBase).href),B="/garden-models/woody.de20ffc4172a3649",_=1696176,E=()=>typeof DecompressionStream=="function"&&typeof Blob.prototype.stream=="function";async function L(r,e,t){let a=e?await new Response(new Blob([r]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():r,o=new DataView(a);if(a.byteLength!==t||o.getUint32(0,!0)!==1179937895||o.getUint32(4,!0)!==2||o.getUint32(8,!0)!==t)throw new Error("Incomplete 3D model");return a}function q(r,e){let t=e.signal;t?.throwIfAborted();let a=new AbortController;return new Promise((o,d)=>{let i,c=!1,s=0,l=!1;function u(m,f){c||(c=!0,clearTimeout(i),t?.removeEventListener("abort",n),a.abort(),m?d(m):o(f))}function n(){u(t.reason||new DOMException("Loading cancelled","AbortError"))}function b(){if(c||l)return;clearTimeout(i);let m=performance.now();i=setTimeout(()=>{performance.now()-m>1480?i=setTimeout(w,160):w()},1300)}function w(){c||l||(l=!0,clearTimeout(i),p(!1))}async function p(m){s++;try{let f=await r(B+(m?".bin":".glb"),{...e,signal:a.signal,retries:0,onProgress(g){c||(m&&(g.total>0&&g.loaded>=g.total?clearTimeout(i):b()),e.onProgress?.(g))}});if(c)return;m&&clearTimeout(i);let y=await L(f,m,_);u(null,y)}catch(f){if(c)return;s--,l?s||u(f):w()}}t?.addEventListener("abort",n,{once:!0}),E()?(b(),p(!0)):w()})}async function A(r,e,t={}){try{if(e===D)return await q(r,t);if(e===T[1]&&E()&&!globalThis.navigator?.connection?.saveData){let a=await r("/garden-models/garden-crossings.3373359461431c66.bin",{...t,retries:0});t.signal?.throwIfAborted();let o=await L(a,!0,1005420),d=new Uint8Array(o,12060,758736),i=d.slice(),c=0;for(let l=0;l<24;l++)for(let u=l;u<d.length;u+=24)d[u]=i[c++];let s=new DataView(o,770796);for(let l=2;l<s.byteLength;l+=2)s.setUint16(l,s.getUint16(l,!0)+s.getUint16(l-2,!0),!0);return o}if(e===M&&E()){let a=await r("/garden-models/pokeballs-variety.2b5720e7a8af35b6.bin",{...t,retries:0});return t.signal?.throwIfAborted(),await L(a,!0,1908588)}}catch(a){if(t.signal?.aborted)throw a}return r(e,t)}async function C(r,e=15e3,{signal:t,onTimeout:a=()=>{}}={}){t?.throwIfAborted();let o,d,i,c=!0,s=new Promise((l,u)=>{d=()=>u(t.reason||new DOMException("Preparation cancelled","AbortError")),t?.addEventListener("abort",d,{once:!0}),i=(n=!1)=>{c&&(clearTimeout(o),!n&&(o=setTimeout(()=>{let b=new Error("Preparation timed out");u(b),a(b)},e)))},i()});try{return await Promise.race([typeof r=="function"?r(i):r,s])}finally{c=!1,clearTimeout(o),t?.removeEventListener("abort",d)}}async function v(r,{signal:e,onProgress:t=()=>{},stallMs:a=3e4,retries:o=1,requestFactory:d=()=>new XMLHttpRequest}={}){for(let i=0;;i++){e?.throwIfAborted();let c;try{return await C(s=>new Promise((l,u)=>{let n=d(),b=0;function w(f,y){u(Object.assign(new Error(f),{retryable:y}))}function p(){n.abort()}function m(){e?.removeEventListener("abort",p)}n.open("GET",r),n.responseType="arraybuffer",n.onprogress=f=>{f.loaded<=b||(b=f.loaded,s(),t({loaded:b,total:f.lengthComputable&&!n.getResponseHeader("Content-Encoding")?f.total:0,attempt:i}))},n.onload=()=>{n.status>=200&&n.status<300&&n.response?.byteLength?l(n.response):w("The download was unavailable.",n.status===408||n.status===429||n.status>=500)},n.onerror=()=>w("The connection was interrupted.",!0),n.onabort=()=>u(new DOMException("Download cancelled","AbortError")),n.onloadend=m,e?.addEventListener("abort",p,{once:!0}),c=p,n.send()}),a,{signal:e,onTimeout:s=>{s.retryable=!0,c?.()}})}catch(s){if(e?.aborted||!s.retryable||i>=o)throw s;t({loaded:0,total:0,attempt:i+1,retrying:!0})}}}return R(G);})();
+  // These two immutable byte ranges reconstruct the existing GLB exactly.
+  // Feed original image bytes to the decoder without waiting for the
+  // compressed vertex buffer. The normal loader still owns all materials.
+  const earlyMaps=[[1,30272,89840,"image/webp"],[3,167796,25184,"image/webp"],[7,212160,94706,"image/webp"],[2,120112,47682,"image/webp"],[0,0,30270,"image/webp"],[4,192980,14180,"image/webp"],[8,306868,34786,"image/webp"],[11,353352,8302,"image/webp"],[12,361656,6928,"image/webp"],[9,341656,6862,"image/webp"],[10,348520,4830,"image/webp"],[5,207160,4593,"image/jpeg"],[6,211756,403,"image/png"]];
+  async function tabletRider(item,options){
+    const attempt=new AbortController();
+    const stop=()=>attempt.abort();
+    options.signal.addEventListener('abort',stop,{once:true});
+    const received=[0,0];
+    const part=(url,id)=>files.loadAssetBytes(url,{
+      signal:attempt.signal,retries:0,stallMs:5000,
+      onProgress(event){
+        received[id]=event.loaded;
+        options.onProgress({loaded:received[0]+received[1],total:1043418,attempt:0});
+      }
+    });
+    try{
+      options.signal.throwIfAborted();
+      const maps=part('/garden-models/rider-maps.deb3f6cc64ee18ee.bin',0).then(bytes=>{
+        if(bytes.byteLength!==368584)throw Error('Incomplete textures');
+        attempt.signal.throwIfAborted();
+        if(inflight.get(files.WOODY_MODEL_URL)===item||item.adopt)
+          startBitmaps(bytes,item,earlyMaps);
+        return bytes;
+      });
+      const body=part('/garden-models/rider-rig.5cb05e3d1e8b89cf.bin',1).then(async data=>{
+        const raw=await new Response(new Blob([data]).stream()
+          .pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+        if(raw.byteLength!==1327592||new DataView(raw).getUint32(0,true)!==0x46546c67||
+            new DataView(raw).getUint32(8,true)!==1696176)throw Error('Incomplete model');
+        return raw;
+      });
+      const [head,tail]=await Promise.all([body,maps]);
+      options.signal.throwIfAborted();
+      const glb=new Uint8Array(1696176);
+      glb.set(new Uint8Array(head));glb.set(new Uint8Array(tail),1327592);
+      performance.mark('garden-joined-rider');
+      return glb.buffer;
+    }catch(error){
+      stop();
+      item.releaseImages?.();delete item.releaseImages;delete item.images;
+      options.signal.throwIfAborted();
+      performance.mark('garden-single-file-recovery');
+      return files.modelBytes(files.loadAssetBytes,files.WOODY_MODEL_URL,options);
+    }finally{
+      options.signal.removeEventListener('abort',stop);
+    }
+  }
+  try {
+    if(boot.rideTransfer!==transfer)return;
+    for(const url of [files.WOODY_MODEL_URL,...files.GARDEN_MODELS]){
+      if(taken.has(url))continue;
+      const item={controller:new AbortController()};
+      inflight.set(url,item);
+      const request={signal:item.controller.signal,onProgress:detail=>item.report?.(detail)};
+      item.bytes=bitmapRide && url===files.WOODY_MODEL_URL &&
+        typeof DecompressionStream==='function' && typeof Blob.prototype.stream==='function' &&
+        !/2g|3g/.test(navigator.connection?.effectiveType||'')
+        ?tabletRider(item,request):files.modelBytes(files.loadAssetBytes,url,request);
+      void item.bytes.catch(()=>{});
+      if(url===files.WOODY_MODEL_URL){
+        const mainURL=imports['/bicycle-world/dist/src/main.js'];
+        if(tablet&&mainURL){
+          // Fetch, parse and link the actual module now. Do not rely on a
+          // modulepreload warming WebKit's module map. The boot script unlocks
+          // its DOM-dependent setup only after route and WebGL checks pass.
+          boot.entryGate=new Promise(resolve=>{boot.openEntry=resolve;});
+          boot.earlyEntry=import(mainURL);
+          boot.earlyEntry.catch(()=>{}); // boot.js reports failures once.
+        }else hintModule(mainURL,'high');
+        // Initial shared modules
+        hintModule('./src/garden-bundle-chunk-M36QK7JE.js',tablet?'high':undefined);
+        hintModule('./src/garden-bundle-chunk-MTY7ZLZP.js',tablet?'high':undefined);
+        // End shared modules
+        if(tablet)boot.startImages=async()=>{
+          // A ready WebGL context says nothing about texture readiness.
+          // Give an in-flight rider one bounded chance to start decoding
+          // ahead of the main module. Never wait for decoding to finish.
+          if(imagesQueued || boot.rideTransfer!==transfer)return;
+          performance.mark('garden-rider-window');
+          // Graphics acquisition already ran in the parser on tablets.
+          // When it succeeded, the decoder can run alongside module startup.
+          // Keep the short head start only for a synchronous context retry.
+          if(boot.playContext){
+            performance.mark('garden-rider-continue');
+            return;
+          }
+          let timer;
+          try{
+            await Promise.race([Promise.all([decoder,item.bytes]),
+              new Promise(done=>{timer=setTimeout(done,55);})]);
+          }catch{}finally{
+            clearTimeout(timer);
+            performance.mark(imagesQueued?'garden-rider-queued':'garden-rider-continue');
+          }
+        };
+      }
+      decodeEarly(url,item);
+    }
+    if(!inflight.size)release();
+  } catch { cancel(); }
+  }
+  // The welcome garden and five static exteriors have a compact, lossless geometry cache.
+  // Request it after the rider and scenery, only on eligible tablets. A
+  // missed or interrupted hint always falls back to the original builder.
+  if(window.portfolioTouchGarden && !/2g|3g/.test(navigator.connection?.effectiveType||'') &&
+      typeof DecompressionStream==='function' && typeof AbortController==='function'){
+    const target=document.getElementById('play-boot');
+    const abort=new AbortController();
+    let bytes;
+    const cleanup=()=>{
+      abort.abort();bytes=undefined;
+      delete target.takeLandmarks;delete target.entranceBytes;
+      window.removeEventListener('pagehide',cleanup);
+    };
+    target.entranceBytes=()=>bytes;
+    target.takeLandmarks=()=>{const available=bytes;cleanup();return available;};
+    window.addEventListener('pagehide',cleanup,{once:true});
+    fetch('/garden-models/garden-landmarks.9948a5ee9adb7aa8.bin',{signal:abort.signal,priority:'low'})
+      .then(r=>{
+        if(!r.ok || !r.body)throw Error('Unavailable geometry cache');
+        return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      }).then(raw=>{
+        if(!abort.signal.aborted && raw.byteLength===1861304)bytes=raw;
+      }).catch(cleanup);
+  }
+  const owner=document.getElementById('play-boot');
+  const touchTablet=window.portfolioTouchGarden===true;
+  function acquireGraphics(){
+    delete owner.contextTask;
+    if(owner.playContext||document.hidden||!owner.isConnected||window.portfolioPlayBlocked||
+       window.portfolioPlayRedirecting||document.body?.dataset.startupState==='failed')return;
+    try {
+      if(touchTablet)performance.mark('garden-graphics-request');
+      owner.playContext=document.createElement('canvas').getContext('webgl2',{
+        antialias:true,alpha:true,powerPreference:'high-performance'
+      });
+      if(touchTablet && owner.playContext)performance.mark('garden-graphics-obtained');
+    } catch { /* The regular renderer owns graphics recovery. */ }
+  }
+  // Transfers are queued. On a selected tablet ride, hand the context to
+  // boot in this parser turn. WebKit can defer even a zero-delay task
+  // behind stylesheet layout, module compilation and image decoding.
+  if(touchTablet){
+    performance.mark('garden-transfers-queued');
+    acquireGraphics();
+  }else{
+    owner.contextTask=setTimeout(acquireGraphics,48);
+  }
+  // Start typography during scene transfer so small painted labels do not
+  // need a second pass after the garden is assembled.
+  for(const href of ['/bicycle-world/assets/fonts/welcome-0.woff2','/bicycle-world/assets/fonts/welcome-2.woff2',
+    './assets/fonts/mochiy-pop-p-one-latin.woff2','./assets/fonts/welcome-3.woff2?v=a86d130c5fd6','./assets/fonts/welcome-1.woff2?v=18648f534d14']){
+    const font=document.createElement('link');
+    font.rel='preload';font.as='font';font.type='font/woff2';font.crossOrigin='anonymous';
+    font.href=href;font.fetchPriority='low';document.head.append(font);
+  }
+})();
+</script>
+  <link rel="stylesheet" href="./play-bundle.css?v=8cb3005ba5cf">
   <link rel="icon" type="image/svg+xml" href="./assets/identity/shared-curve/favicon.svg?v=20261103"><link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=20261103"><link rel="apple-touch-icon" href="./assets/identity/shared-curve/apple-touch-icon.png?v=20261103">
 
-</head>
+<link rel="canonical" href="https://lakshyachopkar.com/bicycle-world/dist/">
+<meta property="og:url" content="https://lakshyachopkar.com/bicycle-world/dist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lakshya — Work, songs &amp; a little wandering">
+<meta property="og:description" content="A bicycle journey through Lakshya&#39;s world. Explore design projects, music and photographs in a garden built from childhood memories.">
+<meta property="og:image" content="https://lakshyachopkar.com/normal-portfolio/assets/identity/shared-curve/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Lakshya Chopkar portfolio logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lakshya — Work, songs &amp; a little wandering">
+<meta name="twitter:description" content="A bicycle journey through Lakshya&#39;s world. Explore design projects, music and photographs in a garden built from childhood memories.">
+<meta name="twitter:image" content="https://lakshyachopkar.com/normal-portfolio/assets/identity/shared-curve/icon-512.png">
+<meta name="twitter:image:alt" content="Lakshya Chopkar portfolio logo">
+<!-- deploy:start -->
+<script defer src="/entrance/visit-session.js"></script>
+<script defer src="/entrance/simple-analytics.js?v=20261114"></script>
+<!-- deploy:end -->
+<!-- portfolio-publishing:end -->
+<style>
+/* The parent draws the tablet loading screen. Keep exact layout for
+   portrait sizing, without painting the obscured greeting or its controls.
+   Ready, failure, retry and standalone visits restore them automatically. */
+@media (any-pointer:coarse){
+  body[data-startup-state=loading] #welcome:has(#loading-state[data-covered]){
+    opacity:0
+  }
+  body[data-startup-state=loading] #welcome:has(#loading-state[data-covered]) *{
+    animation-play-state:paused!important
+  }
+}
+#welcome-handoff.paper-sky::before,#welcome-handoff.paper-sky::after{animation-duration:var(--ride-cover,290ms)}#welcome-handoff.paper-sky[data-phase=revealing]::before,#welcome-handoff.paper-sky[data-phase=revealing]::after{animation-duration:var(--ride-reveal,350ms)}</style></head>
 <body class="hybrid-world hybrid-intro" data-garden-entry="preparing" data-welcome-layout="panorama" data-welcome-card="wide">
   <main id="game" aria-label="Bicycle portfolio world">
-    <button id="skip-read" class="skip-read">Skip riding. Browse the projects.</button><div id="scene" inert tabindex="0" role="region" aria-label="Bicycle world. W or up arrow to pedal. A and D to steer. S to reverse. Hold Shift to ride faster. Space to brake. R rings the bicycle bell. L switches the bicycle light. Click a landmark or press Enter at a stop to explore. M opens the map with direct reading. P opens the portfolio. Question mark for help."></div>
+    <button id="skip-read" class="skip-read">Skip riding. Browse the projects.</button><div id="scene" inert tabindex="0" role="region" aria-label="Bicycle world. W or up arrow to pedal. A and D to steer. S to reverse. Hold Shift to ride faster. Space to brake. R rings the bicycle bell. L switches the bicycle light. Click a landmark or press Enter at a stop to explore. M opens the map with direct reading. P opens the portfolio. C changes perspective. Question mark for tips. H for the riding guide. Escape to stop."></div>
     <nav id="world-controls" aria-label="Exploration controls" hidden>
       <div id="ride-tools">
-        <button id="ride-guide" class="ride-guide" aria-label="Map M: destinations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></svg>Map <span class="room-map-key">M</span></button>
-        <button id="ride-help" type="button" popovertarget="quick-tips" aria-label="Quick tips for riding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 3v18m3-13h5m-5 4h5"/></svg>Quick tips</button>
-        <button id="ride-bell" type="button" aria-label="Bell R: ring bicycle bell" title="Ring bicycle bell (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15h12M7 15v-4a5 5 0 0 1 10 0v4M4 18h16M10 21h4M12 4V2"/></svg><span>Bell</span> <kbd>R</kbd></button>
-        <button id="ride-light" type="button" aria-label="Light L: bicycle light" aria-pressed="false" title="Turn bicycle light on (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5c-5 0-8 3-8 7s3 7 8 7V5ZM17 6l4-2M18 10h4M18 14h4M17 18l4 2"/></svg><span>Light</span> <kbd>L</kbd></button>
-        <button id="ride-camera" type="button" aria-label="Follow Woody C: switch to closer third-person camera">Follow Woody <kbd>C</kbd></button>
+        <button id="ride-guide" type="button" class="ride-guide" aria-label="Map" aria-controls="world-map" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="M" title="Open the garden map (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/></svg>Map <span class="room-map-key">M</span></button>
+        <button id="ride-help" type="button" popovertarget="quick-tips" aria-controls="quick-tips" aria-expanded="false" aria-keyshortcuts="?" title="Riding tips (?)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 3v18m3-13h5m-5 4h5"/></svg>Tips</button>
+        <div id="ride-camera" role="group" aria-label="Riding view" aria-keyshortcuts="C" data-view="follow">
+          <button id="ride-view" type="button" aria-keyshortcuts="C" title="Switch to sky view (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 12a8 8 0 0 1-14 5l-2-2m0 5v-5h5"/></svg><span id="ride-view-label">Rider view</span></button>
+          <button id="ride-follow" type="button" aria-pressed="true" title="Ride behind Woody (C)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><g class="view-accent"><circle cx="5.5" cy="16" r="4"/><circle cx="18.5" cy="16" r="4"/></g><path d="M5.5 16 8.6 8.5h7L11.4 16H5.5Zm5.9 0L7.7 6M6 6h3.4m9.1 10L14 4h3.5"/></svg>Rider view</button>
+          <button id="ride-overview" type="button" aria-pressed="false" title="View the garden from above (C)"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="view-accent" d="m12 3 10 5-10 5L2 8Z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/></svg>Sky view</button>
+        </div>
+        <div id="ride-actions" role="group" aria-label="Riding actions">
+          <button id="ride-bell" type="button" aria-label="Bell, ring and launch a glider" aria-keyshortcuts="R" title="Ring the bell to launch a glider (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15h12M7 15v-4a5 5 0 0 1 10 0v4M4 18h16M10 21h4M12 4V2"/></svg><span>Bell</span> <kbd>R</kbd></button>
+          <button id="ride-light" type="button" aria-label="Light" aria-keyshortcuts="L" aria-pressed="false" title="Turn bicycle light on (L)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5c-5 0-8 3-8 7s3 7 8 7V5ZM17 6l4-2M18 10h4M18 14h4M17 18l4 2"/></svg><span id="ride-light-label">Light off</span> <kbd>L</kbd></button>
+        </div>
         <span class="mode-switch mode-selector" data-mode-switch id="back" data-mode="play" role="group" aria-label="Portfolio version">
           <span class="mode-selector-plate" aria-hidden="true"></span>
-          <a data-mode-link="portfolio" href="/normal-portfolio/">Portfolio</a>
+          <a data-mode-link="portfolio" href="/normal-portfolio/" aria-keyshortcuts="P" title="Leave Play Mode for the standard portfolio (P)"><span>Switch to portfolio</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
           <a data-mode-link="play" href="./index.html" aria-current="page">Play</a>
         </span>
       </div>
       <div id="ride-readouts">
         <aside id="ride-start-tip" aria-labelledby="ride-tip-title" hidden>
           <div class="ride-tip-heading"><strong id="ride-tip-title">Ride with Woody</strong><button id="dismiss-ride-tip" type="button" aria-label="Dismiss riding tips">Got it</button></div>
-          <p class="ride-pointer-tip">Pick a patch of open ground. Woody will ride there.</p>
+          <p class="ride-pointer-tip">Pick a spot. Woody follows the glider there.</p>
           <div class="ride-keyboard-tip"><p><kbd>↑</kbd> Pedal &nbsp; <kbd>←</kbd> <kbd>→</kbd> Steer &nbsp; <kbd>Space</kbd> Brake</p></div>
           <p class="ride-touch-tip">Hold <b>Ride</b> to pedal. Use the arrows to steer and <b>Stop</b> to brake.</p>
           <button type="button" id="tip-open-guide">Open garden guide</button>
@@ -41,10 +652,15 @@
       </div>
     </nav>
     <aside id="quick-tips" popover aria-label="Quick riding tips">
-      <p><strong>Quick tips</strong></p>
-      <p>Pick a spot on open ground to ride there.</p>
+      <div id="quick-tips-heading"><strong>Riding tips</strong><button id="quick-close" type="button" aria-label="Close tips" popovertarget="quick-tips" popovertargetaction="hide">×</button></div>
+      <p>Pick a spot to ride there or use Map for a guided trip.</p>
+      <p>Rider view follows the bike. Sky view shows the garden from above.</p>
+      <p>Ring the bell to launch a glider. Ring again on a ride to see it dip its wings.</p>
+      <p>Ride into a ball to roll it. Smaller ones go further.</p>
       <p class="ride-keyboard-tip"><kbd>↑</kbd> Pedal · <kbd>←</kbd> <kbd>→</kbd> Steer · <kbd>Space</kbd> Brake</p>
-      <p class="ride-touch-tip">Hold Ride to pedal, tap Boost for speed, and Stop to brake.</p>
+      <p class="ride-keyboard-tip"><kbd>R</kbd> Bell · <kbd>L</kbd> Light · <kbd>C</kbd> Switch view</p>
+      <p class="ride-keyboard-tip"><kbd>M</kbd> Map · <kbd>?</kbd> Tips · <kbd>P</kbd> Portfolio · <kbd>Esc</kbd> Close or stop</p>
+      <p class="ride-touch-tip">Hold Ride to pedal. Tap Boost for speed or Stop to brake.</p>
       <button id="recover-bike" type="button">Unstick bike</button>
       <button id="quick-full-guide" type="button">Open riding guide</button>
     </aside>
@@ -112,7 +728,7 @@
 </svg></div><p id="loading-status" tabindex="-1" role="status">Opening the garden…</p></div>
         <div class="welcome-actions"><button id="start" class="primary" disabled>Preparing the ride…</button><a id="read-direct" class="text-button" data-normal-portfolio href="/normal-portfolio/">View portfolio</a></div>
         <section id="welcome-controls-choice" aria-labelledby="welcome-controls-question" hidden>
-          <p id="welcome-controls-question" tabindex="-1">Before we ride, want a quick look at the guide? The Lakshya’s Garden board has the controls and shortcuts. You can open it anytime, or press the question mark key.</p>
+          <p id="welcome-controls-question" tabindex="-1">Before we ride, want a quick look at the guide? The Lakshya’s Garden board has the controls and shortcuts. Open it anytime with H, or press ? for quick tips.</p>
           <div class="welcome-choice-actions"><button id="welcome-controls-yes" type="button" class="primary">Yes, show controls</button><button id="welcome-controls-no" type="button">No thanks, let’s ride</button><button id="welcome-controls-back" type="button" class="text-button">Back to hello</button></div>
         </section>
         <div id="welcome-audio" class="welcome-audio" hidden><button id="welcome-replay" type="button" hidden>Hear Woody</button></div>
@@ -176,7 +792,7 @@
 
   <dialog id="help" aria-labelledby="help-title"><div class="reader-top"><span class="mode-switch mode-selector" data-mode-switch id="help-back" data-mode="play" role="group" aria-label="Portfolio version"><span class="mode-selector-plate" aria-hidden="true"></span><a data-mode-link="portfolio" href="/normal-portfolio/">Portfolio</a><a data-mode-link="play" href="./index.html" aria-current="page">Play</a></span><button id="help-close" class="close-button" aria-label="Close controls">×</button></div><h2 id="help-title">Lakshya’s garden guide</h2><section id="help-welcome-intro" aria-label="Woody’s guide introduction" hidden><p id="help-welcome-caption" role="status"></p><button id="help-welcome-stop" type="button" hidden>Stop voice</button><p id="help-welcome-error" role="status"></p></section><div class="pocket-tabs" role="tablist" aria-label="Guide topics"><button type="button" role="tab" id="guide-tab-ride" aria-controls="guide-page-ride" aria-selected="true" tabindex="0">First ride</button><button type="button" role="tab" id="guide-tab-places" aria-controls="guide-page-places" aria-selected="false" tabindex="-1">Places</button><button type="button" role="tab" id="guide-tab-keys" aria-controls="guide-page-keys" aria-selected="false" tabindex="-1">Shortcuts</button><button type="button" role="tab" id="guide-tab-settings" aria-controls="guide-page-settings" aria-selected="false" tabindex="-1">Settings</button><button type="button" role="tab" id="guide-tab-voice" aria-controls="guide-page-voice" aria-selected="false" tabindex="-1">Woody’s voice</button></div><section id="guide-page-ride" role="tabpanel" aria-labelledby="guide-tab-ride" tabindex="0"><div class="pocket-spread"><div class="practice-art"><canvas id="practice-path" width="920" height="520" aria-hidden="true"></canvas><div class="practice-stops" aria-label="Practice destinations"><button type="button" data-practice-stop="0.16">Bridge</button><button type="button" data-practice-stop="0.84">Works</button></div></div>
 <div class="pocket-lesson"><h3>Pick a spot. Woody rides there.</h3><p>Try the path on this practice map. In the garden, choose any patch of open ground.</p><p class="practice-status" id="practice-status" role="status">Where shall we ride?</p></div></div>
-<div class="pocket-recap"><p><strong>Steer</strong><span class="guide-keys"><kbd>←</kbd> <kbd>→</kbd></span><span class="guide-touch">Left / right arrows</span></p><p><strong>Pedal</strong><span class="guide-keys"><kbd>↑</kbd></span><span class="guide-touch">Hold Ride</span></p><p><strong>Brake</strong><span class="guide-keys"><kbd>Space</kbd></span><span class="guide-touch">Tap Stop</span></p></div></section><section id="guide-page-places" role="tabpanel" aria-labelledby="guide-tab-places" tabindex="0" hidden><h3>Where would you like to go?</h3><p>Open a stop now, or choose a route on the garden map.</p><div class="place-shortcuts"><button data-open-landmark="about">Meet Lakshya <span>My story →</span></button><button data-open-landmark="projects">Works <span>Design projects →</span></button><button data-open-landmark="work">Hobbies <span>Singing &amp; Garba →</span></button><button data-open-landmark="music">Oak’s lab <span>Research exhibition →</span></button><button data-open-landmark="cloud">The Viewfinder <span>Photography →</span></button></div><div class="help-actions"><button id="help-map">Open garden map</button><button id="help-read">How the garden was made</button></div></section><section id="guide-page-keys" role="tabpanel" aria-labelledby="guide-tab-keys" tabindex="0" hidden><h3>On the bicycle</h3><div class="guide-keys"><dl class="pocket-shortcuts"><div><dt>Pedal / reverse</dt><dd>W / S or ↑ / ↓</dd></div><div><dt>Steer</dt><dd>A / D or ← / →</dd></div><div><dt>Brake</dt><dd>Space</dd></div><div><dt>Boost</dt><dd>Hold Shift or toggle Q</dd></div><div><dt>Open a nearby stop</dt><dd>Enter</dd></div><div><dt>Bell / light</dt><dd>R / L</dd></div><div><dt>Change view / daylight</dt><dd>C / N</dd></div><div><dt>Unstick the bike</dt><dd>U</dd></div><div><dt>Pause riding</dt><dd>Esc, after landing</dd></div></dl></div><div class="guide-touch"><dl class="pocket-shortcuts"><div><dt>Pedal / reverse</dt><dd>Ride / Back</dd></div><div><dt>Steer</dt><dd>← / →</dd></div><div><dt>Brake / go faster</dt><dd>Stop / Boost</dd></div><div><dt>Open a stop</dt><dd>Tap its landmark</dd></div><div><dt>Unstick the bike</dt><dd>Quick tips → Unstick bike</dd></div></dl></div><p>Cross the river at either bridge. Ride onto a ramp to jump automatically.</p><button id="help-bell">Try the bell</button><h3>Inside rooms &amp; on the map</h3><dl class="pocket-shortcuts"><div><dt>Browse / open</dt><dd>← → or A / D, then Enter</dd></div><div><dt>Move focus / activate</dt><dd>Tab or Shift + Tab, then Enter or Space</dd></div><div><dt>Read a page</dt><dd>↑ ↓, Page Up / Down, Home / End</dd></div><div><dt>Back one step</dt><dd>Esc</dd></div><div><dt>Map destinations</dt><dd>W / S to select, A / D for Ride or Explore</dd></div></dl><p>Video players use their own controls.</p></section><section id="guide-page-settings" role="tabpanel" aria-labelledby="guide-tab-settings" tabindex="0" hidden><section class="field-guide-settings" aria-labelledby="guide-preferences-title"><h3 id="guide-preferences-title">Ride settings</h3><label class="music-choice">Riding view<select id="riding-view" aria-describedby="riding-view-note"><option value="overview">Garden overview</option><option value="follow">Follow Woody</option></select></label><p class="ride-sound-note" id="riding-view-note">C changes the view. Reduced motion starts in Overview.</p><label class="check"><input type="checkbox" id="bicycle-light" aria-describedby="bicycle-light-note"> Bicycle light</label><p class="ride-sound-note" id="bicycle-light-note">L switches the headlight on or off.</p><label class="check"><input type="checkbox" id="night-garden"> Night garden</label><label class="check"><input type="checkbox" id="automatic-daylight"> Let day turn into night</label><p class="ride-sound-note">Evening at Works, daylight at the Viewfinder. Press N to switch.</p><label class="check"><input type="checkbox" id="calm-motion"> Reduced motion</label><label class="check"><input type="checkbox" id="lighter-graphics" aria-describedby="graphics-note"> Lighter graphics</label><p class="ride-sound-note" id="graphics-note">Less detail in shadows and no tree breeze. Keeps the full garden and every project.</p><label class="check"><input type="checkbox" id="ride-sounds" aria-describedby="ride-sound-note"> Ride sounds</label><p class="ride-sound-note" id="ride-sound-note">Hear wheels, bridges and bumps as you ride.</p><p class="play-music-credit">Bicycle recordings: <a href="./assets/bicycle-audio/CREDITS.txt" target="_blank" rel="noopener">riding</a> · <a href="./assets/bicycle-audio/bell-CREDITS.txt" target="_blank" rel="noopener">bell</a></p><label class="music-choice">Background music<select data-play-music-track aria-describedby="music-choice-note"><option value="clear-air">Clear Air</option><option value="porch-swing-days">Porch Swing Days</option></select></label><p class="ride-sound-note" id="music-choice-note">Plays during the ride and pauses for recordings and the Listening Room.</p><p class="play-music-credit"><a href="./assets/ambient-music/CREDITS.txt" target="_blank" rel="noopener">Music by Kevin MacLeod · credits</a></p></section><button id="help-reset" type="button" aria-describedby="journey-reset-note">Restart journey</button><p id="journey-reset-note">Return Woody to the start. Keep reading progress, photos and preferences.</p></section><section id="guide-page-voice" role="tabpanel" aria-labelledby="guide-tab-voice" tabindex="0" hidden><h3>Listen to Woody</h3><div id="guide-voice-options"></div></section><footer class="pocket-footer"><button id="help-resume" class="primary">Back to the ride</button></footer></dialog>
+<div class="pocket-recap"><p><strong>Steer</strong><span class="guide-keys"><kbd>←</kbd> <kbd>→</kbd></span><span class="guide-touch">Left / right arrows</span></p><p><strong>Pedal</strong><span class="guide-keys"><kbd>↑</kbd></span><span class="guide-touch">Hold Ride</span></p><p><strong>Brake</strong><span class="guide-keys"><kbd>Space</kbd></span><span class="guide-touch">Tap Stop</span></p></div></section><section id="guide-page-places" role="tabpanel" aria-labelledby="guide-tab-places" tabindex="0" hidden><h3>Where would you like to go?</h3><p>Open a stop now, or choose a route on the garden map.</p><div class="place-shortcuts"><button data-open-landmark="about">Meet Lakshya <span>My story →</span></button><button data-open-landmark="projects">Works <span>Design projects →</span></button><button data-open-landmark="work">Hobbies <span>Singing &amp; Garba →</span></button><button data-open-landmark="music">Oak’s lab <span>Research exhibition →</span></button><button data-open-landmark="cloud">The Viewfinder <span>Photography →</span></button></div><div class="help-actions"><button id="help-map">Open garden map</button><button id="help-read">How the garden was made</button></div></section><section id="guide-page-keys" role="tabpanel" aria-labelledby="guide-tab-keys" tabindex="0" hidden><h3>On the bicycle</h3><div class="guide-keys"><dl class="pocket-shortcuts"><div><dt>Pedal / reverse</dt><dd>W / S or ↑ / ↓</dd></div><div><dt>Steer</dt><dd>A / D or ← / →</dd></div><div><dt>Brake</dt><dd>Space</dd></div><div><dt>Boost</dt><dd>Hold Shift or toggle Q</dd></div><div><dt>Open a nearby stop</dt><dd>Enter</dd></div><div><dt>Bell / light</dt><dd>R / L</dd></div><div><dt>View / daylight</dt><dd>C / N</dd></div><div><dt>Map / portfolio</dt><dd>M / P</dd></div><div><dt>Tips / riding guide</dt><dd>? / H</dd></div><div><dt>Unstick the bike</dt><dd>U</dd></div><div><dt>Stop riding</dt><dd>Esc, after landing</dd></div></dl></div><div class="guide-touch"><dl class="pocket-shortcuts"><div><dt>Pedal / reverse</dt><dd>Ride / Back</dd></div><div><dt>Steer</dt><dd>← / →</dd></div><div><dt>Brake / go faster</dt><dd>Stop / Boost</dd></div><div><dt>Open a stop</dt><dd>Tap its landmark</dd></div><div><dt>View</dt><dd>Rider or Sky</dd></div><div><dt>Ring / headlight</dt><dd>Bell / Light</dd></div><div><dt>Unstick the bike</dt><dd>Tips → Unstick bike</dd></div></dl></div><p>Cross the river at either bridge. Ride onto a ramp to jump automatically.</p><button id="help-bell">Try the bell</button><h3>Inside rooms &amp; on the map</h3><dl class="pocket-shortcuts"><div><dt>Browse / open</dt><dd>← → or A / D, then Enter</dd></div><div><dt>Move focus / activate</dt><dd>Tab or Shift + Tab, then Enter or Space</dd></div><div><dt>Read a page</dt><dd>↑ ↓, Page Up / Down, Home / End</dd></div><div><dt>Back one step</dt><dd>Esc</dd></div><div><dt>Map destinations</dt><dd>W / S to select, A / D for Ride or Explore</dd></div></dl><p>Video players use their own controls.</p></section><section id="guide-page-settings" role="tabpanel" aria-labelledby="guide-tab-settings" tabindex="0" hidden><section class="field-guide-settings" aria-labelledby="guide-preferences-title"><h3 id="guide-preferences-title">Ride settings</h3><label class="music-choice">Riding view<select id="riding-view" aria-describedby="riding-view-note"><option value="overview">Sky view</option><option value="follow">Rider view</option></select></label><p class="ride-sound-note" id="riding-view-note">C switches views. Reduced motion keeps the garden in Sky view.</p><label class="check"><input type="checkbox" id="bicycle-light" aria-describedby="bicycle-light-note"> Bicycle light</label><p class="ride-sound-note" id="bicycle-light-note">L switches the headlight on or off.</p><label class="check"><input type="checkbox" id="night-garden"> Night garden</label><label class="check"><input type="checkbox" id="automatic-daylight"> Let day turn into night</label><p class="ride-sound-note">Evening at Works, daylight at the Viewfinder. Press N to switch.</p><label class="check"><input type="checkbox" id="calm-motion"> Reduced motion</label><label class="check"><input type="checkbox" id="lighter-graphics" aria-describedby="graphics-note"> Lighter graphics</label><p class="ride-sound-note" id="graphics-note">Less detail in shadows and no tree breeze. Keeps the full garden and every project.</p><label class="check"><input type="checkbox" id="ride-sounds" aria-describedby="ride-sound-note"> Ride sounds</label><p class="ride-sound-note" id="ride-sound-note">Hear wheels, bridges and bumps as you ride.</p><p class="play-music-credit">Bicycle recordings: <a href="./assets/bicycle-audio/CREDITS.txt" target="_blank" rel="noopener">riding</a> · <a href="./assets/bicycle-audio/bell-CREDITS.txt" target="_blank" rel="noopener">bell</a></p><label class="music-choice">Background music<select data-play-music-track aria-describedby="music-choice-note"><option value="clear-air">Clear Air</option><option value="porch-swing-days">Porch Swing Days</option></select></label><p class="ride-sound-note" id="music-choice-note">Plays during the ride and pauses for recordings and the Listening Room.</p><p class="play-music-credit"><a href="./assets/ambient-music/CREDITS.txt" target="_blank" rel="noopener">Music by Kevin MacLeod · credits</a></p></section><button id="help-reset" type="button" aria-describedby="journey-reset-note">Restart journey</button><p id="journey-reset-note">Return Woody to the start. Keep reading progress, photos and preferences.</p></section><section id="guide-page-voice" role="tabpanel" aria-labelledby="guide-tab-voice" tabindex="0" hidden><h3>Listen to Woody</h3><div id="guide-voice-options"></div></section><footer class="pocket-footer"><button id="help-resume" class="primary">Back to the ride</button></footer></dialog>
   <noscript><style>#game{display:none!important}body{overflow:auto!important}.no-script{max-width:42rem;margin:10vh auto;padding:24px;line-height:1.6}</style><section class="no-script"><h1>Explore Lakshya’s portfolio</h1><p>The bicycle ride uses JavaScript. You can explore the projects, photographs and stories in the portfolio.</p><a class="text-button" href="/normal-portfolio/" target="_top">View portfolio</a></section></noscript>
   <script id="play-startup-guard">
   // Recovery is independent of every external module, including boot.js itself.
@@ -199,6 +815,7 @@
     function fail(message) {
       if (settled && document.body.dataset.startupState !== 'failed') return;
       finish('failed');
+      byId('play-boot')?.releasePreparedRenderer?.(true);
       document.body.dataset.entryMode = 'failed';
       document.body.classList.remove('hybrid-intro', 'cloud-handoff');
       byId('game').hidden = false; byId('welcome').hidden = true;
@@ -240,9 +857,13 @@
     window.__playStartup = Object.freeze({finish, fail, progress, requestRetry});
     progress();
     document.body.dataset.startupState = 'loading';
+    // Hand progress to an active parent as soon as the recovery UI exists.
+    // In a standalone tab (or an older shell) the normal drawing stays put.
+    if(window.portfolioTouchGarden && window.frameElement?.id==='portfolio-app')
+      window.frameElement.dispatchEvent(new Event('studio:garden-loading'));
   })();
   </script>
-  <script id="play-boot" type="module" src="./src/boot.js?v=2f9c10fa458f"></script>
+
 </body>
 </html>
 

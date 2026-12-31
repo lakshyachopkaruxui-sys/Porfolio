@@ -1,29 +1,9 @@
-import {bundleStudio} from './studio-modules.mjs';
-import {bundlePlayEntry} from './bundle-play-entry.mjs';
-import {buildModelTransfers} from './build-model-transfers.mjs';
-import {buildCaseEntries} from './build-case-entries.mjs';
-import {verifyStudio, buildPlayCovers} from './verify-studio.mjs';
-import {prepareResume} from './preview-resume.mjs';
-
-import {bundlePortfolioCSS, bundlePlayCSS} from './bundle-portfolio-css.mjs';
+import {prepareStudio} from './studio-release.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {versionPlayAssets} from './version-play-assets.mjs';
-
-const block = /<!-- portfolio-publishing:start -->[\s\S]*?<!-- portfolio-publishing:end -->\s*/g;
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const decodeHTML = value => value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (entity, name) => {
-  if (name[0] !== '#') return ({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'})[name.toLowerCase()];
-  const code = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2),16) : Number(name.slice(1));
-  return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : entity;
-});
-const attribute = (tag, name) => new RegExp(`\\b${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`,'i').exec(tag)?.[2];
-const homepageTitle = 'Lakshya Chopkar | AI-Native Experience Designer';
-const homepageDescription = 'Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.';
-const previewImage = '/normal-portfolio/assets/social/pick-your-ticket-v5.jpg';
-const previewAlt = 'Lakshya Chopkar, AI-Native Experience Designer. A cream portfolio ticket beside Woody cycling across the red bridge in his garden.';
 const indexCandidates = new Set(['index.html','normal-portfolio/index.html','normal-portfolio/map.html','bicycle-world/dist/index.html','bicycle-world/dist/projects.html','bicycle-world/dist/story.html']);
 
 export function resolveConfiguration(config, env = {}) {
@@ -65,12 +45,7 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   if (!siteRoot) throw Error('A publishing repository is required.');
   const config = resolveConfiguration(JSON.parse(await fs.readFile(path.join(siteRoot,'config.json'),'utf8')),env);
   const publicRoot = path.join(siteRoot,'public');
-  await buildModelTransfers(publicRoot);
-  await verifyStudio(publicRoot);
-  await buildPlayCovers(publicRoot);
-  const playEntry = await bundlePlayEntry(publicRoot);
-  const studioHTML=await bundleStudio(publicRoot);
-  const caseEntries = await buildCaseEntries(publicRoot);
+  await prepareStudio(publicRoot);
   let caseOrigin = config.publicOrigin;
   if (config.preview && env.CF_PAGES_URL) {
     const deployment = new URL(env.CF_PAGES_URL);
@@ -80,98 +55,38 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   const verifiedPreview = config.preview && caseOrigin !== config.publicOrigin;
   const previewOrigin = verifiedPreview && /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(branch)
     ? 'https://' + branch + '.' + config.projectName + '.pages.dev' : verifiedPreview ? caseOrigin : null;
-  const resumeName = await prepareResume({publicRoot, productionOrigin: config.publicOrigin, previewOrigin});
-  const normalAssetVersion = async name => createHash('sha256')
-    .update(await fs.readFile(path.join(publicRoot, 'normal-portfolio', name))).digest('hex').slice(0, 12);
-  const [assistantEntryVersion, assistantStyleVersion] = await Promise.all([
-    normalAssetVersion('assistant-standalone.js'), normalAssetVersion('assistant-fab.css'),
-  ]);
   const files = await listFiles(publicRoot);
   const sitemap = [];
   const hashes = new Set();
   for (const file of files.filter(name => name.endsWith('.html'))) {
     const target = path.join(publicRoot,file);
-    // Match HTML parser newline normalization before calculating script hashes.
-    let html = (await fs.readFile(target,'utf8')).replace(/\r\n?/g,'\n').replace(block,'');
-    if (file === 'normal-portfolio/index.html') {
-      html = html.replace(/(href=["']\.\/assets\/)Lakshya-Chopkar-Product-Designer-Resume(?:\.preview)?\.pdf(["'])/g,
-        (_, prefix, quote) => prefix + resumeName + quote);
-
-      html = studioHTML(html);
-      ({html} = await bundlePortfolioCSS({siteRoot, html}));
-    }
-    if (file === 'bicycle-world/dist/index.html') {
-      ({html} = await bundlePlayCSS({siteRoot, html}));
-    }
-    html = await versionPlayAssets({html, publicRoot, htmlPath:file, playEntry});
-    // Some existing generated attribution pages use a valid implicit HTML head.
-    if (!/<\/head>/i.test(html) && !/<title\b/i.test(html)) throw Error(`Missing metadata insertion point in ${file}`);
-    const noindex = isNoindex(html);
-    const caseEntry = caseEntries.get(file);
+    const caseEntry = /^normal-portfolio\/work\/[a-z0-9-]+\/index\.html$/.test(file);
     const canonical = (caseEntry ? caseOrigin : config.publicOrigin) + canonicalPath(file);
-    const homepage = file === 'normal-portfolio/index.html';
-    const normal = file === 'index.html' || file.startsWith('normal-portfolio/');
-    html = html.replace(/<link\b[^>]*>/gi,tag => /\brel\s*=\s*["']canonical["']/i.test(tag) ? '' : tag)
-      .replace(/<meta\b[^>]*>/gi,tag => /\bproperty\s*=\s*["']og:(?:url|image(?::(?:width|height|type|alt))?|title|description|type)["']/i.test(tag) || /\bname\s*=\s*["'](?:google-site-verification|twitter:(?:card|title|description|image(?::alt)?))["']/i.test(tag) ? '' : tag);
-    if (homepage) {
-      html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i,`<title>${escapeHTML(homepageTitle)}</title>`);
-      let replacedDescription = false;
-      html = html.replace(/<meta\b[^>]*>/gi, tag => {
-        if (!/^description$/i.test(attribute(tag,'name') || '')) return tag;
-        if (replacedDescription) return '';
-        replacedDescription = true;
-        return `<meta name="description" content="${escapeHTML(homepageDescription)}">`;
-      });
-      if (!replacedDescription) html = html.replace(/<title\b/i,`<meta name="description" content="${escapeHTML(homepageDescription)}">\n<title`);
+    let html = (await fs.readFile(target, 'utf8')).replace(/\r\n?/g, '\n')
+      .replace(/<!-- deploy:start -->[\s\S]*?<!-- deploy:end -->\n?/g, '')
+      .replace(/<meta name="google-site-verification"[^>]*>\n?/g, '')
+      .replaceAll('https://lakshyachopkar.com', config.publicOrigin);
+    if (caseEntry) {
+      html = html.replace(/(<(?:link rel="canonical" href|meta property="og:url" content)=")[^"]+"/g,
+        (_, start) => start + escapeHTML(canonical) + '"');
     }
-    const title = decodeHTML(/<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1] || 'Lakshya Chopkar — Portfolio');
-    const descriptionTag = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match=>match[0]).find(tag=>/\bname\s*=\s*["']description["']/i.test(tag));
-    const rawDescription = attribute(descriptionTag || '', 'content');
-    const description = rawDescription === undefined ? undefined : decodeHTML(rawDescription);
-    const image = caseEntry ? caseOrigin + caseEntry.imagePath : config.publicOrigin + (normal ? previewImage : '/normal-portfolio/assets/identity/shared-curve/icon-512.png');
-    const imageAlt = caseEntry?.imageAlt || (normal ? previewAlt : 'Lakshya Chopkar portfolio logo');
-    const profile = homepage ? {
-      '@context':'https://schema.org', '@type':'ProfilePage', url:canonical,
-      mainEntity:{'@type':'Person', name:'Lakshya Chopkar', jobTitle:'AI-Native Experience Designer', url:canonical,
-        sameAs:['https://www.linkedin.com/in/lakshyachopkar/','https://www.behance.net/lakshyachopkaruiux']},
-    } : null;
-    const metadata = [
-      '<!-- portfolio-publishing:start -->',
-      ...(file.startsWith('normal-portfolio/') ? [
-        ...(!homepage && !caseEntry ? [
-          '<link rel="stylesheet" href="/normal-portfolio/portfolio-extras.css">',
-          '<link rel="stylesheet" href="/normal-portfolio/assistant-ui.css">',
-          ...(file === 'normal-portfolio/play-on-desktop.html' ? [] : [`<script type="module" src="/normal-portfolio/assistant-standalone.js?v=${assistantEntryVersion}"></script>`]),
-        ] : []),
-        ...(!homepage ? [`<link rel="stylesheet" href="/normal-portfolio/assistant-fab.css?v=${assistantStyleVersion}">`] : []),
-      ] : []),
-      ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/visit-session.js"></script>'] : []),
-      ...(file !== '404.html' && !config.preview ? ['<script defer src="/entrance/simple-analytics.js?v=20261114"></script>'] : []),
-      ...(!caseEntry && file !== '404.html' && file !== 'index.html' && file !== 'bicycle-world/dist/notebook/index.html' ? ['<script src="/entrance/app-route.js?v=0b350b680451"></script>'] : []),
-      `<link rel="canonical" href="${escapeHTML(canonical)}">`,
-      `<meta property="og:url" content="${escapeHTML(canonical)}">`,
-      `<meta property="og:type" content="${caseEntry ? 'article' : 'website'}">`,
-      `<meta property="og:title" content="${escapeHTML(title)}">`,
-      ...(description ? [`<meta property="og:description" content="${escapeHTML(description)}">`] : []),
-      `<meta property="og:image" content="${escapeHTML(image)}">`,
-      `<meta property="og:image:width" content="${normal ? 1200 : 512}">`,
-      `<meta property="og:image:height" content="${normal ? 630 : 512}">`,
-      `<meta property="og:image:type" content="${normal ? 'image/jpeg' : 'image/png'}">`,
-      `<meta property="og:image:alt" content="${escapeHTML(imageAlt)}">`,
-      `<meta name="twitter:card" content="${normal ? 'summary_large_image' : 'summary'}">`,
-      `<meta name="twitter:title" content="${escapeHTML(title)}">`,
-      ...(description ? [`<meta name="twitter:description" content="${escapeHTML(description)}">`] : []),
-      `<meta name="twitter:image" content="${escapeHTML(image)}">`,
-      `<meta name="twitter:image:alt" content="${escapeHTML(imageAlt)}">`,
-      ...(profile ? [`<script type="application/ld+json">${JSON.stringify(profile).replace(/</g,'\\u003c')}</script>`] : []),
-      ...(config.googleSiteVerification && file === 'normal-portfolio/index.html' ? [`<meta name="google-site-verification" content="${config.googleSiteVerification}">`] : []),
-      ...(config.preview ? ['<meta name="robots" content="noindex, nofollow">'] : []),
-      '<!-- portfolio-publishing:end -->',
-    ].join('\n')+'\n';
-    html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i,metadata+'</head>') : html.replace(/<title\b/i,metadata+'<title');
-    // Function.toString() in prerendering may reintroduce CRLF. Hash the LF
-    // form that HTML parsers use for inline scripts on every platform.
-    html = html.replace(/\r\n?/g, '\n');
+    if (file !== 'garden-dawn/index.html' && !html.includes('rel="canonical" href="' + canonical + '"'))
+      throw Error('Wrong canonical for ' + file);
+    if (/chatgpt\.site|review-run\.js|scroll-check\.js/.test(html)) throw Error('Preview reference in ' + file);
+    const noindex = isNoindex(html);
+    const tags = [];
+    if (config.preview) tags.push('<meta name="robots" content="noindex, nofollow">');
+    else if (file !== '404.html') {
+      tags.push('<script defer src="/entrance/visit-session.js"></script>',
+                '<script defer src="/entrance/simple-analytics.js?v=20261114"></script>');
+      if (config.googleSiteVerification && file === 'normal-portfolio/index.html')
+        tags.push(`<meta name="google-site-verification" content="${config.googleSiteVerification}">`);
+    }
+    if (tags.length) {
+      const at = html.includes('<!-- portfolio-publishing:end -->') ? '<!-- portfolio-publishing:end -->' : '</head>';
+      if (!html.includes(at)) throw Error('Missing head in ' + file);
+      html = html.replace(at, '<!-- deploy:start -->\n' + tags.join('\n') + '\n<!-- deploy:end -->\n' + at);
+    }
     await fs.writeFile(target,html);
     if ((indexCandidates.has(file) || caseEntry) && !noindex && !config.preview) sitemap.push(canonical);
     for (const [,attributes,code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {

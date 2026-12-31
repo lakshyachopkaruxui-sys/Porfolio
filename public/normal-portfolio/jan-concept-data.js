@@ -46,7 +46,7 @@ export const JAN_STORYBOARDS = [
 
 // Each chapter opens on its key screen. Alternative states stay available in place.
 const patientChapters = [
-  ['Prescription', 'Two medicines on one list', 'Ramesh has a prescription from Lake Clinic. He can open it from Home or add a paper copy. The list keeps both medicines together while he checks what each costs.', [
+  ['Prescription', 'Two medicines on one list', 'In Ramesh’s sample account, you can open the Lake Clinic prescription from Home or add a paper copy. The list shows both medicines and the price of each.', [
     ['home','Home','Ramesh’s home screen shows a Lake Clinic prescription for two medicines with an estimated total of ₹20.'],
     ['scan','Add a copy','Take a photo, select a file or use a practice prescription.'],
     ['rx','Records','The prescriptions list shows the clinic, date, doctor and number of medicines.']]],
@@ -55,24 +55,24 @@ const patientChapters = [
     ['match','Search','A single result shows the strength, number of tablets and price per pack.'],
     ['compare','Compare','A comparison for the same pack quantity offers professional review or keeping the original.'],
     ['cart','List','One pack of tablets and one ORS sachet bring the estimated total to ₹20.']]],
-  ['Kendras', 'Is the shorter trip worth it?', 'Park Lane is 600 metres away and lists only the tablets. Market Road is twice as far and lists both items. Ramesh can weigh the extra distance against a second trip.', [
-    ['partial','Options','Market Road offers both items for ₹20. Park Lane offers one for ₹12, with the ₹8 sachet still needed.'],
+  ['Kendras', 'Is the shorter trip worth it?', 'Park Lane, 600 m away, lists only the ₹12 tablets. Market Road, 1.2 km away, lists both for ₹20. Would you walk farther to get both in one trip?', [
+    ['partial','Options','Market Road, 1.2 km, both items for ₹20. Park Lane, 600 m, only the ₹12 tablets. The ₹8 ORS is missing.'],
     ['stores','Nearby','A list of nearby Kendras shows distance, hours and the next pickup time.'],
     ['store','Details','Park Lane has directions, a phone number and a pickup window.']]],
-  ['Language', 'The same choice in three languages', 'A patient reading in Marathi or Hindi still needs to spot the missing pack. I kept the complete and partial options in the same order, with the outstanding amount beside the missing item.', [
-    ['mr','मराठी','The two pickup options and outstanding ₹8 are shown in Marathi.'],
+  ['Language', 'The same choice in three languages', 'A patient reading in Marathi or Hindi still needs to spot the missing pack. I kept the complete and partial options in the same order, with the price beside the missing item.', [
+    ['mr','मराठी','Both options and the missing ₹8 sachet are shown in Marathi.'],
     ['hi','हिन्दी','The same comparison in Hindi keeps the remaining ORS item below the partial option.'],
     ['partial','English','The English view lists full and partial pickup with the same quantities.']]],
-  ['Partial pickup', 'The missing ₹8 stays visible', 'Ramesh chooses Park Lane. Before he sends the request, he sees exactly what the pharmacy can supply. The sachet stays on his list. It has not been reserved or paid for.', [
-    ['partialConfirm','Confirm','The confirmation lists ₹12 payable and ₹8 still needed, with a choice to keep looking.'],
-    ['review','Review','Pickup review shows the store, date, time and the two separate amounts.']]],
+  ['Partial pickup', 'The ₹8 sachet stays visible', 'At Park Lane, the prototype shows only the tablets in stock. Pharmacy staff still need to confirm the request. The sachet stays on the list at no charge.', [
+    ['partialConfirm','Confirm','Only the ₹12 tablets can be requested. The ₹8 ORS is missing. You can keep looking.'],
+    ['review','Review','Review shows ₹12 due at pickup. The missing ₹8 sachet is neither reserved nor charged.']]],
   ['Pickup time', 'Packed today. Collect tomorrow.', 'The pharmacy has packed the tablets. Ramesh’s slot is tomorrow from 4 to 5 pm. Until then he can contact the Kendra. The counter action appears during the booked hour.', [
     ['waiting','Before pickup','Packed tablets are listed with tomorrow’s time and a contact option.'],
     ['ready','During pickup','During the booked hour, At the counter becomes available.']]],
-  ['Receipt', 'Where did the sachet go?', 'Ramesh pays ₹12 for the tablets. The receipt lists the unfilled sachet at ₹0 and returns it to his cart. The ₹8 difference is a purchase he still needs to make.', [
+  ['Receipt', 'Where did the sachet go?', 'Ramesh pays ₹12 for the tablets. The receipt shows ₹0 for the ORS because he didn’t receive it. The ₹8 sachet goes back in his cart.', [
     ['receipt','Receipt','The receipt records ₹12 paid for tablets and ₹0 for the unfilled ORS.'],
     ['cart','Original list','Before pickup, the two items together cost an estimated ₹20.']]],
-  ['Consent', 'Who can see the prescription?', 'On a separate visit, Ramesh can show his card or a prescription QR. A scan opens a request. He can check the pharmacy, person and record before allowing one view or declining.', [
+  ['Consent', 'Who can see the prescription?', 'In a separate example, Ramesh can show his card or a prescription QR code. A scan opens a request. He can check the pharmacy, person and record before allowing one view or declining.', [
     ['consent','Request','A request from Market Road Kendra asks to view only the Lake Clinic prescription once.'],
     ['wallet','Card','The card hides the photo and full number and offers an identification code.'],
     ['staffAsk','Card scan','A staff check of the card leads to a private choice about sharing.'],

@@ -40,7 +40,7 @@ const PROJECT_CARD_OPENINGS = {
   },
   'jan-aushadhi': {
     category: 'Service design', evidence: 'Academic project',
-    summary: "Would you travel 600 metres for one medicine or 1.2 kilometres for both? I designed a pickup comparison that shows what each trip would leave on the list.",
+    summary: "Would you walk farther to pick up every medicine in one trip? My prototype shows each pharmacy’s distance, reported stock and the cost of the items available.",
   },
   tear: {
     category: 'Immersive interaction', evidence: 'Independent course project',

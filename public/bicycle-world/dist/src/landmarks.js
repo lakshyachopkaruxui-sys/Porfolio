@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {mergePaintedParts} from './painted-parts.js';
 import {LANDMARKS,STOP_SIGNS} from './layout.js';
 import {LANDMARK_SCALE} from './landmark-proportions.js';
 import {buildWorksExterior} from './works-exterior.js';
@@ -135,19 +135,14 @@ export function createLandmarks(scene, colors) {
     root.updateWorldMatrix(true,true);const inverse=root.matrixWorld.clone().invert(),buckets=new Map(),sources=[];
     root.traverse(object=>{
       if(!object.isMesh||object.userData.keepFootprint)return;
-      let geometry=object.geometry.clone();
-      if(geometry.index){const expanded=geometry.toNonIndexed();geometry.dispose();geometry=expanded;}
-      geometry.deleteAttribute('uv');geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse,object.matrixWorld));
-      const color=object.material.color,vertexColors=new Float32Array(geometry.attributes.position.count*3);
-      for(let i=0;i<vertexColors.length;i+=3){vertexColors[i]=color.r;vertexColors[i+1]=color.g;vertexColors[i+2]=color.b;}
-      geometry.setAttribute('color',new THREE.BufferAttribute(vertexColors,3));
+      const part={geometry:object.geometry,color:object.material.color,
+        matrix:new THREE.Matrix4().multiplyMatrices(inverse,object.matrixWorld)};
       const mat=paletteMaterial(object.material.side);
-      if(!buckets.has(mat))buckets.set(mat,[]);buckets.get(mat).push(geometry);sources.push(object);
+      if(!buckets.has(mat))buckets.set(mat,[]);buckets.get(mat).push(part);sources.push(object);
     });
     sources.forEach(object=>object.removeFromParent());
     for(const [mat,parts] of buckets){
-      const geometry=mergeGeometries(parts,false);parts.forEach(part=>part.dispose());
-      if(!geometry)throw new Error('Garden landmark geometry could not be batched.');
+      const geometry=mergePaintedParts(parts);
       geometry.computeBoundingBox();geometry.computeBoundingSphere();
       const batch=mesh(root,geometry,mat);batch.name=`Garden architecture: ${mat.name}`;
     }

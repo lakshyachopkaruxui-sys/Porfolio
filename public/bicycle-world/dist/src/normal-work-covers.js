@@ -5,7 +5,7 @@ export const NORMAL_WORK_COVERS = {
     "width": 1280,
     "height": 670,
     "alt": "Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies.",
-    "caption": "In this example, Park Lane has only the tablets. Market Road has both items."
+    "caption": "In my prototype, you can check which items each pharmacy lists in stock."
   },
   "syringe": {
     "src": "../../normal-portfolio/assets/project-covers/evidence/syringe-studio-v2-editorial.webp",

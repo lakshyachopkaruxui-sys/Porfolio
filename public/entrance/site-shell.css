@@ -141,8 +141,8 @@ html.portfolio-app-open,
   overflow: hidden;
 }
 
-#resting-portfolio {visibility:hidden;pointer-events:none}
-#portfolio-app, #resting-portfolio {
+#prepared-work, #resting-portfolio, #resting-play {visibility:hidden;pointer-events:none}
+#prepared-work, #portfolio-app, #resting-portfolio, #resting-play {
   display: block;
   position: fixed;
   inset: 0;
@@ -187,14 +187,14 @@ html.portfolio-app-open,
 .folio-wait[data-destination] .wait-title::after {display:none}
 .folio-wait[data-destination][data-quiet],.folio-wait[data-quiet] * {animation:none!important}
 @media (prefers-reduced-motion:no-preference) {
-  .folio-wait[data-destination][data-crossing] { animation:ticket-in .18s ease-out both }
+  .folio-wait[data-destination][data-crossing] { animation:none }
   .folio-wait[data-destination] > :not(.wait-cancel) {animation:stamp-in .23s ease-out both}
   .folio-wait[data-destination] > .wait-title {animation:stamp-in .23s .04s ease-out both}
   .transfer-pen {animation:pen-ink 2.8s ease-in-out both infinite}
   .transfer-stroke {stroke-dasharray:188;animation:draw-ink 2.8s ease-in-out both infinite}
 }
 @keyframes stamp-in { from {opacity:0;transform:translateY(5px)} to {opacity:1;transform:translateY(0)} }
-@keyframes ticket-in {from{opacity:0}to{opacity:1}}
+
 @keyframes draw-ink {0%{stroke-dashoffset:180}68%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:-188}}
 @keyframes pen-ink {0%{transform:translate(-82px,0);opacity:0}8%,65%{opacity:1}68%{transform:translate(44px,-1px)}82%,100%{transform:translate(47px,-7px);opacity:0}}
 
@@ -246,4 +246,29 @@ button, [role="button"], .stop > a, .stop > a .action, .note .inline-route, .pee
 .folio-wait[data-destination][data-quiet] .transfer-sketch,.folio-wait[data-destination][data-quiet] .wait-title {animation:none}
 @media(max-height:400px){
  .folio-wait:is([data-destination=garden],[data-preview]) .transfer-sketch {width:min(74vw,82vh)}
+}
+
+/* The same paper, ink and trail as the longer load, without another caption. */
+.folio-wait[data-destination][data-bridge] {animation:none!important;pointer-events:none}
+.folio-wait[data-destination][data-bridge] > * {animation:none!important}
+.folio-wait[data-bridge] .transfer-logo {width:clamp(72px,11vh,104px)}
+.folio-wait[data-bridge] .transfer-pen,.folio-wait[data-bridge] .transfer-stroke {animation:none!important;stroke-dashoffset:0}
+.folio-wait[data-bridge][data-destination="garden"] .transfer-sketch {width:min(400px,78vw,79vh)}
+
+/* An incoming mode starts on solid paper. Keep the bike and destination
+   visible even for a cached page. Only longer journeys use the full loop. */
+.folio-wait[data-destination][data-crossing] > :not(.wait-cancel) {animation:none}
+.folio-wait:is([data-crossing],[data-preview]) .trail-illustration .trail-cycle {
+  animation-delay:-2.1s!important;
+}
+.folio-wait[data-bridge] .trail-illustration * {animation:none!important}
+.folio-wait[data-bridge][data-destination=garden] .transfer-sketch {margin-bottom:10px}
+.folio-wait[data-destination] .wait-title {
+  font:600 clamp(1rem,1.22vw,1.14rem)/1.4 'DM Sans',system-ui,sans-serif;
+  letter-spacing:-.018em;
+}
+.folio-wait[data-destination=paper][data-bridge] .transfer-sketch{margin:.35rem 0 .5rem}
+@media (max-height:450px){
+  .folio-wait[data-bridge][data-destination=paper] .transfer-logo{width:17vh}
+  .folio-wait[data-bridge][data-destination=paper] .transfer-sketch{width:33vh}
 }

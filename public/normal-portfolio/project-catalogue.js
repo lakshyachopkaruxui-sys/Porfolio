@@ -4,7 +4,7 @@ export const NORMAL_PROJECTS = [
     "id": "jan-aushadhi",
     "title": "Jan Aushadhi",
     "status": "Service design · Research and concept exploration",
-    "summary": "Would you travel 600 metres for one medicine or 1.2 kilometres for both? I designed a pickup comparison that shows what each trip would leave on the list.",
+    "summary": "Would you walk farther to pick up every medicine in one trip? My prototype shows each pharmacy’s distance, reported stock and the cost of the items available.",
     "role": "Our team studied pharmacy visits. I proposed the app and dispensing kiosk, designed the card and built the prototype with AI assistance.",
     "available": true,
     "sections": []
@@ -51,7 +51,7 @@ export const NORMAL_PROJECT_CONTEXT = {
       "Android app prototyping"
     ],
     "question": "What makes buying affordable medicines difficult beyond their price?",
-    "artifactCaption": "In this example, Park Lane has only the tablets. Market Road has both items.",
+    "artifactCaption": "In my prototype, you can check which items each pharmacy lists in stock.",
     "overviewSections": [
       {
         "id": "context",
@@ -170,10 +170,10 @@ export const NORMAL_PROJECT_ARTIFACTS = {
   },
   "jan-aushadhi": {
     "src": "./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp",
-    "width": 1280,
-    "height": 670,
+    "width": 1920,
+    "height": 1005,
     "alt": "Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies.",
-    "caption": "In this example, Park Lane has only the tablets. Market Road has both items."
+    "caption": "In my prototype, you can check which items each pharmacy lists in stock."
   },
   "tear": {
     "src": "./assets/project-covers/evidence/tear-hands-editorial.webp",
@@ -231,7 +231,7 @@ export const PROJECT_COVERS = {
     "width": 1280,
     "height": 670,
     "alt": "Two green phones showing the prescription on Home and a comparison of two Jan Aushadhi pharmacies.",
-    "caption": "In this example, Park Lane has only the tablets. Market Road has both items."
+    "caption": "In my prototype, you can check which items each pharmacy lists in stock."
   },
   "tear": {
     "src": "./assets/project-covers/evidence/tear-hands-editorial.webp",
@@ -249,12 +249,12 @@ export const PROJECT_COVERS = {
   }
 };
 export const READER_URLS = {
-  "pixel-mania": "./reader-data/pixel-mania.json?v=823d67e948e5",
-  "syringe": "./reader-data/syringe.json?v=4545559112c1",
-  "connectaid": "./reader-data/connectaid.json?v=c8bb0bd1c6a7",
-  "giggles": "./reader-data/giggles.json?v=b770039535f6",
-  "workplace-mode": "./reader-data/workplace-mode.json?v=413da5f8fc07",
-  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=e9bd59458950",
-  "tear": "./reader-data/tear.json?v=164ad2569e7a",
+  "pixel-mania": "./reader-data/pixel-mania.json?v=acfdfa2f6662",
+  "syringe": "./reader-data/syringe.json?v=dc1c0213c5a3",
+  "connectaid": "./reader-data/connectaid.json?v=dc5724864c20",
+  "giggles": "./reader-data/giggles.json?v=3cb692c848c7",
+  "workplace-mode": "./reader-data/workplace-mode.json?v=f546f61ab83a",
+  "jan-aushadhi": "./reader-data/jan-aushadhi.json?v=3e75e95892a4",
+  "tear": "./reader-data/tear.json?v=c1252668608e",
   "dhan-drishti": "./reader-data/dhan-drishti.json?v=bb185193e858"
 };

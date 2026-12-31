@@ -3,11 +3,10 @@ import {groundPokemonMotion} from './pokemon-locomotion.js';
 import {flyingPokemonMotion} from './pokemon-flight.js';
 
 export const POKEMON=Object.freeze([
-  {id:'pikachu',name:'Pikachu',kind:'ground',anchor:{x:7,z:11},height:1.8,bodyRadius:1.45,travel:1.4,habitat:'the arrival lawns'},
-  // The personality-first arrival layout moves its pavilion and foreground
-  // planting into the former search pocket. This open central lawn preserves
-  // the entire walking envelope and the fixed-camera crown sightline.
-  {id:'bulbasaur',name:'Bulbasaur',kind:'ground',anchor:{x:-2,z:-4},height:1.65,bodyRadius:1.3,travel:.8,habitat:'the central garden lawns'},
+  {id:'pikachu',name:'Pikachu',kind:'ground',anchor:{x:2.83,z:12.76},height:1.8,bodyRadius:1.45,travel:1.4,habitat:'the arrival lawns'},
+  // Offset the two arrival habitats from the sign and the rider. Keep the
+  // silhouettes at different depths and the full walking envelopes clear.
+  {id:'bulbasaur',name:'Bulbasaur',kind:'ground',anchor:{x:-7.5,z:5.5},height:1.65,bodyRadius:1.3,travel:.8,habitat:'the central garden lawns'},
   {id:'charmander',name:'Charmander',kind:'ground',anchor:{x:21,z:-69},height:1.8,bodyRadius:1.5,travel:.7,habitat:'the sunny lawn near Oak’s lab'},
   {id:'vaporeon',name:'Vaporeon',kind:'swim',anchor:{x:-15,z:-51},height:1.65,bodyRadius:1.9,travel:5.5,habitat:'the river'},
   {id:'articuno',name:'Articuno',kind:'fly',anchor:{x:-1,z:-30.5},span:5.8,bodyRadius:9,travel:82,altitude:15.5,habitat:'the sky across the whole garden'},

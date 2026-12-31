@@ -166,6 +166,28 @@ async function start() {
     }
     return stories.get(id);
   }
+// One settled card earns a head start. Never fetch an entire gallery on a fling.
+function warmFirstStudy(load, reader, cache) {
+  if (!window.IntersectionObserver || location.hash.startsWith('#project-')) return;
+  const economical = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '');
+  if (economical()) return;
+  let idle;
+  const observer = new IntersectionObserver(entries => {
+    clearTimeout(idle);
+    if (reader.open || cache.size || economical()) {observer.disconnect(); return;}
+    const card = entries.find(e => e.isIntersecting)?.target;
+    if (!card) return;
+    idle = setTimeout(() => {
+      const box=card.getBoundingClientRect();
+      if (document.hidden || !box.width || box.bottom<0 || box.top>=innerHeight) return;
+      observer.disconnect();
+      if (!reader.open && !cache.size && !economical()) load(card.dataset.project).catch(()=>{});
+    },180);
+  }, {threshold:0.08});
+  for (const card of document.querySelectorAll('#project-grid > article[data-project]')) observer.observe(card);
+}
+
+  warmFirstStudy(loadStory,reader,stories);
   let previews = [];
   const artPath = (artifact, id) => NORMAL_PROJECT_ARTIFACTS[id]
     ? new URL(artifact.src, import.meta.url).href

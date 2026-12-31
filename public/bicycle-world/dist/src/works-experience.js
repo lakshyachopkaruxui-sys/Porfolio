@@ -170,7 +170,7 @@ export function worksEntrancePose(index,count,view,progress){
 export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onPortfolio=()=>{},onPlace=()=>{},isReduced=()=>false}={}){
   if(!renderer?.domElement)throw new Error('Works Room requires the existing renderer.');
   const projects=PLAY_WORK_PROJECTS,dialog=document.createElement('dialog');dialog.id='works-experience';dialog.setAttribute('aria-labelledby','works-room-title');
-  dialog.innerHTML=`<div class="works-shell"><div class="works-canvas" tabindex="0" role="region" aria-label="Works Room. A and D or Left and Right browse projects. Home and End jump to the first or last. Enter opens the selected project summary."></div><div class="works-entry-curtain" aria-hidden="true"></div><header class="works-header"><div><h1 id="works-room-title">The Works Room</h1></div><nav aria-label="Works Room navigation"><button type="button" data-works-index>All projects</button><button type="button" data-works-places>Other places</button><span class="mode-switch" data-mode-switch data-works-portfolio>Portfolio / Play</span><button data-room-return type="button" data-works-back>Back to garden</button>${roomMapButton}</nav></header><section class="works-caption" aria-labelledby="works-selected-title"><p class="works-eyebrow" data-works-number></p><h2 id="works-selected-title" class="works-assistive"></h2><p class="works-project-type" data-works-category></p><div class="works-actions"><button type="button" data-works-prev>Previous</button><button type="button" class="works-primary" data-works-summary>Project summary</button><button type="button" data-works-next>Next</button></div></section><p class="works-status" role="status" aria-live="polite" data-works-status></p><button type="button" class="works-retry" data-works-retry hidden>Retry cover</button><section class="works-places" aria-labelledby="works-places-title" hidden><header><h2 id="works-places-title">A different side of Lakshya.</h2><nav class="room-action-bar" aria-label="Room navigation"><button data-room-return type="button" data-works-places-close>Back to the room</button>${roomMapButton}</nav></header><div data-works-place-list></div></section><section class="works-index" aria-labelledby="works-index-title" hidden><header><div><p class="works-eyebrow">THE WORKS ROOM</p><h2 id="works-index-title" tabindex="-1">Projects</h2></div><button type="button" data-works-index-close>Explore the 3D room</button></header><p data-works-count></p><div data-works-list></div></section><section class="works-reading" aria-labelledby="works-overview-title" hidden><header><p class="works-eyebrow" data-works-reading-kind>PROJECT OVERVIEW</p><nav class="room-action-bar" aria-label="Room navigation"><button data-room-return type="button" data-works-read-close>Back to projects</button>${roomMapButton}</nav></header><article data-works-article></article></section></div>`;
+  dialog.innerHTML=`<div class="works-shell"><div class="works-canvas" tabindex="0" role="region" aria-label="Works Room. A and D or Left and Right browse projects. Home and End jump to the first or last. Enter opens the selected project summary."></div><div class="works-entry-curtain" aria-hidden="true"></div><header class="works-header"><div><h1 id="works-room-title">The Works Room</h1></div><nav aria-label="Works Room navigation"><button type="button" data-works-index>All projects</button><button type="button" data-works-index-close hidden>3D room</button><button type="button" data-works-places>Other places</button><span class="mode-switch" data-mode-switch data-works-portfolio>Portfolio / Play</span><button data-room-return type="button" data-works-back>Back to garden</button>${roomMapButton}</nav></header><section class="works-caption" aria-labelledby="works-selected-title"><p class="works-eyebrow" data-works-number></p><h2 id="works-selected-title" class="works-assistive"></h2><p class="works-project-type" data-works-category></p><div class="works-actions"><button type="button" data-works-prev>Previous</button><button type="button" class="works-primary" data-works-summary>Project summary</button><button type="button" data-works-next>Next</button></div></section><p class="works-status" role="status" aria-live="polite" data-works-status></p><button type="button" class="works-retry" data-works-retry hidden>Retry cover</button><section class="works-places" aria-labelledby="works-places-title" hidden><header><h2 id="works-places-title">A different side of Lakshya.</h2><nav class="room-action-bar" aria-label="Room navigation"><button data-room-return type="button" data-works-places-close>Back to the room</button>${roomMapButton}</nav></header><div data-works-place-list></div></section><section class="works-index" aria-labelledby="works-index-title" hidden><header><div><p class="works-eyebrow">THE WORKS ROOM</p><h2 id="works-index-title" tabindex="-1">Projects</h2></div></header><p data-works-count></p><div data-works-list></div></section><section class="works-reading" aria-labelledby="works-overview-title" hidden><header><p class="works-eyebrow" data-works-reading-kind>PROJECT OVERVIEW</p><nav class="room-action-bar" aria-label="Room navigation"><button data-room-return type="button" data-works-read-close>Back to projects</button>${roomMapButton}</nav></header><article data-works-article></article></section></div>`;
   document.body.append(dialog);
   const q=s=>dialog.querySelector(s),host=q('.works-canvas'),curtain=q('.works-entry-curtain'),shell=q('.works-shell'),caption=q('.works-caption'),header=q('.works-header'),reading=q('.works-reading'),indexView=q('.works-index'),places=q('.works-places');
   const events=[];function listen(element,type,handler){element.addEventListener(type,handler);events.push(()=>element.removeEventListener(type,handler));}
@@ -228,7 +228,9 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
   }
   function updateStatus(){const project=projects[selected],artifact=PLAY_WORK_COVERS[project.id];let message='';if(!artifact)message='The project cover has not been added yet. The project overview is available.';else if(errors.has(selected))message='The project cover could not load. You can still read the overview.';else if(!pool.get(selected))message='Loading project cover…';q('[data-works-status]').textContent=message;q('[data-works-retry]').hidden=!errors.has(selected);}
   function setCaption(){
-    const project=projects[selected],focused=document.activeElement;q('[data-works-number]').textContent=`${String(selected+1).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')}`;q('#works-selected-title').textContent=project.title;q('[data-works-prev]').disabled=selected===0;q('[data-works-next]').disabled=selected===projects.length-1;q('[data-works-category]').textContent=project.title+' · '+(project.subtitle||project.status);
+    const project=projects[selected];
+    try{sessionStorage.setItem('studio.selectedWork',project.id);}catch{}
+    const focused=document.activeElement;q('[data-works-number]').textContent=`${String(selected+1).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')}`;q('#works-selected-title').textContent=project.title;q('[data-works-prev]').disabled=selected===0;q('[data-works-next]').disabled=selected===projects.length-1;q('[data-works-category]').textContent=project.title+' · '+(project.subtitle||project.status);
     if(focused?.disabled&&focused.matches?.('[data-works-prev],[data-works-next]'))host.focus({preventScroll:true});
     dialog.querySelectorAll('[data-works-project]').forEach(button=>button.setAttribute('aria-current',button.dataset.worksProject===project.id?'true':'false'));updateStatus();
   }
@@ -241,7 +243,11 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     room.sun.position.copy(view.exhibit).add(new THREE.Vector3(-9,13,13));room.sun.target.position.copy(view.exhibit);room.focusLight.position.copy(view.exhibit).addScaledVector(view.normal,4.2);room.focusLight.position.y=7.4;
     room.setEntrance(view,view.openness,true);dirty=true;
   }
-  function setPhase(value){phase=value;dialog.dataset.phase=value;}
+  function setPhase(value){
+    phase=value;dialog.dataset.phase=value;
+    q('[data-works-index]').hidden=value==='index';
+    q('[data-works-index-close]').hidden=value!=='index';
+  }
   function revealCurtain(openness){
     curtainOpen=THREE.MathUtils.clamp(openness,0,1);
     curtain.style.setProperty('--room-reveal',String(curtainOpen));
@@ -350,7 +356,18 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     if(project.role){const role=node('div',undefined,facts);node('dt','My contribution',role);node('dd',project.role,role);}
     if(project.timeline){const duration=node('div',undefined,facts);node('dt','Timeframe',duration);node('dd',project.timeline,duration);}
     if(project.contributionNote)node('p',project.contributionNote,article,'works-meta');
-    if(processSamples[project.id]){
+    if(project.id==='syringe'){
+      const strip=node('section',undefined,article,'works-process-samples');
+      node('h2','From my sketch to the printed grip',strip);
+      const pair=node('div',undefined,strip,'works-sample-pair');
+      for(const [file,description] of [['final-concept','Four supports around the barrel in my sketch.'],['prototype-in-hand','The printed grip in hand. Dose accuracy was unmeasured.']]){
+        const paper=node('figure',undefined,pair);
+        const photo=node('img',undefined,paper);
+        photo.src='/normal-portfolio/assets/cases/syringe/evidence/'+file+'.webp';
+        photo.alt=description;photo.loading='lazy';photo.style.objectFit='contain';
+        node('figcaption',description,paper);
+      }
+    }else if(processSamples[project.id]){
       const section=node('section',undefined,article,'works-process-samples');
       node('h2','Inside the project',section);
       const pair=node('div',undefined,section,'works-sample-pair');
@@ -404,6 +421,7 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     if(dead)return false;if(phase!=='closed'){if(id){const at=projects.findIndex(project=>project.id===id);if(phase==='index'&&at>=0){selected=at;assignSlots();setCaption();}else if(phase==='reading')overview(id);else selectProject(id);}return false;}
     previousFocus=document.activeElement;
     try{
+    if(!id)try{id=sessionStorage.getItem('studio.selectedWork')}catch{}
     const index=projects.findIndex(project=>project.id===id);if(index>=0)selected=index;
     pool.select([selected]);onOpen();ensureRoom();saveRenderer();host.append(renderer.domElement);renderer.setRenderTarget?.(null);renderer.setScissorTest?.(false);renderer.autoClear=true;
     queuedSelection=null;arcIndex=selected;thresholdProgress=0;errors.clear();assignSlots();setCaption();hideSubViews();caption.hidden=true;revealCurtain(0);dialog.showModal();setPhase('entering');shell.classList.add('works-transitioning');resize();applyEntrance(selected,0);
@@ -411,7 +429,7 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     }catch(error){transition=null;if(rendererState)restoreRenderer();if(dialog.open)dialog.close();setPhase('closed');pool.clear();onClose();throw error;}
   }
   function pick(event){const rect=host.getBoundingClientRect();if(!rect.width||!rect.height)return null;pointer.set((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2);raycaster.setFromCamera(pointer,room.camera);let object=raycaster.intersectObjects(room.slots.filter(slot=>slot.root.visible).map(slot=>slot.root),true)[0]?.object??null;while(object&&object.userData.worksIndex===undefined)object=object.parent;return object;}
-  listen(q('[data-works-back]'),'click',()=>close());listen(q('[data-works-portfolio]'),'click',()=>{close({immediate:true,notify:false});onPortfolio();});listen(q('[data-works-prev]'),'click',()=>selectProject(selected-1));listen(q('[data-works-next]'),'click',()=>selectProject(selected+1));listen(q('button[data-works-summary]'),'click',()=>overview());
+  listen(q('[data-works-back]'),'click',()=>close());listen(q('[data-works-portfolio]'),'click',()=>{const target=projects[selected].id;close({immediate:true,notify:false});onPortfolio('#project-'+target);});listen(q('[data-works-prev]'),'click',()=>selectProject(selected-1));listen(q('[data-works-next]'),'click',()=>selectProject(selected+1));listen(q('button[data-works-summary]'),'click',()=>overview());
   listen(q('[data-works-retry]'),'click',()=>{errors.delete(selected);pool.retry(selected);updateStatus();host.focus({preventScroll:true});});
   listen(q('[data-works-places]'),'click',showPlaces);
   listen(q('[data-works-index]'),'click',()=>showCatalogue());

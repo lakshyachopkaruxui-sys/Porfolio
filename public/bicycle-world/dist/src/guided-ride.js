@@ -204,6 +204,6 @@ export function createGuidedRide(start,waypoints,colliders=STRUCTURE_COLLIDERS,{
     const turnIntent=gear>0&&Math.abs(upcoming)>.16?upcoming:turn;
     return {guided:true,forward:gear>0,reverse:gear<0,boost:boost&&gear>0,turn,turnIntent,speedLimit,brake:false,arrived:false};
   }
-  return {update,points:points.slice(1),get remaining(){return Math.max(0,total-progress);},get done(){return done;},get blocked(){return blocked;}};
+  return {update,points:points.slice(1),lookAhead(offset){return points.length>1?sample(progress+offset):null;},get remaining(){return Math.max(0,total-progress);},get done(){return done;},get blocked(){return blocked;}};
 }
 

@@ -37,10 +37,12 @@ export function createPokemonProximity({play}) {
       const distance = Math.hypot(dx, dy, dz);
       if (distance > exit) { encounter.inside = false; encounter.lastAttempt = -Infinity; }
       else if (distance <= enter) encounter.inside = true;
-      if (!moving || !encounter.inside || distance > enter || time - encounter.lastAttempt < 12) continue;
+      // One greeting per arrival, even if the rider is still when dawn
+      // arrives or a model finishes loading. Repeats require movement.
+      if ((!moving&&encounter.lastAttempt!==-Infinity) || !encounter.inside || distance > enter || time - encounter.lastAttempt < 18) continue;
       if (distance < closestDistance) { closest = {source, encounter, dx, dz}; closestDistance = distance; closestExit = exit; }
     }
-    if (!closest || pending || time - lastAttempt < 8) return false;
+    if (!closest || pending || time - lastAttempt < 4.5) return false;
 
     const {source, encounter, dx, dz} = closest;
     // Reserve the encounter before any asynchronous fetch so failures cannot spam retries.
@@ -51,7 +53,9 @@ export function createPokemonProximity({play}) {
     const pan = horizontalDistance > .001 ? clamp((dx * Math.cos(heading) - dz * Math.sin(heading)) / horizontalDistance, -1, 1) : 0;
     const gain = clamp(1 - .40 * (closestDistance / closestExit) ** 2, .25, 1);
     try {
-      Promise.resolve(play(source.id, {gain, pan: pan * .65})).catch(() => false).finally(() => { if (request === generation) pending = false; });
+      Promise.resolve(play(source.id, {gain, pan: pan * .65})).catch(() => false).then(ok=>{
+        if(request===generation&&ok===false)encounter.lastAttempt=-Infinity;
+      }).finally(() => { if (request === generation) pending = false; });
     } catch { pending = false; }
     return true;
   }

@@ -1,3 +1,5 @@
+import {sleepPhase,needsPose,facing,takeoffHeight,liftFraction,launchTime,launchMix} from './garden-sleep.js';
+import {bindSleepEyes} from './sleeping-eyes.js';
 import * as THREE from 'three';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {loadModelScene,disposeCharacterAsset} from './character-loader.js';
@@ -6,6 +8,7 @@ import {createPokemonPose,getPokemonAnchor} from './pokemon-pose.js';
 import {createPikachuGait} from './pikachu-gait.js';
 import {createGroundPokemonGait} from './ground-pokemon-gait.js';
 import {createReplacementCharacterPose} from './replacement-character-poses.js';
+import {createCompanionDusk,ROOSTS} from './companion-dusk.js';
 import {createSleepCues} from './pokemon-sleep-cues.js';
 
 export function createCompanionPose(id,model,spec={}){
@@ -38,6 +41,8 @@ export async function loadPokemonAsset(id,signal,{onLoadTiming}={}){
 export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPokemonAsset,poseFactory=createCompanionPose,onLoadTiming}={}){
   const habitats=choosePokemonHabitats(obstacles,trees);
   const root=new THREE.Group();root.name='Garden Pokémon';scene.add(root);
+  let asleep=false;
+  const dusk=createCompanionDusk(root,habitats.length,obstacles);
   const records=habitats.map((spec,index)=>({spec,index,status:'idle',model:null,pose:null,body:null,shadow:null,clock:index*2.7,reaction:0,heading:0,near:false,motionDistance:0,lastPosition:null}));
   // Stable, small snapshots let the audio scheduler follow moving inhabitants
   // without exposing their render objects or allocating on every frame.
@@ -94,6 +99,7 @@ export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPo
     const scale=record.spec.span?record.spec.span/fitWidth:record.spec.width?record.spec.width/Math.max(size.x,size.z):record.spec.height/size.y;
     const anchor=pose.anchor?.clone?.()||getPokemonAnchor(record.spec.id,model)||(record.spec.id==='pikachu'?new THREE.Vector3(0,box.min.y,0):new THREE.Vector3(center.x,box.min.y,center.z));
     if(!Number.isFinite(scale)||scale<=0||![...anchor].every(Number.isFinite))throw new Error('Companion has invalid scale or anchor.');
+    record.crown=Math.max(.5,(box.max.y-anchor.y)*scale);
     model.scale.multiplyScalar(scale);model.position.addScaledVector(anchor,-scale);
     model.traverse(object=>{
       if(!object.isMesh)return;object.castShadow=false;object.receiveShadow=true;
@@ -103,18 +109,20 @@ export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPo
     });
     body=new THREE.Group();body.name=record.spec.name;body.userData.pokemon=record.spec.key;body.userData.species=record.spec.id;body.add(model);root.add(body);
     body.visible=false;record.presented=false;
-    if(record.spec.kind!=='fly'&&record.spec.kind!=='swim'){
+    if(record.spec.kind!=='swim'){
       shadow=new THREE.Mesh(shadowGeometry,shadowMaterial);shadow.name=`${record.spec.name} contact shadow`;shadow.rotation.x=-Math.PI/2;shadow.scale.set(record.spec.bodyRadius*.8,record.spec.bodyRadius*.65,1);shadow.visible=false;root.add(shadow);
     }
     if(record.spec.kind==='sleep'){cues=createSleepCues();cues.root.visible=false;root.add(cues.root);}
     pose.update({time:record.clock,dt:0,speed:0,distance:0,moving:0,reduced:true,lighter:false});
+    dusk.bind(model,record.spec.id);
+    record.eyes=bindSleepEyes(model,record.spec.id);
     record.model=model;record.body=body;record.pose=pose;record.shadow=shadow;record.cues=cues;record.status='ready';
     record.pendingFirstVisibleTiming=Boolean(onLoadTiming);
     reportLoadTiming(onLoadTiming,'attach-finish',stageStart,record.spec.id,record.spec.key);
     }catch(error){
       // Restore source meshes before the caller releases the imported asset.
       // Never publish a partially attached companion to the world controller.
-      body?.removeFromParent();shadow?.removeFromParent();cues?.dispose();model.removeFromParent();pose?.dispose();
+      record.eyes?.dispose();body?.removeFromParent();shadow?.removeFromParent();cues?.dispose();model.removeFromParent();pose?.dispose();
       throw error;
     }
   }
@@ -157,7 +165,11 @@ export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPo
   function react(key){
     if(!canInteract())return null;
     const record=records.find(r=>r.spec.key===key&&r.status==='ready');
-    if(!record)return null;record.reaction=1;return record.spec;
+    if(!record)return null;
+    if(asleep||record.rest>.22){
+      if(record.rest>.65&&!record.rustle)record.rustle=.93;
+    }else record.reaction=1;
+    return record.spec;
   }
   function nearest(player,maxDistance=13){
     if(!canInteract())return null;
@@ -169,10 +181,11 @@ export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPo
   }
   return {
     root,habitats,prepareRiding,
+    get asleep(){return asleep;},
     get audioSources(){
       for(let i=0;i<records.length;i++){
         const record=records[i],source=audioSources[i];
-        source.ready=record.status==='ready'&&record.presented&&canInteract();
+        source.ready=!asleep&&record.rest<.12&&record.status==='ready'&&record.presented&&canInteract();
         if(record.body){source.x=record.body.position.x;source.y=record.body.position.y;source.z=record.body.position.z;}
       }
       return audioSources;
@@ -191,11 +204,14 @@ export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPo
         }
       }return hit;
     },
+    isResting(key){return asleep||records.some(r=>r.spec.key===key&&r.rest>.22);},
     react,reactNearby(player=latestPlayer){const record=nearest(player);return record?react(record.spec.key):null;},
-    update({time=0,reduced=false,lighter=false,camera,player=latestPlayer,active=true}={}){
+    update({time=0,reduced=false,lighter=false,camera,player=latestPlayer,active=true,night=0}={}){
       if(disposed)return;
       const dt=lastTime===null?0:Math.min(.1,Math.max(0,time-lastTime));lastTime=time;latestPlayer=player;
       if(camera){camera.updateMatrixWorld();matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(matrix);}
+      asleep=night>=.5;
+      dusk.begin(night,camera,dt,time,reduced||lighter||!active);
       if(active){
         while(loading<2){
           let next=null,nearestDistance=Infinity;
@@ -208,55 +224,100 @@ export function createPokemonWorld({scene,obstacles=[],trees=[],loadAsset=loadPo
       for(const record of records){
         if(record.status!=='ready')continue;
         const {spec,body}=record,distance=Math.hypot(spec.x-player.x,spec.z-player.z);
+        const quiet=reduced||lighter;
+        sleepPhase(record,night,dt,active,quiet);
+        const {rest,stir,wake}=record;
         if(spec.kind==='fly'){
-          // Flight time continues across the whole map, including when the bird
-          // is offscreen. Culling tests its current position, never its old anchor.
+          // Approach a clear meadow from above, folding the wings on the
+          // last part of the descent. Dawn retraces the same arc.
+          const home=ROOSTS[spec.id],land=record.phase;
+          const bird=spec.id==='articuno';
+          const reach=THREE.MathUtils.smoothstep(land,0,bird?.49:.55);
+          const lift=liftFraction(land,spec.id);
+          const size=1+((home.scale||1)-1)*(1-THREE.MathUtils.smoothstep(lift,.24,1));
+          const fold=rest;
           if(active){
-            if(!reduced&&!lighter)record.clock+=dt;
-            record.reaction=reduced||lighter?0:Math.max(0,record.reaction-dt*.8);
-            const flight=pokemonMotion(spec,record.clock);
-            body.position.set(spec.x+flight.x,spec.y+flight.y,spec.z+flight.z);
-            // Yaw first, then pitch around the bird's local lateral axis. XYZ
-            // pitched around world X and reversed climbs on opposite headings.
-            body.rotation.set(flight.pitch||0,flight.heading,reduced||lighter?0:flight.bank,'YXZ');record.presented=true;
+            if(bird)body.scale.setScalar(size);
+            if(!reduced&&!lighter&&land<1)record.clock+=dt*(1-land);
+            record.reaction=reduced||lighter||asleep?0:Math.max(0,record.reaction-dt*.8);
+            if(rest===1){
+              record.turn=0;
+              body.position.set(home.x,home.y*size,home.z);body.rotation.set(0,home.yaw,0,'YXZ');
+            }else{
+              const flight=pokemonMotion(spec,record.clock);
+              const yaw=facing(record,flight.heading,home.yaw,1-lift*(1-.6*reach));
+              body.position.set(THREE.MathUtils.lerp(spec.x+flight.x,home.x,reach),
+                THREE.MathUtils.lerp(takeoffHeight(spec.id,rest)*size,spec.y+flight.y,lift)+4*lift*(1-lift),
+                THREE.MathUtils.lerp(spec.z+flight.z,home.z,reach));
+              body.rotation.set((flight.pitch||0)*lift,yaw,reduced||lighter?0:flight.bank*lift,'YXZ');
+            }
+            record.presented=true;
           }
-          sphere.center.copy(body.position);sphere.radius=9;
+          sphere.center.copy(body.position);sphere.radius=9*size;
           body.visible=record.presented&&(!camera||frustum.intersectsSphere(sphere));
-          if(body.visible&&active){
+          const near=Math.hypot(home.x-player.x,home.z-player.z);
+          if(record.shadow){
+            record.shadow.visible=body.visible&&lift<.2;
+            const r=home.radius*size*(1-THREE.MathUtils.smoothstep(lift,0,.2));
+            record.shadow.position.set(body.position.x,.016,body.position.z);
+            record.shadow.scale.set(r,r*.76,1);
+          }
+          if(body.visible&&active&&needsPose(record,near,quiet)){
             const visibleStart=record.pendingFirstVisibleTiming?loadClock():0;
-            const flight=pokemonMotion(spec,record.clock);record.pose.update({time:record.clock,dt,reduced,lighter,moving:1,speed:flight.speed,turnRate:flight.turnRate,reaction:record.reaction});
+            const flight=pokemonMotion(spec,record.clock);
+            record.pose.update({time:record.clock,wingTime:bird?launchTime(land):record.clock,launch:bird?launchMix(land):0,dt,reduced,lighter,rest,breath:record.breath,stir,wake,roost:fold,moving:1-fold,speed:flight.speed,turnRate:flight.turnRate,reaction:record.reaction});
             if(record.pendingFirstVisibleTiming){record.pendingFirstVisibleTiming=false;reportLoadTiming(onLoadTiming,'first-visible-update',visibleStart,spec.id,spec.key);}
           }
+          if(rest>.42&&body.visible)dusk.rest(record,time,quiet,camera,near);
           continue;
         }
         sphere.center.set(spec.x,spec.y,spec.z);sphere.radius=spec.travel+spec.bodyRadius+2;
         const visible=distance<85&&(!camera||frustum.intersectsSphere(sphere));
-        body.visible=visible&&(active||record.presented);if(record.shadow)record.shadow.visible=body.visible;if(record.cues)record.cues.root.visible=body.visible;
-        if(!visible||!active)continue;
+        body.visible=visible&&(active||record.presented);if(record.shadow)record.shadow.visible=body.visible;if(record.cues)record.cues.root.visible=body.visible&&night<.3;
+        if(!visible)continue;
+        if(!active||!needsPose(record,distance,quiet)){
+          if(rest>.42)dusk.rest(record,time,quiet,camera,distance);
+          continue;
+        }
         const visibleStart=record.pendingFirstVisibleTiming?loadClock():0;
         record.presented=true;
-        const animating=active&&!reduced&&!lighter&&distance<62;
-        if(animating)record.clock+=dt;
+        const stride=1-THREE.MathUtils.smoothstep(rest,0,.48);
+        const animating=!quiet&&stride>0&&distance<62;
+        if(animating)record.clock+=dt*stride;
         record.reaction=animating?Math.max(0,record.reaction-dt*.8):0;
         const motion=pokemonMotion(spec,record.clock);
-        const px=spec.x+motion.x,pz=spec.z+motion.z,nearDistance=Math.hypot(px-player.x,pz-player.z);
-        if(animating&&nearDistance<8&&!record.near)record.reaction=1;
+        const swim=spec.kind==='swim';
+        // The swimmer stays in the river, drifting to the sheltered shallows
+        // as swimming stops. Keep the other bodies inside their own meadow.
+        const bank=swim?THREE.MathUtils.smoothstep(rest,0,.88):0;
+        const px=spec.x+motion.x*(1-bank);
+        const pz=spec.z+THREE.MathUtils.lerp(motion.z,2.16,bank);
+        const nearDistance=Math.hypot(px-player.x,pz-player.z);
+        if(animating&&rest===0&&nearDistance<8&&!record.near)record.reaction=1;
         record.near=nearDistance<10;
         const previousHeading=record.heading;
-        record.heading=motion.heading;
+        const yaw=spec.kind==='sleep'?motion.heading:swim?1.05:
+          spec.key==='charmander'?-.96:spec.key==='charmander-west'?1.07:
+          spec.key==='bulbasaur-north'?-1.22:spec.key==='pikachu-north'?-1.17:.53;
+        record.heading=facing(record,motion.heading,yaw,THREE.MathUtils.smoothstep(rest,.02,.81));
         const reaction=animating?Math.sin(record.reaction*Math.PI):0;
         const traveled=record.lastPosition?Math.hypot(px-record.lastPosition.x,pz-record.lastPosition.z):0;
         record.motionDistance+=traveled;record.lastPosition??={x:px,z:pz};record.lastPosition.x=px;record.lastPosition.z=pz;
-        const speed=animating?(motion.speed??(dt>0?traveled/dt:0)):0,turnRate=animating?(motion.turnRate??(dt>0?Math.atan2(Math.sin(record.heading-previousHeading),Math.cos(record.heading-previousHeading))/dt:0)):0;
-        body.position.set(px,spec.y+motion.y,pz);body.rotation.set(0,record.heading,0);
+        const speed=animating?((motion.speed??(dt>0?traveled/dt:0))*stride):0,turnRate=animating?(motion.turnRate??(dt>0?Math.atan2(Math.sin(record.heading-previousHeading),Math.cos(record.heading-previousHeading))/dt:0)):0;
+        body.position.set(px,spec.y+motion.y*(1-rest)-(swim?0:.027*rest),pz);body.rotation.set(0,record.heading,0);
         if(spec.kind!=='fly'&&spec.kind!=='swim'){
-          if(record.shadow)record.shadow.position.set(px,.027,pz);
+          if(record.shadow){
+            record.shadow.position.set(px,.016,pz);
+            record.shadow.scale.set(spec.bodyRadius*(.8+.25*rest),spec.bodyRadius*(.65+.18*rest),1);
+          }
         }
-        record.pose.update({time:record.clock,dt,speed,distance:record.motionDistance,turnRate,acceleration:motion.acceleration??0,reduced:!animating,lighter,moving:motion.moving,reaction});
-        if(record.cues)record.cues.update({anchor:record.pose.getSleepAnchor?.(pickPoint)??pickPoint.copy(body.position).addScaledVector(THREE.Object3D.DEFAULT_UP,1.7),time:record.clock,quiet:!animating,camera});
+        record.pose.update({time:record.clock,dt,speed,distance:record.motionDistance,turnRate,acceleration:motion.acceleration??0,reduced:!animating,lighter,moving:motion.moving*stride,reaction,rest,breath:record.breath,stir,wake});
+        if(rest>.42)dusk.rest(record,time,quiet,camera,distance);
+        if(record.cues&&night<.3)record.cues.update({anchor:record.pose.getSleepAnchor?.(pickPoint)??pickPoint.copy(body.position).addScaledVector(THREE.Object3D.DEFAULT_UP,1.7),time:record.clock,quiet:!animating,camera});
         if(record.pendingFirstVisibleTiming){record.pendingFirstVisibleTiming=false;reportLoadTiming(onLoadTiming,'first-visible-update',visibleStart,spec.id,spec.key);}
       }
+      dusk.finish();
     },
-    dispose(){if(disposed)return;disposed=true;controller.abort();for(const r of records){r.cues?.dispose();r.pose?.dispose();releaseClone(r.model);}sources.forEach(releaseSource);root.removeFromParent();shadowGeometry.dispose();shadowMaterial.dispose();shadowTexture.dispose();},
+    dispose(){if(disposed)return;disposed=true;controller.abort();for(const r of records)r.eyes?.dispose();dusk.dispose();for(const r of records){r.cues?.dispose();r.pose?.dispose();releaseClone(r.model);}sources.forEach(releaseSource);root.removeFromParent();shadowGeometry.dispose();shadowMaterial.dispose();shadowTexture.dispose();},
   };
 }

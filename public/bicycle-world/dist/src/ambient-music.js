@@ -53,6 +53,47 @@ export function createAmbientMusic({
   let generation = 0, frame = null, timer = null, tailFading = false, retryStatus = null;
   const listeners = [];
 
+  // Some static hosts return the entire file (200) to WebKit's range
+  // probe. WebKit then rejects the recording before decoding a single
+  // sample. Give its native player a local, seekable copy with the correct
+  // MIME type. Only the selected, bundled music track is ever in memory.
+  const ua = globalThis.navigator?.userAgent || '';
+  const webkit = /AppleWebKit/.test(ua) && !/(?:Chrome|Chromium|Edg)\//.test(ua);
+  const wholeTrack = () => webkit && typeof globalThis.fetch === 'function' &&
+    typeof URL.createObjectURL === 'function' &&
+    MUSIC_TRACKS.some(track => track.source === selectedSource) &&
+    new URL(selectedSource).origin === globalThis.location?.origin;
+  let transfer = null, localTrack = null, preferMp3 = false;
+  function cancelTransfer() {
+    transfer?.abort();
+    transfer = null;
+  }
+  function releaseTrack() {
+    cancelTransfer();
+    if (localTrack) URL.revokeObjectURL(localTrack);
+    localTrack = null;
+  }
+  async function prepareTrack(attempt) {
+    const url = preferMp3 ? selectedSource.replace(/\.ogg$/, '.mp3') : selectedSource;
+    const request = transfer = new AbortController();
+    try {
+      const response = await fetch(url, {signal:request.signal, mode:'same-origin'});
+      if (!response.ok || response.status === 206) throw new Error('Incomplete recording');
+      // Materialize the entire recording before handing it to WebKit.
+      // This also decouples playback from the lifetime of the fetch body.
+      const bytes = await response.arrayBuffer();
+      if (request !== transfer || attempt !== generation || !wantsPlayback()) return false;
+      if (!bytes.byteLength || response.headers.get('content-type')?.startsWith('text/'))
+        throw new Error('Invalid recording');
+      const type = url.endsWith('.mp3') ? 'audio/mpeg' : 'audio/ogg';
+      localTrack = URL.createObjectURL(new Blob([bytes], {type}));
+      audio.src = localTrack;
+      return true;
+    } finally {
+      if (request === transfer) transfer = null;
+    }
+  }
+
   function snapshot() {
     return {
       enabled, status, rememberedPreference, trackId:selectedTrack.id, suspendedReasons: [...reasons], error,
@@ -70,7 +111,7 @@ export function createAmbientMusic({
   function cancelFade() { if (frame !== null) cancelFrame(frame); frame = null; }
   function cancelRepeat() { if (timer !== null) clearTimer(timer); timer = null; }
   function pauseImmediately() {
-    stopWatchdog();cancelFade(); cancelRepeat(); tailFading = false;
+    cancelTransfer(); stopWatchdog();cancelFade(); cancelRepeat(); tailFading = false;
     if (audio) { audio.volume = 0; audio.pause(); }
   }
   function fadeTo(value, duration = fadeMs, complete = () => {}) {
@@ -95,7 +136,23 @@ export function createAmbientMusic({
     // be mistaken for another browser interruption.
     pauseImmediately(); publish(next);
   }
-  function failure(cause) {
+  function failure(cause,shortRead=false) {
+    // Some WebKit decoders advertise Opus but reject the actual file at
+    // the first frame. A truncated decode can also report success.
+    // Use the same track's bundled MP3 once, on the same media element.
+    // Network errors and autoplay denial still require a deliberate retry.
+    if (localTrack && !preferMp3 && selectedSource.endsWith('.ogg') &&
+        (shortRead || (!audio.currentTime && (cause?.code === 4 || cause?.code === 3 || cause?.name === 'NotSupportedError'))) &&
+        wantsPlayback()) {
+      ++generation;
+      preferMp3 = true;
+      status = 'paused';
+      pauseImmediately();
+      audio.removeAttribute('src');
+      releaseTrack();
+      audio.load();
+      return start();
+    }
     const blocked = cause?.name === 'NotAllowedError';
     requireRetry(blocked
       ? 'Your browser paused the music. Select Retry music to try again.'
@@ -106,7 +163,19 @@ export function createAmbientMusic({
     audio = audioFactory();
     audio.preload = 'none'; audio.loop = loop; audio.volume = 0;
     const listen = (name, callback) => { audio.addEventListener(name, callback); listeners.push([name, callback]); };
-    listen('error', () => { if (wantsPlayback()) failure(audio.error); });
+    listen('error', () => { if (wantsPlayback() && (audio.error || !wholeTrack())) failure(audio.error); });
+    // Both shipped recordings exceed three minutes. WebKit occasionally
+    // treats the first Ogg segment as the full file, even with all bytes
+    // present. Switch once, before the player can loop a short fragment.
+    function shortRead(){
+      if(!localTrack || preferMp3 || !selectedSource.endsWith('.ogg') ||
+         !wantsPlayback() || retryStatus || audio.src!==localTrack ||
+         !(audio.duration>0 && audio.duration<150))return false;
+      failure(null,true);
+      return true;
+    }
+    listen('loadedmetadata',shortRead);
+    listen('canplay',shortRead);
     listen('progress',()=>watchdog?.progress());
     listen('waiting',()=>{
       if(watchdog&&wantsPlayback()&&status==='playing'){watchdog.progress();publish('buffering');}
@@ -128,7 +197,7 @@ export function createAmbientMusic({
       }
     });
     listen('ended', () => {
-      if (loop || retryStatus) return;
+      if (loop || retryStatus || shortRead()) return;
       stopWatchdog();cancelFade(); audio.volume = 0; tailFading = false;
       if (!wantsPlayback()) return;
       cancelRepeat();
@@ -140,7 +209,7 @@ export function createAmbientMusic({
         void start();
       }, repeatPauseMs);
     });
-    audio.src = selectedSource;
+    if (!wholeTrack()) audio.src = selectedSource;
     return audio;
   }
   async function start() {
@@ -157,7 +226,10 @@ export function createAmbientMusic({
         if(attempt===generation&&wantsPlayback())requireRetry('The music connection stopped responding. Select Retry music to continue.','error');
       }});
       publish('starting');
-      // Calling play here keeps the first attempt within the user's activation.
+      // Once loaded, the very same element and object URL survive pauses
+      // for narration, tab suspension and returning from the portfolio.
+      if (wholeTrack() && !localTrack && !(await prepareTrack(attempt))) return false;
+      if (attempt !== generation || !wantsPlayback()) return false;
       await current.play();
       if (attempt !== generation || !wantsPlayback()) {
         if (!wantsPlayback()) { current.volume = 0; current.pause(); }
@@ -167,7 +239,7 @@ export function createAmbientMusic({
       fadeTo(targetVolume());
       return true;
     } catch (cause) {
-      if (attempt === generation && wantsPlayback()) failure(cause);
+      if (attempt === generation && wantsPlayback()) return failure(cause) ?? false;
       return false;
     }
   }
@@ -186,7 +258,13 @@ export function createAmbientMusic({
       else pauseImmediately();
       return false;
     }
-    if (retry && audio) audio.load();
+    if (retry && audio) {
+      if (localTrack && audio.error) {
+        audio.removeAttribute('src');
+        releaseTrack();
+      }
+      audio.load();
+    }
     return start();
   }
   function setSuspensions(updates) {
@@ -219,10 +297,13 @@ export function createAmbientMusic({
     const next = tracks.find(track => track.id === id);
     if (!next || next === selectedTrack && selectedSource === next.source) return false;
     generation++; status = enabled ? 'paused' : 'off'; retryStatus = null; pauseImmediately(); error = null;
+    releaseTrack();
+    preferMp3 = false;
     selectedTrack = next; selectedSource = next.source;
     try { store?.setItem(TRACK_STORAGE_KEY,next.id); } catch { /* Selection works without storage. */ }
     if (audio) {
-      audio.src = selectedSource;
+      if (wholeTrack()) audio.removeAttribute('src');
+      else audio.src = selectedSource;
       audio.load();
     }
     publish(enabled ? 'paused' : 'off');
@@ -249,6 +330,7 @@ export function createAmbientMusic({
       listeners.length = 0;
       audio.removeAttribute('src'); audio.load();
     }
+    releaseTrack();
     reasons.clear(); error = null; retryStatus = null; publish('disposed');
   }
   publish();

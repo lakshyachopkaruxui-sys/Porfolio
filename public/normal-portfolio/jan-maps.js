@@ -52,7 +52,7 @@ function relationships() {
 export function mountJanMaps(entries) {
   const flow=entries.get('service-models').section;
   const path=studyFigure('counter','Three steps in a pharmacy visit',`<ol class="jm-triplet" role="list">
-    <li>${drawing('person')}<div><strong>Family</strong><p>Checks opening hours and stock with the Kendra.</p></div>${arrow}</li>
+    <li>${drawing('person')}<div><strong>Family</strong><p>May ask the Kendra about opening hours and stock.</p></div>${arrow}</li>
     <li>${drawing('operator')}<div><strong>Pharmacy staff</strong><p>Match the prescription to a pack and check the quantity.</p></div>${arrow}</li>
     <li>${drawing('receipt')}<div><strong>Cashier</strong><p>Records the sale and gives the family a bill.</p></div></li>
   </ol>`);

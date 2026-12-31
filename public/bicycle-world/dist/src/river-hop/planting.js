@@ -9,7 +9,9 @@ export function clearRampTree(garden,world){
  const selected=trees.reduce((best,p)=>Math.hypot(p.x+27,p.z+64)<Math.hypot(best.x+27,best.z+64)?p:best);
  const batches=[],matrix=new THREE.Matrix4(),point=new THREE.Vector3();
  for(const mesh of nature.root.children){
-  if(!mesh.isInstancedMesh)continue;
+  // Only compact static plant matrices. The reflection batch manages its own
+  // transforms, colours and count as the sun changes.
+  if(!mesh.isInstancedMesh||mesh.instanceColor||mesh.morphTexture)continue;
   mesh.geometry.computeBoundingSphere();const items=[];
   for(let i=0;i<mesh.count;i++){
    mesh.getMatrixAt(i,matrix);point.setFromMatrixPosition(matrix);

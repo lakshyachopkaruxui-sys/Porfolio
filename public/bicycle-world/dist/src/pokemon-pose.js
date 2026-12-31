@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createFoldedRest} from './folded-rest.js';
 import {createCharizardColour} from './charizard-colour.js';
 import {createArticunoPose,sampleArticunoStroke} from './articuno-pose.js';
 
@@ -102,14 +103,16 @@ export function createPokemonPose(id,model){
     forelegs:[{upper:joint('LArm_033',[1,0,0]),lower:joint('LForeArm_034',[1,0,0]),hand:joint('LHand_035',[1,0,0])},{upper:joint('RArm_050',[1,0,0]),lower:joint('RForeArm_051',[1,0,0]),hand:joint('RHand_052',[1,0,0])}],
     hindlegs:[{upper:joint('LThigh_05',[1,0,0]),lower:joint('LLeg_06',[1,0,0]),foot:joint('LFoot_07',[1,0,0])},{upper:joint('RThigh_011',[1,0,0]),lower:joint('RLeg_012',[1,0,0]),foot:joint('RFoot_013',[1,0,0])}],
   }:null;
-  const restore=()=>{for(const record of records.values())record.bone.quaternion.copy(record.rest);};
+  const folded=createFoldedRest(id,model);
+  const restore=()=>{folded.reset();for(const record of records.values())record.bone.quaternion.copy(record.rest);};
   const reset=()=>{restore();colour?.reset();for(const flame of flames)flame.mesh.material=flame.original;lastTime=null;swimDistance=0;motionState.phase=0;motionState.effort=0;motionState.glide=true;model.updateMatrixWorld(true);};
-  return {update({time=0,dt,speed,distance,turnRate=0,reduced=false,lighter=false,moving=0,reaction=0}={}){
+  return {update({time=0,dt,speed,distance,turnRate=0,reduced=false,lighter=false,moving=0,reaction=0,roost=0,rest=0,breath=0,stir=0,wake=0}={}){
     if(disposed||!parts)return;
     if(colourEnabled)colour?.apply();else colour?.reset();
     restore();const t=finite(time),deltaTime=Number.isFinite(dt)?clamp(dt,0,.1):lastTime===null?0:clamp(t-lastTime,0,.1);lastTime=t;
-    const quiet=reduced||lighter,motion=quiet?0:1,greet=quiet?0:clamp(finite(reaction)),turn=quiet?0:clamp(finite(turnRate),-.8,.8);
-    for(const flame of flames){flame.mesh.material=flame.material;flame.material.opacity=(flame.core?.98:.86)+(quiet?0:Math.sin(t*5.1+(flame.core?0:.8))*.018);}
+    const quiet=reduced||lighter||roost>=1,motion=quiet?0:1-roost;
+    const greet=motion*clamp(finite(reaction)),turn=motion*clamp(finite(turnRate),-.8,.8);
+    for(const flame of flames){flame.mesh.material=flame.material;flame.material.opacity=(flame.core?.98:.86)+motion*Math.sin(t*5.1+(flame.core?0:.8))*.018;}
     if(id==='articuno'){
       sampleFlightStroke(id,t,stroke);if(quiet){stroke.roll=0;stroke.fold=0;stroke.glide=true;}
       motionState.glide=stroke.glide;motionState.phase=quiet?0:stroke.phase;
@@ -124,18 +127,23 @@ export function createPokemonPose(id,model){
       for(let i=0;i<parts.tailSway.length;i++)append(parts.tailSway[i],motion*Math.sin(t*.65-i*.28)*.011-turn*.007);
       parts.legs.forEach(leg=>{pose(leg.thigh,2.0);pose(leg.calf,-2.6);pose(leg.foot,1.8);});
     }else if(id==='charizard'){
-      sampleFlightStroke(id,t,stroke);if(quiet){stroke.roll=0;stroke.fold=0;stroke.glide=true;}
+      // Ease the current wingbeat into the fold, even mid power stroke.
+      sampleFlightStroke(id,t,stroke);
+      stroke.roll*=motion;stroke.fold*=motion;if(quiet)stroke.glide=true;
       motionState.glide=stroke.glide;motionState.phase=quiet?0:stroke.phase;
-      pose(parts.waist,.8);pose(parts.chest,.04);
-      parts.neck.forEach((neck,i)=>pose(neck,dragonNeckPitch[i]));pose(parts.head,-.36);append(parts.headYaw,turn*.055+greet*.1);
+      pose(parts.waist,.8-.47*roost);pose(parts.chest,.04);
+      parts.neck.forEach((neck,i)=>pose(neck,dragonNeckPitch[i]));pose(parts.head,-.36+.49*roost);append(parts.headYaw,turn*.055+greet*.1);
       for(const wing of parts.wings){
-        pose(wing.roll,wing.side*stroke.roll+turn*.03);append(wing.pitch,.42);
-        pose(wing.fold,wing.side*stroke.fold*.42);pose(wing.tip,wing.side*stroke.fold*.12);
+        pose(wing.roll,wing.side*(stroke.roll+.49*roost)+turn*.03);append(wing.pitch,.42+.33*roost);
+        pose(wing.fold,wing.side*(stroke.fold*.42+.6*roost));pose(wing.tip,wing.side*stroke.fold*.12);
       }
       parts.arms.forEach(arm=>{pose(arm.yaw,arm.side*.7);pose(arm.roll,-arm.side*.65);pose(arm.elbow,.7);pose(arm.hand,-.35);});
-      parts.legs.forEach(leg=>{pose(leg.thigh,1.35);pose(leg.calf,-2.0);pose(leg.foot,.8);});
+      // The calf spans more than 180 degrees from tucked flight to the
+      // ground. Stay on its hinge instead of swapping quaternion arcs.
+      const knee=THREE.MathUtils.lerp(-2+.81*roost,1.53,rest);
+      parts.legs.forEach(leg=>{pose(leg.thigh,1.35-.68*roost);pose(leg.calf,knee);pose(leg.foot,.8-.33*roost);});
       for(let i=0;i<parts.tail.length;i++){
-        pose(parts.tail[i],i===0?-.65:motion*Math.sin(t*.75-i*.5)*.018);
+        pose(parts.tail[i],i===0?-.65+.42*roost:motion*Math.sin(t*.75-i*.5)*.018);
         append(parts.tailSway[i],motion*Math.sin(t*.6-i*.38)*.012-turn*.025*(1-i/8));
       }
     }else{
@@ -157,6 +165,7 @@ export function createPokemonPose(id,model){
       });
       parts.hindlegs.forEach((leg,i)=>{const paddle=Math.sin(phase+(i?Math.PI:0));pose(leg.upper,1.05+paddle*effort*.08);pose(leg.lower,-.5);pose(leg.foot,.2);});
     }
+    folded.update(rest,breath,stir,wake);
     model.updateMatrixWorld(true);
   },reset,setColourEnabled(enabled){colourEnabled=Boolean(enabled);if(!disposed){if(colourEnabled)colour?.apply();else colour?.reset();}},dispose(){if(disposed)return;reset();colour?.dispose();for(const flame of flames)flame.material.dispose();disposed=true;},get supported(){return Boolean(parts);},get motionState(){return {...motionState};}};
 }

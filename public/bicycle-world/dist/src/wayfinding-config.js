@@ -1,5 +1,5 @@
 // Generated from wayfinding-data.js; keep target geometry and displayed arrows in sync.
-export const BOARD_WIDTH=8.6;
+export const BOARD_WIDTH=6.8;
 export const DIRECTION_BOARDS=[
   {
     "id": "arrival",

@@ -10,8 +10,8 @@ export function createCloudPhotoGallery({host,photos=[],collections=[],onClose=(
     .map(roll=>({...roll,photos:valid(roll.photos||[])})).filter(roll=>roll.photos.length);
   const root=doc.createElement('section');root.className='cloud-photo-gallery';root.hidden=true;root.tabIndex=-1;
   root.setAttribute('role','region');root.setAttribute('aria-label','Lakshya’s photographs');
-  root.innerHTML=`<header class="cloud-gallery-header"><div><p class="cloud-gallery-eyebrow">THE VIEWFINDER <span data-cloud-total></span></p><h2 data-cloud-title></h2><p class="cloud-gallery-intro" data-cloud-intro></p><p class="cloud-gallery-position" data-cloud-count aria-live="polite"></p></div><div class="cloud-gallery-header-actions"><div class="cloud-gallery-tools"></div><button data-room-return type="button" data-cloud-back hidden>Back to photos</button><button data-room-return type="button" data-cloud-close>Back to the Viewfinder</button>${roomMapButton}</div></header>
-    <section class="cloud-gallery-help"><h4>How to browse</h4><p data-cloud-hint></p></section>
+  root.innerHTML=`<header class="cloud-gallery-header"><div><p class="cloud-gallery-eyebrow">THE VIEWFINDER <span data-cloud-total></span></p><h2 data-cloud-title></h2><p class="cloud-gallery-intro" data-cloud-intro></p><p class="cloud-gallery-position" data-cloud-count aria-live="polite"></p></div><div class="cloud-gallery-header-actions">${roomMapButton}<button data-room-return type="button" data-cloud-back hidden>Back to photos</button><button data-room-return type="button" data-cloud-close>Back to the Viewfinder</button><div class="cloud-gallery-tools"></div></div></header>
+    <div class="cloud-gallery-help"><p data-cloud-hint></p></div>
     <nav class="cloud-gallery-rolls" aria-label="Choose a photography collection"></nav><nav class="cloud-gallery-subjects" aria-label="Filter photographs by subject"></nav>
     <section class="cloud-gallery-index" aria-label="Choose a photograph"></section>
     <figure class="cloud-gallery-stage" data-cloud-stage hidden><figcaption class="cloud-gallery-load" role="status" aria-live="polite"><span data-cloud-status></span><button type="button" data-cloud-retry hidden>Retry photograph</button></figcaption></figure>
@@ -107,7 +107,10 @@ export function createCloudPhotoGallery({host,photos=[],collections=[],onClose=(
     rollNav.hidden=full||rolls.length<2;for(const button of rollNav.querySelectorAll('button'))button.setAttribute('aria-pressed',String(Number(button.dataset.cloudRoll)===rollIndex));
     renderSubjects();indexView.hidden=full;q('[data-cloud-stage]').hidden=!full;
     q('.cloud-gallery-pages').hidden=full;q('.cloud-gallery-actions').hidden=!full;
-    q('[data-cloud-hint]').textContent=full?'Use Left or Right to browse and Escape to return to photos.':'Swipe or use Left and Right to move the reel. Select the centre photo to open it.';
+    const touch=doc.defaultView?.matchMedia?.('(pointer: coarse)').matches;
+    q('[data-cloud-hint]').textContent=full
+      ? (touch?'Swipe to browse. Tap Back to photos for the reel.':'Use the arrow keys to browse. Press Escape for the reel.')
+      : (touch?'Swipe to browse. Tap the centre photo to open it.':'Use the arrow keys to browse. Select the centre photo to open it.');
     if(full)q('[data-cloud-sheet-count]').textContent='Photo '+(selected+1)+' of '+items.length;
     q('[data-cloud-status]').textContent='';q('[data-cloud-retry]').hidden=true;root.dataset.loading='false';
     q('[data-cloud-prev]').disabled=selected===0;q('[data-cloud-next]').disabled=selected===items.length-1;
@@ -181,7 +184,7 @@ export function createCloudPhotoGallery({host,photos=[],collections=[],onClose=(
       const value=key==='a'||key==='arrowleft'?selected-1:key==='d'||key==='arrowright'?selected+1:key==='home'?0:key==='end'?items.length-1:null;
       if(value===null)return;event.preventDefault();event.stopPropagation();selectPhoto(value);return;
     }
-    if(event.target?.closest?.('[data-cloud-roll],[data-cloud-subject]'))return;
+
     const next=['a','arrowleft','pageup'].includes(key)?selected-1:['d','arrowright','pagedown'].includes(key)?selected+1:key==='home'?0:key==='end'?items.length-1:null;
     if(next===null)return;
     event.preventDefault();event.stopPropagation();centre(next,true);
@@ -189,16 +192,26 @@ export function createCloudPhotoGallery({host,photos=[],collections=[],onClose=(
   listen(root,'keydown',onKey);
   listen(rollNav,'click',event=>{const button=event.target.closest?.('[data-cloud-roll]');if(button)setRoll(Number(button.dataset.cloudRoll));});
   listen(subjectNav,'click',event=>{const button=event.target.closest?.('[data-cloud-subject]');if(button)setSubject(button.dataset.cloudSubject);});
-  let drag=null,ignoreClickUntil=0;
-  listen(indexView,'pointerdown',event=>{if(event.isPrimary&&event.button===0)drag={x:event.clientX,y:event.clientY};});
-  listen(indexView,'pointercancel',()=>{drag=null;});
-  listen(indexView,'pointerup',event=>{
-    if(!drag)return;
-    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;drag=null;
-    if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){ignoreClickUntil=performance.now()+350;centre(selected-Math.sign(dx),true);}
-  });
-  listen(indexView,'dragstart',event=>event.preventDefault());
-  listen(indexView,'click',event=>{const button=event.target.closest?.('[data-cloud-pick]');if(button?.parentElement!==indexView||performance.now()<ignoreClickUntil)return;const index=Number(button.dataset.cloudPick);if(index===selected)openPhoto(index);else centre(index,true);});
+  let ignoreClickUntil=0;
+  // Keep vertical pan and pinch gestures native. Only one primary pointer
+  // can move a frame. A tap on a button must never start a drag.
+  function browseBySwipe(surface,move){
+    let drag=null;
+    listen(surface,'pointerdown',e=>{
+      drag=e.isPrimary&&e.button===0&&!e.target.closest('[data-cloud-retry]')
+        ?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+    });
+    listen(surface,'pointercancel',()=>{drag=null;});
+    listen(surface,'pointerup',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;
+      if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.25)move(selected-Math.sign(dx));
+    });
+    listen(surface,'dragstart',e=>e.preventDefault());
+  }
+  browseBySwipe(indexView,value=>{ignoreClickUntil=performance.now()+300;centre(value,true);});
+  browseBySwipe(stage,selectPhoto);
+  listen(indexView,'click',event=>{const button=event.target.closest?.('[data-cloud-pick]');if(button?.parentElement!==indexView||(event.detail!==0&&performance.now()<ignoreClickUntil))return;const index=Number(button.dataset.cloudPick);if(index===selected)openPhoto(index);else centre(index,true);});
   listen(q('[data-cloud-sheet-prev]'),'click',()=>centre(selected-1));listen(q('[data-cloud-sheet-next]'),'click',()=>centre(selected+1));
   listen(q('[data-cloud-prev]'),'click',()=>selectPhoto(selected-1));listen(q('[data-cloud-next]'),'click',()=>selectPhoto(selected+1));
   listen(q('[data-cloud-back]'),'click',backToPhotos);listen(q('[data-cloud-close]'),'click',()=>close());
