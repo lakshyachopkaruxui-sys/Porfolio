@@ -327,15 +327,6 @@ iframe[data-pocket-surface], iframe[data-prepared-work] {contain:layout paint;wi
   color:var(--transfer-accent);width:clamp(136px,23vh,200px);margin:.6rem 0 .7rem;
 }
 .transfer-sketch svg{display:block;width:100%}
-@media (pointer:coarse) and (prefers-reduced-motion:no-preference) {
-  #portfolio-loading[data-destination="paper"]{
-    contain:layout paint;
-    will-change:opacity;
-  }
-  #portfolio-loading[data-destination="paper"] .transfer-sketch{
-    will-change:transform;
-  }
-}
 .folio-wait[data-destination] .wait-title {font:inherit;letter-spacing:-.015em;animation:none}
 .folio-wait[data-destination] .wait-title::before,
 .folio-wait[data-destination] .wait-title::after {display:none}
@@ -1106,12 +1097,8 @@ calm.addEventListener('change', stopClips);
     if (animate === true && !task.quiet && !reduceMotion.matches && layer.isConnected && layer.animate) {
       departing?.remove();
       departing = layer;
-      // The cold paper itself is always opaque. Only its children animate.
-      // Reading computed style here flushes both the shell and the new frame.
-      const phonePaper=task.underPaper===frame && !!frame && layer.hasAttribute('data-cold') &&
-        layer.dataset.destination==='paper' && !layer.hasAttribute('data-crossing');
-      const opacity = phonePaper ? '1' : getComputedStyle(layer).opacity;
-      if(!phonePaper)layer.getAnimations?.().forEach(effect=>effect.cancel());
+      const opacity = getComputedStyle(layer).opacity;
+      layer.getAnimations?.().forEach(effect=>effect.cancel());
       // Clear the ink and lettering while the background is still opaque.
       // Otherwise the loading caption sits over the incoming welcome text.
       // A pocket ride has already shown its sketch during navigation.
@@ -1128,10 +1115,7 @@ calm.addEventListener('change', stopClips);
       const fade = layer.animate([{opacity}, {opacity:0}], {
         delay:staged ? 66 : 0,duration:task.garden ? 120 : toWork ? 120 : pocket ? 108 : layer.hasAttribute('data-crossing') ? 165 : task.path==='/normal-portfolio/' && !task.caseId ? 145 : 210,easing:fadeEase,fill:'both'
       });
-      // Use the current high-resolution clock on the default document timeline.
-      // Waiting for the next paint to start the fade can stall on a busy WebKit frame.
-      if(phonePaper && document.timeline?.currentTime!=null)fade.startTime=performance.now();
-      else if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
+      if(pocket && document.timeline?.currentTime!=null)fade.startTime=document.timeline.currentTime;
       // WebKit can delay the animation promise across a document swap.
       // Bound the fade once the new document actually accepts interaction.
       let timer;
