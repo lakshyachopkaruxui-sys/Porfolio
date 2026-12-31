@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/bicycle-world/assets/fonts/welcome-1.woff2">
   <link rel="preload" as="style" href="./portfolio-bundle.css?v=29022ea13817d927" fetchpriority="high">
-  <meta name="description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
+  <link rel="modulepreload" fetchpriority="high" href="./studio-entry-portfolio-3e77aa0ad109.js">
+  <link rel="modulepreload" href="./portfolio-extras.js?v=a9883e062915">
+  <link data-studio-preload rel="modulepreload" href="./studio-part-MDJ6QLIW.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-FYECTRWP.js">
+<link data-studio-preload rel="modulepreload" href="./studio-part-23abfaeba23e.js">
+<meta name="description" content="Lakshya Chopkar, AI-Native Experience Designer. Explore interaction design, user research and hands-on prototyping across digital and physical experiences.">
   <meta name="theme-color" content="#f7f5ef">
   <script>
   if (self===top && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
@@ -78,9 +83,19 @@
       const rideFrame = window.frameElement;
       if (!location.hash && rideFrame && parent.portfolioPlayBlocked &&
           (rideFrame.dataset.ticketStandby || rideFrame.id==='portfolio-app') &&
+          !navigator.connection?.saveData) {
+        for (const href of ['./caveat-latin-600-normal.woff2','/bicycle-world/assets/fonts/welcome-3.woff2']) {
+          const font=document.createElement('link');
+          font.rel='preload'; font.as='font'; font.type='font/woff2';
+          font.crossOrigin='anonymous'; font.href=href;
+          document.head.append(font);
+        }
+      }
+      if (!location.hash && rideFrame && parent.portfolioPlayBlocked &&
+          (rideFrame.dataset.ticketStandby || rideFrame.id==='portfolio-app') &&
           CSS.supports('content-visibility','auto')) {
         const style=document.createElement('style');
-        style.textContent='main > section:not(#top):not(#work){content-visibility:auto;contain-intrinsic-block-size:auto 800px}';
+        style.textContent='main > section:not(#top):not(#work),#project-grid > article,footer{content-visibility:auto;contain-intrinsic-block-size:auto 800px}';
         document.head.append(style);
         function restore(){
           style.remove();
@@ -90,7 +105,7 @@
         document.addEventListener('click',restore,true);
         window.addEventListener('hashchange',restore);
         document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>
-          requestAnimationFrame(()=>setTimeout(restore,100))),{once:true});
+          requestAnimationFrame(()=>setTimeout(restore,450))),{once:true});
       }
       if (rideFrame?.dataset.portfolioRestore === 'true' &&
           (!location.hash || location.hash === '#work') &&
@@ -167,12 +182,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/identity/shared-curve/favicon.svg?v=07">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/identity/shared-curve/icon-32.png?v=07">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/identity/shared-curve/apple-touch-icon.png?v=07">
-  <link rel="modulepreload" fetchpriority="high" href="./studio-entry-portfolio-3e77aa0ad109.js">
-  <link rel="modulepreload" href="./portfolio-extras.js?v=a9883e062915">
-  <link data-studio-preload rel="modulepreload" href="./studio-part-MDJ6QLIW.js">
-<link data-studio-preload rel="modulepreload" href="./studio-part-FYECTRWP.js">
-<link data-studio-preload rel="modulepreload" href="./studio-part-23abfaeba23e.js">
-<title>Lakshya Chopkar | AI-Native Experience Designer</title>
+  <title>Lakshya Chopkar | AI-Native Experience Designer</title>
   <!-- portfolio-publishing:start -->
 <script>(() => {
   'use strict';
@@ -254,9 +264,14 @@
     window.portfolioShellNavigate(next.href);
   });
   addEventListener('DOMContentLoaded', () => {
-    requestAnimationFrame(() => {
-      parent.postMessage({type:'lakshya:surface-ready',route:route()},location.origin);
-    });
+    const ready = () => parent.postMessage({type:'lakshya:surface-ready',route:route()},location.origin);
+    // postMessage is delivered after the remaining DOMContentLoaded handlers.
+    // On phone entry, avoid waiting for a covered frame to paint first.
+    if (parent.portfolioPlayBlocked && route()==='/normal-portfolio/' &&
+        window.frameElement?.id==='portfolio-app' && !window.studioArrival &&
+        document.querySelector('.site-header') && document.getElementById('hero-title')) {
+      ready();
+    } else requestAnimationFrame(ready);
   }, {once:true});
   notify();
 })();
