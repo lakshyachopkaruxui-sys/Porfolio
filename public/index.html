@@ -809,6 +809,38 @@ calm.addEventListener('change', stopClips);
   const galleryCovers=new WeakMap();
   // One reusable pocket document. The loader is never started on the
   // direct portfolio route, on 3D-capable devices or in data-saving modes.
+  // Prepare the actual phone portfolio in parallel with ticket reading.
+  // Keep its welcome clock stopped until the same frame is promoted.
+  let studioTicket=null, studioTimer;
+  function discardStudioTicket(){
+    clearTimeout(studioTimer);
+    studioTicket?.remove();
+    studioTicket=null;
+  }
+  function queueStudioTicket(){
+    clearTimeout(studioTimer);
+    const net=navigator.connection;
+    if(!window.portfolioPlayBlocked || document.body.dataset.caseEntry ||
+       navigator.deviceMemory<=2 || net?.saveData || /2g|3g/.test(net?.effectiveType||''))return;
+    studioTimer=setTimeout(()=>{
+      if(studioTicket || frame || resting || parked || prepared || document.hidden ||
+         entrance.hidden || history.state?.[stateKey] || location.hash || pressedRide)return;
+      const node=document.createElement('iframe');
+      node.inert=true;
+      node.setAttribute('aria-hidden','true');
+      node.dataset.ticketStandby='true';
+      node.title='Lakshya’s portfolio';
+      node.allow='autoplay; clipboard-write; fullscreen';
+      node.allowFullscreen=true;
+      node.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;visibility:hidden;pointer-events:none';
+      node.src='/normal-portfolio/';
+      node.addEventListener('load',()=>{
+        if(studioTicket===node && !node.contentWindow?.portfolioShellNavigate)discardStudioTicket();
+      },{once:true});
+      studioTicket=node;
+      document.body.append(node);
+    },240);
+  }
   let pocket=null;
   function discardPocket(){
     if(!pocket)return;
@@ -1523,6 +1555,7 @@ calm.addEventListener('change', stopClips);
     frame?.remove();
     frame = undefined;
     entrance.hidden = false;
+    queueStudioTicket();
     document.documentElement.classList.remove('portfolio-app-open');
     document.title = entranceTitle;
     restoreEntranceTheme();
@@ -1551,6 +1584,7 @@ calm.addEventListener('change', stopClips);
        (pathOf(route)===invitation||pageGroup(route)==='play'));
     lastRoute = route;
     const path=pathOf(route);
+    if(route!=='/normal-portfolio/' || restoring || frame || parked || resting)discardStudioTicket();
     const carryCatalogue=route===invitation && !restoring && !frame && !parked && !resting &&
       pressedRide && pressedRide===pocket && pocket.isConnected && prepared?.isConnected;
     if(carryCatalogue){
@@ -1697,8 +1731,16 @@ calm.addEventListener('change', stopClips);
         video.load();
       }
     });
+    clearTimeout(studioTimer);
+    const staged=route==='/normal-portfolio/' && studioTicket?.isConnected;
     const primed=pocket?.isConnected && route===invitation;
-    frame = primed?pocket:document.createElement('iframe');
+    frame = staged?studioTicket:primed?pocket:document.createElement('iframe');
+    if(staged){
+      studioTicket=null;
+      frame.style.cssText='';
+      frame.removeAttribute('aria-hidden');
+      frame.inert=false;
+    }
     if(primed){
       pocket=null;
       frame.style.cssText='';
@@ -1754,7 +1796,7 @@ calm.addEventListener('change', stopClips);
       settleDocument(targetFrame.contentWindow.location.href);
       if(documentWait?.covered)targetFrame.contentWindow.performance.mark('garden-single-loader');
     });
-    if(!primed)frame.src = route;
+    if(!primed && !staged)frame.src = route;
     frame.addEventListener('load', event => {
       if (!frame || event.currentTarget!==frame) return;
       const view = frame.contentWindow;
@@ -1792,7 +1834,20 @@ calm.addEventListener('change', stopClips);
       document.documentElement.classList.add('portfolio-app-open');
     }
     // Moving an existing iframe with insertBefore would restart its navigation.
-    if(!primed)document.body.insertBefore(frame,resting?.node || parked?.node || null);
+    if(staged){
+      delete frame.dataset.ticketStandby;
+      const doc=frame.contentDocument;
+      doc?.dispatchEvent(new Event('studio:ticket-open'));
+      // A child can signal ready before the click, or still be navigating.
+      if(doc?.location.pathname===path && doc.querySelector('.site-header') &&
+          (frame.dataset.ticketReady || doc.readyState==='complete')){
+        document.title=frame.title=doc.title;
+        applyThemeColor(doc.querySelector('meta[name="theme-color"]')?.content);
+        settleHandoff(route);
+        if(!touchEntry)frame.focus({preventScroll:true});
+      }
+    }
+    else if(!primed)document.body.insertBefore(frame,resting?.node || parked?.node || null);
     else if(frame.contentWindow.portfolioRide){
       enterPocket();
       // The ticket has already pushed this route. Avoid a second state
@@ -1834,6 +1889,11 @@ calm.addEventListener('change', stopClips);
   };
 
   addEventListener('message', event => {
+    if(studioTicket && event.source===studioTicket.contentWindow && event.origin===location.origin &&
+       event.data?.type==='lakshya:surface-ready'){
+      studioTicket.dataset.ticketReady='true';
+      return;
+    }
     if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
     if (pendingPath && pendingPath!==pagePath(frame.contentWindow.location.pathname)) return;
     if (event.data?.type === 'lakshya:case-ready') {
@@ -1883,6 +1943,7 @@ calm.addEventListener('change', stopClips);
     // prepare alongside the ticket images, even if one is slow to arrive.
     // The ticket is parsed. Queue the small illustrated document now,
     // so an early touch need not wait for the first animation frame.
+    queueStudioTicket();
     if(!location.search)preparePocket();
     else requestAnimationFrame(()=>preparePocket());
     // The ticket may be tapped while its artwork is loading, or revisited
@@ -1903,7 +1964,7 @@ calm.addEventListener('change', stopClips);
       if(playLink.matches(':focus-visible'))preparePocket();
     });
     document.addEventListener('visibilitychange',()=>{
-      if(!document.hidden && document.readyState==='complete')preparePocket();
+      if(!document.hidden && document.readyState==='complete'){preparePocket();queueStudioTicket();}
     });
   }
   const requested = location.pathname === '/' && routeFrom(new URLSearchParams(location.hash.slice(1)).get('open'));
