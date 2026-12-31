@@ -434,19 +434,141 @@ button, [role="button"], .stop > a, .stop > a .action, .note .inline-route, .pee
 .ride-stages i:first-child,.ride-stages[data-stage="2"] i:nth-child(2),.ride-stages[data-stage="3"] i{opacity:.95}
 @media (max-height:410px){.folio-wait .ride-stages{display:none}}
 
-.mast .visits{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:clamp(22px,3vw,48px);background:#fff4ce;color:#49391f;box-shadow:0 2px #ddc891;border-radius:10px;padding:7px 18px 7px 10px;font-size:15px;line-height:1.28}
-.visits img{width:40px;height:40px;transform:rotate(-12deg);filter:drop-shadow(1px 2px 1px #51473234)}
-.visits #guest{font-size:14px;font-variant-numeric:tabular-nums}
-.visits #guest:not([hidden]){display:block}
-.visits strong{font-weight:600;color:#733e25;font-size:1.18em}
-@media(max-width:760px) and (min-height:516px),(max-width:619px){
- .mast{flex-wrap:wrap}
- .mast .visits{order:1;margin:16px 0 0;gap:6px;padding:5px 10px 5px 6px;font-size:13px;max-width:100%}
- .visits img{width:26px;height:26px}
- .visits #guest:not([hidden]){display:inline-block;font-size:13px;padding-left:9px;margin-left:9px;border-left:1px dashed #b6a785}
+main{max-width:1180px;padding-bottom:28px}
+main .intro{position:relative;display:block;margin:clamp(58px,9.4vh,116px) 0 clamp(96px,12vh,133px)}
+main h1{font-size:clamp(52px,6.85vw,100px);letter-spacing:-.078em;line-height:1.05}
+main h1 span{position:relative;display:inline-block}
+main .note{font-size:clamp(18px,1.53vw,22px);max-width:none;margin:17px 0 0}
+.welcome-print{position:absolute;right:3.7%;top:50%;transform:translateY(-50%);width:clamp(158px,14vw,206px);color:#204cb1;pointer-events:none}
+.airmail{position:absolute;width:154%;right:96%;top:15%;overflow:visible;stroke-linecap:round}
+.trail{stroke:#4064af}
+main nav{gap:clamp(26px,3.5vw,50px)}
+main .stop>a{background-color:var(--base);box-shadow:0 2px 0 #28292813,0 9px 19px -14px #161f292a;border-radius:17px;min-height:clamp(240px,20vw,276px)}
+main .stop>a:hover,main .stop>a:focus-visible{box-shadow:0 15px 25px -12px #20325840}
+main .copy{justify-content:flex-start;padding:clamp(19px,2vw,30px);padding-right:clamp(16px,1.8vw,26px)}
+main .copy h2{font-size:clamp(26px,2.12vw,31px);line-height:1.05}
+main .copy p{font-size:clamp(16px,1.15vw,17px);line-height:1.44;margin-top:12px}
+.stub{display:flex;align-items:center;gap:11px;letter-spacing:.14em;font:600 11px DM,sans-serif;color:var(--tone);margin-bottom:clamp(21px,2vw,30px)}
+.stub span{font-weight:400;letter-spacing:.02em;border-right:1px solid currentColor;padding-right:11px}
+.stub svg{margin-left:auto;transition:transform .25s ease}
+a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
+ .airmail{width:85%;top:32%;right:103%;transform:rotate(6deg)}
+ main{background-image:radial-gradient(#4d668620 .9px,transparent 1px);background-size:21px 21px}
+ h1 span{font:600 1.19em/.86 Notes,cursive;letter-spacing:-.05em;transform:rotate(-5deg)}
+ .work-stop{transform:rotate(-1.8deg)}
+ .play-stop{transform:rotate(1.8deg)}
+ main .stop>a{border-radius:8px;box-shadow:0 8px 13px -5px #132c4622}
+ .stub{font:600 19px/1 Notes,cursive;letter-spacing:.02em}
+@media(min-width:761px) and (max-width:1120px){
+ .welcome-print{right:1%;width:16vw}.airmail{width:126%;right:100%}
+ main .note{font-size:17px}
+  .airmail{width:61%}
 }
-@media(max-width:355px){.visits b{display:none}.visits #guest:not([hidden]){margin:0;padding:0;border:0}.mast .visits:has([hidden]){visibility:hidden}}
-@media(max-height:515px) and (min-width:620px){.mast .visits{font-size:13px;padding:3px 12px 3px 6px}.visits img{width:32px;height:32px}}
+@media(min-width:761px) and (max-width:1030px) and (min-height:516px){
+ main .copy{padding:22px 25px 26px}
+ .stub{margin-bottom:14px}
+ main .copy h2{font-size:26px}
+ main .scene{max-height:215px}
+ main .intro{margin-top:54px}
+}
+@media(max-width:760px),(max-height:515px) and (max-width:1030px){
+ main .intro{margin:35px 0 32px}
+ main h1{font-size:clamp(38px,10.1vw,57px);max-width:69%}
+ .flight-sketch{display:none}
+ main .note{font-size:16px;margin-top:13px;max-width:28ch;line-height:1.4}
+ .welcome-print{width:31%;right:0;top:35%}
+ .airmail{top:46%;right:95%;width:74%}
+ main nav{gap:19px}
+ main .stop>a{min-height:166px}
+ main .copy{padding:15px 11px 15px 16px;justify-content:center}
+ main .copy h2{font-size:clamp(20px,5.4vw,25px);text-wrap:pretty}
+ main .copy p{font-size:14px;line-height:1.34;margin-top:8px;letter-spacing:-.015em}
+ .stub{font-size:9.5px;letter-spacing:.09em;gap:7px;margin-bottom:12px}
+ .stub span{padding-right:7px}
+ .stub svg{width:17px;height:17px}
+  .welcome-print{width:37%;right:0}
+  .stub{font-size:15px}
+}
+@media(max-width:365px){main .copy{padding:12px 9px 12px 13px}.stub{font-size:9px} main .note{max-width:23ch}}
+@media(max-height:515px) and (max-width:1030px) and (min-width:620px){
+ main .intro{margin:15px 0 20px}
+ main h1{max-width:none;font-size:42px}
+ main .note{margin-top:6px;max-width:none}
+ .welcome-print{width:100px;right:4%;top:50%}
+ main .stop>a{grid-template-columns:36% 1fr;grid-template-rows:1fr}
+ main .copy{background:linear-gradient(#697a7d55 46%,transparent 46%) left top/1px 9px repeat-y}
+  .welcome-print{width:146px}
+}
+@media(max-width:760px) and (any-hover:hover){main nav{row-gap:78px} main .intro{margin-bottom:80px}}
+@media(prefers-reduced-motion:no-preference){
+ main .trail{animation:ink 1s .05s both}
+ main h1 span{animation:word .54s cubic-bezier(.2,.74,.3,1) backwards}
+ main .flight-sketch path{stroke-dasharray:260;animation:draw .9s .14s both}
+ main .stop{animation:pin .71s .07s cubic-bezier(.21,.84,.23,1.05) backwards;--side:-1}
+ main .play-stop{--side:1;animation-delay:.19s}
+ 
+}
+@keyframes pin{from{translate:0 32px;rotate:calc(6deg * var(--side));opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes ink{from{clip-path:inset(-22% 100% -20% -12%)}to{clip-path:inset(-22% -5% -20% -12%)}}
+@keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+@keyframes word{from{opacity:.1;translate:0 .2em;rotate:5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@media(max-width:619px),(min-width:620px) and (max-width:760px) and (min-height:516px){
+ html main h1{font-size:clamp(41px,11.9vw,64px);line-height:.99}
+ html main h1 span{display:block;width:max-content}
+ html main .note{max-width:60%;text-wrap:balance}
+ .welcome-print{top:43%;width:34%}
+ .airmail{top:48%;right:95%;width:86%}
+  .welcome-print{width:39%}
+}
+@media(max-height:515px) and (min-width:620px) and (max-width:1030px){
+ main .intro{margin-top:30px}
+  .welcome-print{right:1%;top:54%}
+ .airmail{width:90%}
+}
+@media(prefers-reduced-motion:reduce){main .stop *,main .stop{animation:none!important;transition:none!important}}
+.photo-art{text-align:center;font:600 clamp(24px,2.2vw,32px)/1.05 Notes,cursive;color:#1b3b47}
+.welcome-print .photo-art svg{display:block;width:100%;margin-bottom:4px}
+ .photo-art{display:block;background:white;transform:rotate(6deg);box-shadow:0 6px 12px #50392220,0 1px 3px #50392220;position:relative;padding:5% 5% 6%;font-size:clamp(22px,1.85vw,28px)}
+ .photo-art:before{content:"";position:absolute;top:-7%;left:29%;width:44%;height:14%;background:#e1cfabbd;transform:rotate(-12deg)}
+ .welcome-print{width:clamp(167px,15vw,212px)}
+ main .intro{margin-bottom:clamp(122px,15vh,165px)}
+@media(max-width:1120px){html .airmail{width:60%}}
+@media(max-width:760px),(max-width:1030px) and (max-height:515px){
+ html .airmail{display:block;width:56%;top:49%;right:102%;stroke-width:3px}
+ .airmail .tip{stroke-width:7px}
+ .photo-art{font-size:clamp(17px,5vw,24px)}
+  .welcome-print{width:36%}
+  .photo-art{font-size:clamp(15px,4.3vw,21px)}
+  main .intro{margin-bottom:35px}
+}
+@media(max-height:515px) and (min-width:620px) and (max-width:1030px){
+  .welcome-print{width:113px;right:7%}
+  .photo-art{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ main .tip{animation:point .25s .86s backwards}
+ main .photo-art{animation:mount .68s .12s backwards}
+ main .photo-art svg{animation:develop 1.6s .32s backwards}
+ main .fly{animation:glide 1.8s .42s backwards}
+}
+@keyframes point{from{opacity:0;translate:-5px 6px}}
+@keyframes mount{from{opacity:0;translate:0 -24px;rotate:-15deg}72%{rotate:3deg}}
+@keyframes develop{from{opacity:.08;filter:grayscale(1)}}
+@keyframes glide{from{translate:-34px 17px}}
+@media(max-width:760px),(max-height:515px) and (max-width:1030px){
+ html .trail{stroke-width:5;stroke-dasharray:8 12}
+ html .airmail .tip{stroke-width:8;transform-origin:312px 36px;transform:scale(1.25)}
+}
+@media(min-width:761px) and (min-height:516px) and (any-hover:hover){
+  main .intro{margin-bottom:156px}
+}
+@media(max-width:760px),(max-height:515px) and (max-width:1030px){ .welcome-print{top:52%}}
+@media(max-height:515px) and (min-width:620px) and (max-width:1030px){ .welcome-print{right:9%;top:55%} main .intro{margin-bottom:51px}}
+
+.photo-total{height:1.8em;margin-top:.13em;display:grid;align-items:center;container-type:inline-size}
+#guest:not([hidden]){display:grid;grid-template-columns:auto 3.1em;gap:.55em;align-items:center;justify-content:center;text-align:left;font:600 clamp(10px,7cqi,14px)/1.06 DM,sans-serif;color:#304941}
+#guest strong{font:700 clamp(23px,24cqi,46px)/.96 DM,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#184e40}
+@media(prefers-reduced-motion:no-preference){#guest:not([hidden]){animation:point .32s ease-out backwards}}
 </style><!-- portfolio-publishing:start -->
 <link rel="canonical" href="https://lakshyachopkar.com/">
 <meta property="og:url" content="https://lakshyachopkar.com/">
@@ -468,18 +590,34 @@ button, [role="button"], .stop > a, .stop > a .action, .note .inline-route, .pee
 <script defer src="/entrance/simple-analytics.js?v=20261114"></script>
 <!-- deploy:end -->
 <!-- portfolio-publishing:end -->
-</head><body><main><header class="mast"><div class="person"><img alt="" width="52" height="58" src="/entrance/5032a4c10fb1efab.webp" srcset="/entrance/5032a4c10fb1efab.webp 52w, /entrance/6b1d19dcca9dba55.webp 104w, /entrance/22c79b7bf8e0d560.webp 208w" sizes="(max-width: 700px) 36px, 52px"><div><b>Hi, I’m Lakshya Chopkar.</b><p class="role">AI-Native Experience Designer</p></div></div><aside class="visits" aria-live="polite" aria-atomic="true"><img alt="" src="/entrance/49cdd3462d2e1fe2.webp" width="40" height="40"><div><b>Glad you’re here.</b><span id="guest" hidden></span></div></aside><img class="monogram" alt="" width="57" height="42" src="/normal-portfolio/assets/identity/shared-curve/lc-ink.svg"></header>
+</head><body><main><header class="mast"><div class="person"><img alt="" width="52" height="58" src="/entrance/5032a4c10fb1efab.webp" srcset="/entrance/5032a4c10fb1efab.webp 52w, /entrance/6b1d19dcca9dba55.webp 104w, /entrance/22c79b7bf8e0d560.webp 208w" sizes="(max-width: 700px) 36px, 52px"><div><b>Hi, I’m Lakshya Chopkar.</b><p class="role">AI-Native Experience Designer</p></div></div><img class="monogram" alt="" width="57" height="42" src="/normal-portfolio/assets/identity/shared-curve/lc-ink.svg"></header>
 <section class="intro"><h1>Pick your <span>ticket.</span><svg class="flight-sketch" aria-hidden="true" viewBox="0 0 128 86" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 52C21 46 38 51 45 62C47 45 62 32 73 32M26 50Q39 53 44 59M77 13Q92 11 100 23Q102 12 120 7M95 59Q105 55 113 68Q116 61 123 60"/>
         </svg></h1>
-<p class="note">I design for screens and the things we hold.</p></section>
+<p class="note">I design for screens and the things we hold.</p><div class="welcome-print"><svg class="airmail" viewBox="0 0 360 160" aria-hidden="true" fill="none">
+  <path id="voyage" d="M8 111 C65 158 193 108 164 49 C140 5 91 65 142 95 S273 96 312 36"/>
+  <use href="#voyage" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 8" class="trail"/>
+  <path class="tip" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M282 47 Q300 44 312 36 L314 63"/></svg><div class="photo-art">
+<svg aria-hidden="true" viewBox="0 0 240 138">
+<rect width="240" height="138" fill="#bcdfea"/>
+<circle cx="167" cy="51" r="32" fill="#ffcf75"/>
+<path d="M0 70Q60 27 127 72T240 51V138H0" fill="#7aa895"/>
+<path d="M0 68Q95 106 147 76T240 86V138H0" fill="#36675d"/>
+<path d="M0 95Q65 70 151 91T240 81V138H0" fill="#a5c384"/>
+<path d="M123 86C165 91 185 102 114 110S91 130 103 140H47Q7 118 108 105T123 86" fill="#fff0c5"/>
+<g id="fir"><path stroke="#744127" stroke-width="4" d="M33 65v44"/><path fill="#154c43" d="M33 26L19 60H25L12 90H54L42 60H48Z"/><path fill="#266855" d="M33 26L19 60H25L12 90H33Z"/></g>
+<use href="#fir" transform="translate(43 30) scale(.65)"/><use href="#fir" transform="translate(165 29) scale(.85)"/>
+<g class="fly" stroke="#203e4b" stroke-width="2" fill="none" stroke-linecap="round"><path d="M63 37q10 -2 16 6q2 -11 14 -13M97 24q5 -2 10 4q1 -7 10 -9"/></g>
+<path d="M145 120l8 -1m15 -5 6 1m-162 -7 5 1m153 18 5 -2m39 -8 7 -1m-97 16 10 -4" stroke="#fcf5ae" stroke-width="3"/>
+</svg>
+<div>Glad you’re here!</div><div class="photo-total" aria-live="polite" aria-atomic="true"><span id="guest" hidden></span></div></div></div></section>
 <nav aria-label="Portfolio paths">
 <div class="stop work-stop"><div class="ticket-guest" aria-hidden="true"><img alt="" src="/entrance/66cdecd2a9c00aca.webp" width="202" height="338" decoding="async"><span>Case studies? Right this way.</span></div><a class="work" href="/normal-portfolio/" target="_top">
 <div class="scene" aria-hidden="true"><span class="rough"><span class="drawing"></span><b>Grip study</b></span></div>
-<div class="copy"><h2>View my work</h2><p>Eight projects, from a syringe grip to a game you can hold.</p></div></a></div>
+<div class="copy"><div class="stub" aria-hidden="true"><span>01</span> PORTFOLIO<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></div><h2>View my work</h2><p>Eight projects, from a syringe grip to a game you can hold.</p></div></a></div>
 <div class="stop play-stop"><div class="ticket-guest" aria-hidden="true"><img alt="" src="/entrance/66cdecd2a9c00aca.webp" width="202" height="338" decoding="async"><span>Howdy! I’ll meet you by the bike.</span></div><a class="play" href="/bicycle-world/dist/" target="_top">
 <div class="scene"><picture><source media="(max-width: 599px) and (pointer: coarse), (max-height: 535px) and (pointer: coarse)" srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE2NCAzIDE4OCAyMDciIGFyaWEtaGlkZGVuPSJ0cnVlIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHdpZHRoPSIxODgiIGhlaWdodD0iMjA3Ij48ZGVmcz48ZyBpZD0iYmlyZHMiIHN0cm9rZT0iIzI4NTA0NCIgc3Ryb2tlLXdpZHRoPSIyLjEiPjxwYXRoIGQ9Ik0wIDEwcTEyLTUgMTggNXEyLTE0IDE5LTE1TTM0IDI4cTctMyAxMCA0cTEtOCAxMS04Ii8+PC9nPjxnIGlkPSJmbHVmZiIgZmlsbD0iI2ZmZmRmNiIgc3Ryb2tlPSIjNDc3YTc2IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0wIDBxMi0xOSAyMi0xNGM0LTM4IDU5LTQxIDY5LTRxMjctNiAyOSAxN1oiLz48cGF0aCBkPSJNMTYgNWg2OG05LTFoOCIvPjwvZz48bGluZWFyR3JhZGllbnQgaWQ9ImRheSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjY2ZlYWYzIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2ZmZjRkOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M0ZGNiMSIvPjwvbGluZWFyR3JhZGllbnQ+PGcgaWQ9ImJydXNod2luZyIgc3Ryb2tlPSIjNGQzNzJiIiBzdHJva2Utd2lkdGg9IjEuMzUiPjxwYXRoIGQ9Ik0wIC0xUTMgLTEwIDExIC0xMVExNiAtMTAgMTIgLTNMOSAxUTEzIDcgOCA5UTIgOSAwIDNaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz48cGF0aCBkPSJNMSAyUTYgMCA5IDFNMSAxTDkgLTciIHN0cm9rZS13aWR0aD0iLjkyIi8+PHBhdGggZD0iTTcgLTlRMTUgLTE0IDEzIC02TDExIC00UTEyIC05IDcgLTlaIiBmaWxsPSIjNTEzNjI0IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSI5LjEiIGN5PSItNi4zIiByPSIxLjY1IiBmaWxsPSIjZmZmOWRjIiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSI2LjciIGN5PSI1LjEiIHI9IjEuMyIgZmlsbD0iI2ZmZjlkYyIgc3Ryb2tlPSJub25lIi8+PC9nPjxnIGlkPSJidXR0ZXJmbHktYm9keSIgc3Ryb2tlPSIjNGMzNzJjIj48cGF0aCBkPSJNMCAtNFEwIC03IDMgLTlNMCAtNFEwIC04IC0zIC05IiBzdHJva2Utd2lkdGg9IjEuMjUiLz48cGF0aCBkPSJNMCAtM1Y1IiBzdHJva2Utd2lkdGg9IjMiLz48L2c+PC9kZWZzPjxyZWN0IHg9IjAiIHk9Ii0yNiIgd2lkdGg9IjUyMCIgaGVpZ2h0PSIyNDkiIGZpbGw9InVybCgjZGF5KSIvPjxnIGlkPSJyaWRnZSI+PGNpcmNsZSBpZD0ic3VucmlzZSIgY3g9IjMwMCIgY3k9IjQzIiByPSIzMiIgZmlsbD0iI2Y4Y2Q4MyIvPjxwYXRoIGQ9Ik0tMTggMTU3cTEwMS0xMDggMTg3LTUzUTI0NyA2OCAzMDEgODZUNTIxIDEzNFE2NDggNTggODE1IDExMlE5MzkgNzcgMTEyNyAxMzJRMTI0MCAxNSAxNDEwIDEzNkwxNDczIDE1NUgtMTgiIGZpbGw9IiNkNmU2ZDciLz48dXNlIGhyZWY9IiNiaXJkcyIgeD0iMTg1IiB5PSIzMCIvPjwvZz48ZyBpZD0ibGFuZSI+PHBhdGggaWQ9ImJyaWRnZS13YXRlciIgZD0iTTYwIDE1N3E1OS0xMiAxMDYgMHQ5OSAwdDExMiAydDkxLTFjLTggOS02NSAxMC04NCAxNHMxNiA1IDMgOWMtMzMgMTAtMTA0IDQtMTE5IDlsLTQxIDRjLTczLTItMTE4LTEwLTk5LTE1bDM1LTZjLTMyLTMtODItMy0xMDMtMTZaIiBmaWxsPSIjYmRkOGQwIi8+PGcgaWQ9ImJyaWRnZS1saW5lcyIgY2xhc3M9InRyYWlsLXJpcHBsZXMiIHN0cm9rZT0iI2Y2ZjllZiIgc3Ryb2tlLXdpZHRoPSIyLjUiPjxwYXRoIGQ9Im0xNDIgMTY4IDc3LTJtLTM3IDEzIDQ0LTJtMzAgOSA2Ny0ybS0yMy0xNCA3Ni0ybS0yNSA5IDEzLTFtLTEzMy05aDI3Ii8+PC9nPjxwYXRoIGQ9Ik0xMTMgMTUwcTE0NS0yNyAyOTQgMWwtNiAxMHEtMTQ5LTUtMjc4IDFaIiBmaWxsPSIjOGFhZWEzIiBvcGFjaXR5PSIuMzkiLz48ZyBmaWxsPSIjODBhYTkyIj48cGF0aCBkPSJNMzEgMTU3cTE3LTE4IDMyLTE3cTE4LTI2IDUyIDZsMzMgMTRxLTQyIDExLTExNy0zWiIvPjxwYXRoIGQ9Ik0zOTIgMTYwcTMxLTE1IDQ1LTE2cTE2LTIyIDM2IDJsMjAgMTFxLTY0IDEzLTEwMSAzWiIvPjwvZz48cGF0aCBkPSJtMzkgMTU3IDM4LTVtMzMyIDVxMjQtNiA3My0xIiBzdHJva2U9IiM0MjZjNTciIHN0cm9rZS13aWR0aD0iMiIvPjxnIHN0cm9rZT0iIzI4NTA0NCIgc3Ryb2tlLXdpZHRoPSIxLjYiPjxwYXRoIGQ9Ik05MSAxNTNWOTFtNDQgNTV2LTMxbTI5MiAzMnYtMzVtMzUgNDItMi0zMCIvPjxwYXRoIGQ9Ik05MSA2NCA2OSAxMTJsMTEtNS0xNyAyOXEyNy0yIDU0IDBsLTE2LTI5IDEwIDVaIiBmaWxsPSIjNDU3YTYxIi8+PHBhdGggZD0iTTkxIDY1djcwbDI0IDEtMTUtMzAgMTAgNVoiIGZpbGw9IiMzMzY0NTEiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Im03OSAxMjQgMTEtNiA5IDNNODMgMTAxbDYtNW0yIDMydi0xNSIgc3Ryb2tlPSIjYTBiZjkyIi8+PHBhdGggZD0ibTEzNSA5My0xNyAzNyA3LTQtOSAxNmgzOWwtMTEtMTggNyA1WiIgZmlsbD0iIzczOWE3MSIvPjxwYXRoIGQ9Im0xMjggMTM0IDctNSAxMCA2bS0xMC02djEyIi8+PHBhdGggZD0iTTQyNyA4MSA0MDUgMTIxbDExLTUtMTUgMjMgNTEtMS0xNS0yMyA5IDVaIiBmaWxsPSIjMzg2ZDU1Ii8+PHBhdGggZD0ibTQxMyAxMzEgMTMtNyAxMSA1bS0xMS02djE0bS05LTI0IDktNiA4IDQiIHN0cm9rZT0iI2EzYzY5OSIvPjxwYXRoIGQ9Ik00NTkgMTAzcS0yNiA0MC0xMyA0MWwzMi0xWiIgZmlsbD0iIzY1OGY2OSIvPjwvZz48ZyBzdHJva2U9IiM5NzQzMzgiIHN0cm9rZS13aWR0aD0iMi42Ij48cGF0aCBkPSJNOTQgMTU0cTE2NS0yNiAzMzIgMGwtMSA1cS0xNjctMjItMzMwIDBaIiBmaWxsPSIjYzY2NDRiIi8+PHBhdGggZD0iTTEyMiAxNTZ2MTBtMTMtMTF2MTRtMjQ4LTE0djE0bTE0LTEydjlNMTA0IDE1MXYtMTZtMzIgMTN2LTE4bTM0IDE0di0xOG0zNiAxNXYtMThtMzYgMTZ2LTE4bTM2IDE4di0xOG0zNiAyMHYtMThtMzYgMjF2LTE4bTM0IDIydi0xOG0zMiAyMXYtMTYiLz48cGF0aCBkPSJNOTkgMTM3cTE1OS0yNyAzMjIgMCIgc3Ryb2tlPSIjYmI1NzQzIiBzdHJva2Utd2lkdGg9IjMuOCIvPjxwYXRoIGQ9Ik0xMDUgMTU4cTc2LTExIDE0Ny0xMm00NCAwcTYzIDIgOTkgOSIgc3Ryb2tlPSIjN2IzNzJmIiBzdHJva2Utd2lkdGg9IjEuNyIvPjwvZz48L2c+PGcgaWQ9InRpcmUtc2hhZG93IiBzdHJva2U9IiMyMzQ2MzEiIG9wYWNpdHk9Ii4yIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTggMTQzKSI+PHBhdGggZD0iTS00MiAwcTI3LTQgODUgMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTS00NyAzaDMxbTEzIDBoNDgiLz48L2c+PGcgaWQ9Im1lYWRvdyIgcG9pbnRlci1ldmVudHM9Im5vbmUiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZyBkYXRhLXdpbmctcGFpcj0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDUgOTApIHJvdGF0ZSgtMTMpIHNjYWxlKC43NCkiIGNvbG9yPSIjZjdiODNlIj48dXNlIGRhdGEtaGFsZj0iIiBocmVmPSIjYnJ1c2h3aW5nIi8+PHVzZSBkYXRhLWhhbGY9IiIgaHJlZj0iI2JydXNod2luZyIgdHJhbnNmb3JtPSJzY2FsZSgtMSAxKSIvPjx1c2UgaHJlZj0iI2J1dHRlcmZseS1ib2R5Ii8+PC9nPjxnIGRhdGEtd2luZy1wYWlyPSIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMiAxOTApIiBjb2xvcj0iI2VmNzM1MCI+PHVzZSBkYXRhLWhhbGY9IiIgaHJlZj0iI2JydXNod2luZyIvPjx1c2UgZGF0YS1oYWxmPSIiIGhyZWY9IiNicnVzaHdpbmciIHRyYW5zZm9ybT0ic2NhbGUoLTEgMSkiLz48dXNlIGhyZWY9IiNidXR0ZXJmbHktYm9keSIvPjwvZz48ZyBkYXRhLXdpbmctcGFpcj0iIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTggMTg0KSIgY29sb3I9IiM3NGM5ZGMiPjx1c2UgZGF0YS1oYWxmPSIiIGhyZWY9IiNicnVzaHdpbmciLz48dXNlIGRhdGEtaGFsZj0iIiBocmVmPSIjYnJ1c2h3aW5nIiB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIi8+PHVzZSBocmVmPSIjYnV0dGVyZmx5LWJvZHkiLz48L2c+PC9nPjxnIGlkPSJwZWRhbHMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1OCAxNDIpIHNjYWxlKDEuMDgpIj48ZyBzdHJva2U9IiMyMDNkM2EiIHN0cm9rZS13aWR0aD0iMy4yIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjYgLTE3KSI+PGNpcmNsZSByPSIxNi41IiBmaWxsPSIjZjRmNGU0IiBmaWxsLW9wYWNpdHk9Ii44OSIvPjxwYXRoIGNsYXNzPSJ0cmFpbC13aGVlbCIgZD0iTS0xNCAwaDI4TTAtMTR2MjhNLTEwLTEwIDEwIDEwTTEwLTEwLTEwIDEwIiBzdHJva2Utd2lkdGg9IjEuMTUiIHN0cm9rZT0iIzg3YTlhMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNyAtMTcpIj48Y2lyY2xlIHI9IjE2LjUiIGZpbGw9IiNmNGY0ZTQiIGZpbGwtb3BhY2l0eT0iLjg5Ii8+PHBhdGggY2xhc3M9InRyYWlsLXdoZWVsIiBkPSJNLTE0IDBoMjhNMC0xNHYyOE0tMTAtMTAgMTAgMTBNMTAtMTAtMTAgMTAiIHN0cm9rZS13aWR0aD0iMS4xNSIgc3Ryb2tlPSIjODdhOWEzIi8+PC9nPjxwYXRoIGlkPSJmYXItbGVnIiBkPSJNLTExLTQ3IDUtMzctNy0yMiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2U9IiMxYzMwMmQiLz48cGF0aCBkPSJtLTI2LTE3IDE2LTI0IDggMjMtMjQgMU0tMi0xOGwyMC0yNS0yOCAyIiBzdHJva2U9IiMyMjY2NTUiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Im0tMi0xOC0xMC0zMm0zOSAzMy0xMi0zMiAxMi0ycTUgMSA0IDZNLTM2LTM2aDIxIiBzdHJva2Utd2lkdGg9IjIuOCIvPjxwYXRoIGQ9Ik0tMTktNDloMTQiIHN0cm9rZT0iIzg3M2QyNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTS0zNi00NGgxNnYxMGgtMTZaIiBmaWxsPSIjZDE3YjQ0IiBzdHJva2Utd2lkdGg9IjEuOCIvPjxwYXRoIGQ9Ik0tMzAtNDR2OW00LTl2OSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48ZyBpZD0icmlkZXItYm9keSIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNNS03N3EtMTIgNC0yMiAyMmwzIDcgMTAgMiAxNi0yMEw4LTc3WiIgZmlsbD0iIzI1NTZhZSIvPjxwYXRoIGQ9Ik0tMTMtNTVxLTUtMy00LTlsOS0xMnE3LTQgMTIgMmwtMTAgMTVxLTIgNS03IDRaIiBmaWxsPSIjZGQ4ODQ2Ii8+PHBhdGggZD0iTS05LTY4bDYgNCIgc3Ryb2tlPSIjZmZkZGEwIi8+PHBhdGggZD0iTTEwLTY4bDQgMTEgMTIgNiIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBhdGggZD0iTTEwLTY4bDQgMTEgMTIgNiIgc3Ryb2tlPSIjMmY2N2JjIiBzdHJva2Utd2lkdGg9IjUuNSIvPjxwYXRoIGQ9Ik0yNS01MWgzIiBzdHJva2U9IiNmM2IxNzIiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0xMC03MmwyLTZxOCAyIDktM2wzLTItMi0zcS0xLTEwLTExLTgtMTAgMi02IDEzbDIgMy0yIDRaIiBmaWxsPSIjZTlhMDY0Ii8+PGNpcmNsZSBjeD0iMTguNSIgY3k9Ii04NiIgcj0iMS4xNSIgZmlsbD0iIzE3M2QzOCIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTTUtNzdxLTYtMy0zLTEybDEyLTEtMiA2cS02LTMtMyA0WiIgZmlsbD0iIzI4MzkzMCIvPjxwYXRoIGQ9Ik0xLTg1cS0yLTExIDktMTMgMTAtMiAxNCA5WiIgZmlsbD0iI2ZmYjUzZCIvPjxwYXRoIGQ9Ik05LTk3cTUgMSA2IDVNNy05NmwtMyA1IiBzdHJva2Utd2lkdGg9IjEuNTUiLz48cGF0aCBpZD0ic2NhcmYiIGQ9Ik02LTc2US02LTg0LTE3LTc3VC0zOS04MkwtMzQtNzFRLTI2LTY1LTE1LTcxVDUtNzBaIiBmaWxsPSIjZTE2NjQyIiBzdHJva2U9IiM4OTNiMmUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHBhdGggZD0iTTUtNzdsOCAzLTIgNS0xMC00WiIgZmlsbD0iI2ViNmI0NSIgc3Ryb2tlPSIjODkzYjJlIiBzdHJva2Utd2lkdGg9IjEuNCIvPjwvZz48Y2lyY2xlIGN4PSItMiIgY3k9Ii0xOCIgcj0iNCIgZmlsbD0iI2U3Yjk3MCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggaWQ9ImNyYW5rIiBkPSJNLTItMThsNiA2IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBpZD0ibGVnLWxpbmUiIGQ9Ik0tMTEtNDggNS0zNiA0LTEyIiBzdHJva2Utd2lkdGg9IjkiLz48cGF0aCBpZD0ibmVhci1sZWciIGQ9Ik0tMTEtNDggNS0zNiA0LTEyIiBzdHJva2U9IiM0ODU5NTAiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGlkPSJzaG9lIiBkPSJNMS0xMmgxMCIgc3Ryb2tlLXdpZHRoPSI0LjMiIHN0cm9rZT0iIzlmNDEyNiIvPjwvZz48L2c+PC9zdmc+"><img fetchpriority="high" class="poster" alt="" src="/entrance/garden-bridge-665b6b25fc1b.webp"></picture><video muted playsinline preload="none" aria-hidden="true" data-clip="/entrance/garden-bridge-13ff977bcd8f.mp4"></video></div>
-<div class="copy"><h2>Ride through my garden</h2><p>Find my projects and cloud photos in a world built from childhood memories.</p></div></a></div>
+<div class="copy"><div class="stub" aria-hidden="true"><span>02</span> PLAY MODE<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></div><h2>Ride through my garden</h2><p>Find my projects and cloud photos in a world built from childhood memories.</p></div></a></div>
 </nav></main><script>// Desktop-site mode can widen the viewport and replace the Android user agent.
 (() => {
   const {userAgent, platform, userAgentData, maxTouchPoints} = navigator;
