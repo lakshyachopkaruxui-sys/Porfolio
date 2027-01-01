@@ -170,7 +170,6 @@ function primeTicketView(nodes){
   // Preserve the real vertex layouts and caster combinations. Geometry
   // alone is not a unique key (different meshes can share a buffer).
   const candidates=new Set(nodes);
-  scene.traverseVisible(n=>{if(n.castShadow&&n.isMesh)candidates.add(n);});
   const pending=new Map(),queue=[];
   for(const node of candidates){
     const material=Array.isArray(node.material)?node.material[0]:node.material;
@@ -180,10 +179,13 @@ function primeTicketView(nodes){
     pending.get(program).push(node);
   }
   for(const group of pending.values()){
-    for(let i=0;i<group.length;i+=16)queue.push(group.slice(i,i+16));
+    // First use can link a new pipeline. Split that cost from the
+    // uploads and skinning of the remaining meshes in the group.
+    queue.push(group.slice(0,1));
+    for(let i=1;i<group.length;i+=16)queue.push(group.slice(i,i+16));
   }
   const gl=renderer.getContext();
-  let fence=null;
+  let fence=null,layoutsPending=true;
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);return;}
     if((fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
@@ -191,8 +193,27 @@ function primeTicketView(nodes){
       requestAnimationFrame(warm);return;
     }
     if(fence){gl.deleteSync(fence);fence=null;}
+    if(!queue.length&&layoutsPending){
+      // Revisit the scene in small mixed batches after linking. Include
+      // late arrivals and off-camera shadows missed by the first pass.
+      layoutsPending=false;
+      const night=gardenLighting?.progress??0,lighter=!renderSettings.ambientMotion;
+      try{
+        followSky?.update({camera,focus,time,active:ridingView==='follow',reduced,lighter,night});
+      }catch(error){console.warn('Skipping optional sky preparation',error);}
+      let batch=[],indices=0;
+      scene.traverseVisible(n=>{
+        if(!(n.isMesh||n.isLine||n.isSprite||n.isPoints)||!n.geometry)return;
+        const cost=(n.geometry.index?.count??n.geometry.attributes.position?.count??0)*
+          (n.isInstancedMesh?n.count:1);
+        if(batch.length&&(batch.length>=32||indices+cost>60000)){
+          queue.push(batch);batch=[];indices=0;
+        }
+        batch.push(n);indices+=cost;
+      });
+      if(batch.length)queue.push(batch);
+    }
     if(!queue.length){
-      window.frameElement.dataset.gardenPrimed='true';
       performance.mark('garden-prime-complete');
       return;
     }
@@ -204,6 +225,7 @@ function primeTicketView(nodes){
     const excluded=new Map(),viewport=renderer.getViewport(new THREE.Vector4());
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
+    const depth=sun.shadow.getViewport(0),savedDepth=depth.clone();
     try{
       scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
@@ -213,7 +235,11 @@ function primeTicketView(nodes){
       // Warm a caster's depth pipeline in the same batch as its material.
       // Batches without casters can use the existing shadow attachment.
       shadows.autoUpdate=auto&&(!sun.shadow.map||[...batch].some(node=>node.castShadow));
-      renderer.setViewport(0,0,8,8);
+      // Prime depth at a fraction of the shadow resolution. The main
+      // viewport must cover enough pixels for small objects to reach
+      // the fragment shader even in the overhead view.
+      depth.set(0,0,128/sun.shadow.mapSize.x,128/sun.shadow.mapSize.y);
+      renderer.setViewport(0,0,128,96);
       renderer.render(scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
@@ -221,6 +247,7 @@ function primeTicketView(nodes){
     }catch(error){console.warn('Skipping optional warmup',error);}
     finally{
       renderer.setViewport(viewport);
+      depth.copy(savedDepth);
       shadows.autoUpdate=auto;
       for(const [n,mask] of excluded)n.layers.mask=mask;
     }

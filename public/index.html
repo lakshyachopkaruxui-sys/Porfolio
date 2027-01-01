@@ -2381,9 +2381,9 @@ calm.addEventListener('change', stopClips);
           visit.covering=false;
           ready();
         });
-        // Let the first moving cloud frame reach the compositor before
-        // submitting the game. A fully primed ride can wait for coverage.
-        if(!game?.dataset?.gardenPrimed)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        // Give the compositor the first moving cloud frame, then submit
+        // the ride under cover. Reveal still waits for the actual scene.
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
           if(visit.covering)ready();
         }));
       },
