@@ -191,7 +191,9 @@ function label(text,on=false){
 let actorReady=false,still=false,abandoned=false,autoPending=true;
 function available(){
  if(bridge?.leaving||abandoned)return;
- hear.disabled=false;label('Hear Woody');
+ hear.disabled=false;
+ if(!sound.paused)label('Pause voice',true);
+ else label(sound.ended?'Hear again':sound.currentTime>0?'Resume voice':'Hear Woody');
 }
 window.guideUnavailable=()=>{still=true;autoPending=false;bridge?.painted?.();available()};
 let modelPainted=false,sceneShown=!bridge;
@@ -202,7 +204,7 @@ function startWhenVisible(){
  available();
  if(autoPending&&!document.hidden){autoPending=false;speak(true)}
 };
-window.guideReady=()=>{modelPainted=true;bridge?.painted?.();startWhenVisible()};
+window.guideReady=()=>{still=false;modelPainted=true;bridge?.painted?.();startWhenVisible()};
 function revealed(){
  const stage=$('#stage');
  const animations=stage.getAnimations?.()||[];
@@ -283,7 +285,7 @@ if(bridge){
  .then(()=>requestAnimationFrame(()=>{
    if(!document.body.isConnected)return;
    launch();
-   bridge.mounted(revealed);
+   bridge.mounted(revealed,window.guideUnavailable);
  }));
 }else{
  play(choice);requestAnimationFrame(draw);
