@@ -679,6 +679,8 @@ window.createTicketFrame=function(){
       node.inert=true;
       node.setAttribute('aria-hidden','true');
       node.dataset.ticketStandby='true';
+      // The shell already animates the ticket crossing. Skip the nested logo modal.
+      node.dataset.portfolioRestore='true';
       node.title='Lakshya’s portfolio';
       node.allow='autoplay; clipboard-write; fullscreen';
       node.allowFullscreen=true;
@@ -1816,7 +1818,7 @@ calm.addEventListener('change', stopClips);
     // A parked Play view already provided the opening. The paper handoff
     // replaces a second modal welcome only when crossing back into the studio.
     const fromGarden=Boolean(parked && path==='/normal-portfolio/');
-    if (restoring || fromGarden) frame.dataset.portfolioRestore = 'true';
+    if (restoring || fromGarden || (crossingClouds && path==='/normal-portfolio/')) frame.dataset.portfolioRestore = 'true';
     // The phone ticket and its ready bridge show the same illustration.
     // When the controller has already bound the buttons, reveal that actual
     // scene directly. Keep the loading artwork for a cold or in-flight ride.
