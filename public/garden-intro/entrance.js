@@ -188,7 +188,35 @@ function label(text,on=false){
  $('#hear span').textContent=text;
  hear.setAttribute('aria-pressed',String(on))
 }
+let actorReady=false,still=false,abandoned=false,autoPending=true;
+function available(){
+ if(bridge?.leaving||abandoned)return;
+ hear.disabled=false;label('Hear Woody');
+}
+window.guideUnavailable=()=>{still=true;autoPending=false;available()};
+let modelPainted=false,sceneShown=!bridge;
+function startWhenVisible(){
+ if(!modelPainted||!sceneShown)return;
+ if(actorReady||bridge?.leaving||abandoned)return;
+ actorReady=true;
+ available();
+ if(autoPending&&!document.hidden){autoPending=false;speak(true)}
+};
+window.guideReady=()=>{modelPainted=true;startWhenVisible()};
+function revealed(){
+ const stage=$('#stage');
+ const animations=stage.getAnimations?.()||[];
+ const show=()=>{sceneShown=true;startWhenVisible()};
+ if(animations.length)Promise.allSettled(animations.map(a=>a.finished)).then(show);
+ else show();
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){if(!sound.paused)sound.pause()}
+ else if(actorReady&&autoPending&&!abandoned&&!bridge?.leaving){autoPending=false;speak(true)}
+});
 async function speak(auto=false){
+ if(abandoned||bridge?.leaving||(!actorReady&&!still))return;
+ autoPending=false;
  try{
   if(sound.error)sound.load();
   if(sound.ended)sound.currentTime=0;
@@ -199,10 +227,10 @@ async function speak(auto=false){
  }
 }
 hear.onclick=()=>{if(sound.paused)speak();else sound.pause()};
-sound.onplaying=()=>label('Pause voice',true);
+sound.onplaying=()=>{if(abandoned||bridge?.leaving){sound.pause();return}label('Pause voice',true)};
 sound.onpause=()=>label(sound.currentTime>0&&!sound.ended?'Resume voice':'Hear Woody');
 sound.onended=()=>label('Hear again');
-window.addEventListener('pagehide',()=>sound.pause());
+window.addEventListener('pagehide',()=>{abandoned=true;sound.pause()});
 if(bridge){
  $('#start').onclick=e=>{
    e.preventDefault();
@@ -211,7 +239,7 @@ if(bridge){
    const button=e.currentTarget;
    setTimeout(()=>{if(button.hasAttribute('aria-busy'))button.textContent='Preparing ride…'},600);
    hear.disabled=true;
-   bridge.ride();
+   autoPending=false;bridge.ride();
  };
  $('.mark').onclick=e=>{e.preventDefault();bridge.tickets()};
 }
@@ -235,9 +263,12 @@ function launch(){
 function loadGuide(){
  if(!document.body.isConnected||bridge?.leaving)return;
  const tag=document.createElement('script');
- tag.src='/garden-intro/guide.js';
+ tag.onerror=window.guideUnavailable;
+ tag.src='/garden-intro/guide.js?v=169';
  document.body.append(tag);
 }
+hear.disabled=true;label('Getting ready…');
+loadGuide();
 if(bridge){
  if(!sound.paused)label('Pause voice',true);
  if(sound.ended)label('Hear again');
@@ -252,8 +283,8 @@ if(bridge){
  .then(()=>requestAnimationFrame(()=>{
    if(!document.body.isConnected)return;
    launch();
-   bridge.mounted(loadGuide);
+   bridge.mounted(revealed);
  }));
 }else{
- play(choice);requestAnimationFrame(draw);speak(true);loadGuide();
+ play(choice);requestAnimationFrame(draw);
 }
