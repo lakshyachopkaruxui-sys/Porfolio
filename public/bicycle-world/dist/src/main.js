@@ -157,6 +157,33 @@ function ticketWelcomeActive(){
   return host?.dataset.gardenHost==='welcome' && host.ownerDocument.getElementById('garden-welcome')?.open;
 }
 let rideUnderCover=false;
+let finalSamplePending=false;
+// The first camera also draws combinations of materials that individual
+// mesh samples miss. Prepare those once after narration, without taking
+// focus, running the simulation or retaining a stale frame for the ride.
+function sampleOpeningView(){
+  if(!finalSamplePending||running||enteredGarden||failed||abandoned||document.hidden||
+     !ready||inPortfolio||hasOverlay()||cloudTransition.snapshot.active||
+     navigator.scheduling?.isInputPending?.()||!ticketWelcomeActive())return;
+  const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
+  const bridge=panel?.gardenBridge;
+  if(!bridge?.voice?.ended||bridge.leaving||panel.inert)return;
+  finalSamplePending=false;
+  const viewport=renderer.getViewport(new THREE.Vector4());
+  const original=sun.shadow;
+  let sample;
+  try{
+    sample=original.clone();
+    sample.mapSize.setScalar(128);
+    sun.shadow=sample;
+    prepareRideBindings();
+    renderer.setViewport(0,0,128,96);
+    renderWorld(true);
+    renderer.getContext().flush();
+    performance.mark('garden-opening-sampled');
+  }catch(error){console.warn('Optional opening sample skipped',error);}
+  finally{sun.shadow=original;renderer.setViewport(viewport);sample?.dispose();}
+}
 // Program linking can leave expensive first-use GPU work. Prime visible
 // programs in small batches on the hidden canvas. The first real draw still renders every mesh and the full shadows.
 function primeTicketView(nodes){
@@ -187,8 +214,16 @@ function primeTicketView(nodes){
   // Double-sided transparent material has two passes on first use.
   const passes=mesh=>Number(mesh.material?.transparent&&mesh.material?.side===THREE.DoubleSide);
   riders.sort((a,b)=>passes(b)-passes(a));
+  const landscape=[...samples.values()].filter(mesh=>!mesh.isSkinnedMesh);
+  const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
+  // A covered desktop can prepare the rider and two common instanced
+  // materials with a single shadow setup. Keep individual submissions
+  // during narration, including if the cover lifts before warm() runs.
+  const early=new Set(landscape.filter(n=>n.isInstancedMesh&&n.material?.isMeshStandardMaterial).slice(0,2));
   for(const mesh of riders)queue.push([mesh]);
-  for(const mesh of samples.values())if(!mesh.isSkinnedMesh)queue.push([mesh]);
+  for(const mesh of early)queue.push([mesh]);
+  for(const mesh of landscape)if(!early.has(mesh))queue.push([mesh]);
+  let first=true;
   const gl=renderer.getContext();
   // The hidden depth samples use a private, small attachment. Never
   // clear a full-size shadow map for every individual program.
@@ -230,12 +265,15 @@ function primeTicketView(nodes){
     }
     if(!queue.length){
       preview.dispose();
+      finalSamplePending=true;
       performance.mark('garden-prime-complete');
       return;
     }
     // Share the GPU with the speaking guide. Never queue consecutive
     // batches while the previous one is outstanding.
-    const batch=new Set(queue.shift());
+    const take=first&&panel?.inert&&riders.length?riders.length+early.size:1;
+    first=false;
+    const batch=new Set(queue.splice(0,take).flat());
     // The first full pass is the real ride. Avoid a second, hidden
     // all-material shadow pass while the greeting is speaking.
     const excluded=new Map(),viewport=renderer.getViewport(new THREE.Vector4());
@@ -287,7 +325,6 @@ function primeTicketView(nodes){
   if(queue.length){
     // Overlap one driver submission with the opaque arrival, before
     // narration owns the frame budget. Keep input and painting ahead.
-    const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
     if(panel?.inert)setTimeout(warm,0);
     else requestAnimationFrame(warm);
   }else preview.dispose();
@@ -858,6 +895,7 @@ function finishPaperSky(event){
 }
 if(tabletEntry)$('welcome-handoff').addEventListener('animationend',finishPaperSky);
 function completeWelcome(showGuidance=true){
+  finalSamplePending=false;
   releasePortraitFence();
   clearBindingFence();
   entranceMaps.clear();
@@ -2062,7 +2100,7 @@ async function initialize(){
         if(!touchTablet)applyRenderQuality();
         renderer.setClearColor('#ffffff',1);
         if(!touchTablet)cloudVolume=createCloudVolume();
-        renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stillPortrait=false;parkedSun=null;drawnGardenFrame=-1;pendingDraw=null;portraitFence=null;bindingFence=null;linkedSerially=false;pendingBindings.clear();if(!startupComplete){failed=true;startupController.abort();}showWorldFailure('The 3D view was interrupted. Retry the world, or keep reading the projects.');});
+        renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();finalSamplePending=false;stillPortrait=false;parkedSun=null;drawnGardenFrame=-1;pendingDraw=null;portraitFence=null;bindingFence=null;linkedSerially=false;pendingBindings.clear();if(!startupComplete){failed=true;startupController.abort();}showWorldFailure('The 3D view was interrupted. Retry the world, or keep reading the projects.');});
         renderer.domElement.addEventListener('webglcontextrestored',()=>{
           if(!startupComplete||failed)return;
           ready=true;window.__playStartup?.finish('ready');if(!inPortfolio)mainLoop.start();$('failure').hidden=true;$('start').disabled=false;if(!running){if(enteredGarden)start({skipWelcome:true,resuming:true});else $('welcome').hidden=false;}
@@ -2516,7 +2554,7 @@ function frame(now){
     // frame to start the greeting before submitting another on slow GPUs.
     if(portraitWidth>0&&welcomeFlow.snapshot.phase==='welcome'&&
         (window.frameElement?.inert||window.frameElement?.ownerDocument?.getElementById('portfolio-loading')))return;
-    if(ticketWelcomeActive() && welcomeFlow.snapshot.phase==='welcome')return;
+    if(ticketWelcomeActive() && welcomeFlow.snapshot.phase==='welcome'){sampleOpeningView();return;}
     if(paperSky&&!welcomePainted&&portraitWidth>0&&welcomeFlow.snapshot.phase==='welcome'){
       welcomePainted=true;requestAnimationFrame(greetAtEntry);return;
     }
