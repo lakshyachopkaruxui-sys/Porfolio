@@ -75,11 +75,38 @@ export function mountPlayMusic({notify = () => {}} = {}) {
     (select.closest('label') || select).after(levelControl);
   }
 
+  // A clip ending and the next one mounting can straddle several paints.
+  // Wait for a real gap before letting the soundtrack back in.
+  let voiceHeld = false, releaseVoice = null;
+  function holdForSpeech() {
+    const speaking = document.querySelector(
+      '#oak-lab[open][data-narrating="true"],audio[data-woody-tour],audio[data-welcome-recording]'
+    );
+    // A room can spend more than a frame entering, especially on a cold load.
+    // Its first guide line is chosen on the next simulation step after entry.
+    if (speaking || (voiceHeld && document.querySelector('dialog[open][data-phase="entering"]'))) {
+      if (releaseVoice !== null) cancelAnimationFrame(releaseVoice);
+      releaseVoice = null;
+      voiceHeld = true;
+    } else if (voiceHeld && releaseVoice === null) {
+      releaseVoice = requestAnimationFrame(() => {
+        releaseVoice = requestAnimationFrame(() => {
+          releaseVoice = null;
+          voiceHeld = false;
+          synchronize();
+        });
+      });
+    }
+    return voiceHeld;
+  }
+
   function synchronize() {
     if (disposed) return;
     ensureLevelControl();
     const dialogs = [...document.querySelectorAll('dialog[open]')];
-    const dialog = dialogs.find(node => node.id === 'visitor-board' || node.classList.contains('vb-invite')) || dialogs.at(-1);
+    const dialog = dialogs.find(node => node.id === 'visitor-board' || node.classList.contains('vb-invite'))
+      || dialogs.find(node => node.id === 'world-map')
+      || dialogs.at(-1);
     const activeLayer = dialog?.querySelector('#about-journal-photo:not([hidden]),.about-places:not([hidden]),.cloud-photo-gallery:not([hidden]),#listening-photo-viewer:not([hidden]),#pokemon-viewer:not([hidden]),#pokemon-index:not([hidden]),#garba-viewer:not([hidden]),.personal-media:not([hidden]),.personal-reading:not([hidden]),.personal-places:not([hidden]),.works-reading:not([hidden]),.works-inspect:not([hidden]),.works-places:not([hidden]),.oak-places:not([hidden])');
     const childRoom = (dialog || document).querySelector('#pokemon-experience,#listening-experience,#garba-experience');
     const exhibitionLayer = childRoom?.id === 'pokemon-experience'
@@ -117,7 +144,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
       'hidden-tab': document.hidden,
       'listening-room': Boolean(document.querySelector('dialog[open] #listening-experience')),
       recording: [...document.querySelectorAll('video,audio:not([data-garden-music])')].some(media => !media.paused && !media.ended && !media.muted && media.volume > 0),
-      'oak-narration': Boolean(document.querySelector('#oak-lab[open][data-narrating="true"]'))
+      'guide-narration': holdForSpeech()
     });
     syncLabels();
   }
@@ -163,7 +190,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
   }
   function needsSynchronization(record) {
     if (record.type === 'attributes') {
-      if (record.attributeName === 'open') return record.target.matches?.('dialog');
+      if (record.attributeName === 'open' || record.attributeName === 'data-phase') return record.target.matches?.('dialog');
       return hasRelevantNode(record.target);
     }
     return [...record.addedNodes, ...record.removedNodes].some(hasRelevantNode);
@@ -171,7 +198,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
   const observer = new MutationObserver(records => {
     if (records.some(needsSynchronization)) synchronize();
   });
-  observer.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['open','hidden','inert','data-narrating']});
+  observer.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['open','hidden','inert','data-narrating','data-phase']});
   document.addEventListener('click', onClick);
   document.addEventListener('change', onTrackChange);
   document.addEventListener('input', onLevelInput);
@@ -185,6 +212,7 @@ export function mountPlayMusic({notify = () => {}} = {}) {
   function dispose() {
     if (disposed) return;
     disposed = true;
+    if (releaseVoice !== null) cancelAnimationFrame(releaseVoice);
     observer.disconnect();
     document.removeEventListener('click', onClick);
     document.removeEventListener('change', onTrackChange);

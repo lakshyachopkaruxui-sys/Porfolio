@@ -1173,31 +1173,40 @@ mapUI=createMapUI({
   },
   onOpen(){
     retireRideTips();
-    // Looking at the map is reversible. Keep the lab (and Oak's current
-    // line) mounted until a destination is actually selected.
-    if(oakLab?.isOpen)clearInput();
+    // A map preview shouldn't unmount a room, drop its audio controls
+    // or announce a return to the garden. Commit only on destination choice.
+    if(mappedRoom())clearInput();
     else prepareOverlay('map');
     $('ride-guide').setAttribute('aria-expanded','true');
     // No new WebGL pass behind a modal. Keep the composited scene.
     // An actual resize still updates the backing store and projection.
-    queueMicrotask(()=>{if(mapUI?.isOpen)syncRideUI();});
+    queueMicrotask(()=>{if(mapUI?.isOpen){syncRideUI();moveGuidePanel();}});
+    return mappedRoom();
   },onClose(){
     $('ride-guide').setAttribute('aria-expanded','false');
-    clearInput();save();syncRideUI();
+    clearInput();save();syncRideUI();moveGuidePanel();
     if(!inPortfolio&&!hasOverlay())rideEntry()?.focus({preventScroll:true});
   },
-  onRide(id){leaveMappedLab();visitPlace(id);},
+  onRide(id){leaveMappedRoom();visitPlace(id);},
   onRead(id){
-    if(id==='music' && oakLab?.isOpen)return;
-    leaveMappedLab();openLandmark(id);
+    if(id===mappedRoom())return;
+    leaveMappedRoom();openLandmark(id);
   },
   onPortfolio:showPortfolio,
-  onHelp(){leaveMappedLab();showHelp();},
+  onHelp(){leaveMappedRoom();showHelp();},
   getView:()=>ridingView,
-  onReset(){leaveMappedLab();restartJourney();}
+  onReset(){leaveMappedRoom();restartJourney();}
 });
-function leaveMappedLab(){
-  if(oakLab?.isOpen)oakLab.close({immediate:true});
+function mappedRoom(){
+  if(oakLab?.isOpen)return 'music';
+  if(worksExperience?.isOpen)return 'projects';
+  if(aboutExperience?.isOpen)return 'about';
+  if(personalRooms?.isOpen)return personalRooms.tourContext.kind;
+  return null;
+}
+function leaveMappedRoom(){
+  const room=[oakLab,worksExperience,aboutExperience,personalRooms].find(item=>item?.isOpen);
+  room?.close({immediate:true});
 }
 // One optional guide, separate from music and from Oak's existing voice owner.
 const tourPreference=document.createElement('label');tourPreference.className='check';
@@ -1309,7 +1318,7 @@ function renderGuidePanel(state){
 }
 function moveGuidePanel(){
   if(visitorUI?.isOpen||visitorUI?.invitationHost)return;
-  const modal=document.activeElement?.closest('dialog:modal')||[...document.querySelectorAll('dialog:modal')].at(-1);
+  const modal=document.querySelector('#world-map[open]')||document.activeElement?.closest('dialog:modal')||[...document.querySelectorAll('dialog:modal')].at(-1);
   const narrationHost=modal||document.body;
   if(tourUI.element.parentElement!==narrationHost)narrationHost.append(tourUI.element);
 }

@@ -248,9 +248,10 @@ export function createMapUI({onOpen,onClose,onRide,onRead,onPortfolio,onHelp,get
   return {get isOpen(){return dialog.open;},close,open(position){
     dialog.dataset.presentation='atlas';
     const initial=selected||stops.find(s=>s.id==='projects')||stops[0];
-    onOpen();
+    const origin=onOpen();
     const back=dialog.querySelector('#map-close');
-    const target=document.querySelector('#oak-lab[open]')?'Back to lab':'Back to garden';
+    const roomNames={music:'lab',projects:'Works',work:'Hobbies',cloud:'Viewfinder',about:'studio'};
+    const target='Back to '+(roomNames[origin]||'garden');
     back.firstChild.textContent=target+' ';
     back.setAttribute('aria-label',target+': close map');
     const marker=dialog.querySelector('#map-player');

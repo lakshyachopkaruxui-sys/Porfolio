@@ -117,9 +117,9 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
     // Visual sentence highlights must not repeatedly announce the whole line.
     $('[data-oak-response-announcement]').textContent=!narrationEnabled||!narration.available?currentSpeech:'';
     if(!narrationEnabled||!narration.available||!['entering','viewing'].includes(phase)||placesOpen||child?.isOpen)return;
-    // Reserve the speech channel through the handoff. Otherwise the garden
-    // track can slip in between Woody finishing and Oak starting on the next frame.
-    if(guideSpeaking())dialog.dataset.narrating='true';
+    // A queued reply owns the channel while the camera settles, including
+    // transitions between two Oak lines and the handoff from Woody.
+    dialog.dataset.narrating='true';
     narrationPending={text:currentSpeech,remaining:reduced()?0:delay,modelDeadline:(globalThis.performance?.now?.()??Date.now())+2500};
     $('[data-oak-narration-status]').textContent='Oak will speak when the view settles.';
   }
@@ -202,7 +202,9 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
     if(!['viewing','entering'].includes(phase))return false;
     if(selectedZone==='making')return advanceBuild(direction);
     if(direction>0&&selectedZone==='collection')return startMaking();
-    index=THREE.MathUtils.clamp(index+direction,0,OAK_DIALOGUE.length-1);content();room?.react?.({reduced:reduced()||!ambientMotion});
+    const next=THREE.MathUtils.clamp(index+direction,0,OAK_DIALOGUE.length-1);
+    if(next===index)return false;
+    index=next;content();room?.react?.({reduced:reduced()||!ambientMotion});
     if(document.activeElement?.disabled)$('[data-oak-next]').focus({preventScroll:true});return true;
   }
   function selectZone(zone){
@@ -288,7 +290,7 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
     if(zoneButton){const zones=['welcome','collection','making'],current=zones.indexOf(zoneButton.dataset.oakZone),next=boundary==='first'?0:boundary==='last'?zones.length-1:THREE.MathUtils.clamp(current+direction,0,zones.length-1);selectZone(zones[next]);$(`[data-oak-zone="${zones[next]}"]`).focus({preventScroll:true});}
     else if(event.target.closest?.('[data-oak-place]')){const current=MAP_PLACES.findIndex(place=>place.id===event.target.closest('[data-oak-place]').dataset.oakPlace),next=boundary==='first'?0:boundary==='last'?MAP_PLACES.length-1:THREE.MathUtils.clamp(current+direction,0,MAP_PLACES.length-1);inspectBuildPlace(MAP_PLACES[next].id);placeNav.querySelectorAll('button')[next]?.focus({preventScroll:true});}
     else if(selectedZone==='making'){if(boundary)setBuildStep(boundary==='first'?0:OAK_MAKING_STEPS.length-1);else advanceBuild(direction);if(event.target.closest?.('.oak-build-steps'))stageNav.querySelectorAll('button')[buildIndex]?.focus({preventScroll:true});}
-    else{if(boundary){const indices=OAK_DIALOGUE.map((entry,i)=>entry.zone===selectedZone?i:-1).filter(i=>i>=0);index=boundary==='first'?indices[0]:indices.at(-1);content();}else advance(direction);if(document.activeElement?.disabled)$('[data-oak-next]').focus({preventScroll:true});}
+    else{if(boundary){const indices=OAK_DIALOGUE.map((entry,i)=>entry.zone===selectedZone?i:-1).filter(i=>i>=0);const next=boundary==='first'?indices[0]:indices.at(-1);if(next!==index){index=next;content();}}else advance(direction);if(document.activeElement?.disabled)$('[data-oak-next]').focus({preventScroll:true});}
   });
   listen(renderer.domElement,'pointerdown',event=>{if(!placesOpen&&phase!=='collection'&&event.button===0)press={x:event.clientX,y:event.clientY};});
   listen(renderer.domElement,'pointerup',event=>{const down=press;press=null;if(!down||placesOpen||event.button!==0||!room||!['viewing','entering'].includes(phase)||Math.hypot(event.clientX-down.x,event.clientY-down.y)>7)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,room.camera);const place=selectedZone==='making'&&buildIndex===2?room.pickBuildStop?.(raycaster.ray):null;if(place){inspectBuildPlace(place);return;}const zone=room.pick(raycaster.ray);if(zone==='welcome'){if(!narration.speaking&&!narrationPending)replayLine();}else if(zone==='collection'){selectZone(zone);openCollection();}else if(zone==='making'&&(selectedZone!=='making'||buildIndex!==2))openModelMap();});
