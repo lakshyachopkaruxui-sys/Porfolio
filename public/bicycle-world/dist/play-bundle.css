@@ -1,5 +1,20 @@
 /* One continuous page, with a separate action row for each study. */
 @layer works-catalogue {
+  /* Size the scroll area from the actual wrapped navigation, including late music controls. */
+  #works-experience[data-phase=index] .works-shell {display:grid!important;grid-template: auto minmax(0,1fr) / minmax(0,1fr)!important}
+  #works-experience[data-phase=index] .works-header {position:relative!important;inset:auto!important;grid-area:1/1!important;min-width:0!important;align-items:center!important}
+  #works-experience[data-phase=index] .works-index {position:relative!important;inset:auto!important;grid-area:2/1!important;min-height:0!important;min-width:0!important;scroll-padding-block:10px}
+  #works-experience[data-phase=index] .works-header nav {max-width:100%!important;flex-wrap:wrap!important}
+  #works-experience .works-reading,#works-experience .works-reading>header {background:#fff9ed!important}
+  @media(max-width:900px){
+    #works-experience[data-phase=index] .works-header {gap:8px!important;padding:12px 16px!important}
+    #works-experience[data-phase=index] .works-header nav {justify-content:center!important;margin-inline:auto!important}
+  }
+  @media(max-height:500px){
+    #works-experience[data-phase=index] .works-header>div {display:none!important}
+    #works-experience[data-phase=index] .works-header {padding-block:6px!important;justify-content:center!important}
+    #works-experience[data-phase=index] .works-header nav {width:auto!important;max-width:100%!important}
+  }
   #works-experience[data-phase=index] .works-header::after {content:none!important}
   #works-experience[data-phase=index] :is(.works-shell,.works-header,.works-index) {background:#fff9ed!important}
   #works-experience .works-index>header {position:static!important;background:transparent!important;box-shadow:none!important;padding:10px 0 6px!important}

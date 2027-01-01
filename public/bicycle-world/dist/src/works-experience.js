@@ -298,9 +298,10 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     subView('index',indexView,q('#works-index-title'));indexView.scrollTop=scroll;
     for(const image of indexView.querySelectorAll('[data-works-cover]'))if(!image.getAttribute('src'))image.src=image.dataset.worksCover;
     if(focus&&state?.focus?.isConnected)state.focus.focus({preventScroll:true});
+    else if(focus&&fromScene&&selected===0){indexView.scrollTop=0;}
     else if(focus&&(restore||fromScene)){
       const target=q(`[data-works-case="${projects[selected].id}"]`);
-      target?.focus({preventScroll:true});target?.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});
+      target?.focus({preventScroll:true});target?.closest('.works-project-card')?.scrollIntoView?.({block:'start',inline:'nearest',behavior:'instant'});
     }
     return true;
   }
