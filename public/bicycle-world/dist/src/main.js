@@ -169,26 +169,28 @@ function primeTicketView(nodes){
   if(!active()||navigator.connection?.saveData)return;
   // Preserve the real vertex layouts and caster combinations. Geometry
   // alone is not a unique key (different meshes can share a buffer).
-  const candidates=new Set(nodes);
-  const pending=new Map(),queue=[];
-  for(const node of candidates){
+  const samples=new Map(),queue=[];
+  const costOf=n=>(n.geometry.index?.count??n.geometry.attributes.position?.count??0)*
+    (n.isInstancedMesh?n.count:1);
+  for(const node of nodes){
     const material=Array.isArray(node.material)?node.material[0]:node.material;
     if(!material||!node.geometry)continue;
     const program=renderer.properties.get(material).currentProgram??material;
-    if(!pending.has(program))pending.set(program,[]);
-    pending.get(program).push(node);
+    const sample=samples.get(program);
+    if(!sample||costOf(node)<costOf(sample))samples.set(program,node);
   }
-  for(const group of pending.values()){
-    // First use can link a new pipeline. Split that cost from the
-    // uploads and skinning of the remaining meshes in the group.
-    queue.push(group.slice(0,1));
-    for(let i=1;i<group.length;i+=16)queue.push(group.slice(i,i+16));
-  }
+  // Warm each program with its least expensive visible mesh. The mixed
+  // batches below cover the rest once, including the shadow casters.
+  for(const mesh of samples.values())queue.push([mesh]);
   const gl=renderer.getContext();
   let fence=null,layoutsPending=true;
+  let previous=0;
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);return;}
-    if((fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
+    const now=performance.now();
+    const missed=previous&&now-previous>220;
+    previous=missed?0:now; // one catch-up frame, never starve a slower renderer
+    if(missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
        navigator.scheduling?.isInputPending?.()){
       requestAnimationFrame(warm);return;
     }
@@ -204,8 +206,7 @@ function primeTicketView(nodes){
       let batch=[],indices=0;
       scene.traverseVisible(n=>{
         if(!(n.isMesh||n.isLine||n.isSprite||n.isPoints)||!n.geometry)return;
-        const cost=(n.geometry.index?.count??n.geometry.attributes.position?.count??0)*
-          (n.isInstancedMesh?n.count:1);
+        const cost=costOf(n);
         if(batch.length&&(batch.length>=32||indices+cost>60000)){
           queue.push(batch);batch=[];indices=0;
         }
@@ -226,6 +227,7 @@ function primeTicketView(nodes){
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
     const depth=sun.shadow.getViewport(0),savedDepth=depth.clone();
+    const clip=renderer.getScissor(new THREE.Vector4()),clipped=renderer.getScissorTest();
     try{
       scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
@@ -240,6 +242,8 @@ function primeTicketView(nodes){
       // the fragment shader even in the overhead view.
       depth.set(0,0,128/sun.shadow.mapSize.x,128/sun.shadow.mapSize.y);
       renderer.setViewport(0,0,128,96);
+      renderer.setScissor(0,0,128,96);
+      renderer.setScissorTest(true);
       renderer.render(scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
@@ -247,6 +251,8 @@ function primeTicketView(nodes){
     }catch(error){console.warn('Skipping optional warmup',error);}
     finally{
       renderer.setViewport(viewport);
+      renderer.setScissor(clip);
+      renderer.setScissorTest(clipped);
       depth.copy(savedDepth);
       shadows.autoUpdate=auto;
       for(const [n,mask] of excluded)n.layers.mask=mask;

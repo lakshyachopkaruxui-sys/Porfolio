@@ -2309,6 +2309,11 @@ calm.addEventListener('change', stopClips);
       if(!pocket && !failure && start && !start.disabled && !visit.started){
         visit.started=true;
         start.click();
+        if(visit.covering && doc.getElementById('welcome')?.hidden){
+          // Count the covered paint toward the handoff. If the sweep
+          // finishes first, retain the full two-frame reveal guard.
+          requestAnimationFrame(()=>{if(visit.covering)visit.paintedRide=true});
+        }
       }
       if(visit.covering)return;
       const running=pocket || (visit.started && doc?.getElementById('welcome')?.hidden);
@@ -2320,13 +2325,15 @@ calm.addEventListener('change', stopClips);
       if(failure || recovery || (running && !game.inert && !transition)){
         panel.gardenBridge.leaving=true;
         visit.finishing=true;
-        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        const revealRide=()=>{
           if(gardenVisit!==visit||crossingClouds)return;
           panel.style.visibility='hidden';
           visit.cloud.sweep(true,()=>{
             if(gardenVisit===visit&&!crossingClouds)dismissGarden();
           });
-        }));
+        };
+        if(visit.paintedRide && running)requestAnimationFrame(revealRide);
+        else requestAnimationFrame(()=>requestAnimationFrame(revealRide));
       }else if(elapsed>18000){
         // Leave the game's own progress and recovery controls accessible.
         // Retry from the actual controller when a cold device takes longer.
@@ -2336,6 +2343,7 @@ calm.addEventListener('change', stopClips);
           panel.style.visibility='';
           visit.intent=0;
           visit.started=false;
+          visit.paintedRide=false;
           visit.cloud.remove();visit.cloud=null;
           action.textContent='Try again';
           action.removeAttribute('aria-busy');
@@ -2383,9 +2391,9 @@ calm.addEventListener('change', stopClips);
         });
         // Give the compositor the first moving cloud frame, then submit
         // the ride under cover. Reveal still waits for the actual scene.
-        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        requestAnimationFrame(()=>setTimeout(()=>{
           if(visit.covering)ready();
-        }));
+        },0));
       },
       tickets(){if(gardenVisit===visit)history.back()},
       mounted(revealed,fallback){
