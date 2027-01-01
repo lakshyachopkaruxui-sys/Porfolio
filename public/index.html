@@ -1272,7 +1272,7 @@ calm.addEventListener('change', stopClips);
     return text;
   }
   function bridge(route,quiet,onShown){
-    if(document.hidden){onShown?.();return;}
+    if(document.hidden||crossingClouds){onShown?.();return;}
     const garden=pathOf(route)===rideRoot||pathOf(route)===invitation;
     const still=quiet||reduceMotion.matches;
     const cover=document.createElement('div');
@@ -1385,7 +1385,7 @@ calm.addEventListener('change', stopClips);
         }
         const destination=resting?.route || '/normal-portfolio/#work';
         record(destination,resting?.state||null);
-        showApp(destination,resting?.state||null,true,true);
+        travel(destination,()=>showApp(destination,resting?.state||null,true,true));
       });
       layer.append(browse);
     }
@@ -1423,7 +1423,7 @@ calm.addEventListener('change', stopClips);
       exit.type='button';
       exit.className='wait-cancel';
       exit.textContent='Back to tickets';
-      exit.addEventListener('click',()=>{record(null);showEntrance();},{once:true});
+      exit.addEventListener('click',()=>{record(null);travel(null,showEntrance);},{once:true});
       layer.append(exit);
     },8000);
   }
@@ -1523,11 +1523,12 @@ calm.addEventListener('change', stopClips);
   function switchApp(route,quiet) {
     if(resting && route==='/normal-portfolio/'){
       record(resting.route,resting.state,'pushState');
-      showApp(resting.route,resting.state,quiet,true);
+      const saved=resting;
+      travel(saved.route,()=>showApp(saved.route,saved.state,quiet,true));
       return;
     }
     record(route,null,'pushState');
-    showApp(route,null,quiet);
+    travel(route,()=>showApp(route,null,quiet));
   }
 
 
@@ -1866,7 +1867,7 @@ calm.addEventListener('change', stopClips);
       if (view.location.origin !== location.origin) return;
       if (view.location.pathname === '/') {
         record(null);
-        showEntrance();
+        travel(null,showEntrance);
         return;
       }
       if (superseded(view.location.href)) return;
@@ -1977,6 +1978,92 @@ calm.addEventListener('change', stopClips);
     };
     return voice;
   }
+  function makeClouds(label){
+    let timer,removed=false;
+    const sky=document.createElement('div');
+    sky.className='welcome-clouds';
+    sky.setAttribute('role','status');
+    sky.setAttribute('aria-label',label);
+    const banks=Array.from({length:4},()=>{
+      const bank=document.createElement('div');
+      sky.append(bank);
+      return bank;
+    });
+    const status=document.createElement('span');
+    status.textContent=label;
+    sky.append(status);
+    function sweep(open,done){
+      if(removed)return;
+      if(open)status.remove();
+      const reduced=reduceMotion.matches;
+      const duration=reduced?90:open?520:330;
+      let pending=reduced?1:4,complete=false;
+      const finish=()=>{
+        if(complete||removed)return;
+        complete=true;
+        clearTimeout(timer);
+        done();
+      };
+      timer=setTimeout(finish,duration+250);
+      const parts=reduced?[sky]:banks;
+      parts.forEach((bank,i)=>{
+        const frames=reduced?[{opacity:0},{opacity:1}]:
+          [{transform:'translateY(-105%)'},{transform:'translateY(0%)'}];
+        const effect=bank.animate(open?frames.reverse():frames,{
+          duration,delay:reduced?0:(open?i<2:i>1)?50:0,
+          fill:'both',easing:open?'cubic-bezier(.46,0,.22,1)':'cubic-bezier(.32,.72,.28,1)'
+        });
+        effect.finished.then(()=>{if(!--pending)finish()},finish);
+      });
+    }
+    return {sky,sweep,remove(){
+      removed=true;
+      clearTimeout(timer);
+      clearTimeout(this.poll);
+      sky.remove();
+    }};
+  }
+  let crossingClouds=null;
+  function cancelCrossing(){
+    crossingClouds?.remove();
+    crossingClouds=null;
+  }
+  window.addEventListener('pagehide',cancelCrossing);
+  function travel(route,change){
+    cancelCrossing();
+    const visit=gardenVisit;
+    if(visit){
+      visit.panel.gardenBridge.leaving=true;
+      visit.voice.pause();
+      clearTimeout(visit.timer);
+    }
+    if(document.hidden){change();return}
+    const label=!route?'Returning to the tickets…':
+      pathOf(route)===invitation||pageGroup(route)==='play'?'Opening the garden…':'Opening the portfolio…';
+    const cloud=crossingClouds=makeClouds(label);
+    cloud.closing=true;
+    (visit?.dialog||document.body).append(cloud.sky);
+    const current=()=>crossingClouds===cloud;
+    cloud.sweep(false,()=>{
+      if(!current())return;
+      // Keep the same opaque cover when the greeting dialog leaves the top layer.
+      if(visit)document.body.append(cloud.sky);
+      cloud.closing=false;
+      try{change()}catch(error){cancelCrossing();throw error}
+      const since=performance.now();
+      function check(){
+        if(!current())return;
+        // At the deadline uncover the original loading/recovery UI.
+        if(route && performance.now()-since<5000 &&
+          (documentWait||departing?.isConnected||frame?.inert||pendingPath)){
+          cloud.poll=setTimeout(check,42);
+          return;
+        }
+        cloud.sweep(true,()=>{if(current())cancelCrossing()});
+      }
+      requestAnimationFrame(()=>requestAnimationFrame(check));
+    });
+  }
   let gardenVisit=null;
   function dismissGarden(){
     const visit=gardenVisit;
@@ -1984,7 +2071,7 @@ calm.addEventListener('change', stopClips);
     gardenVisit=null;
     clearTimeout(visit.timer);
     clearTimeout(visit.startTimer);
-    clearTimeout(visit.sweepTimer);
+    visit.cloud?.remove();
     visit.panel.gardenBridge.leaving=true;
     clearTimeout(visit.watchdog);
     visit.voice.pause();
@@ -2026,7 +2113,7 @@ calm.addEventListener('change', stopClips);
     }
     function ready(){
       if(gardenVisit!==visit)return;
-      if(!game)return;
+      if(!game||visit.covering||visit.finishing||crossingClouds)return;
       const doc=game.contentDocument;
       const pocket=!!game.contentWindow?.portfolioRide && doc?.querySelector('#ride-stops button');
       const start=doc?.getElementById('start');
@@ -2040,15 +2127,13 @@ calm.addEventListener('change', stopClips);
           if(performance.now()-visit.intent<2400){visit.timer=setTimeout(ready,42);return}
         }
         panel.gardenBridge.leaving=true;
-        const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-        const ms=reduced?90:460;
+        visit.finishing=true;
         requestAnimationFrame(()=>requestAnimationFrame(()=>{
-          if(gardenVisit!==visit)return;
-          if(!reduced)panel.animate([{transform:'scale(1)'},{transform:'scale(1.055)'}],{duration:ms,fill:'forwards',easing:'ease-in'});
-          const finish=()=>{if(gardenVisit===visit)dismissGarden()};
-          const fade=dialog.animate([{opacity:1},{opacity:0}],{duration:ms,fill:'forwards',easing:'ease-in-out'});
-          fade.finished.then(finish,finish);
-          visit.timer=setTimeout(finish,ms+200);
+          if(gardenVisit!==visit||crossingClouds)return;
+          panel.style.visibility='hidden';
+          visit.cloud.sweep(true,()=>{
+            if(gardenVisit===visit&&!crossingClouds)dismissGarden();
+          });
         }));
       }else if(performance.now()-visit.intent>18000){
         // Leave the game's own progress and recovery controls accessible.
@@ -2057,60 +2142,28 @@ calm.addEventListener('change', stopClips);
         if(action && !failure){
           panel.gardenBridge.leaving=false;
           visit.intent=0;
+          visit.cloud.remove();visit.cloud=null;
           action.textContent='Try again';
           action.removeAttribute('aria-busy');
           panel.contentDocument.getElementById('hear').disabled=false;
         }else dismissGarden();
       }else visit.timer=setTimeout(ready,75);
     }
-    // The ticket stays behind the clouds until the actual guide has painted.
-    const sky=document.createElement('div');
-    sky.className='welcome-clouds';
-    sky.setAttribute('role','status');
-    sky.setAttribute('aria-label','Opening the garden');
-    const banks=Array.from({length:4},()=>{
-      const bank=document.createElement('div');
-      sky.append(bank);
-      return bank;
-    });
-    const status=document.createElement('span');
-    status.textContent='Opening the garden…';
-    sky.append(status);
+    const entranceCloud=visit.cloud=makeClouds('Opening the garden…');
+    const {sky,sweep}=entranceCloud;
     panel.style.opacity='0.001';
     panel.inert=true;
     dialog.style.opacity='1';
-    function sweep(open,done){
-      const reduced=reduceMotion.matches;
-      const duration=reduced?90:open?520:330;
-      let pending=reduced?1:4,complete=false;
-      const finish=()=>{
-        if(complete||gardenVisit!==visit)return;
-        complete=true;
-        clearTimeout(visit.sweepTimer);
-        done();
-      };
-      visit.sweepTimer=setTimeout(finish,duration+250);
-      const parts=reduced?[sky]:banks;
-      parts.forEach((bank,i)=>{
-        const frames=reduced?[{opacity:0},{opacity:1}]:
-          [{transform:'translateY(-105%)'},{transform:'translateY(0%)'}];
-        const effect=bank.animate(open?frames.reverse():frames,{
-          duration,delay:reduced?0:(open?i<2:i>1)?50:0,
-          fill:'both',easing:open?'cubic-bezier(.46,0,.22,1)':'cubic-bezier(.32,.72,.28,1)'
-        });
-        effect.finished.then(()=>{if(!--pending)finish()},finish);
-      });
-    }
     function uncover(){
-      if(gardenVisit!==visit||visit.opening||!visit.covered||!visit.mounted||!visit.painted)return;
+      if(crossingClouds||gardenVisit!==visit||visit.opening||!visit.covered||!visit.mounted||!visit.painted)return;
       visit.opening=true;
       clearTimeout(visit.startTimer);
-      status.remove();
       panel.style.opacity='1';
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         if(gardenVisit!==visit)return;
         sweep(true,()=>{
-          sky.remove();
+          if(crossingClouds)return;
+          entranceCloud.remove();visit.cloud=null;
           panel.inert=false;
           prepare();
           if(gardenVisit===visit)visit.revealed();
@@ -2125,7 +2178,14 @@ calm.addEventListener('change', stopClips);
         panel.gardenBridge.leaving=true;
         voice.pause();
         visit.intent=performance.now();
-        ready();
+        const ride=visit.cloud=makeClouds('Preparing your ride…');
+        dialog.append(ride.sky);
+        visit.covering=true;
+        ride.sweep(false,()=>{
+          if(gardenVisit!==visit||crossingClouds)return;
+          visit.covering=false;
+          ready();
+        });
       },
       tickets(){if(gardenVisit===visit)history.back()},
       mounted(revealed){
@@ -2158,17 +2218,18 @@ calm.addEventListener('change', stopClips);
     const route = routeFrom(link.href);
     if (!route) return;
     event.preventDefault();
+    if(crossingClouds)return;
     record(route, null, 'pushState');
     const directTouch=event.pointerType==='touch'||(event.detail>0 && matchMedia('(pointer: coarse)').matches);
     if(link.matches('.play') && (route===invitation||pathOf(route)===rideRoot))welcomeGarden(route,directTouch);
-    else showApp(route,null,false,false,directTouch);
+    else travel(route,()=>showApp(route,null,false,false,directTouch));
     if(pathOf(route)===rideRoot&&!window.portfolioPlayBlocked)unlockPlayNarration();
   });
 
   // Same-origin child history must be registered before a visitor can immediately
   // go back again. Other cross-document notifications can stay asynchronous.
   window.portfolioRecordChildRoute = (sender, data) => {
-    if (!frame || sender !== frame.contentWindow || superseded(data.route)) return;
+    if (crossingClouds?.closing || !frame || sender !== frame.contentWindow || superseded(data.route)) return;
     const route = routeFrom(data.route);
     if (!route) return;
     record(route, data.state, data.action === 'push' ? 'pushState' : 'replaceState');
@@ -2198,7 +2259,7 @@ calm.addEventListener('change', stopClips);
     }
     if (event.data?.type === 'lakshya:entrance') {
       record(null, null, 'pushState');
-      showEntrance();
+      travel(null,showEntrance);
       return;
     }
     if (!['lakshya:route','lakshya:navigate','lakshya:surface-ready'].includes(event.data?.type)) return;
@@ -2221,8 +2282,11 @@ calm.addEventListener('change', stopClips);
   addEventListener('popstate', () => {
     clearHandoff();
     const route = routeFrom(history.state?.[stateKey]);
-    if (!route) showEntrance();
-    else showApp(route,history.state?.[childStateKey],false,true);
+    const child=history.state?.[childStateKey];
+    if(!route){travel(null,showEntrance);return}
+    const restore=()=>showApp(route,child,false,true);
+    if(!frame||gardenVisit||crossingClouds||!lastRoute||pathOf(lastRoute)!==pathOf(route))travel(route,restore);
+    else restore();
   });
 
   // The 3D frame owns its CSS, boot module and decoder hints. WebKit
