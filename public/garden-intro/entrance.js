@@ -214,7 +214,6 @@ if(bridge){
    bridge.ride();
  };
  $('.mark').onclick=e=>{e.preventDefault();bridge.tickets()};
- $('.folio').onclick=e=>{e.preventDefault();bridge.portfolio()};
 }
 let pendingResize=false;
 window.addEventListener('resize',()=>{
