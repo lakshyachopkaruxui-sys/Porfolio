@@ -2397,7 +2397,15 @@ calm.addEventListener('change', stopClips);
     dialog.append(sky);
     document.body.append(dialog);
     dialog.showModal();
-    sweep(false,()=>{visit.covered=true;uncover()});
+    sweep(false,()=>{
+      if(gardenVisit!==visit||crossingClouds)return;
+      visit.covered=true;
+      // Overlap the desktop document and the shared rider download with
+      // the greeting. Never wait for the garden to reveal the speaker.
+      if(route.startsWith('/bicycle-world/')&&!window.portfolioPlayBlocked&&
+         !navigator.maxTouchPoints&&!navigator.connection?.saveData)prepare();
+      uncover();
+    });
     visit.watchdog=setTimeout(()=>{
       if(gardenVisit!==visit||visit.mounted)return;
       dismissGarden();
