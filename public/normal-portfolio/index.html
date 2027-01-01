@@ -315,6 +315,20 @@
 <meta name="google-site-verification" content="V0VfB5g6nvba-wPfJufHcsvkC3dOxJhuvvGjsuthHSE">
 <!-- deploy:end -->
 <!-- portfolio-publishing:end -->
+<style>
+@layer reader-navigation {
+  #case-reader .reader-end-actions #close-case {
+    color:#fff!important;background:#164db4!important;border-color:transparent!important;
+  }
+  :root[data-normal-theme=slate] #case-reader .reader-end-actions #close-case {
+    color:#142139!important;background:#a6c4ff!important;
+  }
+  @media(hover:hover){
+    #case-reader .reader-end-actions #close-case:hover {background:#0c377f!important}
+    :root[data-normal-theme=slate] #case-reader .reader-end-actions #close-case:hover {background:#dbe9ff!important}
+  }
+}
+</style>
 <link rel="stylesheet" href="./portfolio-bundle.css?v=255543bfeafa20f9">
 
   <script type="module" data-source="studio-entry-welcome-entry-N4OZDXLP.js">const welcome=window.studioWelcomeFactory || (await import("./studio-part-23abfaeba23e.js")).a;
@@ -545,6 +559,14 @@ html body #resources .library-preview,
 html body #resources .library-preview video{transform:none!important;perspective:none}
 html body #work #project-grid .project-art.is-preview-playing:has(> video.project-preview){transform:none!important;perspective:none}
 </style>
+<style>
+@media(max-width:760px){
+  .site-header .header-preferences .play-shortcut{gap:5px!important;display:inline-flex!important;align-items:center;min-height:44px!important}
+  .site-header .header-preferences .play-shortcut span{display:inline!important;font-size:14px!important;font-weight:600!important}
+  .site-header .header-preferences .play-shortcut svg{width:23px!important}
+}
+@media(max-width:359px){.site-header .header-preferences .play-shortcut svg{display:none!important}}
+</style>
 </head>
 <body class="editorial-portfolio">
   <a class="skip-link" href="#work">Skip to work</a>
@@ -553,7 +575,7 @@ html body #work #project-grid .project-art.is-preview-playing:has(> video.projec
     <nav id="studio-nav" aria-label="Main navigation">
       <a href="#work" aria-current="location">Work</a>
       <a href="#about">About</a>
-      <a href="#resources">Explore</a>
+      <a href="#resources">Design Library</a>
       <a href="#contact">Contact</a>
       <a href="./assets/Lakshya-Chopkar-Product-Designer-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé PDF (opens in a new tab)">Résumé</a>
     </nav>
@@ -1100,7 +1122,7 @@ if(invitation){
   </div>
   <div class="contact-opportunities">
     <div class="contact-freelance"><div class="project-email-actions">
-        <a data-project-email href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lakshyachopkaruxui%40gmail.com&amp;su=Freelance%20design%20inquiry" target="_blank" rel="noopener" aria-label="Email me (opens Gmail in a new tab)">Email me</a>
+        <a data-project-email href="mailto:lakshyachopkaruxui@gmail.com" aria-label="Email me at lakshyachopkaruxui@gmail.com">Email me</a>
       </div>
     </div>
   </div>
@@ -1125,7 +1147,7 @@ if(invitation){
     <div class="reader-portfolio-bar"><button id="reader-back" type="button"><span aria-hidden="true">←</span> Projects</button><span id="reader-project-label">Case study</span></div>
     <article id="case-content"></article>
     <footer class="reader-end-actions"><button id="close-case" type="button">Back to all projects</button><button type="button" class="normal-theme-toggle" data-normal-theme-toggle>Slate mode</button></footer>
-    <section class="case-contact" aria-labelledby="case-contact-title"><div><h3 id="case-contact-title">Get in touch</h3><p>Open to internships and full-time roles from January 2027.</p></div><div><a class="case-contact-email" href="mailto:lakshyachopkaruxui@gmail.com">lakshyachopkaruxui@gmail.com</a><nav aria-label="Contact and resume"><a href="./assets/Lakshya-Chopkar-Product-Designer-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://www.linkedin.com/in/lakshyachopkar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/lakshyachopkaruiux" target="_blank" rel="noopener">Behance</a></nav></div></section>
+    <section class="case-contact" aria-labelledby="case-contact-title"><div><h3 id="case-contact-title">Get in touch</h3><p>Open to product design roles, internships and freelance work.</p></div><div><a class="case-contact-email" href="mailto:lakshyachopkaruxui@gmail.com">lakshyachopkaruxui@gmail.com</a><nav aria-label="Contact and resume"><a href="./assets/Lakshya-Chopkar-Product-Designer-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://www.linkedin.com/in/lakshyachopkar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/lakshyachopkaruiux" target="_blank" rel="noopener">Behance</a></nav></div></section>
     <progress id="case-progress" class="visually-hidden" max="100" value="0" aria-label="Case-study reading progress"></progress>
   </dialog>
 <script async fetchpriority="low" src="./project-cover-recovery.js?v=20261207"></script>

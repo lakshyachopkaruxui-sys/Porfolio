@@ -809,12 +809,19 @@ calm.addEventListener('change', stopClips);
   const entrance = document.querySelector('main');
   // A touch tap always follows the destination. There is no extra greeting button.
   const tickets=Array.from(entrance?.querySelectorAll('.stop')||[]);
+  let waitForTicketMovement=false;
   function greet(active){
     for(const ticket of tickets)ticket.toggleAttribute('data-greeting',ticket===active);
   }
   for(const ticket of tickets){
     const link=ticket.querySelector('a');
+    ticket.addEventListener('pointermove',e=>{
+      if(!waitForTicketMovement || e.buttons || !['mouse','pen'].includes(e.pointerType))return;
+      waitForTicketMovement=false;
+      greet(ticket);
+    });
     ticket.addEventListener('pointerenter',e=>{
+      if(waitForTicketMovement)return;
       if(e.pointerType==='mouse'||(e.pointerType==='pen'&&!e.buttons))greet(ticket);
     });
     ticket.addEventListener('pointerleave',()=>ticket.removeAttribute('data-greeting'));
@@ -1604,6 +1611,7 @@ calm.addEventListener('change', stopClips);
     void window.__portfolioNarrationContext?.suspend().catch(()=>{});
     frame?.remove();
     frame = undefined;
+    waitForTicketMovement=true;
     entrance.hidden = false;
     queueStudioTicket();
     document.documentElement.classList.remove('portfolio-app-open');
@@ -1611,6 +1619,8 @@ calm.addEventListener('change', stopClips);
     restoreEntranceTheme();
     const selector = lastRoute && (lastRoute.startsWith('/bicycle-world/') || pathOf(lastRoute)===invitation) ? 'a.play' : 'a.work';
     document.querySelector(selector)?.focus({preventScroll:true});
+    // Restoring focus is not a hover. Keep the ticket readable on return.
+    greet(null);
   }
 
   function revealCaseFrame(animate = true) {
@@ -2019,7 +2029,7 @@ calm.addEventListener('change', stopClips);
     },660);
     function sweep(open,done){
       if(removed)return;
-      if(open){clearTimeout(showBridge);if(crossing)crossing.animate([{opacity:1},{opacity:0}],{duration:110,fill:"forwards"});else status.remove();}
+      if(open){clearTimeout(showBridge);if(crossing)crossing.animate([{opacity:0,offset:1}],{duration:110,fill:"forwards"});else status.remove();}
       const reduced=reduceMotion.matches;
       const duration=reduced?90:open?520:330;
       let pending=reduced?1:4,complete=false;
