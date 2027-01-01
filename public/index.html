@@ -923,14 +923,18 @@ calm.addEventListener('change', stopClips);
   }
 
   function beginWork(){
-    if(studioTicket || frame || resting || parked || crossingClouds || entrance.hidden)return;
+    if(frame || resting || parked || crossingClouds || entrance.hidden)return;
+    if(studioTicket){
+      // Start layout on Work intent. The standby stays invisible and inert
+      // until the closed clouds cover the ticket and the route is committed.
+      if(studioTicket.style.display==='none')studioTicket.style.display='';
+      return;
+    }
     clearTimeout(studioTimer);
     studioTicket=makeStudioFrame();
     watchTicket(studioTicket);
     document.body.append(studioTicket);
   }
-  // Start during an intentional press. Keep the click as the only action
-  // that changes history or plays an animation.
   // On a capable desktop, start the same document after the ticket's
   // first paint. Keep it out of layout to avoid loading offscreen cards.
   // Never compete with a Play choice or restore a second history entry.
@@ -2015,7 +2019,16 @@ calm.addEventListener('change', stopClips);
         document.title=frame.title=doc.title;
         applyThemeColor(doc.querySelector('meta[name="theme-color"]')?.content);
         settleHandoff(route);
-        if(!touchEntry)frame.focus({preventScroll:true});
+        if(!touchEntry){
+          const target=frame;
+          // Keep keyboard control in the portfolio, without forcing layout
+          // between unhiding it and the compositor's first chance to draw.
+          requestAnimationFrame(()=>setTimeout(()=>{
+            if(frame!==target || !target.isConnected || target.inert)return;
+            const active=document.activeElement;
+            if(active===document.body || entrance.contains(active))target.focus({preventScroll:true});
+          },0));
+        }
       }
     }
     else if(!primed)document.body.insertBefore(frame,resting?.node || parked?.node || null);
@@ -2097,7 +2110,7 @@ calm.addEventListener('change', stopClips);
     };
     return voice;
   }
-  function makeClouds(label){
+  function makeClouds(label,syncTicket=false){
     let timer,removed=false;
     const sky=document.createElement('div');
     sky.className='welcome-clouds';
@@ -2148,6 +2161,10 @@ calm.addEventListener('change', stopClips);
         else finish();
       },duration+250);
       const parts=reduced?[sky]:banks;
+      // Use one clock for the reveal so the compositor needn't wait for
+      // another paint to start each bank. Keep the original stagger.
+      const epoch=syncTicket && open && !reduced && document.timeline?.currentTime!=null
+        ? performance.now() : null;
       parts.forEach((bank,i)=>{
         const frames=reduced?[{opacity:0},{opacity:1}]:
           [{transform:'translateY(-105%)'},{transform:'translateY(0%)'}];
@@ -2155,6 +2172,7 @@ calm.addEventListener('change', stopClips);
           duration,delay:reduced?0:(open?i<2:i>1)?50:0,
           fill:'both',easing:open?'cubic-bezier(.46,0,.22,1)':'cubic-bezier(.32,.72,.28,1)'
         });
+        if(epoch!==null && effect.timeline===document.timeline)effect.startTime=epoch;
         effects.push(effect);
         effect.finished.then(()=>{if(!--pending)finish()},finish);
       });
@@ -2184,7 +2202,9 @@ calm.addEventListener('change', stopClips);
     if(document.hidden){change();return}
     const label=!route?'Returning to the tickets…':
       pathOf(route)===invitation||pageGroup(route)==='play'?'Opening the garden…':'Opening the portfolio…';
-    const cloud=crossingClouds=makeClouds(label);
+    const syncTicket=route==='/normal-portfolio/' && !window.portfolioPlayBlocked &&
+      !!studioTicket && !visit && !frame;
+    const cloud=crossingClouds=makeClouds(label,syncTicket);
     cloud.closing=true;
     (visit?.dialog||document.body).append(cloud.sky);
     const current=()=>crossingClouds===cloud;
@@ -2207,8 +2227,12 @@ calm.addEventListener('change', stopClips);
       }
       // The staged ticket has already loaded behind the opaque banks.
       // Reveal on its first frame. Keep both paint steps for mode changes.
-      if(route==='/normal-portfolio/' && frame?.dataset.portfolioRestore && !visit)
-        requestAnimationFrame(check);
+      if(route==='/normal-portfolio/' && frame?.dataset.portfolioRestore && !visit){
+        // The first reveal keyframe is fully covered. Schedule it in the
+        // same paint as the prepared desktop frame, without another RAF.
+        if(!window.portfolioPlayBlocked && frame.dataset.ticketReady && !frame.inert)check();
+        else requestAnimationFrame(check);
+      }
       else requestAnimationFrame(()=>requestAnimationFrame(check));
     });
   }
