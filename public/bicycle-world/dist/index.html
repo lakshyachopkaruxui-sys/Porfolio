@@ -625,7 +625,60 @@
     animation-play-state:paused!important
   }
 }
-#welcome-handoff.paper-sky::before,#welcome-handoff.paper-sky::after{animation-duration:var(--ride-cover,290ms)}#welcome-handoff.paper-sky[data-phase=revealing]::before,#welcome-handoff.paper-sky[data-phase=revealing]::after{animation-duration:var(--ride-reveal,350ms)}</style></head>
+#welcome-handoff.paper-sky::before,#welcome-handoff.paper-sky::after{animation-duration:var(--ride-cover,290ms)}#welcome-handoff.paper-sky[data-phase=revealing]::before,#welcome-handoff.paper-sky[data-phase=revealing]::after{animation-duration:var(--ride-reveal,350ms)}</style><style>
+/* A guide line can finish after changing rooms. Give both speakers
+   separate space without moving the scene or interrupting the recording. */
+@media (min-width:761px) {
+  body.hybrid-world #oak-lab[open] > .woody-tour:not([hidden]) {
+    left:auto!important;right:max(20px,env(safe-area-inset-right))!important;
+    bottom:112px!important;width:min(26rem,43vw)!important;
+    max-height:min(38dvh,calc(100dvh - 278px))!important;
+  }
+}
+@media (max-width:760px) {
+  #oak-lab[open]:has(> .woody-tour:not([hidden])) .oak-shell {
+    height:calc(100% - var(--caption-top))!important;
+  }
+}
+/* The catalogue and project summaries scroll above the live caption.
+   The in-scene navigation rail keeps its own placement. */
+#works-experience[open]:has(> .woody-tour:not([hidden]))
+  :is(.works-reading,.works-inspect,.works-places):not([hidden]) {
+  bottom:var(--caption-top)!important;
+}
+body.hybrid-world #works-experience[open]:has(:is(.works-reading,.works-inspect,.works-places):not([hidden]))
+  > .woody-tour:not([hidden]) {
+  bottom:var(--woody-bottom)!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;width:min(69rem,calc(100% - 32px))!important;
+}
+@media (min-width:801px) {
+  body.hybrid-world #works-experience[open]:has(:is(.works-index,.works-reading,.works-inspect,.works-places):not([hidden]))
+    > .woody-tour:not([hidden]) {
+    display:grid!important;grid-template-columns:max-content minmax(0,1fr);
+    align-items:center;column-gap:24px;row-gap:6px;
+  }
+  #works-experience[open] > .woody-tour:not([hidden]) .woody-tour-caption {margin:0!important}
+  #works-experience[open] > .woody-tour .woody-tour-label {margin-right:8px!important}
+  #works-experience[open] > .woody-tour .woody-tour-status:empty {display:none!important}
+}
+#works-experience[open][data-phase=index]:has(> .woody-tour:not([hidden])) {
+  display:grid!important;grid-template-rows:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);background:#fff9ed;
+}
+#works-experience[open][data-phase=index]:has(> .woody-tour:not([hidden])) > .works-shell {
+  grid-area:1/1;min-height:0!important;height:100%!important;position:relative!important;
+}
+body.hybrid-world #works-experience[open][data-phase=index] > .woody-tour:not([hidden]) {
+  position:static!important;grid-area:2/1;width:min(69rem,calc(100% - 32px))!important;transform:none!important;
+  margin:12px auto var(--woody-bottom)!important;
+}
+@media (min-width:761px) and (max-width:900px) {
+  body.hybrid-world #oak-lab[open]:has(> .woody-tour:not([hidden])) .oak-tools {
+    bottom:max(10px,env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
+</head>
 <body class="hybrid-world hybrid-intro" data-garden-entry="preparing" data-welcome-layout="panorama" data-welcome-card="wide">
   <main id="game" aria-label="Bicycle portfolio world">
     <button id="skip-read" class="skip-read">Skip riding. Browse the projects.</button><div id="scene" inert tabindex="0" role="region" aria-label="Bicycle world. W or up arrow to pedal. A and D to steer. S to reverse. Hold Shift to ride faster. Space to brake. R rings the bicycle bell. L switches the bicycle light. Click a landmark or press Enter at a stop to explore. M opens the map with direct reading. P opens the portfolio. C changes perspective. Question mark for tips. H for the riding guide. Escape to stop."></div>
