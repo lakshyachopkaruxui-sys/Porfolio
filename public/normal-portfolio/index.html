@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/bicycle-world/assets/fonts/welcome-1.woff2">
   <link rel="preload" as="style" href="./portfolio-bundle.css?v=db3c20fa2aedae47" fetchpriority="high">
-  <link rel="modulepreload" fetchpriority="high" href="./studio-entry-portfolio-3e77aa0ad109.js?v=44a1113ce9b9">
+  <link rel="modulepreload" fetchpriority="high" href="./studio-entry-portfolio-3e77aa0ad109.js?v=1f9d701610bf">
   <link rel="modulepreload" href="./portfolio-extras.js?v=a9883e062915">
   <link data-studio-preload rel="modulepreload" href="./studio-part-MDJ6QLIW.js">
 <link data-studio-preload rel="modulepreload" href="./studio-part-FYECTRWP.js">
@@ -81,7 +81,34 @@
       const atWork=location.hash==='#work' && !new URLSearchParams(location.search).has('filter');
       hint(atWork?'./assets/cases/jan-aushadhi/patient-app/android/green-tile.webp':'./assets/personal/carousel/n103-waterside.webp','image');
       const rideFrame = window.frameElement;
-      if (!rideFrame || !parent.portfolioPlayBlocked || location.hash || location.search)
+      // The ticket has its own cover. Reuse the identical inline welcome
+      // controller and hydrate the existing cards without measuring a move.
+      window.studioTicketEntry = !location.hash && !location.search &&
+        rideFrame?.dataset.portfolioRestore==='true' &&
+        !!(rideFrame.dataset.ticketStandby || (rideFrame.id==='portfolio-app' &&
+          !rideFrame.ownerDocument.getElementById('resting-play') && !rideFrame.dataset.preparedWork));
+      if (window.studioTicketEntry) {
+        // Let the first screen paint before laying out material below it.
+        // No timer is needed while the prepared document is still hidden.
+        const visible = new Promise(resolve=>{
+          function activated(){
+            const host=rideFrame.ownerDocument;
+            const sky=host.querySelector('.welcome-clouds');
+            if (!sky) {resolve();return;}
+            const watcher=new MutationObserver(()=>{
+              if (sky.isConnected && rideFrame.isConnected) return;
+              watcher.disconnect();
+              if(rideFrame.isConnected)resolve();
+            });
+            watcher.observe(sky.parentNode,{childList:true});
+            addEventListener('pagehide',()=>watcher.disconnect(),{once:true});
+          }
+          if(rideFrame.dataset.ticketStandby)document.addEventListener('studio:ticket-open',activated,{once:true});
+          else activated();
+        });
+        window.afterTicketReveal=work=>visible.then(()=>requestAnimationFrame(()=>work()));
+      }
+      if (!window.studioTicketEntry && (!rideFrame || !parent.portfolioPlayBlocked || location.hash || location.search))
         hint('./studio-part-23abfaeba23e.js');
       if (!location.hash && rideFrame && parent.portfolioPlayBlocked &&
           (rideFrame.dataset.ticketStandby || rideFrame.id==='portfolio-app') &&
@@ -93,7 +120,7 @@
           document.head.append(font);
         }
       }
-      if (!location.hash && rideFrame && parent.portfolioPlayBlocked &&
+      if (!location.hash && rideFrame && (parent.portfolioPlayBlocked || window.studioTicketEntry) &&
           (rideFrame.dataset.ticketStandby || rideFrame.id==='portfolio-app') &&
           CSS.supports('content-visibility','auto')) {
         const style=document.createElement('style');
@@ -121,6 +148,7 @@
         document.addEventListener('DOMContentLoaded',()=>{
           const intro=document.querySelector('#welcome-intro[open]');
           if (intro) intro.addEventListener('close',afterPaint,{once:true});
+          else if(window.afterTicketReveal)window.afterTicketReveal(afterPaint);
           else afterPaint();
         },{once:true});
       }
@@ -284,8 +312,9 @@
     const ready = () => parent.postMessage({type:'lakshya:surface-ready',route:route()},location.origin);
     // postMessage is delivered after the remaining DOMContentLoaded handlers.
     // On phone entry, avoid waiting for a covered frame to paint first.
-    if (parent.portfolioPlayBlocked && route()==='/normal-portfolio/' &&
-        window.frameElement?.id==='portfolio-app' && !window.studioArrival &&
+    if ((window.studioTicketEntry ||
+        (parent.portfolioPlayBlocked && window.frameElement?.id==='portfolio-app')) &&
+        route()==='/normal-portfolio/' && !window.studioArrival &&
         document.querySelector('.site-header') && document.getElementById('hero-title')) {
       ready();
     } else requestAnimationFrame(ready);
@@ -338,7 +367,7 @@ if (window.frameElement?.id==='portfolio-app' && document.querySelector('#welcom
 }
 </script>
   
-  <script type="module" src="./studio-entry-portfolio-3e77aa0ad109.js?v=44a1113ce9b9"></script>
+  <script type="module" src="./studio-entry-portfolio-3e77aa0ad109.js?v=1f9d701610bf"></script>
 
   <script type="module" data-source="studio-entry-mode-entry-0F56CFAB.js">var u=new WeakMap,m=new Set,g=new WeakSet;function s(e){e.view.clearTimeout(e.timer),e.timer=null,m.delete(e),e.host.dataset.visualMode=e.host.dataset.mode,delete e.host.dataset.modeMoving}function b(e){!e?.addEventListener||g.has(e)||(g.add(e),e.addEventListener("pagehide",()=>{for(let t of m)t.view===e&&s(t)}),e.addEventListener("pageshow",()=>{for(let t of e.document.querySelectorAll("[data-mode-switch]")){t.dataset.visualMode=t.dataset.mode,delete t.dataset.modeMoving;let a=u.get(t);a&&s(a)}}))}function L(e){let t=e.ownerDocument?.defaultView,a={host:e,view:t,timer:null,navigationHandled:!1};return u.set(e,a),b(t),e.addEventListener("click",o=>{let n=o.target.closest?.("[data-mode-link]");if(!n||n.parentElement!==e){o.stopImmediatePropagation();return}if(n.dataset.modeLink===e.dataset.mode){o.preventDefault(),o.stopImmediatePropagation();return}if(o.metaKey||o.ctrlKey||o.shiftKey||o.altKey||o.button>0){a.timer!==null&&s(a),o.stopImmediatePropagation();return}if(a.timer!==null){o.preventDefault(),o.stopImmediatePropagation();return}a.navigationHandled&&o.preventDefault(),!t?.matchMedia?.("(prefers-reduced-motion: reduce)").matches&&(e.dataset.visualMode=n.dataset.modeLink,m.add(a),a.timer=t.setTimeout(()=>s(a),240))},!0),a}function p(e){let t=new URL(e);if(["localhost","127.0.0.1","[::1]"].includes(t.hostname)&&["4186","4187"].includes(t.port)){let r=new URL("/normal-portfolio/",t);r.port="4187";let l=new URL("/dist/",t);return l.port="4186",{portfolio:r.href,play:l.href}}let o=t.pathname.includes("/normal-portfolio/")?"/normal-portfolio/":"/bicycle-world/",n=t.pathname.includes(o)?t.pathname.split(o)[0]:"",d=r=>{let l=new URL("/",t);return l.pathname=r,l.search="",l.hash="",l.href};return{portfolio:d(`${n}/normal-portfolio/`),play:d((globalThis.frameElement?.id==="portfolio-app"||globalThis.frameElement?.dataset.ticketStandby)&&globalThis.parent.portfolioPlayBlocked?`${n}/normal-portfolio/play-on-desktop`:`${n}/bicycle-world/dist/`)}}function w(e,{mode:t="play",pageURL:a=globalThis.location?.href||import.meta.url,navigationHandled:o=!1}={}){let n=p(a),d=[...e.querySelectorAll("[data-mode-switch]")];for(let r of d){r.classList.add("mode-selector"),r.dataset.mode=t,r.dataset.modeMoving||(r.dataset.visualMode=t),r.setAttribute("role","group"),r.setAttribute("aria-label","Portfolio version"),r.removeAttribute("aria-checked"),r.removeAttribute("type"),r.dataset.modeReady!=="true"&&(r.innerHTML='<span class="mode-selector-plate" aria-hidden="true"></span><a data-mode-link="portfolio">Portfolio</a><a data-mode-link="play">Play</a>',r.dataset.modeReady="true");let l=u.get(r)||L(r);l.navigationHandled=o;for(let i of r.querySelectorAll("[data-mode-link]")){let y=i.dataset.modeLink===t;i.href=n[i.dataset.modeLink],y?i.setAttribute("aria-current","page"):i.removeAttribute("aria-current"),i.setAttribute("aria-label",i.textContent),i.title=y?`Current version: ${i.textContent}`:`Switch to ${i.textContent}`}}return d}w(document,{mode:"portfolio",pageURL:location.href});var h=p(location.href).play;for(let e of document.querySelectorAll("[data-play-mode-link]"))e.href=h,h.endsWith("/play-on-desktop")&&(e.matches(".portfolio-primary-action")?e.textContent="Ride through the garden":e.setAttribute("aria-label","Ride through the garden"));if(h.endsWith("/play-on-desktop")){let e=document.querySelector(".play-connection-note");e?.firstChild?.nodeType===Node.TEXT_NODE&&(e.firstChild.nodeValue="Swipe between four stops on your phone. For the full 3D ride, use an iPad or computer. ")}var f=document.querySelector(".site-header"),k=f?.querySelector(":scope > nav"),c=f?.querySelector(":scope > .header-preferences")||f?.querySelector(":scope > [data-mode-switch]");if(k&&c){let t=function(){let a=e.matches?k:null;if(c.nextElementSibling===a)return;let o=document.activeElement;f.insertBefore(c,a),c.contains(o)&&document.activeElement!==o&&o.focus({preventScroll:!0})},e=window.matchMedia("(max-width: 960px)");t(),e.addEventListener("change",t)}document.addEventListener("click",e=>{if(!e.isTrusted||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;let t=e.target.closest?.("a[href]");if(t)try{let a=new URL(t.href,location.href);a.origin===location.origin&&a.pathname.startsWith("/bicycle-world/")&&window.parent.__unlockPortfolioNarration?.()}catch{}},{capture:!0});
 </script>
@@ -794,7 +823,7 @@ if(invitation){
     <script>
     // The deferred entry and the portfolio share this one welcome controller.
     // Keep the logo, bird drawing, timings and skip behaviour in one place.
-    if (window.frameElement && parent.portfolioPlayBlocked && !location.hash && !location.search && !window.studioArrival) window.studioWelcomeFactory=(()=>{
+    if (window.frameElement && (parent.portfolioPlayBlocked || window.studioTicketEntry) && !location.hash && !location.search && !window.studioArrival) window.studioWelcomeFactory=(()=>{
       "use strict";
       var w="cubic-bezier(0.23, 1, 0.32, 1)",R="cubic-bezier(0.77, 0, 0.175, 1)",O;function se(){return O||(O=ne())}function ne(){let k=new Set,E=new Set,v=null,U=0,q=!1,L=typeof window<"u"&&typeof document<"u",e=L?window:null,r=L?document:null,x=e?.matchMedia?.("(prefers-reduced-motion: reduce)");function T(s,m){for(let t of s)try{t(m)}catch{}}function j(s){if(x?.matches||!L||q||r.hidden||r.querySelector("dialog[open]")||!s&&e.location.hash&&e.location.hash!=="#top"||!s&&(!e.location.hash&&Math.abs(e.scrollY||0)>2||e.performance?.getEntriesByType?.("navigation")?.[0]?.type==="back_forward"))return!1;let m=new URLSearchParams(e.location.search);if(!s&&(m.has("view")||m.has("filter")||e.history.state?.workReturn||e.frameElement?.dataset.portfolioRestore==="true"))return!1;let t=r.activeElement;return s||!t||t===r.body||t===r.documentElement}function H(s=!1){if(e?.frameElement?.dataset.ticketStandby)return new Promise(resolve=>r.addEventListener("studio:ticket-open",()=>resolve(H(s)),{once:true}));if(v)return v.promise;if(!j(s))return Promise.resolve({shown:!1,reason:"ineligible"});let m=r.querySelector(".wordmark .brand-logo");if(!m?.outerHTML)return Promise.resolve({shown:!1,reason:"missing-logo"});let t=r.createElement("dialog");if(typeof t.showModal!="function"||typeof t.animate!="function")return Promise.resolve({shown:!1,reason:"unsupported"});let tempo=!s&&e.matchMedia?.("(max-width: 600px), (pointer: coarse) and (max-height: 520px)")?.matches ? .65 : 1;let W=++U,G=e.scrollY||0,$=new Set,P=new Set,D=[],z=[],I,A=new Promise(l=>{I=l}),g={id:W,dialog:t,promise:A,phase:"composition",shown:!1,revealed:!1};v=g,t.id="welcome-intro",t.style.width=`${e.innerWidth}px`,t.style.height=`${e.innerHeight}px`,t.setAttribute("aria-label","Welcome to Lakshya Chopkar\u2019s portfolio"),t.dataset.phase="composition";let M=m.outerHTML;t.innerHTML=`<div class="welcome-backdrop" aria-hidden="true"></div>
       <div class="welcome-composition" aria-hidden="true">
