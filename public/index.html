@@ -635,8 +635,11 @@ a:is(:hover,:focus-visible) .stub svg{transform:translate(3px,-3px)}
  background-repeat:no-repeat}
 .welcome-clouds>div:nth-child(even){top:auto;bottom:0;rotate:180deg;left:-3%}
 .welcome-clouds>div:nth-child(n+3){height:56%;width:128%;left:-16%;--puff:radial-gradient(ellipse closest-side,#fffdf7 30%,#fffaf0 76%,#f2f1e8 96%,transparent 100%)}
-.welcome-clouds>div:last-child{left:-10%;height:61%}
+.welcome-clouds>div:nth-child(4){left:-10%;height:61%}
 .welcome-clouds>span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:600 16px/1.4 system-ui,sans-serif;white-space:nowrap;color:#173f36;animation:garden-caption .22s .72s both}
+.welcome-clouds>section{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;animation:garden-caption .24s both;pointer-events:none}
+.welcome-clouds>section .transfer-sketch{width:min(400px,78vw,75vh)}
+.welcome-clouds>section span{color:#173f36;font:600 16px/1.4 system-ui,sans-serif}
 @keyframes garden-caption{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.welcome-clouds>span{animation:none}}</style><link rel="preload" href="/garden-intro/speech.js" as="script" fetchpriority="low"></head><body><script>// Desktop-site mode can widen the viewport and replace the Android user agent.
 (() => {
@@ -1110,7 +1113,7 @@ calm.addEventListener('change', stopClips);
     if (task.guarded) task.guarded.inert=false;
     const layer = task.layer;
     layer.style.pointerEvents = 'none';
-    if (animate === true && !task.quiet && !reduceMotion.matches && layer.isConnected && layer.animate) {
+    if (animate === true && !crossingClouds && !gardenVisit?.cloud && !task.quiet && !reduceMotion.matches && layer.isConnected && layer.animate) {
       departing?.remove();
       departing = layer;
       const phoneIntro=!!frame && task.underPaper===frame && layer.hasAttribute('data-cold') &&
@@ -2005,9 +2008,18 @@ calm.addEventListener('change', stopClips);
     const status=document.createElement('span');
     status.textContent=label;
     sky.append(status);
+    // Fast switches only see the clouds. Keep the bridge inside the same cover.
+    let crossing;
+    const showBridge=setTimeout(()=>{
+      if(removed || reduceMotion.matches || typeof artwork!=='function')return;
+      crossing=document.createElement('section');
+      const drawing=artwork(true);
+      crossing.append(drawing,status);
+      sky.append(crossing);
+    },660);
     function sweep(open,done){
       if(removed)return;
-      if(open)status.remove();
+      if(open){clearTimeout(showBridge);if(crossing)crossing.animate([{opacity:1},{opacity:0}],{duration:110,fill:"forwards"});else status.remove();}
       const reduced=reduceMotion.matches;
       const duration=reduced?90:open?520:330;
       let pending=reduced?1:4,complete=false;
@@ -2031,6 +2043,7 @@ calm.addEventListener('change', stopClips);
     }
     return {sky,sweep,remove(){
       removed=true;
+      clearTimeout(showBridge);
       clearTimeout(timer);
       clearTimeout(this.poll);
       sky.remove();
@@ -2067,7 +2080,7 @@ calm.addEventListener('change', stopClips);
       function check(){
         if(!current())return;
         // At the deadline uncover the original loading/recovery UI.
-        if(route && performance.now()-since<5000 &&
+        if(route && performance.now()-since<8000 &&
           (documentWait||departing?.isConnected||frame?.inert||pendingPath)){
           cloud.poll=setTimeout(check,42);
           return;

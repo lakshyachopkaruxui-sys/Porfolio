@@ -395,15 +395,16 @@ export function createWorksExperience({renderer,onOpen=()=>{},onClose=()=>{},onP
     if(id==='projects'){button.setAttribute('aria-current','page');listen(button,'click',()=>closeSubView());}
     else listen(button,'click',()=>{if(phase!=='places')return;close({immediate:true,notify:false});onPlace(id);});
   }
-  const list=q('[data-works-list]');q('[data-works-count]').textContent=`${projects.length} projects. Case studies open in Portfolio in a new tab; your garden stays here.`;
+  const list=q('[data-works-list]');q('[data-works-count]').textContent=`${projects.length} projects. Summaries open here. Full case studies open in a new tab.`;
   for(const [index,project]of projects.entries()){
     const card=node('article',undefined,list,'works-project-card');card.dataset.worksProject=project.id;
-    const link=node('a',undefined,card,'works-project-link');link.dataset.worksCase=project.id;configureCaseStudyLink(link,project,location.href);
     const artifact=PLAY_WORK_COVERS[project.id];
-    if(artifact){const image=node('img',undefined,link,'works-project-cover');image.dataset.worksCover=new URL('../'+artifact.src.replace(/^\.\//,''),import.meta.url).href;image.width=artifact.width;image.height=artifact.height;image.alt=project.coverAlt||artifact.alt;image.loading='lazy';image.decoding='async';}
-    node('h3',project.title,link);node('p',project.subtitle||project.status,link,'works-project-type');node('p',project.summary||project.subtitle,link,'works-project-summary');node('span','Read case study ↗',link,'works-project-case-label');
+    if(artifact){const image=node('img',undefined,card,'works-project-cover');image.dataset.worksCover=new URL('../'+artifact.src.replace(/^\.\//,''),import.meta.url).href;image.width=artifact.width;image.height=artifact.height;image.alt=project.coverAlt||artifact.alt;image.loading=index<2?'eager':'lazy';image.decoding='async';}
+    node('h3',project.title,card);node('p',project.subtitle||project.status,card,'works-project-type');node('p',project.summary||project.subtitle,card,'works-project-summary');
+    const actions=node('div',undefined,card,'works-study-actions');
+    const link=node('a','Read case study ↗',actions,'works-project-link');link.dataset.worksCase=project.id;configureCaseStudyLink(link,project,location.href);
     listen(link,'click',()=>{if(phase!=='index')return;selected=index;assignSlots();setCaption();});
-    const summary=node('button','Project summary',card,'works-project-summary-action');summary.type='button';summary.setAttribute('aria-label',`Project summary: ${project.title}`);listen(summary,'click',()=>overview(project.id));
+    const summary=node('button','Project summary',actions,'works-project-summary-action');summary.type='button';summary.setAttribute('aria-label',`Project summary: ${project.title}`);listen(summary,'click',()=>overview(project.id));
   }
   const process=node('button','How this portfolio was made',list,'works-process-link');process.type='button';listen(process,'click',()=>{close({immediate:true,notify:false});onPlace('music');});
   function completeClose(notify=true){

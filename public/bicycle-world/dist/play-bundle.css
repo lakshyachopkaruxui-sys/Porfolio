@@ -1,3 +1,31 @@
+/* One continuous page, with a separate action row for each study. */
+@layer works-catalogue {
+  #works-experience[data-phase=index] .works-header::after {content:none!important}
+  #works-experience[data-phase=index] :is(.works-shell,.works-header,.works-index) {background:#fff9ed!important}
+  #works-experience .works-index>header {position:static!important;background:transparent!important;box-shadow:none!important;padding:10px 0 6px!important}
+  #works-experience .works-index>header .works-eyebrow {display:none!important}
+  #works-experience #works-index-title {font-size:clamp(1.75rem,3vw,2.25rem)!important;line-height:1.2!important;margin:0!important}
+  #works-experience [data-works-count] {color:#445954!important;margin:0 0 1.65rem!important}
+  #works-experience [data-works-list] {align-items:stretch!important;row-gap:clamp(36px,4vw,60px)!important}
+  #works-experience .works-project-card {display:flex!important;flex-direction:column!important;position:relative;isolation:isolate}
+  #works-experience .works-index .works-project-cover {width:100%!important;max-height:none!important;height:auto!important;border-radius:14px!important;background:#eeeade!important}
+  #works-experience .works-project-card h3 {margin:18px 0 6px!important;line-height:1.25!important;font-size:clamp(1.3rem,2vw,1.55rem)!important}
+  #works-experience .works-project-card .works-project-type {color:#445954!important}
+  #works-experience .works-project-card .works-project-summary {margin-bottom:18px!important}
+  .works-study-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  #works-experience .works-study-actions :is(a,button) {display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;margin:0!important;padding:10px 15px!important;border:0!important;border-radius:14px!important;font-family:inherit!important;text-decoration:none!important;font-size:.9375rem!important;font-weight:700!important;line-height:1.4!important;box-sizing:border-box!important;cursor:pointer}
+  #works-experience .works-study-actions a {background:#20564b!important;color:#fff9ed!important;position:static!important;transform:none!important}
+  .works-study-actions a::after {content:"";position:absolute;inset:0;z-index:1}
+  #works-experience .works-study-actions button {position:relative;z-index:2;color:#204b42!important;background:#fff9ed!important;box-shadow:inset 0 0 0 1.5px #52736a!important}
+  #works-experience .works-study-actions :is(a,button):focus-visible {outline:3px solid #17463d!important;outline-offset:3px!important}
+  @media(hover:hover){
+    #works-experience .works-study-actions a:hover {background:#133e36!important}
+    #works-experience .works-study-actions button:hover {background:#dfefe3!important}
+  }
+  @media(max-width:420px){
+    #works-experience .works-study-actions :is(a,button) {flex:1 1 8.8rem;padding-inline:8px!important;font-size:.875rem!important}
+  }
+}
 /* Advance actions have a solid garden face. Adjacent navigation stays light.
    No shadows or borders on amber selection controls. */
 @layer garden-actions {
