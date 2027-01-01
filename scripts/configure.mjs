@@ -58,6 +58,9 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
   const files = await listFiles(publicRoot);
   const sitemap = [];
   const hashes = new Set();
+  // The same-origin welcome srcdoc inherits the ticket page's CSP.
+  const greeting = await fs.readFile(path.join(publicRoot,'garden-intro/entrance.js'));
+  hashes.add("'sha256-" + createHash('sha256').update(greeting).digest('base64') + "'");
   for (const file of files.filter(name => name.endsWith('.html'))) {
     const target = path.join(publicRoot,file);
     const caseEntry = /^normal-portfolio\/work\/[a-z0-9-]+\/index\.html$/.test(file);

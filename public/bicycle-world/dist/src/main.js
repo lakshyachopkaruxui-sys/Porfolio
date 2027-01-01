@@ -793,7 +793,7 @@ function start({skipWelcome=false,resuming=false}={}){
   // transition quiet and let the invitation speak once the garden is visible.
   if(next.phase==='riding')completeWelcome();
 }
-function greetAtEntry(){
+function greetAtEntry(){if(window.frameElement?.dataset.gardenHost)return;
   if(!ready||!welcomePainted||entryGreetingAttempted||document.hidden||enteredGarden||running||inPortfolio||hasOverlay()||welcomeAudioPreference===false||onboarding?.snapshot.phase!=='hello')return;
   // A Play-mode entry can retain the preceding user gesture. Browsers may
   // still reject autoplay; the written greeting and explicit replay survive.
@@ -1417,7 +1417,7 @@ onboarding=createWoodyOnboarding({onState:renderEntryChoice,
   }
 });
 renderEntryChoice(onboarding.snapshot);
-function requestEntryRide(){if(ready&&!running){if(welcomeAudioPreference!==false)setTourEnabled(true,{announce:false});start();}}
+function requestEntryRide(){if(ready&&!running){if(welcomeAudioPreference!==false)setTourEnabled(true,{announce:false});start({skipWelcome:!!window.frameElement?.dataset.gardenHost});}}
 $('start').addEventListener('click',requestEntryRide);$('back').addEventListener('click',showPortfolio);$('reader-back').addEventListener('click',showPortfolio);
 $('welcome-controls-yes').addEventListener('click',()=>onboarding.choose('yes'));
 $('welcome-controls-no').addEventListener('click',()=>{retireRideTips();onboarding.choose('no');});
