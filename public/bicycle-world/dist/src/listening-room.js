@@ -575,5 +575,5 @@ function updateProjection(){
   }
   function diagnostics(){return {phase:!opened?'closed':closing?'returning':transition?'moving':'viewing',isOpen:opened,view:activeView,selected:activeId,lastSelected:selectedId,playerOpen,photoViewerOpen,assetsReady,assetsLoading,moving:Boolean(transition),renderedFrames,mediaSources:player?.hasAttribute('src')?1:0,ownedGeometries:resources.geometry.size,ownedMaterials:resources.material.size,ownedTextures:resources.texture.size,pendingImages:pendingImages.filter(entry=>entry.cancel).length,drawCalls:opened?renderer.info.render.calls:0,triangles:opened?renderer.info.render.triangles:0,ownsRenderer:false};}
   function dispose(){if(dead)return;close({immediate:true,notify:false});dead=true;}
-  return {open,close,cancel,update,resize,dispose,diagnostics,get isOpen(){return opened;}};
+  return {open,close,cancel,update,resize,dispose,diagnostics,get isOpen(){return opened;},get playing(){return !!(opened&&playerOpen&&player&&!player.paused&&!player.ended);}};
 }

@@ -212,9 +212,13 @@ function revealed(){
  if(animations.length)Promise.allSettled(animations.map(a=>a.finished)).then(show);
  else show();
 }
+let resumeWhenVisible=false;
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){if(!sound.paused)sound.pause()}
- else if(actorReady&&autoPending&&!abandoned&&!bridge?.leaving){autoPending=false;speak(true)}
+ if(document.hidden){
+  if(!sound.paused&&!sound.ended){resumeWhenVisible=true;sound.pause()}
+ }else if(!abandoned&&!bridge?.leaving&&(resumeWhenVisible||(actorReady&&autoPending))){
+  resumeWhenVisible=false;speak(true)
+ }
 });
 async function speak(auto=false){
  if(abandoned||bridge?.leaving||(!actorReady&&!still))return;
@@ -228,7 +232,7 @@ async function speak(auto=false){
   label(auto?'Hear Woody':'Tap to retry')
  }
 }
-hear.onclick=()=>{if(sound.paused)speak();else sound.pause()};
+hear.onclick=()=>{resumeWhenVisible=false;if(sound.paused)speak();else sound.pause()};
 sound.onplaying=()=>{if(abandoned||bridge?.leaving){sound.pause();return}label('Pause voice',true)};
 sound.onpause=()=>label(sound.currentTime>0&&!sound.ended?'Resume voice':'Hear Woody');
 sound.onended=()=>label('Hear again');

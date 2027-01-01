@@ -61,7 +61,7 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
   }
   function showPlaces(){
     if(phase!=='viewing'||child?.isOpen||placesOpen)return false;
-    stopNarration();press=null;placesOpen=true;destinations.hidden=false;destinations.scrollTop=0;
+    press=null;placesOpen=true;destinations.hidden=false;destinations.scrollTop=0;
     placeSiblings=[...shell.children].filter(element=>element!==destinations).map(element=>[element,element.inert]);
     placeSiblings.forEach(([element])=>{element.inert=true;});
     placesButton.setAttribute('aria-expanded','true');dialog.setAttribute('aria-labelledby','oak-places-title');
@@ -100,21 +100,26 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
     if(!narration.available)$('[data-oak-narration-status]').textContent='Read Oak’s words below.';
     else if(!narrationEnabled)$('[data-oak-narration-status]').textContent='Voice is off.';
   }
-  let pausedForGuide=false;
+  // Remember only automatic pauses. A manual pause must survive focus,
+  // guide changes and a round trip through the map.
+  let autoPaused=false;
   function syncGuideVoice(){
-    if(guideSpeaking()){
-      if(narration.speaking&&!narration.paused)pausedForGuide=narration.pause();
-    }else if(pausedForGuide){
-      pausedForGuide=false;
-      if(narrationEnabled&&!document.hidden&&!placesOpen&&!child?.isOpen)narration.resume();
+    if(document.hidden||guideSpeaking()){
+      if(narration.speaking&&!narration.paused)autoPaused=narration.pause();
+    }else if(autoPaused && narrationEnabled){
+      autoPaused=false;
+      narration.resume();
     }
   }
-  function stopNarration(){pausedForGuide=false;narrationPending=null;narration.stop();}
+  function stopNarration(){autoPaused=false;narrationPending=null;narration.stop();}
   function queueNarration(delay=.45){
     stopNarration();
     // Visual sentence highlights must not repeatedly announce the whole line.
     $('[data-oak-response-announcement]').textContent=!narrationEnabled||!narration.available?currentSpeech:'';
-    if(!narrationEnabled||!narration.available||document.hidden||!['entering','viewing'].includes(phase)||placesOpen||child?.isOpen)return;
+    if(!narrationEnabled||!narration.available||!['entering','viewing'].includes(phase)||placesOpen||child?.isOpen)return;
+    // Reserve the speech channel through the handoff. Otherwise the garden
+    // track can slip in between Woody finishing and Oak starting on the next frame.
+    if(guideSpeaking())dialog.dataset.narrating='true';
     narrationPending={text:currentSpeech,remaining:reduced()?0:delay,modelDeadline:(globalThis.performance?.now?.()??Date.now())+2500};
     $('[data-oak-narration-status]').textContent='Oak will speak when the view settles.';
   }
@@ -145,7 +150,9 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
   MAP_PLACES.forEach(place=>{const button=document.createElement('button');button.type='button';button.dataset.oakPlace=place.id;button.textContent=place.label;button.setAttribute('aria-pressed','false');placeNav.append(button);});
   function setBuildStep(value,{narrate=true}={}){
     if(!['viewing','entering'].includes(phase))return false;
-    stopNarration();buildIndex=THREE.MathUtils.clamp(Math.round(value),0,OAK_MAKING_STEPS.length-1);selectedMapPlace=null;
+    const next=THREE.MathUtils.clamp(Math.round(value),0,OAK_MAKING_STEPS.length-1);
+    if(narrate&&next===buildIndex&&!selectedMapPlace&&(narration.speaking||narrationPending))return true;
+    stopNarration();buildIndex=next;selectedMapPlace=null;
     sectionSelect.value=String(buildIndex);
     const step=OAK_MAKING_STEPS[buildIndex];room?.setBuildStage?.(step.mapFocus);shell.dataset.buildStage=step.id;
     currentSpeech=step.body;$('#oak-making-title').textContent=step.title;$('[data-oak-build-body]').textContent=step.body;$('[data-oak-build-detail]').textContent=step.detail;
@@ -161,6 +168,7 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
   }
   function inspectBuildPlace(id){
     const place=MAP_PLACES.find(item=>item.id===id);if(!place||selectedZone!=='making'||buildIndex!==2||!['viewing','entering'].includes(phase))return false;
+    if(id===selectedMapPlace&&(narration.speaking||narrationPending))return true;
     setBuildStep(2,{narrate:false});selectedMapPlace=id;room?.setBuildStage?.(id);currentSpeech=place.text;
     $('#oak-making-title').textContent=place.label;$('[data-oak-build-body]').textContent=place.text;$('[data-oak-more]').hidden=true;$('[data-oak-map]').hidden=false;
     placeNav.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.oakPlace===id)));queueNarration();return true;
@@ -199,18 +207,18 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
   }
   function selectZone(zone){
     if(!['welcome','collection','making'].includes(zone)||!['viewing','entering'].includes(phase))return false;
+    if(zone===selectedZone&&(narration.speaking||narrationPending))return true;
     index=zone==='collection'&&collectionVisited?OAK_DIALOGUE.findIndex(entry=>entry.id==='collection-connection'):OAK_DIALOGUE.findIndex(entry=>entry.zone===zone);content();room?.react?.({reduced:reduced()||!ambientMotion});return true;
   }
   function openModelMap(){
-    buildIndex=2;
-    if(selectedZone!=='making')selectZone('making');
-    else setBuildStep(buildIndex);
+    if(selectedZone!=='making'){buildIndex=2;selectZone('making');}
+    else setBuildStep(2);
     $('.oak-build-copy').focus({preventScroll:true});
   }
   function startMaking(){buildIndex=0;return selectZone('making');}
   function restoreChild(){childSiblings.forEach(([element,inert])=>{element.inert=inert;});childSiblings=[];shell.classList.remove('oak-has-collection');dialog.setAttribute('aria-labelledby','oak-lab-title');dialog.removeAttribute('aria-label');if(phase!=='closed'&&phase!=='returning'){setPhase('viewing');prepareLabScene();if(collectionVisited)index=OAK_DIALOGUE.findIndex(entry=>entry.id==='collection-connection');content({animate:false});resize();dirty=true;}}
   function openCollection(returnFocus){
-    if(!['viewing','entering'].includes(phase)||child?.isOpen)return false;stopNarration();transition=null;veil.style.opacity='0';lastCollectionFocus=returnFocus instanceof HTMLElement?returnFocus:document.activeElement;
+    if(!['viewing','entering'].includes(phase)||child?.isOpen)return false;if(narrationPending)stopNarration();transition=null;veil.style.opacity='0';lastCollectionFocus=returnFocus instanceof HTMLElement?returnFocus:document.activeElement;
     try{child??=createPokemonRoom({renderer,container:shell,isReduced,returnLabel:'Back to Oak’s lab',onClose:restoreChild,onNextSection(){restoreChild();startMaking();},onPortfolio(){close({immediate:true,notify:false});onPortfolio();}});child.open({returnFocus:lastCollectionFocus,initialIndex:false});childSiblings=[...shell.children].filter(element=>element.id!=='pokemon-experience').map(element=>[element,element.inert]);childSiblings.forEach(([element])=>{element.inert=true;});shell.classList.add('oak-has-collection');dialog.removeAttribute('aria-labelledby');dialog.setAttribute('aria-label','Lakshya’s Pokémon GO collection');collectionVisited=true;dialog.dataset.collectionVisited='true';setPhase('collection');return true;}
     catch{restoreChild();$('.oak-status').textContent='The collection could not open. Please try again.';return false;}
   }
@@ -283,10 +291,10 @@ export function createOakLab({renderer,renderLabScene=true,guideSpeaking=()=>fal
     else{if(boundary){const indices=OAK_DIALOGUE.map((entry,i)=>entry.zone===selectedZone?i:-1).filter(i=>i>=0);index=boundary==='first'?indices[0]:indices.at(-1);content();}else advance(direction);if(document.activeElement?.disabled)$('[data-oak-next]').focus({preventScroll:true});}
   });
   listen(renderer.domElement,'pointerdown',event=>{if(!placesOpen&&phase!=='collection'&&event.button===0)press={x:event.clientX,y:event.clientY};});
-  listen(renderer.domElement,'pointerup',event=>{const down=press;press=null;if(!down||placesOpen||event.button!==0||!room||!['viewing','entering'].includes(phase)||Math.hypot(event.clientX-down.x,event.clientY-down.y)>7)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,room.camera);const place=selectedZone==='making'&&buildIndex===2?room.pickBuildStop?.(raycaster.ray):null;if(place){inspectBuildPlace(place);return;}const zone=room.pick(raycaster.ray);if(zone==='welcome')replayLine();else if(zone==='collection'){selectZone(zone);openCollection();}else if(zone==='making'&&(selectedZone!=='making'||buildIndex!==2))openModelMap();});
-  listen(renderer.domElement,'pointercancel',()=>{press=null;});listen(window,'resize',resize);listen(document,'visibilitychange',()=>{if(document.hidden)stopNarration();else dirty=true;});listen(window,'pagehide',stopNarration);listen(query,'change',()=>{syncMotionControl();if(reduced()&&transition){const t=transition;transition=null;veil.style.opacity=t.kind==='entry'?'0':'1';if(t.kind==='exit')finishClose(t.notify);else setPhase('viewing');}dirty=true;});
+  listen(renderer.domElement,'pointerup',event=>{const down=press;press=null;if(!down||placesOpen||event.button!==0||!room||!['viewing','entering'].includes(phase)||Math.hypot(event.clientX-down.x,event.clientY-down.y)>7)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,room.camera);const place=selectedZone==='making'&&buildIndex===2?room.pickBuildStop?.(raycaster.ray):null;if(place){inspectBuildPlace(place);return;}const zone=room.pick(raycaster.ray);if(zone==='welcome'){if(!narration.speaking&&!narrationPending)replayLine();}else if(zone==='collection'){selectZone(zone);openCollection();}else if(zone==='making'&&(selectedZone!=='making'||buildIndex!==2))openModelMap();});
+  listen(renderer.domElement,'pointercancel',()=>{press=null;});listen(window,'resize',resize);listen(document,'visibilitychange',()=>{syncGuideVoice();if(!document.hidden)dirty=true;});listen(window,'pagehide',stopNarration);listen(query,'change',()=>{syncMotionControl();if(reduced()&&transition){const t=transition;transition=null;veil.style.opacity=t.kind==='entry'?'0':'1';if(t.kind==='exit')finishClose(t.notify);else setPhase('viewing');}dirty=true;});
   listen($('[data-oak-read]'),'click',()=>{narrationEnabled=!narrationEnabled;rememberNarration();stopNarration();syncNarrationControls();if(narrationEnabled)replayLine();});
-  listen($('[data-oak-pause]'),'click',()=>{if(!guideSpeaking())narration.togglePause();});listen($('[data-oak-replay]'),'click',replayLine);
+  listen($('[data-oak-pause]'),'click',()=>{if(!guideSpeaking()){autoPaused=false;narration.togglePause();}});listen($('[data-oak-replay]'),'click',replayLine);
   listen($('[data-oak-motion]'),'click',()=>{ambientMotion=!ambientMotion;syncMotionControl();dirty=true;});
   listen(placeNav,'click',event=>{const button=event.target.closest?.('[data-oak-place]');if(button)inspectBuildPlace(button.dataset.oakPlace);});
   listen(stageNav,'click',event=>{const button=event.target.closest?.('[data-oak-build]');if(button)setBuildStep(Number(button.dataset.oakBuild));});

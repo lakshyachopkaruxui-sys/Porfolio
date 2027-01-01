@@ -7,6 +7,6 @@ export const AUDIO_MIX = Object.freeze({
   deck: .028,
   contact: .050,
   bell: .30,
-  bicycle: .45,
+  bicycle: .45 * .35, // Keep 35% of the original rolling level at every speed.
   ridingCueCeiling: .075,
 });

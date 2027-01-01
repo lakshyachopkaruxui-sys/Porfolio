@@ -232,7 +232,7 @@ function openVisitorBoard(event){
 function pauseForVisitorBoard(){
   $('quick-tips').hidePopover?.();
   clearInput();pendingWelcomeLine=null;
-  welcomeVoice.stop();tour?.update({overlay:true});tour?.stop();
+  tour?.update({overlay:true});
   if(tourUI)renderGuidePanel(tour.snapshot);
   syncRideUI();
 }
@@ -513,11 +513,8 @@ function prepareOverlay(kind){
   tour?.update({overlay:true});
   cancelWelcomeDeparture();dismissWelcomeGuide();
   const origin=document.activeElement;
-  if(kind==='map'){
-    pendingWelcomeLine=null;
-    if(welcomeVoice.speaking)welcomeVoice.stop();
-    if(tour?.snapshot.speaking)tour.stop();
-  }
+  // A panel blocks new prompts. Let the current recording and its captions finish.
+  if(kind==='map'||kind==='help')pendingWelcomeLine=null;
   if(kind!=='visitor'&&visitorUI?.isOpen)visitorUI.close();
   if(kind!=='reader'&&reader.open){readerScroll=reader.scrollTop;reader.close();}
   if(kind!=='help'&&help.open){help.close();help.inert=true;}
@@ -954,7 +951,7 @@ function resetGuidePage(){
   guideReset();
 }
 $('tip-open-guide').addEventListener('click',showHelp);
-function showHelp(){if(hasOverlay()||inPortfolio)return;if(running){rideObjectives?.readBoard();pendingWelcomeLine=null;welcomeVoice.stop();}prepareOverlay('help');$('calm-motion').checked=reduced;$('lighter-graphics').checked=renderQuality.lighter;rideSoundControl.sync();pokemonControls.sync();$('help-resume').textContent=!running&&onboarding?.snapshot.phase==='guide'?'Start the ride':running?'Back to the ride':'Back to Woody';resetGuidePage();help.inert=false;help.showModal();help.scrollTop=0;$('help-close').focus({preventScroll:true});}
+function showHelp(){if(hasOverlay()||inPortfolio)return;if(running)rideObjectives?.readBoard();prepareOverlay('help');$('calm-motion').checked=reduced;$('lighter-graphics').checked=renderQuality.lighter;rideSoundControl.sync();pokemonControls.sync();$('help-resume').textContent=!running&&onboarding?.snapshot.phase==='guide'?'Start the ride':running?'Back to the ride':'Back to Woody';resetGuidePage();help.inert=false;help.showModal();help.scrollTop=0;$('help-close').focus({preventScroll:true});}
 function closeHelp(){if(running){dismissWelcomeGuide();onboarding?.markRiding();}else onboarding?.leaveGuide();help.close();help.inert=true;restoreRideUI();}
 // A ring is visible even with the sound turned off. It stays where the bell sounded.
 let breeze,meadow,bellEcho,flight,rideLength=0,ridePercent=-1;
@@ -1176,7 +1173,10 @@ mapUI=createMapUI({
   },
   onOpen(){
     retireRideTips();
-    prepareOverlay('map');
+    // Looking at the map is reversible. Keep the lab (and Oak's current
+    // line) mounted until a destination is actually selected.
+    if(oakLab?.isOpen)clearInput();
+    else prepareOverlay('map');
     $('ride-guide').setAttribute('aria-expanded','true');
     // No new WebGL pass behind a modal. Keep the composited scene.
     // An actual resize still updates the backing store and projection.
@@ -1185,7 +1185,20 @@ mapUI=createMapUI({
     $('ride-guide').setAttribute('aria-expanded','false');
     clearInput();save();syncRideUI();
     if(!inPortfolio&&!hasOverlay())rideEntry()?.focus({preventScroll:true});
-  },onRide:visitPlace,onRead:openLandmark,onPortfolio:showPortfolio,onHelp:showHelp,getView:()=>ridingView,onReset:restartJourney});
+  },
+  onRide(id){leaveMappedLab();visitPlace(id);},
+  onRead(id){
+    if(id==='music' && oakLab?.isOpen)return;
+    leaveMappedLab();openLandmark(id);
+  },
+  onPortfolio:showPortfolio,
+  onHelp(){leaveMappedLab();showHelp();},
+  getView:()=>ridingView,
+  onReset(){leaveMappedLab();restartJourney();}
+});
+function leaveMappedLab(){
+  if(oakLab?.isOpen)oakLab.close({immediate:true});
+}
 // One optional guide, separate from music and from Oak's existing voice owner.
 const tourPreference=document.createElement('label');tourPreference.className='check';
 tourPreference.innerHTML='<input type="checkbox" id="tour-narration"> Woody’s tour narration';
@@ -1322,15 +1335,17 @@ function syncTourContext(){
   const inAir=Boolean(riverHop?.active&&riverHop.pose?.air);
   const takeoff=inAir&&!tourAirborne;
   if(takeoff&&welcomeVoice.speaking&&!hasOverlay())welcomeVoice.stop();
-  if(!inAir&&pendingWelcomeLine&&!welcomeVoice.speaking&&!tour.snapshot.speaking&&!document.hidden){
+  if(!inAir&&pendingWelcomeLine&&!hasOverlay()&&!welcomeVoice.speaking&&!tour.snapshot.speaking&&!document.hidden){
     const next=pendingWelcomeLine;
     pendingWelcomeLine=null;
     welcomeVoice.play(next);
   }
   const roomId=activeTourRoom();
   observeReviewProgress(roomId);
-  const overlay=hasOverlay()&&!roomId;
-  if(overlay&&(worksExperience?.isOpen||personalRooms?.isOpen)){
+  const overlay=(hasOverlay()&&!roomId)||Boolean(personalRooms?.ownsPlayback);
+  // Entering a room, opening a gallery or switching its view is silent.
+  // Only yield to a recording the visitor has actually chosen to play.
+  if(personalRooms?.ownsPlayback){
     pendingWelcomeLine=null;
     if(welcomeVoice.speaking)welcomeVoice.stop();
     if(tour.snapshot.speaking)tour.stop();
