@@ -1,3 +1,36 @@
+/* View choices switch the same list in place. Keep their 44px tap targets. */
+@layer portfolio-access {
+  :root #work .work-format {
+    --view-rest:#4b5360;--view-current:#164db4;--view-over:#0c377f;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  :root[data-normal-theme=slate] #work .work-format {
+    --view-rest:#c5cdd8;--view-current:#a6c4ff;--view-over:#dbe9ff;
+  }
+  :root #work .work-format button[data-format] {
+    color:var(--view-rest)!important;background:transparent!important;
+    border:0!important;text-decoration:none!important;cursor:pointer;
+    font-weight:500!important;min-height:44px!important;
+    transition:color .14s ease;
+  }
+  :root #work .work-format button[data-format]:not(:focus-visible) {box-shadow:none!important}
+  :root #work .work-format button[data-format][aria-pressed=true] {
+    color:var(--view-current)!important;font-weight:700!important;
+  }
+  :root #work .work-format button[data-format]:is(:hover,:active,:focus-visible) {color:var(--view-over)!important}
+  :root #case-reader :is(#reader-back,.chapter-launcher,.topic-toggle,.chapter-reset) {
+    color:#164db4!important;cursor:pointer;text-decoration:none!important;
+  }
+  :root[data-normal-theme=slate] #case-reader :is(#reader-back,.chapter-launcher,.topic-toggle,.chapter-reset) {
+    color:#a6c4ff!important;
+  }
+  :root #case-reader :is(#reader-back,.chapter-launcher,.topic-toggle,.chapter-reset):hover {color:#0c377f!important;background:#e3edff!important;border-radius:10px}
+  :root[data-normal-theme=slate] #case-reader :is(#reader-back,.chapter-launcher,.topic-toggle,.chapter-reset):hover {color:#e4efff!important;background:#2a405d!important}
+  :root #case-reader .reading-choice{border-color:#64758a!important}
+  :root[data-normal-theme=slate] #case-reader .reading-choice{border-color:#9baec6!important}
+  @media(forced-colors:active){:root #work .work-format button[data-format][aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}}
+}
+
 @layer portfolio-access {
   :root body :is(a[href],button,input,select,textarea,summary,[role=tab],[role=button],[role=switch],[role=radio],[role=checkbox]):focus-visible {
     outline:3px solid #16499e!important;outline-offset:2px!important;
@@ -16,10 +49,8 @@
   @media(forced-colors:active){:root body :focus-visible{outline-color:Highlight!important}}
 }
 @layer portfolio-access {
-  :root #case-reader .reading-choice button[aria-pressed=true],
-  :root #work .work-format button[aria-pressed=true] {background:#174cb2!important;color:white!important;font-weight:700!important}
-  :root[data-normal-theme=slate] #case-reader .reading-choice button[aria-pressed=true],
-  :root[data-normal-theme=slate] #work .work-format button[aria-pressed=true] {background:#b5ceff!important;color:#152439!important}
+  :root #case-reader .reading-choice button[aria-pressed=true] {background:#174cb2!important;color:white!important;font-weight:700!important}
+  :root[data-normal-theme=slate] #case-reader .reading-choice button[aria-pressed=true] {background:#b5ceff!important;color:#152439!important}
   :root #work #work-type {border-color:#586b80!important}
   :root[data-normal-theme=slate] #work #work-type {border-color:#aec4dc!important}
 }

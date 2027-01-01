@@ -1,3 +1,41 @@
+/* Advance actions have a solid garden face. Adjacent navigation stays light.
+   No shadows or borders on amber selection controls. */
+@layer garden-actions {
+  body.hybrid-world :is(button,a):is(
+    [data-oak-next],[data-oak-build-next],[data-oak-collection],.works-primary,
+    .about-open-notebook,[data-journal-next],[data-personal-story],[data-personal-media],
+    [data-personal-recording],[data-about-interact],[data-map-ride],[data-vb-invite-write],
+    .vb-submit,#failure-retry,[data-cloud-retry],.personal-retry,.about-retry,.works-retry,
+    .oak-retry,#woody-guide-dismiss,#dismiss-ride-tip,.gr-primary,.pgr-primary
+  ):not(:disabled,[aria-disabled=true],[aria-pressed=true],[aria-selected=true]) {
+    --cta-garden:#21564b;
+    background:var(--cta-garden)!important;color:#fffdf3!important;
+    border-radius:14px!important;font-weight:700!important;
+    cursor:pointer;min-block-size:44px;
+  }
+  body.hybrid-world :is(button,a):hover {--cta-garden:#2e6959!important}
+  body.hybrid-world :is(button,a):active {--cta-garden:#123c34!important}
+  body.hybrid-world button:is([data-oak-prev],[data-oak-build-prev],[data-works-prev],[data-works-next],
+    [data-cloud-prev],[data-cloud-next],[data-cloud-sheet-prev],[data-cloud-sheet-next],
+    [data-personal-pan],.reader-top .close-button,.vb-close,[data-vb-refresh],.woody-tour-controls button):not(:disabled,[aria-disabled=true],[aria-pressed=true],[aria-selected=true]) {
+    background:var(--cta-soft,#fff9ed)!important;color:#193c35!important;
+    cursor:pointer;
+  }
+  body.hybrid-world button:is([data-oak-prev],[data-oak-build-prev],[data-works-prev],[data-works-next],
+    [data-cloud-prev],[data-cloud-next],[data-cloud-sheet-prev],[data-cloud-sheet-next],
+    [data-personal-pan],.reader-top .close-button,.vb-close,[data-vb-refresh],.woody-tour-controls button):not(:disabled,[aria-disabled=true],[aria-pressed=true],[aria-selected=true],:focus-visible) {
+    box-shadow:inset 0 0 0 1px #597a6e!important;
+  }
+  body.hybrid-world button:hover {--cta-soft:#d8ebd9}
+  body.hybrid-world button:active {--cta-soft:#c8e5cd}
+  body.hybrid-world :is(.works-actions,.oak-dialogue-nav,.oak-build-actions,.gallery-actions,.personal-actions) button:disabled {
+    color:#616c65!important;background:#f1ecde!important;opacity:1!important;cursor:default;
+  }
+  @media(forced-colors:active){
+    body.hybrid-world :is(.works-actions,.oak-dialogue-nav,.oak-build-actions,.gallery-actions,.personal-actions) button:not(:focus-visible){outline:1px solid ButtonText!important;outline-offset:-1px!important}
+  }
+}
+
 /* Keep label fragments on the same ink as their control, including legacy room states. */
 @layer garden-access {
   body.hybrid-world :is(#ride-tools,.room-action-bar,.oak-build-steps,.oak-zones,.oak-dialogue-nav,
