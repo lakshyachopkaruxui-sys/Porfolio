@@ -2310,9 +2310,11 @@ calm.addEventListener('change', stopClips);
         visit.started=true;
         start.click();
         if(visit.covering && doc.getElementById('welcome')?.hidden){
-          // Count the covered paint toward the handoff. If the sweep
-          // finishes first, retain the full two-frame reveal guard.
-          requestAnimationFrame(()=>{if(visit.covering)visit.paintedRide=true});
+          // Track both paint opportunities from submission, in parallel
+          // with the cloud sweep. The reveal waits for both gates.
+          visit.ridePaint=new Promise(resolve=>{
+            requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()));
+          });
         }
       }
       if(visit.covering)return;
@@ -2332,7 +2334,7 @@ calm.addEventListener('change', stopClips);
             if(gardenVisit===visit&&!crossingClouds)dismissGarden();
           });
         };
-        if(visit.paintedRide && running)requestAnimationFrame(revealRide);
+        if(visit.ridePaint && running && !failure && !recovery)visit.ridePaint.then(revealRide);
         else requestAnimationFrame(()=>requestAnimationFrame(revealRide));
       }else if(elapsed>18000){
         // Leave the game's own progress and recovery controls accessible.
@@ -2343,7 +2345,7 @@ calm.addEventListener('change', stopClips);
           panel.style.visibility='';
           visit.intent=0;
           visit.started=false;
-          visit.paintedRide=false;
+          visit.ridePaint=null;
           visit.cloud.remove();visit.cloud=null;
           action.textContent='Try again';
           action.removeAttribute('aria-busy');

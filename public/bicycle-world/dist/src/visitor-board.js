@@ -24,7 +24,9 @@ export function visitorBoardPresence(state,previous={approached:false,passed:fal
 
 export function createVisitorBoard(scene,{onOpen=()=>{},onPass=()=>{}}={}){
  const root=new THREE.Group();root.name='Visitor feedback hoarding';root.position.set(VISITOR_BOARD_LOCATION.x,0,VISITOR_BOARD_LOCATION.z);root.rotation.y=VISITOR_BOARD_LOCATION.yaw;root.scale.setScalar(8.4/600);scene.add(root);
- const canvas=document.createElement('canvas');canvas.width=2160;canvas.height=790;const ctx=canvas.getContext('2d'),texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
+ const canvas=document.createElement('canvas');canvas.width=2160;canvas.height=790;// This offscreen sign is read back for texture upload after each review
+ // refresh. Keep its pixels CPU-readable instead of stalling the 3D queue.
+ const ctx=canvas.getContext('2d',{willReadFrequently:true}),texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
  const faceMaterial=new THREE.MeshBasicMaterial({map:texture,toneMapped:false});
  const face=new THREE.Mesh(new THREE.PlaneGeometry(918.4,334.6),faceMaterial);face.rotation.y=-Math.PI/2;face.position.set(-56.4,480,-90);face.name='Read visitor notes';
  let source=null,dead=false,near=false,passed=false,approached=false,reviews=[],loadState='loading';

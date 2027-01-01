@@ -181,12 +181,23 @@ function primeTicketView(nodes){
   }
   // Warm each program with its least expensive visible mesh. The mixed
   // batches below cover the rest once, including the shadow casters.
-  for(const mesh of samples.values())queue.push([mesh]);
+  // Start the rider pipelines early. The first turn of the pedals
+  // otherwise triggers the costliest skinned and textured programs.
+  const riders=[...samples.values()].filter(mesh=>mesh.isSkinnedMesh);
+  // Double-sided transparent material has two passes on first use.
+  const passes=mesh=>Number(mesh.material?.transparent&&mesh.material?.side===THREE.DoubleSide);
+  riders.sort((a,b)=>passes(b)-passes(a));
+  for(const mesh of riders)queue.push([mesh]);
+  for(const mesh of samples.values())if(!mesh.isSkinnedMesh)queue.push([mesh]);
   const gl=renderer.getContext();
+  // The hidden depth samples use a private, small attachment. Never
+  // clear a full-size shadow map for every individual program.
+  const preview=sun.shadow.clone();
+  preview.mapSize.setScalar(128);
   let fence=null,layoutsPending=true;
   let previous=0;
   function warm(){
-    if(!active()){if(fence)gl.deleteSync(fence);return;}
+    if(!active()){if(fence)gl.deleteSync(fence);preview.dispose();return;}
     const now=performance.now();
     const missed=previous&&now-previous>220;
     previous=missed?0:now; // one catch-up frame, never starve a slower renderer
@@ -207,7 +218,10 @@ function primeTicketView(nodes){
       scene.traverseVisible(n=>{
         if(!(n.isMesh||n.isLine||n.isSprite||n.isPoints)||!n.geometry)return;
         const cost=costOf(n);
-        if(batch.length&&(batch.length>=32||indices+cost>60000)){
+        // Keep a wheel assembly or several new skin textures from
+        // entering the GPU queue together during a spoken sentence.
+        const skinned=n.isSkinnedMesh;
+        if(batch.length&&(batch.length>=16||indices+cost>60000||skinned||batch[0].isSkinnedMesh)){
           queue.push(batch);batch=[];indices=0;
         }
         batch.push(n);indices+=cost;
@@ -215,6 +229,7 @@ function primeTicketView(nodes){
       if(batch.length)queue.push(batch);
     }
     if(!queue.length){
+      preview.dispose();
       performance.mark('garden-prime-complete');
       return;
     }
@@ -226,7 +241,7 @@ function primeTicketView(nodes){
     const excluded=new Map(),viewport=renderer.getViewport(new THREE.Vector4());
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
-    const depth=sun.shadow.getViewport(0),savedDepth=depth.clone();
+    const fullShadow=sun.shadow;
     const ranges=new Map(),counts=new Map();
     try{
       scene.traverseVisible(n=>{
@@ -236,11 +251,8 @@ function primeTicketView(nodes){
       });
       // Warm a caster's depth pipeline in the same batch as its material.
       // Batches without casters can use the existing shadow attachment.
-      shadows.autoUpdate=auto&&(!sun.shadow.map||[...batch].some(node=>node.castShadow));
-      // Prime depth at a fraction of the shadow resolution. The main
-      // viewport must cover enough pixels for small objects to reach
-      // the fragment shader even in the overhead view.
-      depth.set(0,0,128/sun.shadow.mapSize.x,128/sun.shadow.mapSize.y);
+      sun.shadow=preview;
+      shadows.autoUpdate=auto&&(!preview.map||[...batch].some(node=>node.castShadow));
       renderer.setViewport(0,0,128,96);
       // One small draw sets up the same vertex layout, textures and
       // shadow program as a full model. Keep all groups on multi-material
@@ -262,17 +274,23 @@ function primeTicketView(nodes){
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
       requestAnimationFrame(warm);
-    }catch(error){console.warn('Skipping optional warmup',error);}
+    }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
       renderer.setViewport(viewport);
       for(const [g,count] of ranges)g.setDrawRange(g.drawRange.start,count);
       for(const [n,count] of counts)n.count=count;
-      depth.copy(savedDepth);
+      sun.shadow=fullShadow;
       shadows.autoUpdate=auto;
       for(const [n,mask] of excluded)n.layers.mask=mask;
     }
   }
-  if(queue.length)requestAnimationFrame(warm);
+  if(queue.length){
+    // Overlap one driver submission with the opaque arrival, before
+    // narration owns the frame budget. Keep input and painting ahead.
+    const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
+    if(panel?.inert)setTimeout(warm,0);
+    else requestAnimationFrame(warm);
+  }else preview.dispose();
 }
 
 const coverDuration=tabletEntry ? .18 : .28,revealDuration=tabletEntry ? .22 : .32;
