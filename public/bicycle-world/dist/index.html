@@ -479,7 +479,14 @@
       const item={controller:new AbortController()};
       inflight.set(url,item);
       const request={signal:item.controller.signal,onProgress:detail=>item.report?.(detail)};
-      item.bytes=bitmapRide && url===files.WOODY_MODEL_URL &&
+      const shared=url===files.WOODY_MODEL_URL && window.frameElement?.gardenRider;
+      if(shared)delete window.frameElement.gardenRider;
+      // Copy into this realm before parsing. An unavailable or timed-out
+      // greeting must not interfere with standalone loading or retries.
+      item.bytes=shared ? shared.then(bytes=>bytes
+        ? new Uint8Array(new Uint8Array(bytes)).buffer
+        : files.modelBytes(files.loadAssetBytes,url,request))
+        : bitmapRide && url===files.WOODY_MODEL_URL &&
         typeof DecompressionStream==='function' && typeof Blob.prototype.stream==='function' &&
         !/2g|3g/.test(navigator.connection?.effectiveType||'')
         ?tabletRider(item,request):files.modelBytes(files.loadAssetBytes,url,request);
