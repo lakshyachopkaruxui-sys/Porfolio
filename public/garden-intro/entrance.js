@@ -149,7 +149,7 @@ function flight(t){
 }
 function draw(ms){
  requestAnimationFrame(draw);
- if(document.hidden||ms-last<(V.reduce?125:25))return;
+ if(bridge?.leaving||document.hidden||ms-last<(V.reduce?125:25))return;
  last=ms;let t=V.reduce?0:(ms-t0)/1000;
  V.mx+=((V.reduce?0:hover.x||0)-V.mx)*.12;V.my+=((V.reduce?0:hover.y||0)-V.my)*.12;
  V.arc=!V.reduce&&V.mode===1?Math.max(0,1-t/1.6)**3*1.1:0;
@@ -283,7 +283,7 @@ function loadGuide(){
  if(!document.body.isConnected||bridge?.leaving)return;
  const tag=document.createElement('script');
  tag.onerror=window.guideUnavailable;
- tag.src='/garden-intro/guide.js?v=179';
+ tag.src='/garden-intro/guide.js?v=187';
  document.body.append(tag);
 }
 hear.disabled=true;label('Getting ready…');

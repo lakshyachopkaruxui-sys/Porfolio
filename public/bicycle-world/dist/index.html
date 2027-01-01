@@ -493,7 +493,7 @@
       void item.bytes.catch(()=>{});
       if(url===files.WOODY_MODEL_URL){
         const mainURL=imports['/bicycle-world/dist/src/main.js'];
-        if(tablet&&mainURL){
+        if((tablet||window.frameElement?.dataset.gardenHost==='welcome')&&mainURL){
           // Fetch, parse and link the actual module now. Do not rely on a
           // modulepreload warming WebKit's module map. The boot script unlocks
           // its DOM-dependent setup only after route and WebGL checks pass.

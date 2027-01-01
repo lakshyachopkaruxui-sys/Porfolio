@@ -167,15 +167,21 @@ function primeTicketView(nodes){
       !renderer.getContext().isContextLost();
   }
   if(!active()||navigator.connection?.saveData)return;
-  const pending=new Map();
-  for(const node of nodes){
+  // Preserve the real vertex layouts and caster combinations. Geometry
+  // alone is not a unique key (different meshes can share a buffer).
+  const candidates=new Set(nodes);
+  scene.traverseVisible(n=>{if(n.castShadow&&n.isMesh)candidates.add(n);});
+  const pending=new Map(),queue=[];
+  for(const node of candidates){
     const material=Array.isArray(node.material)?node.material[0]:node.material;
     if(!material||!node.geometry)continue;
     const program=renderer.properties.get(material).currentProgram??material;
-    if(!pending.has(program))pending.set(program,new Map());
-    pending.get(program).set(node.geometry,node);
+    if(!pending.has(program))pending.set(program,[]);
+    pending.get(program).push(node);
   }
-  const queue=[...pending.values()];
+  for(const group of pending.values()){
+    for(let i=0;i<group.length;i+=16)queue.push(group.slice(i,i+16));
+  }
   const gl=renderer.getContext();
   let fence=null;
   function warm(){
@@ -185,31 +191,32 @@ function primeTicketView(nodes){
       requestAnimationFrame(warm);return;
     }
     if(fence){gl.deleteSync(fence);fence=null;}
-    if(!queue.length)return;
+    if(!queue.length){
+      window.frameElement.dataset.gardenPrimed='true';
+      performance.mark('garden-prime-complete');
+      return;
+    }
     // Share the GPU with the speaking guide. Never queue consecutive
     // batches while the previous one is outstanding.
-    const batch=new Set();
-    for(const group of queue.splice(0,3))for(const node of group.values())batch.add(node);
-    // Finish with the real combination of visible materials and casters.
-    // This primes the depth shaders that a per-material pass misses.
-    const complete=queue.length===0;
+    const batch=new Set(queue.shift());
+    // The first full pass is the real ride. Avoid a second, hidden
+    // all-material shadow pass while the greeting is speaking.
     const excluded=new Map(),viewport=renderer.getViewport(new THREE.Vector4());
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
     try{
-      if(!complete)scene.traverseVisible(n=>{
+      scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
           excluded.set(n,n.layers.mask);n.layers.mask=0;
         }
       });
       // Warm a caster's depth pipeline in the same batch as its material.
       // Batches without casters can use the existing shadow attachment.
-      shadows.autoUpdate=auto&&(complete||!sun.shadow.map||[...batch].some(node=>node.castShadow));
+      shadows.autoUpdate=auto&&(!sun.shadow.map||[...batch].some(node=>node.castShadow));
       renderer.setViewport(0,0,8,8);
       renderer.render(scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
-      if(!queue.length)performance.mark('garden-prime-complete');
       requestAnimationFrame(warm);
     }catch(error){console.warn('Skipping optional warmup',error);}
     finally{
@@ -2319,9 +2326,9 @@ async function initialize(){
       const warmRooms=()=>{if(!abandoned&&!failed&&!inPortfolio&&ready)void loadRooms();};
       afterOpeningPaint(warmRooms);
     }
-    // Behind the ticket the garden is already covered. Start shader
-    // linking on the next paint instead of waiting for the hidden loader.
-    const schedulePrograms=!touchTablet&&ticketWelcomeActive()?requestAnimationFrame.bind(window):afterOpeningPaint;
+    // Link as soon as the desktop garden is ready. Waiting for another
+    // animation frame can put shader setup after an immediate ride click.
+    const schedulePrograms=!touchTablet&&ticketWelcomeActive()?queueMicrotask:afterOpeningPaint;
     schedulePrograms(()=>{
       // Start linking only the shaders in view while the portrait is on
       // screen. The warmup pass only submits shader work to the driver.
