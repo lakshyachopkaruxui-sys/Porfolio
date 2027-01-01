@@ -931,6 +931,25 @@ calm.addEventListener('change', stopClips);
   }
   // Start during an intentional press. Keep the click as the only action
   // that changes history or plays an animation.
+  // On a capable desktop, start the same document after the ticket's
+  // first paint. Keep it out of layout to avoid loading offscreen cards.
+  // Never compete with a Play choice or restore a second history entry.
+  if(!window.portfolioPlayBlocked && location.pathname==='/' &&
+     !location.hash && !document.body.dataset.caseEntry &&
+     matchMedia('(min-width: 960px) and (hover: hover)').matches &&
+     !(navigator.deviceMemory<=2 || navigator.connection?.saveData ||
+       /2g|3g/.test(navigator.connection?.effectiveType||''))){
+    requestAnimationFrame(()=>setTimeout(()=>{
+      if(document.hidden || history.state?.[stateKey] || location.hash || studioTicket ||
+         frame || resting || parked || gardenVisit || crossingClouds || entrance.hidden ||
+         entrance.querySelector('.play:hover, .play:focus-visible'))return;
+      const node=makeStudioFrame();
+      node.style.display='none';
+      watchTicket(node);
+      studioTicket=node;
+      document.body.append(node);
+    },0));
+  }
   const workChoice=entrance?.querySelector('.work-stop>a');
   workChoice?.addEventListener('pointerdown',event=>{
     if(event.isPrimary && event.button===0 && !event.metaKey && !event.shiftKey &&
@@ -2372,7 +2391,10 @@ calm.addEventListener('change', stopClips);
     if(crossingClouds)return;
     record(route, null, 'pushState');
     const directTouch=event.pointerType==='touch'||(event.detail>0 && matchMedia('(pointer: coarse)').matches);
-    if(link.matches('.play') && (route===invitation||pathOf(route)===rideRoot))welcomeGarden(route,directTouch);
+    if(link.matches('.play') && (route===invitation||pathOf(route)===rideRoot)){
+      if(!window.portfolioPlayBlocked && studioTicket)discardStudioTicket();
+      welcomeGarden(route,directTouch);
+    }
     else {
       // Use cloud closing time for the real destination, including on desktop.
       if(route==='/normal-portfolio/'){
