@@ -150,6 +150,13 @@ let tourFocused=true;
 let handoffAt=0, paperSky=false, firstPaintMs=0;
 // Keep the tablet's visual curtain and input lock on the same clock.
 const tabletEntry=window.portfolioTouchGarden===true;
+// The ticket has its own visible, speaking guide. Only a standalone visit
+// needs a second portrait, camera, shader compilation and welcome scene.
+function ticketWelcomeActive(){
+  const host=window.frameElement;
+  return host?.dataset.gardenHost==='welcome' && host.ownerDocument.getElementById('garden-welcome')?.open;
+}
+let rideUnderCover=false;
 const coverDuration=tabletEntry ? .18 : .28,revealDuration=tabletEntry ? .22 : .32;
 if(tabletEntry){
   const curtain=$('welcome-handoff');
@@ -741,7 +748,21 @@ function completeWelcome(showGuidance=true){
     }
     cloudTransition.reveal({reduced});handoffAt=performance.now();paintClouds();
   }
-  if(tabletEntry&&reduced&&!cloudTransition.snapshot.active&&renderer.domElement.parentElement===$('welcome-portrait')){
+  if(ticketWelcomeActive()&&!cloudTransition.snapshot.active){
+    // Paint the first ride before the parent can uncover its iframe.
+    // Avoid drawing the world on every covered frame during the cloud sweep.
+    const submit=performance.now();
+    renderWorld();
+    renderer.getContext().flush();
+    // Without a portrait, use the real garden submission for the existing
+    // slow-driver guard. Network and narration delays cannot lower quality.
+    if(!paperSky && performance.now()-submit>120){
+      paperSky=true;
+      applyShadowQuality();
+    }
+    rideUnderCover=true;
+    performance.mark('garden-hosted-ride-submitted');
+  }else if(tabletEntry&&reduced&&!cloudTransition.snapshot.active&&renderer.domElement.parentElement===$('welcome-portrait')){
     // There is no transition frame in reduced motion. Draw the initial
     // garden synchronously before exposing controls or starting guidance.
     performance.mark('garden-first-ride-start');
@@ -1935,7 +1956,7 @@ async function initialize(){
         // Only clones go into the portrait. The rig stays with the ride.
         const portraitJob=characterJob.then(asset=>{
           signal.throwIfAborted();
-          if(enteredGarden)return asset;
+          if(enteredGarden||ticketWelcomeActive())return asset;
           woodyWelcome=createWoodyWelcome(THREE,asset,()=>{
             // World assembly can finish before the character decoder. takeLandmarks()
             // removes the hint, so retain the shared bytes until the portrait has read them.
@@ -2002,7 +2023,7 @@ async function initialize(){
         const owner=$('play-boot');
         let model=owner?.takeLandmarks?.();
         const planting=model;
-        if(!enteredGarden&&!woodyWelcome)entranceBuffer=model;
+        if(!ticketWelcomeActive()&&!enteredGarden&&!woodyWelcome)entranceBuffer=model;
         const landmarkFactory=(target,colors)=>{
           if(model){
             try{
@@ -2120,6 +2141,13 @@ async function initialize(){
         startupController.signal.throwIfAborted();
         void world.studioDisplays.ready.catch(error=>console.warn('Optional displays unavailable:',error));
         if(renderer.getContext().isContextLost())throw new Error('The 3D context was lost during preparation');
+        if(ticketWelcomeActive()&&!inside&&!enteredGarden&&!running&&!inPortfolio){
+          // The shell owns the portrait and will ask for the ride only once
+          // the clouds meet. Leave the shader warmup and real asset gate intact.
+          paperSky=!renderSettings.ambientMotion||(touchTablet&&reduced);
+          performance.mark('garden-hosted-intro');
+          return;
+        }
         const firstPaint=performance.now();
         // A resize, route change or intervening draw invalidates the first
         // render. Keep the real readiness gate after all scenery and controls.
@@ -2201,7 +2229,7 @@ async function initialize(){
            embed?.ownerDocument.getElementById('portfolio-handoff')){
           requestAnimationFrame(check);return;
         }
-        if(touchTablet && !welcomePainted && paperSky && !enteredGarden && !inPortfolio && !running && !inside){
+        if(touchTablet && !ticketWelcomeActive() && !welcomePainted && paperSky && !enteredGarden && !inPortfolio && !running && !inside){
           requestAnimationFrame(check);return;
         }
         if('requestIdleCallback' in window)window.requestIdleCallback(job,{timeout:850});
@@ -2295,6 +2323,10 @@ function frame(now){
   rideProfile?.sample({now,frameMs,renderer,settings:renderSettings,riding:running&&ready&&!cloudTransition.snapshot.active&&!document.hidden&&!inPortfolio&&!hasOverlay(),player:state,companions});
   if(renderQuality.sample({frameMs,active:running&&ready&&!cloudTransition.snapshot.active&&!document.hidden&&!inPortfolio&&!hasOverlay()}))applyRenderQuality();
   if(document.hidden||inPortfolio||!ready)return;
+  if(rideUnderCover){
+    if(ticketWelcomeActive())return;
+    rideUnderCover=false;
+  }
   // The map drives its own SVG updates. Suspend simulation and postprocessing
   // until the map closes. No polling of the raycaster, audio cues or HUD.
   if(mapUI?.isOpen)return;
@@ -2343,6 +2375,7 @@ function frame(now){
     // frame to start the greeting before submitting another on slow GPUs.
     if(portraitWidth>0&&welcomeFlow.snapshot.phase==='welcome'&&
         (window.frameElement?.inert||window.frameElement?.ownerDocument?.getElementById('portfolio-loading')))return;
+    if(ticketWelcomeActive() && welcomeFlow.snapshot.phase==='welcome')return;
     if(paperSky&&!welcomePainted&&portraitWidth>0&&welcomeFlow.snapshot.phase==='welcome'){
       welcomePainted=true;requestAnimationFrame(greetAtEntry);return;
     }

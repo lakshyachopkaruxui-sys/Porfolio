@@ -212,10 +212,16 @@ function revealed(){
  if(animations.length)Promise.allSettled(animations.map(a=>a.finished)).then(show);
  else show();
 }
-let resumeWhenVisible=false;
+// Audio can still be decoding when a visitor changes tabs. A paused
+// element alone cannot distinguish that request from a deliberate pause.
+let resumeWhenVisible=false,startingVoice=null;
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-  if(!sound.paused&&!sound.ended){resumeWhenVisible=true;sound.pause()}
+  if(startingVoice||(!sound.paused&&!sound.ended)){
+   resumeWhenVisible=true;
+   startingVoice=null;
+   sound.pause();
+  }
  }else if(!abandoned&&!bridge?.leaving&&(resumeWhenVisible||(actorReady&&autoPending))){
   resumeWhenVisible=false;speak(true)
  }
@@ -223,16 +229,23 @@ document.addEventListener('visibilitychange',()=>{
 async function speak(auto=false){
  if(abandoned||bridge?.leaving||(!actorReady&&!still))return;
  autoPending=false;
+ const request=startingVoice={};
  try{
   if(sound.error)sound.load();
   if(sound.ended)sound.currentTime=0;
   await sound.play()
  }catch(e){
-  if(e.name==='AbortError')return;
+  if(request!==startingVoice||e.name==='AbortError')return;
   label(auto?'Hear Woody':'Tap to retry')
+ }finally{
+  if(request===startingVoice)startingVoice=null;
  }
 }
-hear.onclick=()=>{resumeWhenVisible=false;if(sound.paused)speak();else sound.pause()};
+hear.onclick=()=>{
+ resumeWhenVisible=false;
+ if(sound.paused)speak();
+ else{startingVoice=null;sound.pause()}
+};
 sound.onplaying=()=>{if(abandoned||bridge?.leaving){sound.pause();return}label('Pause voice',true)};
 sound.onpause=()=>label(sound.currentTime>0&&!sound.ended?'Resume voice':'Hear Woody');
 sound.onended=()=>label('Hear again');

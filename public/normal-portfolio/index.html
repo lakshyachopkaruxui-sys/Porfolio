@@ -1211,6 +1211,21 @@ if(invitation){
     <section class="case-contact" aria-labelledby="case-contact-title"><div><h3 id="case-contact-title">Get in touch</h3><p>Open to product design roles, internships and freelance work.</p></div><div><a class="case-contact-email" href="mailto:lakshyachopkaruxui@gmail.com">lakshyachopkaruxui@gmail.com</a><nav aria-label="Contact and resume"><a href="./assets/Lakshya-Chopkar-Product-Designer-Resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://www.linkedin.com/in/lakshyachopkar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/lakshyachopkaruiux" target="_blank" rel="noopener">Behance</a></nav></div></section>
     <progress id="case-progress" class="visually-hidden" max="100" value="0" aria-label="Case-study reading progress"></progress>
   </dialog>
+  <script>
+  // Chrome can treat a sliver of the next image as already visible.
+  // Move only the focused strip, preserving chapter position and swipes.
+  document.getElementById('case-reader').addEventListener('focusin', event => {
+    const item = event.target.closest('.story-phone-spread > .story-figure');
+    if (!item || !event.target.matches(':focus-visible')) return;
+    const strip = item.parentElement;
+    if (strip.scrollWidth <= strip.clientWidth) return;
+    const bounds = strip.getBoundingClientRect();
+    const rect = item.getBoundingClientRect();
+    if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1) {
+      strip.scrollBy({left:rect.left - bounds.left, behavior:'instant'});
+    }
+  });
+  </script>
 <script async fetchpriority="low" src="./project-cover-recovery.js?v=20261207"></script>
 </body>
 </html>
