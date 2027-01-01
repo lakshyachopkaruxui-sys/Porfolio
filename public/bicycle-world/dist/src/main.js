@@ -189,19 +189,22 @@ function primeTicketView(nodes){
     // Share the GPU with the speaking guide. Never queue consecutive
     // batches while the previous one is outstanding.
     const batch=new Set();
-    for(const group of queue.splice(0,2))for(const node of group.values())batch.add(node);
+    for(const group of queue.splice(0,3))for(const node of group.values())batch.add(node);
+    // Finish with the real combination of visible materials and casters.
+    // This primes the depth shaders that a per-material pass misses.
+    const complete=queue.length===0;
     const excluded=new Map(),viewport=renderer.getViewport(new THREE.Vector4());
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
     try{
-      scene.traverseVisible(n=>{
+      if(!complete)scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
           excluded.set(n,n.layers.mask);n.layers.mask=0;
         }
       });
-      // Shadow samplers need a real depth attachment. Reuse it for the
-      // warmup only. The visible draw restores normal dynamic shadows.
-      shadows.autoUpdate=auto&&!sun.shadow.map;
+      // Warm a caster's depth pipeline in the same batch as its material.
+      // Batches without casters can use the existing shadow attachment.
+      shadows.autoUpdate=auto&&(complete||!sun.shadow.map||[...batch].some(node=>node.castShadow));
       renderer.setViewport(0,0,8,8);
       renderer.render(scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
