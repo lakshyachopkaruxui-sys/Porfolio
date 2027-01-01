@@ -193,7 +193,7 @@ function available(){
  if(bridge?.leaving||abandoned)return;
  hear.disabled=false;label('Hear Woody');
 }
-window.guideUnavailable=()=>{still=true;autoPending=false;available()};
+window.guideUnavailable=()=>{still=true;autoPending=false;bridge?.painted?.();available()};
 let modelPainted=false,sceneShown=!bridge;
 function startWhenVisible(){
  if(!modelPainted||!sceneShown)return;
@@ -202,7 +202,7 @@ function startWhenVisible(){
  available();
  if(autoPending&&!document.hidden){autoPending=false;speak(true)}
 };
-window.guideReady=()=>{modelPainted=true;startWhenVisible()};
+window.guideReady=()=>{modelPainted=true;bridge?.painted?.();startWhenVisible()};
 function revealed(){
  const stage=$('#stage');
  const animations=stage.getAnimations?.()||[];
