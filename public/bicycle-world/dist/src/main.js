@@ -227,7 +227,7 @@ function primeTicketView(nodes){
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
     const depth=sun.shadow.getViewport(0),savedDepth=depth.clone();
-    const clip=renderer.getScissor(new THREE.Vector4()),clipped=renderer.getScissorTest();
+    const ranges=new Map(),counts=new Map();
     try{
       scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
@@ -242,8 +242,22 @@ function primeTicketView(nodes){
       // the fragment shader even in the overhead view.
       depth.set(0,0,128/sun.shadow.mapSize.x,128/sun.shadow.mapSize.y);
       renderer.setViewport(0,0,128,96);
-      renderer.setScissor(0,0,128,96);
-      renderer.setScissorTest(true);
+      // One small draw sets up the same vertex layout, textures and
+      // shadow program as a full model. Keep all groups on multi-material
+      // geometry and never trim the first visible ride or a later frame.
+      for(const n of batch){
+        const g=n.geometry;
+        if(n.isInstancedMesh&&n.count>1){
+          counts.set(n,n.count);
+          n.count=1;
+        }
+        if(!n.isMesh||g.groups.length||Array.isArray(n.material)||ranges.has(g))continue;
+        const {start,count}=g.drawRange;
+        if(Math.min(count,(g.index?.count??g.attributes.position?.count??0)-start)>1536){
+          ranges.set(g,count);
+          g.setDrawRange(start,1536);
+        }
+      }
       renderer.render(scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
@@ -251,8 +265,8 @@ function primeTicketView(nodes){
     }catch(error){console.warn('Skipping optional warmup',error);}
     finally{
       renderer.setViewport(viewport);
-      renderer.setScissor(clip);
-      renderer.setScissorTest(clipped);
+      for(const [g,count] of ranges)g.setDrawRange(g.drawRange.start,count);
+      for(const [n,count] of counts)n.count=count;
       depth.copy(savedDepth);
       shadows.autoUpdate=auto;
       for(const [n,mask] of excluded)n.layers.mask=mask;
