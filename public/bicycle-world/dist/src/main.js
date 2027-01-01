@@ -157,6 +157,67 @@ function ticketWelcomeActive(){
   return host?.dataset.gardenHost==='welcome' && host.ownerDocument.getElementById('garden-welcome')?.open;
 }
 let rideUnderCover=false;
+// Program linking can leave expensive first-use GPU work. Prime visible
+// programs in small batches on the hidden canvas. The first real draw still renders every mesh and the full shadows.
+function primeTicketView(nodes){
+  function active(){
+    return ready&&!running&&!enteredGarden&&!inPortfolio&&!abandoned&&!failed&&
+      !document.hidden&&!hasOverlay()&&ticketWelcomeActive()&&
+      !window.frameElement.ownerDocument.querySelector('#garden-welcome iframe')?.gardenBridge?.leaving&&
+      !renderer.getContext().isContextLost();
+  }
+  if(!active()||navigator.connection?.saveData)return;
+  const pending=new Map();
+  for(const node of nodes){
+    const material=Array.isArray(node.material)?node.material[0]:node.material;
+    if(!material||!node.geometry)continue;
+    const program=renderer.properties.get(material).currentProgram??material;
+    if(!pending.has(program))pending.set(program,new Map());
+    pending.get(program).set(node.geometry,node);
+  }
+  const queue=[...pending.values()];
+  const gl=renderer.getContext();
+  let fence=null;
+  function warm(){
+    if(!active()){if(fence)gl.deleteSync(fence);return;}
+    if((fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
+       navigator.scheduling?.isInputPending?.()){
+      requestAnimationFrame(warm);return;
+    }
+    if(fence){gl.deleteSync(fence);fence=null;}
+    if(!queue.length)return;
+    // Share the GPU with the speaking guide. Never queue consecutive
+    // batches while the previous one is outstanding.
+    const batch=new Set();
+    for(const group of queue.splice(0,2))for(const node of group.values())batch.add(node);
+    const excluded=new Map(),viewport=renderer.getViewport(new THREE.Vector4());
+    const shadows=renderer.shadowMap;
+    const auto=shadows.autoUpdate;
+    try{
+      scene.traverseVisible(n=>{
+        if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
+          excluded.set(n,n.layers.mask);n.layers.mask=0;
+        }
+      });
+      // Shadow samplers need a real depth attachment. Reuse it for the
+      // warmup only. The visible draw restores normal dynamic shadows.
+      shadows.autoUpdate=auto&&!sun.shadow.map;
+      renderer.setViewport(0,0,8,8);
+      renderer.render(scene,camera);
+      fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+      gl.flush();
+      if(!queue.length)performance.mark('garden-prime-complete');
+      requestAnimationFrame(warm);
+    }catch(error){console.warn('Skipping optional warmup',error);}
+    finally{
+      renderer.setViewport(viewport);
+      shadows.autoUpdate=auto;
+      for(const [n,mask] of excluded)n.layers.mask=mask;
+    }
+  }
+  if(queue.length)requestAnimationFrame(warm);
+}
+
 const coverDuration=tabletEntry ? .18 : .28,revealDuration=tabletEntry ? .22 : .32;
 if(tabletEntry){
   const curtain=$('welcome-handoff');
@@ -2255,7 +2316,10 @@ async function initialize(){
       const warmRooms=()=>{if(!abandoned&&!failed&&!inPortfolio&&ready)void loadRooms();};
       afterOpeningPaint(warmRooms);
     }
-    afterOpeningPaint(()=>{
+    // Behind the ticket the garden is already covered. Start shader
+    // linking on the next paint instead of waiting for the hidden loader.
+    const schedulePrograms=!touchTablet&&ticketWelcomeActive()?requestAnimationFrame.bind(window):afterOpeningPaint;
+    schedulePrograms(()=>{
       // Start linking only the shaders in view while the portrait is on
       // screen. The warmup pass only submits shader work to the driver.
       if(ready&&!running&&!enteredGarden&&welcomeFlow.snapshot.phase==='welcome'&&!document.hidden&&!failed&&!inPortfolio&&!abandoned&&!hasOverlay()){
@@ -2271,11 +2335,12 @@ async function initialize(){
               meadow??=createMeadowButterflies(scene,meadowStyle);
               meadow.update(state,0);
             }
-            const visible=new THREE.Group();
+            const visible=new THREE.Group(),candidates=[];
             // compile() traverses descendants recursively, including invisible
             // children. Use a shallow view for non-leaves. The real scene and
             // all parent links are untouched. Only visible meshes are submitted.
             function warm(node){
+              candidates.push(node);
               const view=node.children.length?Object.create(node):node;
               if(view!==node)view.children=[];
               visible.children.push(view);
@@ -2301,6 +2366,7 @@ async function initialize(){
               queueRideMaps(material);
             }
             stageBindings();
+            if(!touchTablet&&ticketWelcomeActive())primeTicketView(candidates);
             if(tabletEntry)performance.mark('garden-programs-warmed');
           }catch(error){console.warn('Optional scene warmup unavailable',error);}
       }
