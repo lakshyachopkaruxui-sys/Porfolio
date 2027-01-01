@@ -76,3 +76,5 @@ noscript p{position:absolute;inset:45% 8% auto;padding:14px 20px;border-radius:2
  .switch button{font-size:.8rem;padding:0 9px}
  section{left:auto;right:max(12px,env(safe-area-inset-right));width:auto}
 }
+
+#light:disabled{opacity:1;color:#485441;background:#efe9db;cursor:wait}

@@ -5,3 +5,15 @@
 @media(max-width:650px){.page-header,main,footer{padding-inline:20px}.page-header,footer{display:block}.page-header span{display:block;margin-top:8px}.intro{margin-top:30px}.lead{font-size:18px}.form-grid{grid-template-columns:minmax(0,1fr);gap:0}.wide{grid-column:auto}fieldset{padding:20px 16px}legend{font-size:21px}.record{padding:18px 16px}.record header{align-items:flex-start}.actions>button{flex:1 1 180px}footer p{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 details{margin-block:22px;padding:16px 20px;border:1px solid #c3cbc3;border-radius:10px;background:#fff}summary{cursor:pointer;font-weight:700;min-height:44px}details p{font-size:15px;max-width:88ch}code{font-size:.9em;overflow-wrap:anywhere}.record header>div{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Keep native controls and platform accessibility settings. */
+input:is([type=radio],[type=checkbox]) {accent-color:#214638}
+input:is([type=radio],[type=checkbox]):not(:checked):not(:disabled):not(:focus-visible) {
+  outline:1px solid #526c60;outline-offset:0
+}
+input[type=radio]{border-radius:50%}
+:is(.conditions,.approaches) label:has(input:checked) {border-color:#214638;box-shadow:inset 0 0 0 1px #214638}
+:is(.conditions,.approaches) label:has(input:focus-visible),
+:is(button,input,select,textarea,summary,a[href]):focus-visible {outline:3px solid #1248a9;outline-offset:3px}
+:is(textarea,select,input[type=text],input[type=number]):not(:disabled){border-color:#58685f}
+button:disabled {opacity:1;color:#565e59;background-color:#f1f2ed}

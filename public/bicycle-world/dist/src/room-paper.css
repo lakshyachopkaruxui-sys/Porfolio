@@ -1,3 +1,82 @@
+/* Keep label fragments on the same ink as their control, including legacy room states. */
+@layer garden-access {
+  body.hybrid-world :is(#ride-tools,.room-action-bar,.oak-build-steps,.oak-zones,.oak-dialogue-nav,
+    .oak-build-actions,.oak-tools,.oak-place-picks,.personal-chapters,.personal-actions,.pocket-tabs,
+    .cloud-gallery-pages,.cloud-gallery-rolls,.cloud-gallery-subjects,.gr-photo-choices,
+    .collection-items,.practice-stops,.gallery-actions,.works-actions,.woody-tour-controls,
+    #touch-controls,#world-bottom,.map-footer,.help-actions,.reader-top,.vb-header)
+    button:not(:has(img)) :is(span,strong,small,kbd):not(.route-badge,.play-music-dot),
+  body.hybrid-world :is(#ride-tools,.room-action-bar,[data-trail-bar],.vb-header) [data-mode-link] span {
+    color:inherit!important;
+    -webkit-text-fill-color:currentColor!important;
+    text-shadow:none!important;
+  }
+  body.hybrid-world :is(.oak-zones,.oak-build-steps) button span {
+    opacity:1!important;
+    font-variant-numeric:tabular-nums;
+  }
+  body.hybrid-world :is(.oak-place-picks,.oak-build-steps,.oak-zones,.personal-chapters,.pocket-tabs,
+    .practice-stops,.cloud-gallery-pages,.cloud-gallery-rolls,.cloud-gallery-subjects,.gr-photo-choices,.collection-items)
+    button:not(:has(img)):is([aria-pressed=true],[aria-current=true],[aria-current=step],[aria-current=page],[aria-selected=true]) {
+    background-color:#ffd084!important;
+    background-image:radial-gradient(circle at 50% 5px,#193c35 2px,transparent 2.5px)!important;
+    color:#193c35!important;
+    font-weight:720!important;
+  }
+  body.hybrid-world :is(.oak-build-steps,.oak-place-picks,.oak-zones,.personal-chapters,.pocket-tabs)
+    button[aria-pressed=true]:hover {background-color:#ffc670!important}
+  body.hybrid-world :is(.oak-comic,.oak-making,.oak-tools) button:not(:disabled) {
+    color:#193c35!important;
+  }
+  body.hybrid-world #oak-lab :is([data-oak-next],[data-oak-build-next],[data-oak-collection]):not(:disabled) {
+    background-color:#cde7d4!important;
+    font-weight:700!important;
+  }
+  body.hybrid-world #oak-lab :is([data-oak-next],[data-oak-build-next],[data-oak-collection]):hover:not(:disabled) {
+    background-color:#b9dcc4!important;
+  }
+  body.hybrid-world #welcome #start:disabled {
+    opacity:1!important;color:#485441!important;background:#efe9db!important;
+  }
+  .vb-dialog .vb-form :is(.vb-star,input:not([type=radio]),textarea,select) {
+    border-color:#526c60!important;
+  }
+  .vb-dialog .vb-star {color:#214638!important;background:#fffdf7!important}
+  .vb-dialog .vb-star:has(input:checked) {background:#214638!important;color:#fffdf7!important}
+  .vb-dialog .vb-star span {color:inherit!important}
+  .vb-dialog .vb-form :is(input,textarea)::placeholder {color:#55685e!important;opacity:1}
+  .vb-dialog .vb-consent input {accent-color:#214638;outline:1px solid #526c60;outline-offset:0}
+  body.hybrid-world :is(button,a[href],summary,select,input:not([type=radio]),textarea,[role=button],[role=tab],[role=switch],[role=radio],[tabindex="0"]):focus-visible,
+  .vb-dialog .vb-star:has(input:focus-visible) {
+    outline:3px solid #144d40!important;outline-offset:2px!important;
+    box-shadow:0 0 0 2px #fffdf7,0 0 0 6px #fffdf7!important;
+  }
+  @media(forced-colors:active){
+    body.hybrid-world :is(button,[role=tab]):is([aria-selected=true],[aria-pressed=true]),.vb-star:has(input:checked) {outline:2px solid Highlight!important;outline-offset:-3px!important}
+    body.hybrid-world :focus-visible,.vb-star:has(input:focus-visible){outline:3px solid Highlight!important}
+  }
+}
+@layer garden-access {
+  body.hybrid-world #ride-camera #ride-view {background:#fffaec!important;color:#193c35!important}
+  body.hybrid-world #ride-camera #ride-view:is(:hover,:active,[aria-pressed=true]){background:#ffbd57!important}
+  body.hybrid-world .reader-top button.close-button {background:#f1ecde!important;color:#193c35!important}
+  body.hybrid-world .reader-top button.close-button:hover {background:#d8ebd9!important}
+  body.hybrid-world .oak-place-picks button:not([aria-pressed=true]) {background:#f1ecde!important;color:#193c35!important}
+}
+@layer garden-access {
+  /* The legacy hover was dark green with white labels. The current garden
+     inherits dark ink, so keep its hover swatch on the light side too. */
+  body.hybrid-world :is(button,a,[role=button]) {--action-hover:#e6e1d3!important}
+  body.hybrid-world :is(.primary,.works-primary,.gr-primary,.pgr-primary,.vb-submit,
+    .cloud-gallery-primary,[aria-pressed=true],[aria-selected=true],[aria-current=page],
+    [data-map-ride],[data-oak-next],[data-journal-next]) {--action-hover:#c8e5cd!important}
+  body.hybrid-world :is(.vb-submit,#failure-retry,[data-workbench]) {
+    color:#193c35!important;background:#d8ebd9!important
+  }
+  body.hybrid-world :is(.vb-submit,#failure-retry,[data-workbench]):hover {background:#c8e5cd!important}
+  body.hybrid-world [data-workbench][aria-pressed=true] {background:#ffd084!important;font-weight:720!important}
+}
+
 /* Ride controls share feedback with the room bars. Reserve the warm highlight
    for the current selection, an open panel or a momentary response. */
 @layer ride-presence {
