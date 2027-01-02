@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T07:08:54.355Z",
+  "generatedAt": "2027-01-02T07:15:51.732Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6450,
-      "sha256": "c2bab52f70cce1c56f633622919ab4360f893e802939e7a0d777abc48d3b2b07"
+      "sha256": "051e5393a46e65603e46dc7afa0c15b0ad89c07a8c70d6115a01ef37480ef546"
     },
     {
       "path": "_redirects",
@@ -4875,7 +4875,7 @@
     {
       "path": "garden-intro/entrance.js",
       "size": 17350,
-      "sha256": "c4b852c844373b75d514112fa0ef250b8f1314d17689a78b50e47df5a64eb611"
+      "sha256": "22d78b9e0fc5e4eeb0fdd1d20a071e1705204c1b6dbfb94942d74c9bb86f3242"
     },
     {
       "path": "garden-intro/fonts/DM-Sans-OFL.txt",
@@ -4924,8 +4924,8 @@
     },
     {
       "path": "garden-intro/guide.js",
-      "size": 824144,
-      "sha256": "88f80840daa76a386be288600bd55d34b3a8e1408865ec21998b682a80972576"
+      "size": 824162,
+      "sha256": "1efb3b2f39065f892d37af5fd8886771b8a76ccf8dab065127eb90124b1434b6"
     },
     {
       "path": "garden-intro/logo.svg",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 182811,
-      "sha256": "e432e276838a2d9bed36d74928156c0be79d22a66d7f45011070bf2d57af3a09"
+      "size": 183321,
+      "sha256": "c16c84a884cd2e839de883a40efced673175101fc5c61c6b0076f55e368d6045"
     },
     {
       "path": "interface-controls.css",
