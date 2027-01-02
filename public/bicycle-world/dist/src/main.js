@@ -197,7 +197,7 @@ function sampleOpeningView(){
 // Program linking can leave expensive first-use GPU work. Prime visible
 // programs in small batches on the hidden canvas. The first real draw still renders every mesh and the full shadows.
 // Read the packing default from this build (the named export is omitted).
-const {depthPacking:basicPacking}=new THREE.MeshDepthMaterial();
+const {depthPacking:basicPacking,side:frontSide}=new THREE.MeshDepthMaterial();
 // Three copies the diffuse map onto a shared depth material for every
 // caster. A fully opaque BasicDepthPacking pass only uses depth. Avoid
 // another map shader and bind, without touching alpha-cut leaves or ink.
@@ -247,7 +247,18 @@ function primeTicketView(nodes){
   // materials with a single shadow setup. Keep individual submissions
   // during narration, including if the cover lifts before warm() runs.
   const early=new Set(landscape.filter(n=>n.isInstancedMesh&&n.material?.isMeshStandardMaterial).slice(0,2));
-  for(const mesh of riders)queue.push([mesh]);
+  // The real draw uses both faces. While the greeting is visible,
+  // submit those two driver programs separately, after the simple skin.
+  const facePass=new Map();
+  for(const mesh of riders){
+    if(staged && passes(mesh) && !mesh.material.forceSinglePass && !panel?.inert){
+      for(const side of [THREE.BackSide,frontSide]){
+        const sample=[mesh];
+        queue.push(sample);
+        facePass.set(sample,side);
+      }
+    }else queue.push([mesh]);
+  }
   for(const mesh of early)queue.push([mesh]);
   for(const mesh of landscape)if(!early.has(mesh))queue.push([mesh]);
   let first=true;
@@ -261,16 +272,26 @@ function primeTicketView(nodes){
   let fence=null,layoutsPending=!staged;
   let nextSample=0;
   let previous=0;
+  let uploadWindow=false;
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);preview.dispose();return;}
     const now=performance.now();
     const missed=previous&&now-previous>220;
     previous=missed?0:now; // one catch-up frame, never starve a slower renderer
-    if(now<(staged?nextSample:yieldUntil)||missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
-       navigator.scheduling?.isInputPending?.()){
+    if(navigator.scheduling?.isInputPending?.() ||
+       (fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)){
       requestAnimationFrame(warm);return;
     }
     if(fence){gl.deleteSync(fence);fence=null;}
+    if(now<(staged?nextSample:yieldUntil)||missed){
+      // At low frame rates the regular idle loop may never see a quiet
+      // interval. Use at most one small upload between completed draws.
+      if(staged && uploadWindow && !missed && entranceMaps.size){
+        uploadWindow=false;
+        prepareRideMaps(512*512);
+      }
+      requestAnimationFrame(warm);return;
+    }
     if(!queue.length&&layoutsPending){
       // Revisit the scene in small mixed batches after linking. Include
       // late arrivals and off-camera shadows missed by the first pass.
@@ -309,6 +330,7 @@ function primeTicketView(nodes){
         requestAnimationFrame(warm);return;
       }
       nextSample=now+(mesh.isSkinnedMesh?110:225);
+      uploadWindow=true;
       const voice=panel?.gardenBridge?.voice;
       // Keep the last second free for an immediate ride click.
       if(voice && !voice.paused && voice.duration-voice.currentTime<1){
@@ -319,6 +341,8 @@ function primeTicketView(nodes){
     }
     const take=first&&panel?.inert&&riders.length?riders.length+early.size:1;
     first=false;
+    const side=take===1?facePass.get(queue[0]):undefined;
+    const split=side===undefined?null:queue[0][0].material;
     const batch=new Set(queue.splice(0,take).flat());
     // The first full pass is the real ride. Avoid a second, hidden
     // all-material shadow pass while the greeting is speaking.
@@ -342,6 +366,10 @@ function primeTicketView(nodes){
         !node.customDepthMaterial && !node.material.alphaTest &&
         node.material.side===THREE.DoubleSide);
       shadows.autoUpdate=auto&&(!preview.map||(!skinOnly&&[...batch].some(node=>node.castShadow)));
+      if(split){
+        split.side=side;
+        split.needsUpdate=true;
+      }
       renderer.setViewport(0,0,128,96);
       // Viewport alone leaves the full multisample clear on each hidden pass.
       if(staged){renderer.setScissor(0,0,128,96);renderer.setScissorTest(true);}
@@ -356,9 +384,10 @@ function primeTicketView(nodes){
         }
         if(!n.isMesh||g.groups.length||Array.isArray(n.material)||ranges.has(g))continue;
         const {start,count}=g.drawRange;
-        if(Math.min(count,(g.index?.count??g.attributes.position?.count??0)-start)>1536){
+        const limit=staged?96:1536;
+        if(Math.min(count,(g.index?.count??g.attributes.position?.count??0)-start)>limit){
           ranges.set(g,count);
-          g.setDrawRange(start,1536);
+          g.setDrawRange(start,limit);
         }
       }
       renderer.render(scene,camera);
@@ -367,6 +396,7 @@ function primeTicketView(nodes){
       requestAnimationFrame(warm);
     }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
+      if(split){split.side=THREE.DoubleSide;split.needsUpdate=true;}
       if(staged){renderer.setScissor(clip);renderer.setScissorTest(clipped);}
       renderer.setViewport(viewport);
       for(const [g,count] of ranges)g.setDrawRange(g.drawRange.start,count);
@@ -838,12 +868,13 @@ function queueRideMaps(material){
 // Compile materials and upload visible maps while the welcome card is idle.
 // A scissored render would still draw the full shadow pass, then redraw it
 // on entry. Reserve the first complete garden render for the real camera.
-function prepareRideMaps(){
+function prepareRideMaps(maxPixels=Infinity){
   if(!entranceMaps.size || document.hidden || inPortfolio || abandoned || failed ||
      running || enteredGarden || cloudTransition.snapshot.active)return;
   // Limit uploads to one per visible welcome frame. Already resident maps
   // need no work. A late tap simply leaves the rest to the normal draw.
   for(const texture of entranceMaps){
+    if(maxPixels!==Infinity && !(texture.image?.width*texture.image?.height<=maxPixels))continue;
     entranceMaps.delete(texture);
     try{
       if(renderer.properties.get(texture).__version===texture.version)continue;
@@ -2575,9 +2606,19 @@ async function initialize(){
               if(node.isSprite && node.userData.gardenGuide && !node.visible)warm(node);
             }
             if(ridingView==='follow' && followSky && !followSky.root.visible)visible.children.push(followSky.root);
+            // compile() scans its target for lights on every call. Give
+            // these short lived batches just the same visible lights, fog
+            // and environment. Pushing references does not reparent nodes.
+            let lighting=scene;
+            if(duringGuide() && !scene.overrideMaterial){
+              lighting=new THREE.Scene();
+              lighting.fog=scene.fog;
+              lighting.environment=scene.environment;
+              lighting.background=scene.background;
+              scene.traverseVisible(node=>{if(node.isLight)lighting.children.push(node);});
+            }
             function link(group){
-              const materials=renderer.compile(group,camera,scene);
-              renderer.getContext().flush();
+              const materials=renderer.compile(group,camera,lighting);
               for(const material of materials){
                 const program=renderer.properties.get(material).currentProgram;
                 if(program)pendingBindings.add(program);
@@ -2591,15 +2632,16 @@ async function initialize(){
               while(visible.children.length){
                 if(!ready||running||enteredGarden||abandoned||failed||inPortfolio||
                    document.hidden||!ticketWelcomeActive()||hasOverlay())return;
-                if(!duringGuide()){link(visible);break;}
+                if(!duringGuide()){link(visible);renderer.getContext().flush();break;}
                 const n=pendingBindings.size;
                 do{
                   batch.children=visible.children.splice(0,4);
                   link(batch);
                 }while(visible.children.length && pendingBindings.size<n+4);
+                renderer.getContext().flush();
                 if(visible.children.length)await waitForPaint();
               }
-            }else link(visible);
+            }else{link(visible);renderer.getContext().flush();}
             stageBindings();
             // Resolve linked uniforms only in idle slices between spoken
             // frames. A busy GPU never has to answer a synchronous link query.
