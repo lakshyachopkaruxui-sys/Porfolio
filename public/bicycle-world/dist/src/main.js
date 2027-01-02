@@ -209,7 +209,7 @@ function opaqueShadow(renderer,object,camera,shadowCamera,geometry,depth){
     depth.alphaMap=null;
   }
 }
-function primeTicketView(nodes){
+function primeTicketView(nodes,lighting){
   const staged=!!window.frameElement?.gardenSlowDraw;
   function active(){
     return ready&&!running&&!enteredGarden&&!inPortfolio&&!abandoned&&!failed&&
@@ -226,9 +226,17 @@ function primeTicketView(nodes){
   for(const node of nodes){
     const material=Array.isArray(node.material)?node.material[0]:node.material;
     if(!material||!node.geometry)continue;
-    const program=renderer.properties.get(material).currentProgram??material;
+    // A material used by a tree and a grove caches only its last program.
+    // Warm both vertex layouts and include the depth pass with each where possible.
+    const plain=staged && node.isMesh && !node.isSkinnedMesh &&
+      material.isMeshStandardMaterial && !material.map && !material.normalMap &&
+      !material.transparent && !material.vertexColors && material.side===frontSide &&
+      !material.flatShading && !material.alphaTest && !node.instanceColor;
+    const program=plain?(node.isInstancedMesh?'instanced':'solid'):
+      (renderer.properties.get(material).currentProgram??material);
     const sample=samples.get(program);
-    if(!sample||costOf(node)<costOf(sample))samples.set(program,node);
+    if(!sample || (plain && node.castShadow!==sample.castShadow ?
+        node.castShadow : costOf(node)<costOf(sample)))samples.set(program,node);
   }
   // Warm each program with its least expensive visible mesh. The mixed
   // batches below cover the rest once, including the shadow casters.
@@ -247,6 +255,10 @@ function primeTicketView(nodes){
   // materials with a single shadow setup. Keep individual submissions
   // during narration, including if the cover lifts before warm() runs.
   const early=new Set(landscape.filter(n=>n.isInstancedMesh&&n.material?.isMeshStandardMaterial).slice(0,2));
+  for(const key of ['instanced','solid']){
+    const mesh=samples.get(key);
+    if(mesh)early.add(mesh);
+  }
   // The real draw uses both faces. While the greeting is visible,
   // submit those two driver programs separately, after the simple skin.
   const facePass=new Map();
@@ -273,6 +285,13 @@ function primeTicketView(nodes){
   let nextSample=0;
   let previous=0;
   let uploadWindow=false;
+  // Reuse compile's private lighting scene for one-leaf GPU draws. The
+  // garden is stationary here and its world matrices are already current.
+  // Keep the original parents, visibility and camera. Never render the
+  // actual ride through this scratch scene.
+  const scratch=staged && lighting!==scene ? lighting : null;
+  if(scratch)scratch.matrixWorldAutoUpdate=false;
+  const lightCount=scratch?.children.length;
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);preview.dispose();return;}
     const now=performance.now();
@@ -353,8 +372,10 @@ function primeTicketView(nodes){
     const clip=staged && renderer.getScissor(new THREE.Vector4());
     const clipped=staged && renderer.getScissorTest();
     const ranges=new Map(),counts=new Map();
+    const isolated=scratch && [...batch].every(n=>!n.children.length && n.visible);
     try{
-      scene.traverseVisible(n=>{
+      if(isolated)scratch.children.push(...batch);
+      else scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
           excluded.set(n,n.layers.mask);n.layers.mask=0;
         }
@@ -390,12 +411,13 @@ function primeTicketView(nodes){
           g.setDrawRange(start,limit);
         }
       }
-      renderer.render(scene,camera);
+      renderer.render(isolated?scratch:scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
       requestAnimationFrame(warm);
     }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
+      if(isolated)scratch.children.length=lightCount;
       if(split){split.side=THREE.DoubleSide;split.needsUpdate=true;}
       if(staged){renderer.setScissor(clip);renderer.setScissorTest(clipped);}
       renderer.setViewport(viewport);
@@ -2603,9 +2625,18 @@ async function initialize(){
             // greeting and turn on at the first pedal. Include their programs
             // here so the first control input doesn't have to compile them.
             for(const node of scene.children){
-              if(node.isSprite && node.userData.gardenGuide && !node.visible)warm(node);
+              if(node.isSprite && node.userData.gardenGuide && !node.visible){
+                // Compile the marker without queuing a draw of an invisible sprite.
+                if(duringGuide())visible.children.push(node);
+                else warm(node);
+              }
             }
-            if(ridingView==='follow' && followSky && !followSky.root.visible)visible.children.push(followSky.root);
+            if(ridingView==='follow' && followSky && !followSky.root.visible){
+              visible.children.push(followSky.root);
+              if(duringGuide())for(const cloud of followSky.root.children){
+                if(cloud.visible && cloud.isInstancedMesh && !cloud.children.length)candidates.push(cloud);
+              }
+            }
             // compile() scans its target for lights on every call. Give
             // these short lived batches just the same visible lights, fog
             // and environment. Pushing references does not reparent nodes.
@@ -2617,6 +2648,10 @@ async function initialize(){
               lighting.background=scene.background;
               scene.traverseVisible(node=>{if(node.isLight)lighting.children.push(node);});
             }
+            // Three draws shadows before updating the scene's light counts.
+            // Seed the real scene once, so its first depth pass uses the same
+            // program keys as the isolated samples. No geometry is submitted.
+            if(lighting!==scene)renderer.compile(new THREE.Group(),camera,scene);
             function link(group){
               const materials=renderer.compile(group,camera,lighting);
               for(const material of materials){
@@ -2665,7 +2700,7 @@ async function initialize(){
                 if(entranceMaps.size>=count)break;
               }
             }
-            if(!touchTablet&&ticketWelcomeActive())primeTicketView(candidates);
+            if(!touchTablet&&ticketWelcomeActive())primeTicketView(candidates,lighting);
             if(tabletEntry)performance.mark('garden-programs-warmed');
           }catch(error){console.warn('Optional scene warmup unavailable',error);}
       }
