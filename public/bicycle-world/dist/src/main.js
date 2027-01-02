@@ -215,7 +215,11 @@ function primeTicketView(nodes){
     if(!material||!node.geometry)continue;
     const program=renderer.properties.get(material).currentProgram??material;
     const sample=samples.get(program);
-    if(!sample||costOf(node)<costOf(sample))samples.set(program,node);
+    // Prefer the cheapest caster over a non-caster with the same material.
+    // That also prepares the depth layout needed by the first real frame.
+    const preferDepth=staged && sample && !!node.castShadow!==!!sample.castShadow;
+    if(!sample || (preferDepth?node.castShadow:costOf(node)<costOf(sample)))
+      samples.set(program,node);
   }
   // Warm each program with its least expensive visible mesh. The mixed
   // batches below cover the rest once, including the shadow casters.
@@ -224,7 +228,11 @@ function primeTicketView(nodes){
   const riders=[...samples.values()].filter(mesh=>mesh.isSkinnedMesh);
   // Double-sided transparent material has two passes on first use.
   const passes=mesh=>Number(mesh.material?.transparent&&mesh.material?.side===THREE.DoubleSide);
-  riders.sort((a,b)=>passes(b)-passes(a));
+  if(staged){
+    // Allocate the shadow target alongside a small opaque mesh. Keep both
+    // passes of a transparent mesh away from this first allocation.
+    riders.sort((a,b)=>passes(a)-passes(b)||Number(!!b.material?.map)-Number(!!a.material?.map)||costOf(a)-costOf(b));
+  }else riders.sort((a,b)=>passes(b)-passes(a));
   const landscape=[...samples.values()].filter(mesh=>!mesh.isSkinnedMesh);
   const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
   // A covered desktop can prepare the rider and two common instanced
@@ -233,6 +241,11 @@ function primeTicketView(nodes){
   const early=new Set(landscape.filter(n=>n.isInstancedMesh&&n.material?.isMeshStandardMaterial).slice(0,2));
   for(const mesh of riders)queue.push([mesh]);
   for(const mesh of early)queue.push([mesh]);
+  if(staged){
+    // Put the visible, shadow-casting layouts before the unlit guide art.
+    landscape.sort((a,b)=>Number(!!b.castShadow)-Number(!!a.castShadow) ||
+      Number(!!b.isInstancedMesh)-Number(!!a.isInstancedMesh));
+  }
   for(const mesh of landscape)if(!early.has(mesh))queue.push([mesh]);
   let first=true;
   const gl=renderer.getContext();
@@ -301,7 +314,7 @@ function primeTicketView(nodes){
       }
       performance.mark('garden-layout-prepared');
     }
-    const take=first&&panel?.inert&&riders.length?riders.length+early.size:1;
+    const take=!staged&&first&&panel?.inert&&riders.length?riders.length+early.size:1;
     first=false;
     const batch=new Set(queue.splice(0,take).flat());
     // The first full pass is the real ride. Avoid a second, hidden
@@ -311,6 +324,8 @@ function primeTicketView(nodes){
     const auto=shadows.autoUpdate;
     const fullShadow=sun.shadow;
     const ranges=new Map(),counts=new Map();
+    const scissor=staged?renderer.getScissor(new THREE.Vector4()):null;
+    const clipped=staged&&renderer.getScissorTest();
     try{
       scene.traverseVisible(n=>{
         if((n.isMesh||n.isLine||n.isSprite||n.isPoints)&&!batch.has(n)){
@@ -322,6 +337,11 @@ function primeTicketView(nodes){
       sun.shadow=preview;
       shadows.autoUpdate=auto&&(!preview.map||[...batch].some(node=>node.castShadow));
       renderer.setViewport(0,0,128,96);
+      // A viewport alone still clears every pixel in the multisample buffer.
+      if(staged){
+        renderer.setScissor(0,0,128,96);
+        renderer.setScissorTest(true);
+      }
       // One small draw sets up the same vertex layout, textures and
       // shadow program as a full model. Keep all groups on multi-material
       // geometry and never trim the first visible ride or a later frame.
@@ -333,9 +353,10 @@ function primeTicketView(nodes){
         }
         if(!n.isMesh||g.groups.length||Array.isArray(n.material)||ranges.has(g))continue;
         const {start,count}=g.drawRange;
-        if(Math.min(count,(g.index?.count??g.attributes.position?.count??0)-start)>1536){
+        const limit=staged?384:1536;
+        if(Math.min(count,(g.index?.count??g.attributes.position?.count??0)-start)>limit){
           ranges.set(g,count);
-          g.setDrawRange(start,1536);
+          g.setDrawRange(start,limit);
         }
       }
       renderer.render(scene,camera);
@@ -344,6 +365,7 @@ function primeTicketView(nodes){
       requestAnimationFrame(warm);
     }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
+      if(staged){renderer.setScissor(scissor);renderer.setScissorTest(clipped);}
       renderer.setViewport(viewport);
       for(const [g,count] of ranges)g.setDrawRange(g.drawRange.start,count);
       for(const [n,count] of counts)n.count=count;
@@ -2496,6 +2518,11 @@ async function initialize(){
       if(ready&&!running&&!enteredGarden&&welcomeFlow.snapshot.phase==='welcome'&&!document.hidden&&!failed&&!inPortfolio&&!abandoned&&!hasOverlay()){
           try{
             camera.updateMatrixWorld();
+            // Prime the same sky geometry that the live follow camera sees.
+            if(duringGuide() && ridingView==='follow'){
+              followSky?.update({camera,focus,time,active:true,reduced,
+                lighter:!renderSettings.ambientMotion,night:gardenLighting?.progress??0});
+            }
             scene.updateMatrixWorld();
             const view=new THREE.Frustum().setFromProjectionMatrix(
               new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),
