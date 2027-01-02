@@ -59,7 +59,7 @@ function figure(parent, visual) {
   image.style.maxWidth = `min(100%, ${visual.width}px)`; image.style.marginInline = 'auto';
   // WebKit can start a request the moment a connected image receives src.
   // Establish both its intrinsic size and lazy policy before that point.
-  image.loading = 'lazy'; image.decoding = 'async';
+  image.loading = link.href.endsWith('/android/receipt.png') ? 'eager' : 'lazy'; image.decoding = 'async';
   image.src = contentURL(visual.previewSrc, {asset: true})?.href || link.href;
   image.addEventListener('error', () => {
     // A failed preview must not remove the text reading or its source.

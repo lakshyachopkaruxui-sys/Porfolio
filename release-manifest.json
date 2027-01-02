@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:23:55.388Z",
+  "generatedAt": "2027-01-02T06:25:44.737Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "path": "_headers",
-      "size": 1988,
-      "sha256": "c251144e77d0eea8dccd2885788935e0148369b5521487435a91976dcec8585b"
+      "size": 6450,
+      "sha256": "c4bd8521345afc21b638c514e5990a626dd2df23c76ac4011a75c06c06ae19cf"
     },
     {
       "path": "_redirects",
@@ -3215,7 +3215,7 @@
     {
       "path": "bicycle-world/dist/exhibition.html",
       "size": 21936,
-      "sha256": "e5346030c83a1a1a5088b329b3c979f0592320b2ea9e578ac85d34b09a678f6f"
+      "sha256": "53d1fd20b8f133fc5d178e4f467d72252b8c74153a5f0c83357c701952496b01"
     },
     {
       "path": "bicycle-world/dist/exhibition.js",
@@ -3224,13 +3224,13 @@
     },
     {
       "path": "bicycle-world/dist/index.html",
-      "size": 93329,
-      "sha256": "33aee25cf24be64d193bb91b0653d9f5b826c8d1d5cebe3339a928d3b7da6411"
+      "size": 96470,
+      "sha256": "536a7d6a8987b6886e451e8cadf02deefd35db5ba572b2733582838e7ea133c4"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
       "size": 1813,
-      "sha256": "72c6a55a16014a3ccbc55c2135c5c2bac7dc9f65a77ef7f26b0c6884fa3e12fa"
+      "sha256": "ac5d3cc7cfe037cbd7b83242fc0437e810f849c9ab431e69ffec729f61bd54be"
     },
     {
       "path": "bicycle-world/dist/notebook/reader.js",
@@ -3244,8 +3244,8 @@
     },
     {
       "path": "bicycle-world/dist/play-bundle.css",
-      "size": 456480,
-      "sha256": "8cb3005ba5cf5031c05fa300bf971cc1d3104363544b7b184d321e5bf665dd28"
+      "size": 469299,
+      "sha256": "562d7c7c20d9b76b8c37356191f829aebbbdd477d100f97a522cc0246aca34d3"
     },
     {
       "path": "bicycle-world/dist/pokemon-credits.html",
@@ -3254,13 +3254,13 @@
     },
     {
       "path": "bicycle-world/dist/projects.html",
-      "size": 31598,
-      "sha256": "f015410b11632653991dfd6dc983854dec19a8fa10c0bf421047b31ad4aa5d84"
+      "size": 30621,
+      "sha256": "0554c70e2ff053ade949d73b7c99689f8650b0b7c82aff7a967a8e7863e94f74"
     },
     {
       "path": "bicycle-world/dist/sections.html",
       "size": 22053,
-      "sha256": "c95d18fcba1c4ca252786af40ebbfdbe795a4f9a4192b6e76ec676cd6bf8568c"
+      "sha256": "7616bfcd037b25175920d3915a90650ed9072734af2a909c284cd9e8ce34ce0b"
     },
     {
       "path": "bicycle-world/dist/sections.js",
@@ -3364,8 +3364,8 @@
     },
     {
       "path": "bicycle-world/dist/src/audio-mix.js",
-      "size": 286,
-      "sha256": "b7fd0f5d85cf326803cdce0baf79fc5068a1acc46476714fc9a9219d3f638d9d"
+      "size": 350,
+      "sha256": "4df48d6200052d330408b76cf732819a7d203098daf1434cd4966478b9a84027"
     },
     {
       "path": "bicycle-world/dist/src/aurora.js",
@@ -3583,6 +3583,11 @@
       "sha256": "2e3198b05e2445831c39ff8057f8528a47d4c5121313fe9b4a3c1dcc5e05c8a1"
     },
     {
+      "path": "bicycle-world/dist/src/garden-bundle-chunk-BAKU7VLV.js",
+      "size": 453539,
+      "sha256": "ebf2abfc7fe79cfbd5d942f9f5d571dc23a30b26fd811a536b86d4401abcd5bc"
+    },
+    {
       "path": "bicycle-world/dist/src/garden-bundle-chunk-DQVY47SI.js",
       "size": 994,
       "sha256": "cf2069fbc7e53f5c99a2ac04be67017ee70ec52b1d31ef89fdc9256f83a988b3"
@@ -3591,6 +3596,11 @@
       "path": "bicycle-world/dist/src/garden-bundle-chunk-G22Q642A.js",
       "size": 94556,
       "sha256": "4ca4aa0840bfd0d69295183ff652005f943033171d873d6b575cb152ee3604d9"
+    },
+    {
+      "path": "bicycle-world/dist/src/garden-bundle-chunk-HQVFVP5K.js",
+      "size": 453512,
+      "sha256": "e27fe8b1ebaa845db079719cbcc691fc83afdb97c5dfe19910c5938cdf0af220"
     },
     {
       "path": "bicycle-world/dist/src/garden-bundle-chunk-M36QK7JE.js",
@@ -3603,19 +3613,19 @@
       "sha256": "b24a8532306fbc2ad034f7c5af7d91668c96bc535749736907fd5c2fa96aa89b"
     },
     {
+      "path": "bicycle-world/dist/src/garden-bundle-chunk-PWDHZ5ZG.js",
+      "size": 69985,
+      "sha256": "bcfae62ba4b4d76b93171bc324f43b2a6fbc2f3e9be99c1069533d42ab39f69a"
+    },
+    {
       "path": "bicycle-world/dist/src/garden-bundle-chunk-RHMCMQW3.js",
       "size": 190,
       "sha256": "1e37dfc7d0b4a228b0c8c5f7d67049bb4d8aa8d04eada9aa9f2cb85ca167fbb5"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-chunk-WD3QTBSI.js",
-      "size": 453152,
-      "sha256": "c6354dc88d6ba6dd3f0bf8cb2a0908f873b6e7fc4d75f2c140d552af3555aaf7"
-    },
-    {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-XXRDQKWM.js",
-      "size": 469401,
-      "sha256": "b58cdc336a974b9edb8317f5a10c6eff0408b9c94759e7264763cf670dc43c16"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-GLJV6IWB.js",
+      "size": 475248,
+      "sha256": "13b9237403072449a27f5a97040618cae3e23412443aac806237bebc0cb727da"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3784,8 +3794,8 @@
     },
     {
       "path": "bicycle-world/dist/src/listening-room.js",
-      "size": 55470,
-      "sha256": "291203eba417aec01893dd5186f385a1e86c68a1ff0211721969644abb178b5b"
+      "size": 55555,
+      "sha256": "c03f568ab3f73d21ec644b39e76bf8316aef3663d43e64501725da07b8575639"
     },
     {
       "path": "bicycle-world/dist/src/loading.js",
@@ -3794,8 +3804,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 160671,
-      "sha256": "e835ddc718f26f4f246a9783a15113889edc76456d748b764c953673d4d3745e"
+      "size": 173569,
+      "sha256": "26c1da733a8d70550d4a1ef85ee11db53e209013fc85490d0b7072955a89a9be"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -3804,8 +3814,8 @@
     },
     {
       "path": "bicycle-world/dist/src/map-ui.js",
-      "size": 17684,
-      "sha256": "7d940ea038684195a164fbd53748a945a4544058e4d38d01165b2ebfa14ea378"
+      "size": 18015,
+      "sha256": "1e173e83dd2fbb6ce075a749f6b856b39e137e5ec9bdc37a3007033342951701"
     },
     {
       "path": "bicycle-world/dist/src/meadow-butterflies.js",
@@ -3839,8 +3849,8 @@
     },
     {
       "path": "bicycle-world/dist/src/mode-selector.js",
-      "size": 6503,
-      "sha256": "bfcaa88d89e9a869a17e77243e3251f9963ee010fe3846e50e095a16bfebe039"
+      "size": 6344,
+      "sha256": "7abade46599b2da694a80094aa519c05b7070946558bb94b13ecd0ec39ae7267"
     },
     {
       "path": "bicycle-world/dist/src/model-files.js",
@@ -3899,8 +3909,8 @@
     },
     {
       "path": "bicycle-world/dist/src/oak-lab.js",
-      "size": 36918,
-      "sha256": "4bc1e6327df681ead4a71ca4436085726fb12aa9ebda5cdda49dbee595c96c6f"
+      "size": 37597,
+      "sha256": "63bd6fad96caa6129251a8b392b6d13751645643d21ae4378fe92e9d70c82b77"
     },
     {
       "path": "bicycle-world/dist/src/oak-narration.js",
@@ -3959,8 +3969,8 @@
     },
     {
       "path": "bicycle-world/dist/src/personal-rooms.js",
-      "size": 65514,
-      "sha256": "35187645f9273a0de2d688fb7cbc8f4d84ff2e4089f05521fd7147412f56d28d"
+      "size": 65642,
+      "sha256": "04930eeefd9597aa4c9b5494039a6276c328a9009dde89ef174f822f44417d73"
     },
     {
       "path": "bicycle-world/dist/src/photography-browse.js",
@@ -3999,8 +4009,8 @@
     },
     {
       "path": "bicycle-world/dist/src/play-music-ui.js",
-      "size": 13039,
-      "sha256": "eab042a804c758bf772d0f86856c21705a1fde607a43f296284d6c126e1c4c40"
+      "size": 14205,
+      "sha256": "47401be615d22fb9eced14b5bb0bef33208f770765349922509cefd6690d0788"
     },
     {
       "path": "bicycle-world/dist/src/play-music.css",
@@ -4284,8 +4294,8 @@
     },
     {
       "path": "bicycle-world/dist/src/room-paper.css",
-      "size": 48840,
-      "sha256": "48c91591548276b85a91e2bc2c694a5c37f8504846c305c586fd2388d90bbed1"
+      "size": 60781,
+      "sha256": "049795e37400d5df3736bd0c3194acb234de356483d81578bbfd116bc55bce15"
     },
     {
       "path": "bicycle-world/dist/src/sky-camera.js",
@@ -4349,8 +4359,8 @@
     },
     {
       "path": "bicycle-world/dist/src/visitor-board.js",
-      "size": 6931,
-      "sha256": "5601f49fd851cc065cc23ce107c5f9d25f4b4ccdd56eb5f080985e2f48417e91"
+      "size": 7109,
+      "sha256": "e329416ebe58b471ddc8b9bbf6786ed9dc52ee215d249ab4fc3370d8e5e2e251"
     },
     {
       "path": "bicycle-world/dist/src/visitor-reviews.js",
@@ -4449,13 +4459,13 @@
     },
     {
       "path": "bicycle-world/dist/src/woody-tour.css",
-      "size": 8293,
-      "sha256": "2e8373b87df36198b079e4b45d76ff63617a152fab503e869acafb74718ccf06"
+      "size": 9171,
+      "sha256": "4961bdf07f3a9ce8ba1fd467fb4134563d382cac846aa83bd12b9ea5537a9f51"
     },
     {
       "path": "bicycle-world/dist/src/woody-tour.js",
-      "size": 12639,
-      "sha256": "4c03e034f733ec98144a6ee8868563a12ef15b4fb7249917d9dab017b0de174a"
+      "size": 12806,
+      "sha256": "c5a42e259a312da92c34a631d7ccbb46d1a1c69aa5faf8782ea2e6c929815d63"
     },
     {
       "path": "bicycle-world/dist/src/woody-welcome-expression.js",
@@ -4489,8 +4499,8 @@
     },
     {
       "path": "bicycle-world/dist/src/works-experience.js",
-      "size": 39635,
-      "sha256": "ee283e8f43ff4e4f5871026689d1cc678d235b052e0eb629f8f09dab5303eab0"
+      "size": 39704,
+      "sha256": "9293494c194f0f07db2eee5cc1d1b40d9b2519d9b051bf27f23979f9df65a458"
     },
     {
       "path": "bicycle-world/dist/src/works-exterior.js",
@@ -4808,6 +4818,11 @@
       "sha256": "5e6d410427f8ea8817cf21dd3a5195e510eee7a98aa969d997d539a064e64018"
     },
     {
+      "path": "entrance/ticket-rules.json",
+      "size": 16,
+      "sha256": "9b2d4e18b46059a9a8e84beda5e1a833694c9e07683a12db5212620c7c2cc8d6"
+    },
+    {
       "path": "entrance/tickets-262fcf5bd2.css",
       "size": 25625,
       "sha256": "262fcf5bd2b38f9797df957c361ba5f7dde3cea763f89f8eab09174815d13bc8"
@@ -4839,13 +4854,93 @@
     },
     {
       "path": "garden-dawn/dawn.css",
-      "size": 6149,
-      "sha256": "87f0c7e7380f99ccf75d84eaa4d34fe5da32eee74d20203a68e933a29140c186"
+      "size": 6222,
+      "sha256": "3f6644b9efa98ef9c8b72c39fcdd4ec215308b5488db3d91c46ee9b0ab6c5b14"
     },
     {
       "path": "garden-dawn/index.html",
-      "size": 3556,
-      "sha256": "b1a87b81d187c1715dde561fe9c93603a96fc8bb1a743e962aa11bd26356d253"
+      "size": 3571,
+      "sha256": "747d23cf71728358a330b4461a70d3de4ff0e9069dc5b45ef1c14385e7993a06"
+    },
+    {
+      "path": "garden-intro/QWEN-APACHE-2.0-LICENSE.txt",
+      "size": 11343,
+      "sha256": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655"
+    },
+    {
+      "path": "garden-intro/THREE-LICENSE.txt",
+      "size": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "garden-intro/entrance.js",
+      "size": 17260,
+      "sha256": "25abbb7315d050c80f0eb350757458cc314b8267c028a5f5b5f915fe25807017"
+    },
+    {
+      "path": "garden-intro/fonts/DM-Sans-OFL.txt",
+      "size": 4482,
+      "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+    },
+    {
+      "path": "garden-intro/fonts/Mochiy-Pop-P-One-OFL.txt",
+      "size": 4387,
+      "sha256": "76be26178f13ef82866cf6a5c54272191bb583c203ad7035021c7681c9043558"
+    },
+    {
+      "path": "garden-intro/fonts/caveat-latin-600-normal.woff2",
+      "size": 51220,
+      "sha256": "d51e2283010e661d9f3dafdc9ff4b82b2ebcb2f7aa43ca48a105f5f68d46cc32"
+    },
+    {
+      "path": "garden-intro/fonts/caveat-license.txt",
+      "size": 4384,
+      "sha256": "163a2b400e16916ad3196296c946c526d0efce6baf22a2164269ffc62fb9f671"
+    },
+    {
+      "path": "garden-intro/fonts/mochiy-pop-p-one-latin.woff2",
+      "size": 18204,
+      "sha256": "90d53f9b1bdaba1dd40efcbe18ab9f6ab72b2afb660e7db6a80a64073a8ed7e3"
+    },
+    {
+      "path": "garden-intro/fonts/welcome-0.woff2",
+      "size": 21808,
+      "sha256": "005c23a688a89e53843cb6462147189fbe2750bc3fa0bdb624d94420d1ae6db4"
+    },
+    {
+      "path": "garden-intro/fonts/welcome-1.woff2",
+      "size": 21968,
+      "sha256": "18648f534d1402d8dbf7665c788d95fe589ede0d21cbb49bdd0ec6115299e4fd"
+    },
+    {
+      "path": "garden-intro/fonts/welcome-2.woff2",
+      "size": 21832,
+      "sha256": "dfb97834ffca48e0b6e3c9f175ed0a18d65b80f333b0537445e93ccb4f67f74d"
+    },
+    {
+      "path": "garden-intro/fonts/welcome-3.woff2",
+      "size": 22096,
+      "sha256": "a86d130c5fd684f5015afb8f36797f095a38c2ea81f0b74a7e9413bd86c411c7"
+    },
+    {
+      "path": "garden-intro/guide.js",
+      "size": 823328,
+      "sha256": "cb9c9b76862e28bab3ec8b5e33fb8595d670084ad89f16803270531b17715d1b"
+    },
+    {
+      "path": "garden-intro/logo.svg",
+      "size": 2547,
+      "sha256": "308f7c5ed377c2476481bc205341747648efcd48480ce78a6f6ba673e7348b77"
+    },
+    {
+      "path": "garden-intro/speech.js",
+      "size": 204853,
+      "sha256": "2bd9cf7209c0c4d57e38f9b4043cda884a332d9599f6914bc3e0e576a915d82e"
+    },
+    {
+      "path": "garden-intro/standin-06149aa0f451.webp",
+      "size": 47874,
+      "sha256": "06149aa0f45135a7d29d75c8e650a99689fdc486d7ff899de34f36a485dfbde9"
     },
     {
       "path": "garden-models/garden-crossings.3373359461431c66.bin",
@@ -4909,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 101726,
-      "sha256": "a8df21eed7340651980e5ed9914c1fbd4bebb7a47eb3a8e0c2d1051f4a246ca1"
+      "size": 175184,
+      "sha256": "2a86ea05df93ffd9b8e2d3ad5be6407633841afa9732b7ecbbd1b48126bad471"
     },
     {
       "path": "interface-controls.css",
@@ -8114,8 +8209,8 @@
     },
     {
       "path": "normal-portfolio/case-reader.js",
-      "size": 54472,
-      "sha256": "ff75757f20136fb03793e540b5ba1d89d7d01b8b80aef933ea7723fa55483bf6"
+      "size": 54527,
+      "sha256": "16543c99a0ff84eed9bf9e98e8e8b4facb1e31c84367dce4547d774d551f5f81"
     },
     {
       "path": "normal-portfolio/case-section-nav.js",
@@ -8254,13 +8349,13 @@
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/index.html",
-      "size": 8644,
-      "sha256": "e3ac5103539258ca865ad867f05201d43432c01953efcdad4083025baef92b5d"
+      "size": 8659,
+      "sha256": "b820a70809cb2ebc7bdbfad13eb8849ce485d0b579159045704f3e6affb8b2ff"
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/lab.css",
-      "size": 6982,
-      "sha256": "da96a5ad12c269b79358cb6c17a5a2508bbe37e38f2bfeb6c4e40f12e40397cc"
+      "size": 7728,
+      "sha256": "2800098cd6a860eead98abe8bff9bffe10f0e26cd8995d32ac98b92c09fe25e2"
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/lab.mjs",
@@ -8294,13 +8389,13 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/index.html",
-      "size": 15167,
-      "sha256": "453f18aaf6de6f360b63bfc3d89ddda26c92c4a9f93f1c9d2cfe3628b94e3904"
+      "size": 15182,
+      "sha256": "bfcb51c9c3af5dde30d60f19133a055096bb93b8041c668a8deea1553a0a58c1"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/lab.css",
-      "size": 15607,
-      "sha256": "7147efc7a4a157ea019185b64520b3fd932815ccc1074c8f43ce875a5bcc2172"
+      "size": 16353,
+      "sha256": "b6204c96a4807aec329637b6df25199715a8cea158b2c677b7b26aebaeca660e"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/lab.mjs",
@@ -8314,13 +8409,13 @@
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.css",
-      "size": 4795,
-      "sha256": "8f92f58cfeb2a687aaabeedbcd12cfb1f2dc9f71dbb241172e25482e06ffc183"
+      "size": 5541,
+      "sha256": "d337b87d4779f544b787fd62a1f06ec311c880875732216275a841bad6f00e2c"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.html",
-      "size": 12813,
-      "sha256": "94d9ca6d74d7905039b0c7f962eeae86aed8997a39cfa54585596179d817bb8a"
+      "size": 12828,
+      "sha256": "2e659ce134f7320337cd1cecd0c699e5b7d4636a6428fba2c7e93e09d221361b"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.mjs",
@@ -8369,8 +8464,8 @@
     },
     {
       "path": "normal-portfolio/field-notes.js",
-      "size": 15531,
-      "sha256": "9c7b6a9e640611049dfd9ba92ce07746d2857f0071ac87b4507759b00660e3f0"
+      "size": 15633,
+      "sha256": "34f1de5c2811034db5b7115a6aa6a6ee3a8840176b4103fcf122ce17f20e32a4"
     },
     {
       "path": "normal-portfolio/fold.css",
@@ -8454,8 +8549,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 95232,
-      "sha256": "d2d39dfb78dc8b436ba5363eae715afe8d5e6e139d328afe76c7ee9b2c2061ad"
+      "size": 112141,
+      "sha256": "6f1437ffffec34bd5592946b522b88425737de648b68d13a8110c5bd251f08f7"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -8499,13 +8594,13 @@
     },
     {
       "path": "normal-portfolio/map.html",
-      "size": 15709,
-      "sha256": "7b8040b3f9e0cd7e02288afacfe57ac792ad93dd0e50731bcffdaf0bca5283b9"
+      "size": 15104,
+      "sha256": "bbc70019700249dbf9ddf122c8caf47f7e3ddac4a5d665f48320ce819654dc4b"
     },
     {
       "path": "normal-portfolio/mode-entry.js",
-      "size": 2269,
-      "sha256": "5e8522a7a7277d179f83c5907e863fab1c8edc09a1c5780beb67288b7aa1a31f"
+      "size": 2282,
+      "sha256": "6f7421c315ba1a084c29b80479f0c49718959cb4c19247e73fb16f92021d314c"
     },
     {
       "path": "normal-portfolio/mode-selector.css",
@@ -8604,8 +8699,8 @@
     },
     {
       "path": "normal-portfolio/play-on-desktop.html",
-      "size": 132447,
-      "sha256": "5b3ba3143ad3ce99dd5a63947772c93ad35bfdae34796147ecdc00fc0d6d16e7"
+      "size": 137197,
+      "sha256": "40b678ab278d364351da60f324fc3b01c20c030ccc51094ed41a0a4d004d1c4e"
     },
     {
       "path": "normal-portfolio/pocket-ride.css",
@@ -8619,8 +8714,8 @@
     },
     {
       "path": "normal-portfolio/portfolio-bundle.css",
-      "size": 621697,
-      "sha256": "29022ea13817d927dad50d3ec7eb6c93f6f611cd246e898a135f40453417ec84"
+      "size": 627529,
+      "sha256": "db3c20fa2aedae472a3f9c40cb6860aa9fc30e9a34f07b4ddb38708edb663b57"
     },
     {
       "path": "normal-portfolio/portfolio-extras.css",
@@ -8814,18 +8909,18 @@
     },
     {
       "path": "normal-portfolio/studio-entry-case-reader-4A11CD14.js",
-      "size": 146825,
-      "sha256": "4a11cd14a843f2773a0eb7357e3703d305ca8d3d9679bb8bf9cde4a50887b8fe"
+      "size": 146873,
+      "sha256": "9ad8e8a70219c7334dd8c37f542aa51974a6da5eb45c6db9a03603be5fa5f629"
     },
     {
       "path": "normal-portfolio/studio-entry-mode-entry-0F56CFAB.js",
-      "size": 4278,
-      "sha256": "0f56cfab4193b3f43a00ae9ba9bfc410ac1b25d06b21eb077975ceeda30dad53"
+      "size": 4291,
+      "sha256": "e8cccad7805680aef33e7c704b272ea97b94233a2e9795e0e862b6db3ac9939a"
     },
     {
       "path": "normal-portfolio/studio-entry-portfolio-3e77aa0ad109.js",
-      "size": 73701,
-      "sha256": "3e77aa0ad109e37421398596b0ed17b33ae6473ec30a3fb970c70bfa58bafafb"
+      "size": 73822,
+      "sha256": "1f9d701610bf7cf8aed4008722e3c081c39cce7910fca6c5ea1da874e89b0285"
     },
     {
       "path": "normal-portfolio/studio-entry-section-navigation-SXZXY3YI.js",
@@ -8859,8 +8954,8 @@
     },
     {
       "path": "normal-portfolio/studio-part-23abfaeba23e.js",
-      "size": 7360,
-      "sha256": "23abfaeba23e13bdf6dff8866628d5c7e4b048858875e3ee8fc4ea4c40dee1f5"
+      "size": 7502,
+      "sha256": "4c9d884c8c4a669c6df9d2c586ac6cfd212f1e9f733af409c0172c47c65f4d9a"
     },
     {
       "path": "normal-portfolio/studio-part-27YTNRJB.js",
@@ -8934,8 +9029,8 @@
     },
     {
       "path": "normal-portfolio/studio-part-WQ2V4XXR.js",
-      "size": 13929,
-      "sha256": "281b9303023715a0a0e5d53066cbed7815d69fef42dec5c96a0c82b22f129ade"
+      "size": 14025,
+      "sha256": "0846d7af1ad987e306dfe5296e32f19ac6f5b4c8ba2c082183b19fd9481163c5"
     },
     {
       "path": "normal-portfolio/studio.css",

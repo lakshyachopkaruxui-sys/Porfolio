@@ -158,6 +158,16 @@ function ticketWelcomeActive(){
 }
 let rideUnderCover=false;
 let finalSamplePending=false;
+let yieldUntil=0, lastGuidePaint=0;
+function protectGreeting(now){
+  if(!ticketWelcomeActive())return false;
+  const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
+  const bridge=panel?.gardenBridge;
+  if(!bridge||bridge.leaving||bridge.voice?.paused||panel.inert)return false;
+  if(lastGuidePaint && now-lastGuidePaint>52)yieldUntil=now+650;
+  lastGuidePaint=now;
+  return now<yieldUntil;
+}
 // The first camera also draws combinations of materials that individual
 // mesh samples miss. Prepare those once after narration, without taking
 // focus, running the simulation or retaining a stale frame for the ride.
@@ -236,7 +246,7 @@ function primeTicketView(nodes){
     const now=performance.now();
     const missed=previous&&now-previous>220;
     previous=missed?0:now; // one catch-up frame, never starve a slower renderer
-    if(missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
+    if(performance.now()<yieldUntil||missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
        navigator.scheduling?.isInputPending?.()){
       requestAnimationFrame(warm);return;
     }
@@ -1284,7 +1294,13 @@ function openLandmark(kind){
   if(kind!=='projects'&&PERSONAL_ROUTES[kind]&&!prepareRoom(kind,()=>openLandmark(kind)))return;
   if(ready&&welcomeAudioPreference&&kind!=='music')tourAudio.prime(WOODY_TOUR_CLIPS['room:'+kind]);
   gardenLighting?.enterSection(kind);
-  tour?.emit('room-enter',{stopId:kind});
+  // A destination change transfers narration to the room. Map previews,
+  // selecting an item and ordinary riding leave the current line intact.
+  if(mappedRoom()!==kind){
+    pendingWelcomeLine=null;
+    if(welcomeVoice.speaking)welcomeVoice.stop();
+    tour?.leaveRoom();
+  }
   if(kind==='about'){
     if(aboutExperience&&ready&&!inPortfolio){
       if(aboutExperience.isOpen)return;
@@ -1495,7 +1511,7 @@ function replayGuideVoice(){
 function renderGuidePanel(state){
   oakLab?.syncGuideVoice();
   // The welcome card already contains the greeting in full.
-  if(!$('welcome').hidden||visitorUI?.isOpen||visitorUI?.invitationHost){
+  if(!$('welcome').hidden||oakLab?.isOpen||visitorUI?.isOpen||visitorUI?.invitationHost){
     tourUI?.render({...state,suspended:true});
     return;
   }
@@ -2427,7 +2443,12 @@ async function initialize(){
     }
     if(!inside&&!touchTablet&&!navigator.connection?.saveData){
       const warmRooms=()=>{if(!abandoned&&!failed&&!inPortfolio&&ready)void loadRooms();};
-      afterOpeningPaint(warmRooms);
+      // Rooms are never needed behind the introduction. On ride intent
+      // the map can request them immediately, even before the idle callback.
+      if(ticketWelcomeActive()){
+        $('ride-guide')?.addEventListener('pointerenter',warmRooms,{once:true,signal:startupController.signal});
+        $('ride-guide')?.addEventListener('focus',warmRooms,{once:true,signal:startupController.signal});
+      }else afterOpeningPaint(warmRooms);
     }
     // Link as soon as the desktop garden is ready. Waiting for another
     // animation frame can put shader setup after an immediate ride click.
@@ -2542,6 +2563,7 @@ function frame(now){
     if(sceneHost.dataset.daylight!==level)sceneHost.dataset.daylight=level;
   }
   if(!running&&!hasOverlay()){
+    if(protectGreeting(performance.now()))return;
     if(welcomeFlow.snapshot.phase==='welcome' && !window.frameElement?.inert){
       // Both actions can make synchronous driver calls. After a costly
       // shader reflection, leave the frame free for touch input and paint.

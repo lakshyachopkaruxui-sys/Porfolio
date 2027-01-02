@@ -112,9 +112,8 @@ export function decorateModeSelectors(root, {mode = 'play', pageURL = globalThis
       link.href = urls[link.dataset.modeLink];
       if (selected) link.setAttribute('aria-current', 'page');else link.removeAttribute('aria-current');
       if(mode==='play'&&!selected){
-        const garden=host.id==='back';
-        const name=garden?'Switch to portfolio':'Open portfolio';
-        if(link.textContent!==name)link.innerHTML=garden?'<span>Switch to portfolio</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>':'<span>Open portfolio</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
+        const garden=host.id==='back',name='Switch to portfolio';
+        if(link.textContent!==name)link.innerHTML='<span>Switch to portfolio</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
         link.setAttribute('aria-label',name+' · leave Play Mode');
         link.title='Leave Play Mode for the standard portfolio'+(garden?' (P)':'');
         if(garden)link.setAttribute('aria-keyshortcuts','P');

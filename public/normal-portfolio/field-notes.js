@@ -3,8 +3,8 @@
 export const openings = {
   'connectaid': {
     "what": "I designed shared controls for ConnectAid, a prototype for booking doctor visits and lab tests.",
-    "why": "Our search box invited patients to type a specialty. Booking only worked from the category list.",
-    "how": "I coordinated tests with six people. When participants tried searching, we connected both routes to booking.",
+    "why": "In our tests, people typed a specialty into search. Only the category list led to booking.",
+    "how": "I coordinated six sessions. We connected search to the same booking flow as the list. We haven’t retested the change.",
     "finding": [
       "Usability findings",
       "Nine findings led to six changes. We haven’t retested them."
@@ -45,8 +45,8 @@ export const openings = {
   },
   'giggles': {
     "what": "I wired and programmed a board game for autistic children to practise everyday phrases and recognise emotions.",
-    "why": "If the turn ends when the answer appears, a child loses the chance to try it.",
-    "how": "After three misses I showed the answer. The child could still tap the matching card to finish without scoring.",
+    "why": "Teachers sometimes helped before the game gave a hint. The score alone couldn’t tell us who needed help.",
+    "how": "After three misses, I showed the answer and kept the reader on. A child could finish the turn without earning a point.",
     "finding": [
       "Classroom observations",
       "Teachers also helped in person. The board couldn’t record that."
@@ -67,7 +67,7 @@ export const openings = {
   'pixel-mania': {
     "what": "I built a drawing game where tapping a square cycles through five colours.",
     "why": "Each square starts out cream. Reaching magenta takes four taps. Blue takes one.",
-    "how": "I traced 72 blue squares in a visitor’s drawing. I calculated that recreating them in magenta takes at least 288 taps by cycling or 73 with a palette.",
+    "how": "I counted 72 blue squares in a visitor’s drawing. My calculation for a blank board was 288 taps to draw those squares in magenta by cycling, or 73 with a palette.",
     "finding": [
       "Calculated taps",
       "For the traced lettering, magenta takes 288 taps by cycling or 73 with a palette. Blue takes 72 either way."
@@ -88,7 +88,7 @@ export const openings = {
   'workplace-mode': {
     "what": "I built two desktop dashboards for changing songs with the map in view.",
     "why": "One driver recalled checking the screen repeatedly while waiting for music. Another tap could skip a song.",
-    "how": "Both versions show a status message. I added a panel to one so drivers could see the request beside the result.",
+    "how": "I simulated the same delay twice. One dashboard shows a status message. The other also keeps the last request beside the result.",
     "finding": [
       "Playback comparison",
       "I haven’t tested whether drivers know when to retry."
@@ -120,7 +120,7 @@ export const openings = {
   'tear': {
     "what": "I designed an interactive dream for desktop and VR. Visitors pull a seam apart to glimpse another world.",
     "why": "I wanted people to explore without accidentally leaving the room.",
-    "how": "Letting go closes the preview. Holding the seam fully open takes you through. A fresh pinch starts the next crossing.",
+    "how": "Release to stay or hold the seam open to cross. I checked the revised route on desktop. It still needs a headset test.",
     "finding": [
       "First session",
       "One desktop visitor needed a spoken cue, then repeated the pull in later worlds."
@@ -141,7 +141,7 @@ export const openings = {
   'dhan-drishti': {
     "what": "I explored four ways to grow rice. One concept uses a pump to mist exposed roots.",
     "why": "A pump failure at night could leave the roots dry. Who could restore the spray in time?",
-    "how": "I storyboarded a repair and checked the literature. I couldn’t verify how long rice could go without mist.",
+    "how": "I traced a repair from the alert to the restart. I couldn’t verify a safe time without mist, so I focused on who could restore the pump.",
     "finding": [
       "Repair scenario",
       "How long the backup needs to last is still unknown."

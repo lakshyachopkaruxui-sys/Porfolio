@@ -283,7 +283,7 @@ function loadGuide(){
  if(!document.body.isConnected||bridge?.leaving)return;
  const tag=document.createElement('script');
  tag.onerror=window.guideUnavailable;
- tag.src='/garden-intro/guide.js?v=179';
+ tag.src='/garden-intro/guide.js?v=180';
  document.body.append(tag);
 }
 hear.disabled=true;label('Getting ready…');

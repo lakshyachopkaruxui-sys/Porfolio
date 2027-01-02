@@ -80,7 +80,9 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     const tags = [];
     if (config.preview) tags.push('<meta name="robots" content="noindex, nofollow">');
     else if (file !== '404.html') {
-      tags.push('<script defer src="/entrance/visit-session.js"></script>',
+      if(file==='normal-portfolio/index.html')tags.push('<script async src="/entrance/visit-session.js"></script>',
+                '<script async fetchpriority="low" src="/entrance/simple-analytics.js?v=20261114"></script>');
+      else tags.push('<script defer src="/entrance/visit-session.js"></script>',
                 '<script defer src="/entrance/simple-analytics.js?v=20261114"></script>');
       if (config.googleSiteVerification && file === 'normal-portfolio/index.html')
         tags.push(`<meta name="google-site-verification" content="${config.googleSiteVerification}">`);
@@ -97,12 +99,21 @@ export async function configureSite({siteRoot,env = process.env} = {}) {
     }
   }
   const csp = `default-src 'self'; script-src 'self' ${[...hashes].sort().join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'`;
-  const headers = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n  Cache-Control: public, max-age=0, must-revalidate\n  Content-Security-Policy: ${csp}\n${config.preview ? '  X-Robots-Tag: noindex, nofollow\n' : ''}`;
+  const headers = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n  Content-Security-Policy: ${csp}\n${config.preview ? '  X-Robots-Tag: noindex, nofollow\n' : ''}`;
   if (headers.split('\n').some(line=>line.length>2000)) throw Error('Cloudflare header line exceeds its 2,000 character limit.');
   // The ticket owns its iframe navigation and starts loading on intent.
   // Suppress duplicate speculative document fetches for this route only.
   const ticketRules = '/\n  Speculation-Rules: "/entrance/ticket-rules.json"\n/entrance/ticket-rules.json\n  Content-Type: application/speculationrules+json\n';
-  await fs.writeFile(path.join(publicRoot,'_headers'),headers+ticketRules);
+  // Pages revalidates unversioned files by default. Only immutable filenames
+  // get a long browser TTL. Keep headers exact so HTML and APIs never match.
+  const fingerprinted=files.filter(file=>
+    /^garden-models\/[\w-]+\.[a-f0-9]{16}\.bin$/.test(file) ||
+    /^bicycle-world\/dist\/(?:src\/garden-bundle-(?:entry|chunk)-[A-Z0-9]{8}|vendor\/three\.garden-[a-f0-9]+)\.js$/.test(file) ||
+    /^entrance\/[a-f0-9]{16}\.(?:webp|mp4)$/.test(file) ||
+    /^garden-intro\/standin-[a-f0-9]{12}\.webp$/.test(file)
+  ).slice(0,88);
+  const immutable=fingerprinted.map(file=>'/'+file+'\n  Cache-Control: public, max-age=31536000, immutable\n').join('');
+  await fs.writeFile(path.join(publicRoot,'_headers'),headers+ticketRules+'\n'+immutable);
   await fs.writeFile(path.join(publicRoot,'_redirects'),'/normal-portfolio /normal-portfolio/ 308\n/bicycle-world/dist /bicycle-world/dist/ 308\n');
   await fs.writeFile(path.join(publicRoot,'_routes.json'),JSON.stringify({version:1,include:['/api/*','/garden-models/*'],exclude:[]},null,2)+'\n');
   // Crawlers must be allowed to read the preview's noindex response/meta directive.

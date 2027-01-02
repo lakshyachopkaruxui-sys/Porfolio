@@ -7,7 +7,7 @@ for (const link of document.querySelectorAll('[data-play-mode-link]')) {
   link.href = playURL;
   if (playURL.endsWith('/play-on-desktop')) {
     if (link.matches('.portfolio-primary-action')) link.textContent='Ride through the garden';
-    else link.setAttribute('aria-label','Ride through the garden');
+    else link.setAttribute('aria-label','Play mode · Ride through the garden');
   }
 }
 

@@ -184,6 +184,11 @@ export function createWoodyTour({clips = {}, play, onState = () => {}, now = () 
       }
     },
     replay() { return lastClip ? speak(Object.keys(clips).find(key => (clips[key].id || key) === lastClip.id), {manual: true,interrupt:true}) : false; },
+    leaveRoom() {
+      if(disposed)return;
+      cancel(); lastClip=null; error=null; choice=false; arrivedStop=null; quietContext=null;
+      publish();
+    },
     stop({quiet = false} = {}) { if (disposed) return; if (quiet) quietContext = contextKey(); cancel(); publish(); },
     get snapshot() { return snapshot(); },
     dispose() { if (disposed) return; cancel(); disposed = true; },
