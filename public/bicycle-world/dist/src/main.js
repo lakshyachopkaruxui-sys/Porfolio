@@ -237,7 +237,10 @@ function primeTicketView(nodes){
   const riders=[...samples.values()].filter(mesh=>mesh.isSkinnedMesh);
   // Double-sided transparent material has two passes on first use.
   const passes=mesh=>Number(mesh.material?.transparent&&mesh.material?.side===THREE.DoubleSide);
-  riders.sort((a,b)=>passes(b)-passes(a));
+  const cost=mesh=>passes(mesh)*4 + (mesh.material?.normalMap?1:0);
+  // During narration start the private shadow pass with a simple opaque
+  // shader. Both transparent sides can then reuse its depth pipeline.
+  riders.sort((a,b)=>staged?cost(a)-cost(b):passes(b)-passes(a));
   const landscape=[...samples.values()].filter(mesh=>!mesh.isSkinnedMesh);
   const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
   // A covered desktop can prepare the rider and two common instanced
@@ -305,7 +308,7 @@ function primeTicketView(nodes){
       if(program?.isReady && !program.isReady()){
         requestAnimationFrame(warm);return;
       }
-      nextSample=now+225;
+      nextSample=now+(mesh.isSkinnedMesh?110:225);
       const voice=panel?.gardenBridge?.voice;
       // Keep the last second free for an immediate ride click.
       if(voice && !voice.paused && voice.duration-voice.currentTime<1){
@@ -335,7 +338,10 @@ function primeTicketView(nodes){
       // Warm a caster's depth pipeline in the same batch as its material.
       // Batches without casters can use the existing shadow attachment.
       sun.shadow=preview;
-      shadows.autoUpdate=auto&&(!preview.map||[...batch].some(node=>node.castShadow));
+      const skinOnly=staged && [...batch].every(node=>node.isSkinnedMesh &&
+        !node.customDepthMaterial && !node.material.alphaTest &&
+        node.material.side===THREE.DoubleSide);
+      shadows.autoUpdate=auto&&(!preview.map||(!skinOnly&&[...batch].some(node=>node.castShadow)));
       renderer.setViewport(0,0,128,96);
       // Viewport alone leaves the full multisample clear on each hidden pass.
       if(staged){renderer.setScissor(0,0,128,96);renderer.setScissorTest(true);}
