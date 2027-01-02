@@ -294,7 +294,7 @@ function loadGuide(){
      document.body.append(retry);
    },350);
  };
- tag.src='/garden-intro/guide.js?v=185';
+ tag.src='/garden-intro/guide.js?v=186';
  document.body.append(tag);
 }
 hear.disabled=true;label('Getting ready…');

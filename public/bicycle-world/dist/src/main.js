@@ -2119,7 +2119,9 @@ async function initialize(){
         // Tablet shader compilation and texture uploads need a context,
         // not a full-screen multisample buffer. The mandatory resize right
         // before the portrait sets the final size, including any rotation.
-        if(!touchTablet)applyRenderQuality();
+        // A staged ride is resized at the real camera placement below.
+        // Avoid a full-size allocation in the middle of a spoken frame.
+        if(!touchTablet&&!duringGuide())applyRenderQuality();
         renderer.setClearColor('#ffffff',1);
         if(!touchTablet)cloudVolume=createCloudVolume();
         renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();finalSamplePending=false;stillPortrait=false;parkedSun=null;drawnGardenFrame=-1;pendingDraw=null;portraitFence=null;bindingFence=null;linkedSerially=false;pendingBindings.clear();if(!startupComplete){failed=true;startupController.abort();}showWorldFailure('The 3D view was interrupted. Retry the world, or keep reading the projects.');});
@@ -2247,6 +2249,7 @@ async function initialize(){
         const quickFeedback=feedbackLink.cloneNode(true);quickFeedback.addEventListener('click',openVisitorBoard);$('quick-tips').append(quickFeedback);
         trailheadGuide=createTrailheadGuide(scene);world.colliders.push(...trailheadGuide.colliders);rider=createRider(THREE);
         gardenLighting=createGardenLighting({scene,sun,hemisphere,world});gardenLighting.setNight(saved?.gardenNight===true,{immediate:true});gardenLighting.setAutomatic((saved?.riverDaylight ?? true));
+        if(duringGuide()){await waitForPaint();signal.throwIfAborted();}
         bicycleLight=createBicycleHeadlight(rider.group,{enabled:bicycleLightPreference});
         bicycleLight.update(0,{night:gardenLighting.progress,reduced});syncBicycleLight();
         followSky=createFollowSky(scene);
@@ -2315,6 +2318,7 @@ async function initialize(){
         startupController.signal.throwIfAborted();
         riverHop=createFullGardenHop({scene,world,garden,rider,state,notify,onFinish(){if(!riverHop.manual){keys.clear();physicalKeys.clear();}rideFeedback.reset(state);contactMarker.reset();world.setRoute(null);save();tourJumped=Boolean(riverHop.pose?.done);sceneHost.dataset.riverHopResult=tourJumped?'landed':'cancelled';if(tourJumped){rideObjectives?.landed();sceneHost.dataset.riverHopLandedAt=String(performance.now());}}});
         startupController.signal.throwIfAborted();
+        if(duringGuide()){await waitForPaint();startupController.signal.throwIfAborted();}
         rideObjectives=createRideObjectives(scene,trailheadGuide);
         followView=createFollowCamera(garden.nature.placements);
         cameraObstacles=createCameraObstacles(world,[trailheadGuide.root]);setRidingView(saved?.preferredRidingView??saved?.ridingView,{persist:false});
@@ -2464,7 +2468,10 @@ async function initialize(){
     }
     // Link as soon as the desktop garden is ready. Waiting for another
     // animation frame can put shader setup after an immediate ride click.
-    const schedulePrograms=!touchTablet&&ticketWelcomeActive()?queueMicrotask:afterOpeningPaint;
+    // Link after a paint opportunity when the visible portrait is busy.
+    // The ride gesture always starts normally, even if the hint is skipped.
+    const schedulePrograms=duringGuide()?job=>waitForPaint().then(job)
+      :!touchTablet&&ticketWelcomeActive()?queueMicrotask:afterOpeningPaint;
     schedulePrograms(()=>{
       // Start linking only the shaders in view while the portrait is on
       // screen. The warmup pass only submits shader work to the driver.
