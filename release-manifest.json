@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T09:54:30.021Z",
+  "generatedAt": "2027-01-02T10:05:12.521Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6504,
-      "sha256": "6dbd2c39c0131e6e671fdc27c0f8fe9ee77805269524372663677ee7c14a5654"
+      "sha256": "07de44582409239a4f9552882ece570e4b4b5ab88f92e36158a452f16b75461f"
     },
     {
       "path": "_redirects",
@@ -3225,7 +3225,7 @@
     {
       "path": "bicycle-world/dist/index.html",
       "size": 99500,
-      "sha256": "4758f9c551713a6b2ab6df238e36c4ba31363cbe52a6948932da7641c29ca8cc"
+      "sha256": "8eecda0e8fd0ec517b8f87bef0fa41823cd2aed25c282577b3532506cd9c41da"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3623,9 +3623,9 @@
       "sha256": "1e37dfc7d0b4a228b0c8c5f7d67049bb4d8aa8d04eada9aa9f2cb85ca167fbb5"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-DUYCF5T2.js",
-      "size": 477924,
-      "sha256": "5e994f63b6988824b2ec20a162c24a2537a5741c159c89b942a0fd38ab64b48d"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-3GTAHKVC.js",
+      "size": 476984,
+      "sha256": "29359d373fda592a0e02c5995666a2a81d1a25556b14ede82a8200c637349726"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3804,8 +3804,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 181103,
-      "sha256": "8ba48abea21bf691e5ba8ec69e94d8d4b1ad05f6de955d6f5eeeb4899e1da7de"
+      "size": 178001,
+      "sha256": "da114406985bd91bb4259f66d76f176317e9d1ca988ef359cb2a7117d1ce3922"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 188783,
-      "sha256": "e313345d209b92869c79a5a5ee580640072e015e0a52f20ec94d4e9af90c1497"
+      "size": 188317,
+      "sha256": "03fb4c8356e96eab23ee464040e9ff270cb50b8ea6151a6631cd0de46f7f29c4"
     },
     {
       "path": "interface-controls.css",
