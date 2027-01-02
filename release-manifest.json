@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T09:22:55.511Z",
+  "generatedAt": "2027-01-02T09:38:49.951Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6504,
-      "sha256": "b07290f4cafe977aac604484716b533e876201fa2d5e21fc59beca92af7f43fe"
+      "sha256": "5fdceaa65167d130a81d08d891dfc9f9e4762f1cb3d3476471740e09e0e13a58"
     },
     {
       "path": "_redirects",
@@ -3225,7 +3225,7 @@
     {
       "path": "bicycle-world/dist/index.html",
       "size": 99500,
-      "sha256": "95e682306a1b118a4116ed9c069dc768e3b77e2c246df24d6269fa13066d92b8"
+      "sha256": "9ffcd1e2e1414e1f7df9265d6521574806267dc9cbae4d79cadb95d337d207b1"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3623,9 +3623,9 @@
       "sha256": "1e37dfc7d0b4a228b0c8c5f7d67049bb4d8aa8d04eada9aa9f2cb85ca167fbb5"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-4K6KT3A3.js",
-      "size": 477505,
-      "sha256": "ce6059266a71ed835b6a70aaa9a90d3aa77c886dce212ba5b7ccdf6432dc869c"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-QR3ZOJ6B.js",
+      "size": 477650,
+      "sha256": "2e7ac5ec988f2e42711da49ce6e3e8731cce3dece7e946835f6423d17e78b7b5"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3804,8 +3804,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 179564,
-      "sha256": "25e6d654e28c70c361474f562166c3627768ee1b22050653be1e89e478d319c4"
+      "size": 180317,
+      "sha256": "9bd126fc4b0b00a8874a277cbd0e0ab9fa08bd7b8afad597dd03945488b80273"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -4875,7 +4875,7 @@
     {
       "path": "garden-intro/entrance.js",
       "size": 17766,
-      "sha256": "56e01feabe92613d09eec40b83a331d3911e5a4ee3bfd562cee89a8085e16bad"
+      "sha256": "29b74b1c5a899b95ce205f49843cca488f7d63955739b80d83ea4ee907dab130"
     },
     {
       "path": "garden-intro/fonts/DM-Sans-OFL.txt",
@@ -4924,8 +4924,8 @@
     },
     {
       "path": "garden-intro/guide.js",
-      "size": 829016,
-      "sha256": "ff225834e34840b87baa11736c881db5bf6137fe997f4a87120c91b07282ebe0"
+      "size": 829553,
+      "sha256": "9d9538d29810b43d5823aa2e9a477f824712f31445b2d6f538495007f6b62eef"
     },
     {
       "path": "garden-intro/logo.svg",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 188317,
-      "sha256": "0b5a5ca6b1c402a1adc3210aaecf36a2d24cacba5b567837591af7dd2fb39498"
+      "size": 188330,
+      "sha256": "3138d704da1c0eec08a7520df4a6d9b6eb2f3915637c8913ed6abd91a481351c"
     },
     {
       "path": "interface-controls.css",

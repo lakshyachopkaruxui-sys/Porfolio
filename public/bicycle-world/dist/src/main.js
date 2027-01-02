@@ -229,9 +229,9 @@ function primeTicketView(nodes){
   // Double-sided transparent material has two passes on first use.
   const passes=mesh=>Number(mesh.material?.transparent&&mesh.material?.side===THREE.DoubleSide);
   if(staged){
-    // Allocate the shadow target alongside a small opaque mesh. Keep both
-    // passes of a transparent mesh away from this first allocation.
-    riders.sort((a,b)=>passes(a)-passes(b)||Number(!!b.material?.map)-Number(!!a.material?.map)||costOf(a)-costOf(b));
+    // Keep the lightest opaque layout first. Two transparent passes and
+    // textured normal maps can link later, after the first caster.
+    riders.sort((a,b)=>passes(a)-passes(b)||costOf(a)-costOf(b));
   }else riders.sort((a,b)=>passes(b)-passes(a));
   const landscape=[...samples.values()].filter(mesh=>!mesh.isSkinnedMesh);
   const panel=window.frameElement.ownerDocument.querySelector('#garden-welcome iframe');
@@ -253,6 +253,9 @@ function primeTicketView(nodes){
   // clear a full-size shadow map for every individual program.
   const preview=sun.shadow.clone();
   preview.mapSize.setScalar(128);
+  // Submit an empty layer first on a busy desktop. The existing fence
+  // separates allocation/clears from the first mesh and its shadow draw.
+  if(staged && queue.length)queue.unshift([]);
   // Slow desktops only prime representative layouts, never the entire
   // hidden scene. Let the visible portrait submit between small batches.
   let fence=null,layoutsPending=!staged;
@@ -300,8 +303,8 @@ function primeTicketView(nodes){
     // batches while the previous one is outstanding.
     if(staged){
       const mesh=queue[0][0];
-      const material=Array.isArray(mesh.material)?mesh.material[0]:mesh.material;
-      const program=renderer.properties.get(material).currentProgram;
+      const material=Array.isArray(mesh?.material)?mesh.material[0]:mesh?.material;
+      const program=material && renderer.properties.get(material).currentProgram;
       if(program?.isReady && !program.isReady()){
         requestAnimationFrame(warm);return;
       }
@@ -312,7 +315,7 @@ function primeTicketView(nodes){
         preview.dispose();
         return;
       }
-      performance.mark('garden-layout-prepared');
+      performance.mark(mesh?'garden-layout-prepared':'garden-buffers-primed');
     }
     const take=!staged&&first&&panel?.inert&&riders.length?riders.length+early.size:1;
     first=false;
@@ -2558,7 +2561,7 @@ async function initialize(){
             if(ridingView==='follow' && followSky && !followSky.root.visible)visible.children.push(followSky.root);
             function link(group){
               const materials=renderer.compile(group,camera,scene);
-              renderer.getContext().flush();
+              if(!duringGuide())renderer.getContext().flush();
               for(const material of materials){
                 const program=renderer.properties.get(material).currentProgram;
                 if(program)pendingBindings.add(program);
@@ -2572,13 +2575,21 @@ async function initialize(){
               while(visible.children.length){
                 if(!ready||running||enteredGarden||abandoned||failed||inPortfolio||
                    document.hidden||!ticketWelcomeActive()||hasOverlay())return;
-                if(!duringGuide()){link(visible);break;}
+                // A real ride request takes priority over all optional hints.
+                // Draw will compile any remaining materials on demand.
+                if(!duringGuide())return;
                 const n=pendingBindings.size;
+                const since=performance.now();
                 do{
-                  batch.children=visible.children.splice(0,4);
+                  batch.children=visible.children.splice(0,2);
                   link(batch);
-                }while(visible.children.length && pendingBindings.size<n+4);
-                if(visible.children.length)await waitForPaint();
+                }while(visible.children.length && pendingBindings.size<n+2 && performance.now()-since<10);
+                if(pendingBindings.size!==n)renderer.getContext().flush();
+                if(visible.children.length){
+                  // The 120 ms loading-stage timer can outrun a busy compositor.
+                  // Here give the visible portrait a frame between driver jobs.
+                  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+                }
               }
             }else link(visible);
             stageBindings();
