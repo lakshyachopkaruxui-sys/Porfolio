@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:25:44.737Z",
+  "generatedAt": "2027-01-02T06:30:20.493Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6450,
-      "sha256": "c4bd8521345afc21b638c514e5990a626dd2df23c76ac4011a75c06c06ae19cf"
+      "sha256": "a0e2de17fdb518eaa8b8143be1006350aa20adbf8c3685e0e7603f4871911c82"
     },
     {
       "path": "_redirects",
@@ -3225,7 +3225,7 @@
     {
       "path": "bicycle-world/dist/index.html",
       "size": 96470,
-      "sha256": "536a7d6a8987b6886e451e8cadf02deefd35db5ba572b2733582838e7ea133c4"
+      "sha256": "b0f3f27122e40fb4033913c1749ae3f44670d424eb50b5890633ea1d6b32f946"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3244,8 +3244,8 @@
     },
     {
       "path": "bicycle-world/dist/play-bundle.css",
-      "size": 469299,
-      "sha256": "562d7c7c20d9b76b8c37356191f829aebbbdd477d100f97a522cc0246aca34d3"
+      "size": 469510,
+      "sha256": "75be224b96fbbd27bb6ce463b49954eb68e914bb02724bc055c97817f550ed0e"
     },
     {
       "path": "bicycle-world/dist/pokemon-credits.html",
@@ -3254,8 +3254,8 @@
     },
     {
       "path": "bicycle-world/dist/projects.html",
-      "size": 30621,
-      "sha256": "0554c70e2ff053ade949d73b7c99689f8650b0b7c82aff7a967a8e7863e94f74"
+      "size": 30719,
+      "sha256": "7ca80d0dac6426406c85146281890fe7116d24cdd3e829f95ed86ff2065f3f98"
     },
     {
       "path": "bicycle-world/dist/sections.html",
@@ -4459,8 +4459,8 @@
     },
     {
       "path": "bicycle-world/dist/src/woody-tour.css",
-      "size": 9171,
-      "sha256": "4961bdf07f3a9ce8ba1fd467fb4134563d382cac846aa83bd12b9ea5537a9f51"
+      "size": 9382,
+      "sha256": "47ccdbdb238bde0b5e36a1d43600cee552262ada747517990d8701e383da3620"
     },
     {
       "path": "bicycle-world/dist/src/woody-tour.js",
@@ -4875,7 +4875,7 @@
     {
       "path": "garden-intro/entrance.js",
       "size": 17260,
-      "sha256": "25abbb7315d050c80f0eb350757458cc314b8267c028a5f5b5f915fe25807017"
+      "sha256": "ae22ed2e94a92b3b899c4ad53d6b122a0a4a9d9e2e695ea9438e259f96382bf6"
     },
     {
       "path": "garden-intro/fonts/DM-Sans-OFL.txt",
@@ -4924,8 +4924,8 @@
     },
     {
       "path": "garden-intro/guide.js",
-      "size": 823328,
-      "sha256": "cb9c9b76862e28bab3ec8b5e33fb8595d670084ad89f16803270531b17715d1b"
+      "size": 823470,
+      "sha256": "7b90e8b42fc184f4e090631c032cec933f13a46bb7481af8364e76ccd3f3bd41"
     },
     {
       "path": "garden-intro/logo.svg",
@@ -5005,7 +5005,7 @@
     {
       "path": "index.html",
       "size": 175184,
-      "sha256": "2a86ea05df93ffd9b8e2d3ad5be6407633841afa9732b7ecbbd1b48126bad471"
+      "sha256": "d5e0386754ad98fc7045555a8048db1fbbbb5cb7668ba62a2c71cb0821703407"
     },
     {
       "path": "interface-controls.css",
@@ -5330,12 +5330,12 @@
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/references.html",
       "size": 7192,
-      "sha256": "5b11bccf04b252b8e7c4dff03de191dd40588cb84470d079666b54d727a30612"
+      "sha256": "6c104e87fef536fdb3a8c19c5826dd2f15d5f63244754448257ece54eca1b2ca"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/research-appendix.html",
       "size": 8440,
-      "sha256": "119b76b01cfaf5cc94996a99f5cb3de46b7f557d155011fd9428d64c98f4d46b"
+      "sha256": "471e8869941d45fd691a9063ffeb9c69f7a1b9095407a821491d30d3f6c2a11f"
     },
     {
       "path": "normal-portfolio/assets/cases/dhan-drishti/research/figures/image1.png",
@@ -8124,8 +8124,8 @@
     },
     {
       "path": "normal-portfolio/assistant-standalone.js",
-      "size": 629,
-      "sha256": "1b0151b758a97b0dfd9e34a5574d30d198feb80e8fc04856d58550d6af02b9ae"
+      "size": 867,
+      "sha256": "f9101fea37d7a0e308f17bb571d51d8c8e0bbc5394687cb4f7b133828eaf39b0"
     },
     {
       "path": "normal-portfolio/assistant-ui.css",
@@ -8310,7 +8310,7 @@
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.html",
       "size": 5296,
-      "sha256": "9cb44ab24757aff2e406e93cd1a859d50ad33d25c5fa1f835ee01cee16e4cff0"
+      "sha256": "42e01c7787781335b79902cf2baf85b7e7fd4096795e178a5f3ad0738385a8ca"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/card-app.mjs",
@@ -8325,7 +8325,7 @@
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/index.html",
       "size": 6081,
-      "sha256": "a84124b410378e02c8e4ec8cdf2aab497fa44b4d91b1f727236b2ef2be5f5f5d"
+      "sha256": "c6a302ef840e0209281eb94ec4ed90d72fd73547896a90571dc57b1d8d051203"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/lab.css",
@@ -8340,7 +8340,7 @@
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/rfid-preview.html",
       "size": 5068,
-      "sha256": "ac1f8b88684730456a3ba14dfab33c4fa03ab911fb8e51c3c8d23114b5f51712"
+      "sha256": "a72c03c8689b4c8dad1416640a1e113450afd1789e5f505c954cc4eeb8e04f71"
     },
     {
       "path": "normal-portfolio/design/jan-kiosk-lab-20261108/rfid-preview.mjs",
@@ -8350,7 +8350,7 @@
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/index.html",
       "size": 8659,
-      "sha256": "b820a70809cb2ebc7bdbfad13eb8849ce485d0b579159045704f3e6affb8b2ff"
+      "sha256": "f573df7644ffa9ee6953618f13b2f50fc9ab57ae03b33c798e76c4aae63247a0"
     },
     {
       "path": "normal-portfolio/design/pixel-interaction-lab-20261108/lab.css",
@@ -8390,7 +8390,7 @@
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/index.html",
       "size": 15182,
-      "sha256": "bfcb51c9c3af5dde30d60f19133a055096bb93b8041c668a8deea1553a0a58c1"
+      "sha256": "b186b109768921e4f77fde14a7ff91c43f4b5d28d57863af54b6b583fd7dd9c3"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/lab.css",
@@ -8415,7 +8415,7 @@
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.html",
       "size": 12828,
-      "sha256": "2e659ce134f7320337cd1cecd0c699e5b7d4636a6428fba2c7e93e09d221361b"
+      "sha256": "10a290643a011381e94aa91120a66949b925c48610b17ee95e9b897aba643e14"
     },
     {
       "path": "normal-portfolio/design/workplace-audio-lab-20261108/session-sheet.mjs",
@@ -8435,7 +8435,7 @@
     {
       "path": "normal-portfolio/dhan-drishti-reading.html",
       "size": 77294,
-      "sha256": "1844bb52826fc593ded2f1d9c6ba5cf1b92c864dd455ad9e9947658b56a57dca"
+      "sha256": "d56009842304d69f060c2421943dd9a378feb6c7caa767062a78bafcd7702603"
     },
     {
       "path": "normal-portfolio/dhan-drishti.css",
@@ -8595,7 +8595,7 @@
     {
       "path": "normal-portfolio/map.html",
       "size": 15104,
-      "sha256": "bbc70019700249dbf9ddf122c8caf47f7e3ddac4a5d665f48320ce819654dc4b"
+      "sha256": "589627e0addca27e49b4ae3c94289acf962b62f452784acb57c0e9439cc49b8a"
     },
     {
       "path": "normal-portfolio/mode-entry.js",
@@ -8700,7 +8700,7 @@
     {
       "path": "normal-portfolio/play-on-desktop.html",
       "size": 137197,
-      "sha256": "40b678ab278d364351da60f324fc3b01c20c030ccc51094ed41a0a4d004d1c4e"
+      "sha256": "9103c231a65f5ca5359ecddcca95b049def3ea386becaab2bdcf2af861c18245"
     },
     {
       "path": "normal-portfolio/pocket-ride.css",

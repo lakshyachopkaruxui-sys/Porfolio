@@ -1508,13 +1508,15 @@ body.hybrid-world #world-map .map-stop-copy p{line-height:1.44}
 /* The frame stays visible while the guide reads the project introduction. */
 @media (min-width: 790px) {
   #works-experience:has(.works-caption:not([hidden])) > .woody-tour:not([hidden]) {
-    width:min(780px,calc(100% - 40px))!important;
+    width:min(1060px,calc(100% - 56px))!important;
     left:50%!important; transform:translateX(-50%)!important;
     bottom:calc(var(--gallery-rail-height,5rem) + 8px)!important;
     display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:4px 14px;
     padding:10px 16px!important;
   }
-  #works-experience .woody-tour-controls {display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+  #works-experience .woody-tour-controls {display:grid!important;grid-template-columns:auto auto auto;gap:4px 6px!important}
+  #works-experience .woody-tour-label {grid-column:1/-1;margin:0!important}
+  #works-experience .woody-tour-caption:not(:empty) {padding:0!important;max-width:none!important;width:auto!important}
   #works-experience .woody-tour-caption {font-size:15px!important;line-height:1.42!important;margin:0!important}
   #works-experience .woody-tour-status:empty {display:none}
   #works-experience .woody-tour-status,#works-experience .woody-tour-choice {grid-column:1/-1}
