@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T09:38:49.951Z",
+  "generatedAt": "2027-01-02T09:47:11.469Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6504,
-      "sha256": "5fdceaa65167d130a81d08d891dfc9f9e4762f1cb3d3476471740e09e0e13a58"
+      "sha256": "c7812732484f6809c27ed4694012ce03b9e857a53b07f29124aee8cc5f9a20e8"
     },
     {
       "path": "_redirects",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 188330,
-      "sha256": "3138d704da1c0eec08a7520df4a6d9b6eb2f3915637c8913ed6abd91a481351c"
+      "size": 188783,
+      "sha256": "e313345d209b92869c79a5a5ee580640072e015e0a52f20ec94d4e9af90c1497"
     },
     {
       "path": "interface-controls.css",

@@ -2504,7 +2504,14 @@ calm.addEventListener('change', stopClips);
         // A moving portrait and a short frame give us room for the first
         // CPU slice. Start early so linking can yield to real portrait frames.
         // The exit clouds still cover the first full garden draw.
-        const room=seen>=5 && voice.currentTime>1.05 && delta<170 &&
+        // A renderer at 3–4 fps may never log five fast frames. Wait for
+        // actual narration progress, then accept a typical frame on that
+        // device. Each shader slice still yields to the visible guide.
+        const spoken=voice.currentTime;
+        const shortFrame=seen>=5 && spoken>1.05 && delta<170;
+        const slowFrame=delta>0 && ((spoken>2.25 && delta<230) ||
+          (spoken>3.25 && delta<425) || (spoken>5 && delta<650));
+        const room=(shortFrame||slowFrame) && !document.hidden &&
           !navigator.scheduling?.isInputPending?.();
         if((steady>1500 && voice.currentTime>3.5)||room){
           visit.released=true;
