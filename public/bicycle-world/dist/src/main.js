@@ -196,9 +196,8 @@ function sampleOpeningView(){
 }
 // Program linking can leave expensive first-use GPU work. Prime visible
 // programs in small batches on the hidden canvas. The first real draw still renders every mesh and the full shadows.
-// Read both defaults from this build. Its vendor module omits the
-// named FrontSide and BasicDepthPacking exports.
-const {side:frontFace,depthPacking:basicPacking}=new THREE.MeshDepthMaterial();
+// Read the packing default from this build (the named export is omitted).
+const {depthPacking:basicPacking}=new THREE.MeshDepthMaterial();
 // Three copies the diffuse map onto a shared depth material for every
 // caster. A fully opaque BasicDepthPacking pass only uses depth. Avoid
 // another map shader and bind, without touching alpha-cut leaves or ink.
@@ -245,18 +244,7 @@ function primeTicketView(nodes){
   // materials with a single shadow setup. Keep individual submissions
   // during narration, including if the cover lifts before warm() runs.
   const early=new Set(landscape.filter(n=>n.isInstancedMesh&&n.material?.isMeshStandardMaterial).slice(0,2));
-  // The first transparent skinned program has two independent passes.
-  // Prime them on successive hidden frames, sharing the initial depth map.
-  const sampleSides=new Map();
-  for(const mesh of riders){
-    if(staged && passes(mesh) && !mesh.material.forceSinglePass){
-      for(const side of [THREE.BackSide,frontFace]){
-        const job=[mesh];
-        sampleSides.set(job,side);
-        queue.push(job);
-      }
-    }else queue.push([mesh]);
-  }
+  for(const mesh of riders)queue.push([mesh]);
   for(const mesh of early)queue.push([mesh]);
   for(const mesh of landscape)if(!early.has(mesh))queue.push([mesh]);
   let first=true;
@@ -317,7 +305,7 @@ function primeTicketView(nodes){
       if(program?.isReady && !program.isReady()){
         requestAnimationFrame(warm);return;
       }
-      nextSample=now+(sampleSides.has(queue[0])?115:225);
+      nextSample=now+225;
       const voice=panel?.gardenBridge?.voice;
       // Keep the last second free for an immediate ride click.
       if(voice && !voice.paused && voice.duration-voice.currentTime<1){
@@ -328,9 +316,6 @@ function primeTicketView(nodes){
     }
     const take=first&&panel?.inert&&riders.length?riders.length+early.size:1;
     first=false;
-    const sampleSide=sampleSides.get(queue[0]);
-    const single=sampleSide===undefined?null:queue[0][0].material;
-    const oldShadowSide=single?.shadowSide;
     const batch=new Set(queue.splice(0,take).flat());
     // The first full pass is the real ride. Avoid a second, hidden
     // all-material shadow pass while the greeting is speaking.
@@ -338,6 +323,8 @@ function primeTicketView(nodes){
     const shadows=renderer.shadowMap;
     const auto=shadows.autoUpdate;
     const fullShadow=sun.shadow;
+    const clip=staged && renderer.getScissor(new THREE.Vector4());
+    const clipped=staged && renderer.getScissorTest();
     const ranges=new Map(),counts=new Map();
     try{
       scene.traverseVisible(n=>{
@@ -348,14 +335,10 @@ function primeTicketView(nodes){
       // Warm a caster's depth pipeline in the same batch as its material.
       // Batches without casters can use the existing shadow attachment.
       sun.shadow=preview;
-      shadows.autoUpdate=auto&&(!preview.map||(sampleSide!==frontFace&&
-        [...batch].some(node=>node.castShadow)));
-      if(single){
-        single.shadowSide=oldShadowSide??THREE.DoubleSide;
-        single.side=sampleSide;
-        single.needsUpdate=true;
-      }
+      shadows.autoUpdate=auto&&(!preview.map||[...batch].some(node=>node.castShadow));
       renderer.setViewport(0,0,128,96);
+      // Viewport alone leaves the full multisample clear on each hidden pass.
+      if(staged){renderer.setScissor(0,0,128,96);renderer.setScissorTest(true);}
       // One small draw sets up the same vertex layout, textures and
       // shadow program as a full model. Keep all groups on multi-material
       // geometry and never trim the first visible ride or a later frame.
@@ -378,11 +361,7 @@ function primeTicketView(nodes){
       requestAnimationFrame(warm);
     }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
-      if(single){
-        single.side=THREE.DoubleSide;
-        single.shadowSide=oldShadowSide;
-        single.needsUpdate=true;
-      }
+      if(staged){renderer.setScissor(clip);renderer.setScissorTest(clipped);}
       renderer.setViewport(viewport);
       for(const [g,count] of ranges)g.setDrawRange(g.drawRange.start,count);
       for(const [n,count] of counts)n.count=count;
@@ -2411,6 +2390,21 @@ async function initialize(){
           paperSky=!renderSettings.ambientMotion||(touchTablet&&reduced)||
             (!touchTablet&&window.frameElement?.gardenSlowDraw===true);
           if(!touchTablet && window.frameElement?.gardenSlowDraw){
+            // As in the portrait, a neutral texel lets plain UV-mapped
+            // rider parts use the already-needed textured skin shader.
+            let white;
+            rider.group.traverse(part=>{
+              const mat=part.material;
+              if(!part.isSkinnedMesh || !part.geometry?.attributes.uv ||
+                 !mat?.isMeshStandardMaterial || mat.map || mat.transparent ||
+                 mat.alphaTest || mat.alphaHash || mat.vertexColors || mat.normalMap)return;
+              if(!white){
+                white=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+                white.needsUpdate=true;
+              }
+              mat.map=white;
+              mat.needsUpdate=true;
+            });
             scene.traverse(node=>{
               if(node.isMesh && node.castShadow && !node.customDepthMaterial &&
                  node.onBeforeShadow===THREE.Object3D.prototype.onBeforeShadow)
