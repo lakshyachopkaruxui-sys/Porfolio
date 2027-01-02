@@ -2518,7 +2518,13 @@ calm.addEventListener('change', stopClips);
         // After five consecutive frames within the slow desktop budget,
         // start CPU assembly on a shorter frame, yielding between stages.
         // Keep the full garden draw behind the exit clouds.
-        const room=seen>=5 && voice.currentTime>2.8 && delta<170 &&
+        // At 3–5 fps the 170 ms window can stay closed for the whole
+        // greeting. After halfway accept one moderate frame for staged
+        // setup, keeping the final two seconds clear of late starts.
+        const spoken=voice.currentTime;
+        const lateRoom=!document.hidden && !voice.paused && !voice.ended &&
+          spoken>5.8 && voice.duration-spoken>2 && delta>0 && delta<=330;
+        const room=((seen>=5 && spoken>2.8 && delta<170) || lateRoom) &&
           !navigator.scheduling?.isInputPending?.();
         if((steady>1500 && voice.currentTime>3.5)||room){
           visit.released=true;
