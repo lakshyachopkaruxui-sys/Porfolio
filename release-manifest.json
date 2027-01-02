@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:34:01.969Z",
+  "generatedAt": "2027-01-02T06:49:10.360Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6450,
-      "sha256": "741bf9972d7bd05e8e12e8ee11d6707f58da2d382a130bba38baf2c247048ab7"
+      "sha256": "be8a64b26e3faacd3187400803436f741326e46fd330fe8f0f6891e378c94a35"
     },
     {
       "path": "_redirects",
@@ -3224,8 +3224,8 @@
     },
     {
       "path": "bicycle-world/dist/index.html",
-      "size": 96470,
-      "sha256": "b0f3f27122e40fb4033913c1749ae3f44670d424eb50b5890633ea1d6b32f946"
+      "size": 96676,
+      "sha256": "cbf6d9eb6a8227ca912326790c5db80e1e203e369efe4fc51e17d26a3eef76b7"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3254,8 +3254,8 @@
     },
     {
       "path": "bicycle-world/dist/projects.html",
-      "size": 30719,
-      "sha256": "7ca80d0dac6426406c85146281890fe7116d24cdd3e829f95ed86ff2065f3f98"
+      "size": 30925,
+      "sha256": "b1700ad5a9f98509d471066b93bb11fdfce84fa5104eb7247d8ada786a755358"
     },
     {
       "path": "bicycle-world/dist/sections.html",
@@ -4524,8 +4524,8 @@
     },
     {
       "path": "bicycle-world/dist/story.html",
-      "size": 7286,
-      "sha256": "c985fc344c330683d4c167b78ab2cd7b6499681fbcb98ccf6e36b0333f9c1c3e"
+      "size": 7492,
+      "sha256": "a8b9e95b5dcf917f330dd8df6f8a6c4951d647cd13018a26d16ed7546cb7ac8a"
     },
     {
       "path": "bicycle-world/dist/vendor/THREE-LICENSE.txt",
@@ -4874,8 +4874,8 @@
     },
     {
       "path": "garden-intro/entrance.js",
-      "size": 17260,
-      "sha256": "ae22ed2e94a92b3b899c4ad53d6b122a0a4a9d9e2e695ea9438e259f96382bf6"
+      "size": 17275,
+      "sha256": "3ad184890350b65b0ad0016a8df5eb948ec054427662521096b012bcf1e5205c"
     },
     {
       "path": "garden-intro/fonts/DM-Sans-OFL.txt",
@@ -4924,8 +4924,8 @@
     },
     {
       "path": "garden-intro/guide.js",
-      "size": 823470,
-      "sha256": "7b90e8b42fc184f4e090631c032cec933f13a46bb7481af8364e76ccd3f3bd41"
+      "size": 823477,
+      "sha256": "9392865182ddb204bab626ffc2319e9677cb33c27b2bf6ff8d9de16c6c3fb3a0"
     },
     {
       "path": "garden-intro/logo.svg",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 175413,
-      "sha256": "b0e4c2e2afd2d555f0ff6ecc3823abdca6fa83bbbdc2f62e41f542d6a0917c9a"
+      "size": 179924,
+      "sha256": "f2b8117e52f1399978f1e94be45500f1da077be7ac94d9cd8042f13c6fdbd990"
     },
     {
       "path": "interface-controls.css",
@@ -8549,8 +8549,8 @@
     },
     {
       "path": "normal-portfolio/index.html",
-      "size": 112141,
-      "sha256": "6f1437ffffec34bd5592946b522b88425737de648b68d13a8110c5bd251f08f7"
+      "size": 112168,
+      "sha256": "4af64e6f0214396d7908f13e601e6fe8b2b6b717ef48cdcc2933c79e20f151ab"
     },
     {
       "path": "normal-portfolio/jan-concept-data.js",
@@ -8594,8 +8594,8 @@
     },
     {
       "path": "normal-portfolio/map.html",
-      "size": 15104,
-      "sha256": "589627e0addca27e49b4ae3c94289acf962b62f452784acb57c0e9439cc49b8a"
+      "size": 15542,
+      "sha256": "091c38ce520c7cfbf9c9927a81630c295ded276a8d2808634c4fef209192191c"
     },
     {
       "path": "normal-portfolio/mode-entry.js",
@@ -8699,8 +8699,8 @@
     },
     {
       "path": "normal-portfolio/play-on-desktop.html",
-      "size": 137197,
-      "sha256": "9103c231a65f5ca5359ecddcca95b049def3ea386becaab2bdcf2af861c18245"
+      "size": 137707,
+      "sha256": "a9897fa27153a9b5309c8bb9c671f5f51c31153b324320947de03976df1c70b7"
     },
     {
       "path": "normal-portfolio/pocket-ride.css",

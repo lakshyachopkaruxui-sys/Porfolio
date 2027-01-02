@@ -249,7 +249,7 @@ hear.onclick=()=>{
 sound.onplaying=()=>{if(abandoned||bridge?.leaving){sound.pause();return}label('Pause voice',true)};
 sound.onpause=()=>label(sound.currentTime>0&&!sound.ended?'Resume voice':'Hear Woody');
 sound.onended=()=>label('Hear again');
-window.addEventListener('pagehide',()=>{abandoned=true;sound.pause()});
+window.addEventListener('pagehide',e=>{if(!e.persisted)abandoned=true;sound.pause()});
 if(bridge){
  $('#start').onclick=e=>{
    e.preventDefault();
@@ -283,7 +283,7 @@ function loadGuide(){
  if(!document.body.isConnected||bridge?.leaving)return;
  const tag=document.createElement('script');
  tag.onerror=window.guideUnavailable;
- tag.src='/garden-intro/guide.js?v=181';
+ tag.src='/garden-intro/guide.js?v=182';
  document.body.append(tag);
 }
 hear.disabled=true;label('Getting ready…');
