@@ -292,6 +292,19 @@ function primeTicketView(nodes,lighting){
   const scratch=staged && lighting!==scene ? lighting : null;
   if(scratch)scratch.matrixWorldAutoUpdate=false;
   const lightCount=scratch?.children.length;
+  function settlePreview(){
+    preview.dispose();
+    if(sampleBuffer && active()){
+      applyRenderQuality();
+      performance.mark('garden-buffer-restored');
+    }
+  }
+  // Allow the current portrait frame to be composited before the first
+  // shadow allocation. The input, visibility and GPU checks run again
+  // inside warm() if a visitor clicks between the frame and its task.
+  function afterPortrait(){
+    requestAnimationFrame(()=>setTimeout(warm,0));
+  }
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);preview.dispose();return;}
     const now=performance.now();
@@ -334,7 +347,7 @@ function primeTicketView(nodes,lighting){
       if(batch.length)queue.push(batch);
     }
     if(!queue.length){
-      preview.dispose();
+      settlePreview();
       finalSamplePending=!staged;
       performance.mark('garden-prime-complete');
       return;
@@ -353,7 +366,7 @@ function primeTicketView(nodes,lighting){
       const voice=panel?.gardenBridge?.voice;
       // Keep the last second free for an immediate ride click.
       if(voice && !voice.paused && voice.duration-voice.currentTime<1){
-        preview.dispose();
+        settlePreview();
         return;
       }
       performance.mark('garden-layout-prepared');
@@ -414,7 +427,8 @@ function primeTicketView(nodes,lighting){
       renderer.render(isolated?scratch:scene,camera);
       fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       gl.flush();
-      requestAnimationFrame(warm);
+      if(staged && !panel?.inert)afterPortrait();
+      else requestAnimationFrame(warm);
     }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
       if(isolated)scratch.children.length=lightCount;
@@ -432,6 +446,7 @@ function primeTicketView(nodes,lighting){
     // Overlap one driver submission with the opaque arrival, before
     // narration owns the frame budget. Keep input and painting ahead.
     if(panel?.inert)setTimeout(warm,0);
+    else if(staged)afterPortrait();
     else requestAnimationFrame(warm);
   }else preview.dispose();
 }
@@ -1012,7 +1027,7 @@ function completeWelcome(showGuidance=true){
     pendingBindings.clear();
   }else prepareRideBindings();
   // Only adjust the drawing buffer under cover, never over a visible portrait.
-  if(!enteredGarden&&(renderQuality.observeFirstPaint(firstPaintMs)||paperSky))applyRenderQuality();
+  if(!enteredGarden&&(renderQuality.observeFirstPaint(firstPaintMs)||paperSky||sampleBuffer))applyRenderQuality();
   beginRideTips(enteredGarden);
   onboarding?.markRiding();
   running=true;inPortfolio=false;$('welcome').hidden=true;rideHintVisible=false;
@@ -2093,19 +2108,25 @@ function renderWorld(restoringRide=false,savedSun=null){
   renderCloudEntry();}
 function renderBackdrop(){if(aboutExperience?.isOpen){aboutExperience.update(0);return;}if(oakLab?.isOpen){oakLab.update(0);return;}if(personalRooms?.isOpen){personalRooms.update(0);return;}if(worksExperience?.isOpen){worksExperience.update(0);return;}if(!running&&!inPortfolio&&!enteredGarden&&!$('welcome').hidden&&woodyWelcome)renderWelcome();else renderWorld();}
 const canvasSize=new THREE.Vector2();
-function applyRenderQuality(){
+let sampleBuffer=false;
+function applyRenderQuality(sampleOnly=false){
   renderSettings=renderQuality.settings(innerWidth,innerHeight,devicePixelRatio);
   document.documentElement.dataset.graphics=renderSettings.level;
   if(!renderer)return;
   // Both setSize and setPixelRatio allocate the full drawing buffer. Avoid
   // resetting the WebGL canvas twice, especially on a high-DPI tablet.
-  const w=innerWidth,h=innerHeight,dpr=renderSettings.pixelRatio;
+  // A clipped viewport still leaves a full multisampled canvas to resolve
+  // and composite for every driver sample, underneath the visible portrait.
+  // Use the sample's actual backing size only during the hidden desktop pass.
+  sampleBuffer=sampleOnly;
+  const w=sampleOnly?128:innerWidth,h=sampleOnly?96:innerHeight;
+  const dpr=sampleOnly?1:renderSettings.pixelRatio;
   renderer.getSize(canvasSize);
   if(canvasSize.x!==w||canvasSize.y!==h||renderer.getPixelRatio()!==dpr){
     stillPortrait=false;
     renderer.setDrawingBufferSize(w,h,dpr);
-    renderer.domElement.style.width=w+'px';
-    renderer.domElement.style.height=h+'px';
+    renderer.domElement.style.width=innerWidth+'px';
+    renderer.domElement.style.height=innerHeight+'px';
   }
   applyShadowQuality();
 }
@@ -2118,7 +2139,7 @@ function applyShadowQuality(){
     sun.shadow.mapSize.setScalar(shadowSize);sun.shadow.needsUpdate=true;
   }
 }
-function resize(repaint=true){if(!renderer||inPortfolio)return;readingBackdropDrawn=false;const w=innerWidth,h=innerHeight;applyRenderQuality();if(aboutExperience?.isOpen){aboutExperience.resize();return;}if(oakLab?.isOpen){oakLab.resize();return;}if(worksExperience?.isOpen){worksExperience.resize();return;}if(personalRooms?.isOpen){personalRooms.resize();return;}cameraHeight=Math.max(24,16*h/w);updateProjection();if(ready&&repaint!==false)renderBackdrop();}
+function resize(repaint=true,sampleOnly=false){if(!renderer||inPortfolio)return;readingBackdropDrawn=false;const w=innerWidth,h=innerHeight;applyRenderQuality(sampleOnly);if(aboutExperience?.isOpen){aboutExperience.resize();return;}if(oakLab?.isOpen){oakLab.resize();return;}if(worksExperience?.isOpen){worksExperience.resize();return;}if(personalRooms?.isOpen){personalRooms.resize();return;}cameraHeight=Math.max(24,16*h/w);updateProjection();if(ready&&repaint!==false)renderBackdrop();}
 function showWorldFailure(message){
   $('departing-loading-cloud')?.remove();
   departureControlsPending=false;tour?.update({riding:false,overlay:true});
@@ -2385,7 +2406,8 @@ async function initialize(){
           if(renderQuality.observeFirstPaint(firstPaintMs))performance.mark('garden-early-balanced');
           performance.mark('garden-buffer-start');
         }
-        resize();window.addEventListener('resize',resize);
+        // Keep camera aspect and framing tied to the real viewport.
+        resize(true,!touchTablet && !inside && duringGuide());window.addEventListener('resize',resize);
         if(touchTablet)performance.mark('garden-buffer-sized');
         camera.position.copy(focus).add(cameraOffset);camera.lookAt(focus);scene.updateMatrixWorld(true); // First paint follows final placement below.
         // Let the GPU link the portrait while the CPU builds the trail.
