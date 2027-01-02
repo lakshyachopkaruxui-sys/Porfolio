@@ -239,7 +239,19 @@ function primeTicketView(nodes){
   // materials with a single shadow setup. Keep individual submissions
   // during narration, including if the cover lifts before warm() runs.
   const early=new Set(landscape.filter(n=>n.isInstancedMesh&&n.material?.isMeshStandardMaterial).slice(0,2));
-  for(const mesh of riders)queue.push([mesh]);
+  // Warm front and back at separate paint opportunities. The real
+  // animation always uses the original double-sided transparent material.
+  const fronts=new Set(),backs=new Set();
+  for(const mesh of riders){
+    const sample=[mesh];
+    queue.push(sample);
+    if(staged && passes(mesh) && !mesh.material.forceSinglePass){
+      const front=[mesh];
+      backs.add(sample);
+      fronts.add(front);
+      queue.push(front);
+    }
+  }
   for(const mesh of early)queue.push([mesh]);
   if(staged){
     // Put the visible, shadow-casting layouts before the unlit guide art.
@@ -264,7 +276,7 @@ function primeTicketView(nodes){
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);preview.dispose();return;}
     const now=performance.now();
-    const missed=previous&&now-previous>220;
+    const missed=previous&&now-previous>(staged?295:220);
     previous=missed?0:now; // one catch-up frame, never starve a slower renderer
     if(now<(staged?nextSample:yieldUntil)||missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
        navigator.scheduling?.isInputPending?.()){
@@ -308,7 +320,7 @@ function primeTicketView(nodes){
       if(program?.isReady && !program.isReady()){
         requestAnimationFrame(warm);return;
       }
-      nextSample=now+225;
+      nextSample=now+150;
       const voice=panel?.gardenBridge?.voice;
       // Keep the last second free for an immediate ride click.
       if(voice && !voice.paused && voice.duration-voice.currentTime<1){
@@ -319,6 +331,9 @@ function primeTicketView(nodes){
     }
     const take=!staged&&first&&panel?.inert&&riders.length?riders.length+early.size:1;
     first=false;
+    const job=queue[0];
+    const sideSample=backs.has(job)||fronts.has(job)?job[0].material:null;
+    const oldSide=sideSample?.side;
     const batch=new Set(queue.splice(0,take).flat());
     // The first full pass is the real ride. Avoid a second, hidden
     // all-material shadow pass while the greeting is speaking.
@@ -338,7 +353,11 @@ function primeTicketView(nodes){
       // Warm a caster's depth pipeline in the same batch as its material.
       // Batches without casters can use the existing shadow attachment.
       sun.shadow=preview;
-      shadows.autoUpdate=auto&&(!preview.map||[...batch].some(node=>node.castShadow));
+      shadows.autoUpdate=auto&&!sideSample&&(!preview.map||[...batch].some(node=>node.castShadow));
+      if(sideSample){
+        sideSample.side=backs.has(job)?THREE.BackSide:THREE.FrontSide;
+        sideSample.needsUpdate=true;
+      }
       renderer.setViewport(0,0,128,96);
       // A viewport alone still clears every pixel in the multisample buffer.
       if(staged){
@@ -368,6 +387,7 @@ function primeTicketView(nodes){
       requestAnimationFrame(warm);
     }catch(error){preview.dispose();console.warn('Skipping optional warmup',error);}
     finally{
+      if(sideSample){sideSample.side=oldSide;sideSample.needsUpdate=true;}
       if(staged){renderer.setScissor(scissor);renderer.setScissorTest(clipped);}
       renderer.setViewport(viewport);
       for(const [g,count] of ranges)g.setDrawRange(g.drawRange.start,count);
@@ -2581,9 +2601,9 @@ async function initialize(){
                 const n=pendingBindings.size;
                 const since=performance.now();
                 do{
-                  batch.children=visible.children.splice(0,2);
+                  batch.children=visible.children.splice(0,4);
                   link(batch);
-                }while(visible.children.length && pendingBindings.size<n+2 && performance.now()-since<10);
+                }while(visible.children.length && pendingBindings.size<n+3 && performance.now()-since<18);
                 if(pendingBindings.size!==n)renderer.getContext().flush();
                 if(visible.children.length){
                   // The 120 ms loading-stage timer can outrun a busy compositor.
