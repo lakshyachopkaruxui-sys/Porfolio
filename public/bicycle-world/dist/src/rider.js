@@ -207,7 +207,9 @@ export function createRider(THREE) {
       rim.rotation.y = Math.PI / 2;
       rim.position.x = side * 0.016;
     }
-    if(globalThis.portfolioTouchGarden===true)spokes(result);
+    // The constrained desktop uses the same 13 transforms as the tablet.
+    // Keep them attached to the wheel so the spin and steering are unchanged.
+    if(globalThis.portfolioTouchGarden===true || globalThis.frameElement?.gardenSlowDraw===true)spokes(result);
     else{
       tube(point(-0.065, 0, 0), point(0.065, 0, 0), 0.032, m.metal, result);
       for (let spoke = 0; spoke < 12; spoke++) {

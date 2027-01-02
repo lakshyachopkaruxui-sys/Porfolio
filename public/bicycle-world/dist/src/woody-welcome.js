@@ -1,4 +1,4 @@
-import {rememberSoles} from './woody-rig.js';
+import {rememberSoles,matchesRideGeometry} from './woody-rig.js';
 import {createWelcomeFace,sampleWelcomeExpression} from './woody-welcome-expression.js';
 import {createSpeechJaw} from './woody-speech.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
@@ -21,23 +21,8 @@ export function sampleWoodyGreeting(time){
 // before using those indices, even if a replacement keeps the mesh names.
 // A different mesh, pose or transform falls back to the exact bounds scan.
 function standingSoleHeight(model,meshes,point){
-  if(model.name!=='Sketchfab_Scene'||meshes.length!==20)return;
+  if(!matchesRideGeometry(model,meshes))return;
   const boots=meshes.find(mesh=>mesh.name==='Woody_mesh_8');
-  if(!boots?.isSkinnedMesh||boots.skeleton.bones.length!==94||
-      boots.geometry.attributes.position?.count!==2100||boots.geometry.index?.count!==8928)return;
-  let signature=0;
-  for(const mesh of meshes){
-    if(mesh.morphTargetInfluences?.length)return;
-    const {position,skinIndex,skinWeight}=mesh.geometry.attributes;
-    for(const attr of [position,skinIndex,skinWeight]){
-      if(!attr)continue;
-      const array=attr.array;
-      if(attr.isInterleavedBufferAttribute||array.byteOffset%4||array.byteLength%4)return;
-      const words=new Uint32Array(array.buffer,array.byteOffset,array.byteLength/4);
-      for(let i=0;i<words.length;i++)signature=(Math.imul(signature,31)+words[i])|0;
-    }
-  }
-  if(signature!==1249391145)return;
   // Use current skinning and world matrices, never a baked Y offset.
   const right=boots.getVertexPosition(514,point).applyMatrix4(boots.matrixWorld).y;
   const left=boots.getVertexPosition(1603,point).applyMatrix4(boots.matrixWorld).y;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T10:05:12.521Z",
+  "generatedAt": "2027-01-02T10:28:19.435Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6504,
-      "sha256": "07de44582409239a4f9552882ece570e4b4b5ab88f92e36158a452f16b75461f"
+      "sha256": "ab1a058546ea17e2fe2dcbf23e5b9ccb693b23132ff3b464ca26aea2da047c75"
     },
     {
       "path": "_redirects",
@@ -3224,8 +3224,8 @@
     },
     {
       "path": "bicycle-world/dist/index.html",
-      "size": 99500,
-      "sha256": "8eecda0e8fd0ec517b8f87bef0fa41823cd2aed25c282577b3532506cd9c41da"
+      "size": 99881,
+      "sha256": "2d4d0b0d31bcd02f7ea7edf8d651efd37fa46f7b55a39af745ff50011eda158e"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3623,9 +3623,9 @@
       "sha256": "1e37dfc7d0b4a228b0c8c5f7d67049bb4d8aa8d04eada9aa9f2cb85ca167fbb5"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-3GTAHKVC.js",
-      "size": 476984,
-      "sha256": "29359d373fda592a0e02c5995666a2a81d1a25556b14ede82a8200c637349726"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-RXNTZYPL.js",
+      "size": 477918,
+      "sha256": "39d6fc37176d4e300425d624d7c28b21bf9e9f0062538548230ff7fa214eaded"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3804,8 +3804,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 178001,
-      "sha256": "da114406985bd91bb4259f66d76f176317e9d1ca988ef359cb2a7117d1ce3922"
+      "size": 180052,
+      "sha256": "d8adb60a55ca6e678c1e45f06c4558cc57760ea285cffd0ab0f49fda058dc82a"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -4199,8 +4199,8 @@
     },
     {
       "path": "bicycle-world/dist/src/rider.js",
-      "size": 27880,
-      "sha256": "8b4ea5ca1fadcfd98ab6fa29f29c63215152b3c3117fdfb0b04b684cb0a792a1"
+      "size": 28085,
+      "sha256": "7108a4c1b1ef3405134bc57f40eaa26ffedb892655f02502734efd3d3bb9dc8a"
     },
     {
       "path": "bicycle-world/dist/src/riding-audio-ui.js",
@@ -4429,8 +4429,8 @@
     },
     {
       "path": "bicycle-world/dist/src/woody-rig.js",
-      "size": 18846,
-      "sha256": "697134ebc92bd91e11fd1c2297800364893a63cbfeb66d38b31719acc85b2a9b"
+      "size": 20120,
+      "sha256": "362088ddd1121b3a287e583bad4fbe9908331788bdc55c35bd2a89d37c47e403"
     },
     {
       "path": "bicycle-world/dist/src/woody-speech-envelope.js",
@@ -4474,8 +4474,8 @@
     },
     {
       "path": "bicycle-world/dist/src/woody-welcome.js",
-      "size": 19669,
-      "sha256": "8c88268c023aa4367a230900d8b36968e5526f88c477ba96c6e8261b3e873d69"
+      "size": 18912,
+      "sha256": "f3675b74ac798cc66d3de27e170d54f0829b121822de23178473fac69302b9a7"
     },
     {
       "path": "bicycle-world/dist/src/woody-word-times.js",
@@ -4874,8 +4874,8 @@
     },
     {
       "path": "garden-intro/entrance.js",
-      "size": 17766,
-      "sha256": "29b74b1c5a899b95ce205f49843cca488f7d63955739b80d83ea4ee907dab130"
+      "size": 18157,
+      "sha256": "41cf91b36599a67310b3bb56409f63b6c612f882ac740d1dfe72f066d31e4bb9"
     },
     {
       "path": "garden-intro/fonts/DM-Sans-OFL.txt",
@@ -4924,8 +4924,8 @@
     },
     {
       "path": "garden-intro/guide.js",
-      "size": 829553,
-      "sha256": "9d9538d29810b43d5823aa2e9a477f824712f31445b2d6f538495007f6b62eef"
+      "size": 830094,
+      "sha256": "06f3a65622242385d0596d9d29a09e6196e340866066fad35f161f9699d6225b"
     },
     {
       "path": "garden-intro/logo.svg",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 188317,
-      "sha256": "03fb4c8356e96eab23ee464040e9ff270cb50b8ea6151a6631cd0de46f7f29c4"
+      "size": 189724,
+      "sha256": "9312351ff802c84b1bbb151fbc8f323d4d0df5b8f3feb79e8ac13f0255d63dee"
     },
     {
       "path": "interface-controls.css",

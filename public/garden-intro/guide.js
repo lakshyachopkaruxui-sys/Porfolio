@@ -4217,7 +4217,9 @@ function prepareGuide(){
   // driver needn't create new pipelines in the middle of the first word.
   if(cM?.underPressure && !o.reduce){
     const hidden=[],muted=[];
+    // A small viewport still clears the entire portrait unless the clear is clipped.
     const viewport=s.getViewport(new xf.Vector4());
+    const clip=s.getScissor(new xf.Vector4()),clipped=s.getScissorTest();
     try{
       i.traverse(node=>{
         if(!node.visible && (node.name==='Woody oral cavity'||node.name==='Woody greeting eyelids')){
@@ -4229,18 +4231,26 @@ function prepareGuide(){
         }
       });
       s.setViewport(0,0,8,8);
+      s.setScissor(0,0,8,8);
+      s.setScissorTest(true);
       s.render(i,r);
     }catch{
       // The normal portrait draw remains authoritative.
     }finally{
       for(const node of hidden)node.visible=false;
       for(const [node,mask] of muted)node.layers.mask=mask;
+      s.setScissor(clip);s.setScissorTest(clipped);
       s.setViewport(viewport);
     }
   }
   if(cM && (cM.underPressure||performance.now()-before>115)){if(!nativePixels){nativePixels=true;g()}cM.slowDraw=true}
 }
-function y(A){if(!kl.isConnected)return;if(requestAnimationFrame(y),cM?.leaving){a=A;return}if(document.hidden||A-a<15)return;if(m&&o.reduce&&uo.paused&&l===o.w&&c===o.h&&h===o.mode){if(stillSince&&A-stillSince>450)return;stillSince||=A}else stillSince=0;if(pendingFrame){if(gl.clientWaitSync(pendingFrame,0,0)===gl.TIMEOUT_EXPIRED)return;gl.deleteSync(pendingFrame);pendingFrame=null}if(!m&&submittedAt&&!gl.isContextLost()){m=true;if(cM&&performance.now()-submittedAt>160)cM.slowDraw=true;window.guideReady?.()}if(m&&cM&&window.frameElement?.inert&&l===o.w&&c===o.h&&h===o.mode){a=A;return}if(!nativePixels&&a&&A-a>115&&!m){nativePixels=true;g()}let C=(A-a)/1e3;a=A,(l!==o.w||c!==o.h)&&g(),h!==o.mode&&E();let I=!uo.paused,L=I||!uo.ended&&uo.currentTime>0?{playing:!0,time:uo.currentTime,kind:"welcome",durationSeconds:uo.duration}:void 0;n.setPointer(o.mx,o.my),u??=A;let N=cM?1:Math.min(1,(A-u)/260);n.update({dt:C,poseBlend:N*N*(3-2*N),reduced:o.reduce,phase:"welcome",speech:L,speaking:I,mouthOpen:rg(L)});if(!o.loaded)prepareGuide();let k=o.scale,F=o.x-d,V=o.y-f;r.left=-F/k,r.right=(p-F)/k,r.top=V/k,r.bottom=-(_-V)/k,r.position.set(.17+o.mx*.13+o.arc,.19*5,5),r.lookAt(0,0,0),r.near=.01,r.far=20,r.updateProjectionMatrix(),!m&&N===1&&(submittedAt=performance.now()),s.render(i,r),pendingFrame=gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE,0),o.loaded||(gl.flush(),o.loaded=!0,document.body.classList.add("loaded"),cM?.submitted?.())}kl.addEventListener("webglcontextlost",()=>{uo.pause(),document.body.classList.remove("loaded"),o.loaded=!1,window.guideUnavailable?.()}),requestAnimationFrame(y)}hM().catch(s=>{console.warn("Using the illustrated guide",s.message),document.body.classList.add("flat"),window.guideUnavailable?.()});})();
+function y(A){if(!kl.isConnected)return;if(requestAnimationFrame(y),cM?.leaving){a=A;return}if(document.hidden||A-a<15)return;if(m&&o.reduce&&uo.paused&&l===o.w&&c===o.h&&h===o.mode){if(stillSince&&A-stillSince>450)return;stillSince||=A}else stillSince=0;if(pendingFrame){if(gl.clientWaitSync(pendingFrame,0,0)===gl.TIMEOUT_EXPIRED)return;gl.deleteSync(pendingFrame);pendingFrame=null}if(!m&&submittedAt&&!gl.isContextLost()){m=true;if(cM&&performance.now()-submittedAt>160)cM.slowDraw=true;window.guideReady?.()}if(m&&cM&&window.frameElement?.inert&&l===o.w&&c===o.h&&h===o.mode){a=A;return}if(!nativePixels&&a&&A-a>115&&!m){nativePixels=true;g()}let C=(A-a)/1e3;a=A,(l!==o.w||c!==o.h)&&g(),h!==o.mode&&E();let I=!uo.paused,L=I||!uo.ended&&uo.currentTime>0?{playing:!0,time:uo.currentTime,kind:"welcome",durationSeconds:uo.duration}:void 0;n.setPointer(o.mx,o.my),u??=A;let N=cM?1:Math.min(1,(A-u)/260);n.update({dt:C,poseBlend:N*N*(3-2*N),reduced:o.reduce,phase:"welcome",speech:L,speaking:I,mouthOpen:rg(L)});if(!o.loaded)prepareGuide();let k=o.scale,F=o.x-d,V=o.y-f;r.left=-F/k,r.right=(p-F)/k,r.top=V/k,r.bottom=-(_-V)/k,r.position.set(.17+o.mx*.13+o.arc,.19*5,5),r.lookAt(0,0,0),r.near=.01,r.far=20,r.updateProjectionMatrix(),!m&&N===1&&(submittedAt=performance.now()),s.render(i,r),pendingFrame=gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE,0),o.loaded||(gl.flush(),window.paintValley?.(),o.loaded=!0,document.body.classList.add("loaded"),cM?.submitted?.())}kl.addEventListener("webglcontextlost",()=>{uo.pause(),document.body.classList.remove("loaded"),o.loaded=!1,window.guideUnavailable?.()});
+  // Submit under the clouds as soon as the camera and CSS box exist.
+  // The first fence, not this call, still controls reveal and narration.
+  if(cM && !navigator.maxTouchPoints && o.w && o.h && !document.hidden)y(performance.now());
+  else requestAnimationFrame(y);
+}hM().catch(s=>{console.warn("Using the illustrated guide",s.message),document.body.classList.add("flat"),window.guideUnavailable?.()});})();
 /**
  * @license
  * Copyright 2010-2026 Three.js Authors

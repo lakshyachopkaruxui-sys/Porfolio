@@ -1,5 +1,26 @@
 import {createSpeechJaw} from './woody-speech.js';
-// Only the unmodified source paired with a verified welcome clone is eligible.
+// A hosted desktop gets its portrait in a separate document. Check the
+// identical position and joint data directly there before reusing contacts.
+export function matchesRideGeometry(model,meshes){
+  if(model.name!=='Sketchfab_Scene'||meshes.length!==20)return;
+  const boots=meshes.find(mesh=>mesh.name==='Woody_mesh_8');
+  if(!boots?.isSkinnedMesh||boots.skeleton.bones.length!==94||
+      boots.geometry.attributes.position?.count!==2100||boots.geometry.index?.count!==8928)return;
+  let signature=0;
+  for(const mesh of meshes){
+    if(mesh.morphTargetInfluences?.length)return;
+    const {position,skinIndex,skinWeight}=mesh.geometry.attributes;
+    for(const attr of [position,skinIndex,skinWeight]){
+      if(!attr)continue;
+      const array=attr.array;
+      if(attr.isInterleavedBufferAttribute||array.byteOffset%4||array.byteLength%4)return;
+      const words=new Uint32Array(array.buffer,array.byteOffset,array.byteLength/4);
+      for(let i=0;i<words.length;i++)signature=(Math.imul(signature,31)+words[i])|0;
+    }
+  }
+  return signature===1249391145;
+}
+// Welcome clones can pass the same check to their original model.
 // Consume the check once. Restores and other models use full calibration.
 const checkedSoles=new WeakSet();
 export function rememberSoles(model){checkedSoles.add(model);}
@@ -149,7 +170,10 @@ export function createWoodyRig(THREE, model) {
     return soles;
   }
   function calibrateSoles(){
-    const supports=checkedSoles.delete(model) && measureContacts(THREE,meshes);
+    const verified=checkedSoles.delete(model) ||
+      (globalThis.frameElement?.gardenSlowDraw===true && matchesRideGeometry(model,meshes));
+    // measureContacts also checks all transformed support vertices.
+    const supports=verified && measureContacts(THREE,meshes);
     const soles=supports || scanSoles();
     if(supports){
       for(const skin of skins)skin.update();

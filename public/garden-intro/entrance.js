@@ -87,14 +87,22 @@ function landscape(){
  if(i%4===1)daisy(c,x,y,r*.67,night?'#a5eeff':['#fff5ca','#ffbf40','#ff8b53'][i%3])}
 }
 const date=()=>performance.now();
-function resize(){
+let pendingValley=false;
+function paintValley(){
+ if(!pendingValley)return;
+ landscape();pendingValley=false;
+}
+window.paintValley=paintValley;
+function resize(defer=false){
  W=V.w=$('main').clientWidth;H=V.h=$('main').clientHeight;small=W<=H||(W<=760&&H>510);
  X=V.x=W*(small?.59:.719);Y=V.y=H*(small?.86:.832);
  S=V.scale=small?Math.min(H*.211,W*.47):Math.min(H*.313,W*.203);
  const root=document.documentElement.style;root.setProperty("--scale",S+"px");root.setProperty("--x",X+"px");root.setProperty("--y",Y+"px");
  D=Math.min(devicePixelRatio,2,Math.sqrt(3600000/(W*H)));
  for(let surface of [valley,air]){surface.width=W*D;surface.height=H*D;surface.getContext('2d').setTransform(D,0,0,D,0,0)}
- landscape();trail=[];dots=[];clickAt=-9000
+ pendingValley=true;
+ if(!defer)paintValley();
+ trail=[];dots=[];clickAt=-9000
 }
 const clamp=x=>Math.max(0,Math.min(1,x)),mix=(x,y,t)=>x+(y-x)*t;
 function sparkle(x,y,r,col){
@@ -196,7 +204,7 @@ function available(){
  if(!sound.paused)label('Pause voice',true);
  else label(sound.ended?'Hear again':sound.currentTime>0?'Resume voice':'Hear Woody');
 }
-window.guideUnavailable=(waiting=false)=>{still=true;if(waiting!==true)autoPending=false;bridge?.painted?.();available()};
+window.guideUnavailable=(waiting=false)=>{paintValley();still=true;if(waiting!==true)autoPending=false;bridge?.painted?.();available()};
 let modelPainted=false,sceneShown=!bridge;
 function startWhenVisible(){
  if(!modelPainted||!sceneShown)return;
@@ -205,7 +213,7 @@ function startWhenVisible(){
  available();
  if(autoPending&&!document.hidden){autoPending=false;speak(true)}
 };
-window.guideReady=()=>{still=false;modelPainted=true;bridge?.painted?.();startWhenVisible()};
+window.guideReady=()=>{paintValley();still=false;modelPainted=true;bridge?.painted?.();startWhenVisible()};
 function revealed(){
  const stage=$('#stage');
  const animations=stage.getAnimations?.()||[];
@@ -294,7 +302,7 @@ function loadGuide(){
      document.body.append(retry);
    },350);
  };
- tag.src='/garden-intro/guide.js?v=189';
+ tag.src='/garden-intro/guide.js?v=190';
  document.body.append(tag);
 }
 hear.disabled=true;label('Getting ready…');
@@ -305,7 +313,9 @@ if(bridge){
  V.mode=choice;
  document.body.dataset.m=choice;
  $('#hint span').textContent=hints[choice];
- resize();
+ // Layout feeds the camera immediately. Let the static painting overlap
+ // the first GPU submission instead of blocking the start of model setup.
+ resize(!navigator.maxTouchPoints);
  const picture=$('.standin');
  const decoded=picture.decode?picture.decode().catch(()=>{}):Promise.resolve();
  const fonts=document.fonts?.ready||Promise.resolve();
