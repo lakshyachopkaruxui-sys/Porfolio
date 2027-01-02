@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T08:41:33.633Z",
+  "generatedAt": "2027-01-02T09:09:04.649Z",
   "publicOrigin": "https://lakshyachopkar.com",
   "files": [
     {
@@ -10,7 +10,7 @@
     {
       "path": "_headers",
       "size": 6504,
-      "sha256": "e1758e84a49c72daab86148a5b77628db2e97941acb418f2898ead1c979ec4a9"
+      "sha256": "cc1955bf14fa1709999a417946e524b40fb355ea818cd98738a94288836344c2"
     },
     {
       "path": "_redirects",
@@ -3224,8 +3224,8 @@
     },
     {
       "path": "bicycle-world/dist/index.html",
-      "size": 98588,
-      "sha256": "ea987ff5b643ccfdf786318a369ce8465e7096fc767c61370e900523632072e7"
+      "size": 99500,
+      "sha256": "8eecda0e8fd0ec517b8f87bef0fa41823cd2aed25c282577b3532506cd9c41da"
     },
     {
       "path": "bicycle-world/dist/notebook/index.html",
@@ -3623,9 +3623,9 @@
       "sha256": "1e37dfc7d0b4a228b0c8c5f7d67049bb4d8aa8d04eada9aa9f2cb85ca167fbb5"
     },
     {
-      "path": "bicycle-world/dist/src/garden-bundle-entry-IS3C7IEK.js",
-      "size": 476377,
-      "sha256": "b9e8c687b2422bf315903f19f72e46c5cc7d8834984905c63f7f386644492043"
+      "path": "bicycle-world/dist/src/garden-bundle-entry-3GTAHKVC.js",
+      "size": 476984,
+      "sha256": "29359d373fda592a0e02c5995666a2a81d1a25556b14ede82a8200c637349726"
     },
     {
       "path": "bicycle-world/dist/src/garden-culling.js",
@@ -3804,8 +3804,8 @@
     },
     {
       "path": "bicycle-world/dist/src/main.js",
-      "size": 176408,
-      "sha256": "3d3653991d6fdb6e31acf9ef294b008cacaf1bc2bde6edbf0d361dedb7b1c0c4"
+      "size": 178001,
+      "sha256": "da114406985bd91bb4259f66d76f176317e9d1ca988ef359cb2a7117d1ce3922"
     },
     {
       "path": "bicycle-world/dist/src/map-guide.css",
@@ -4875,7 +4875,7 @@
     {
       "path": "garden-intro/entrance.js",
       "size": 17766,
-      "sha256": "601922fac641bc0c2d3dfaf843e6024f7b1588e7311f388cfb6a93623ded53c3"
+      "sha256": "b7c676e0bb24025c8f7706f4a103f8746923c6f0b1c9d8f89acd854e4e20a711"
     },
     {
       "path": "garden-intro/fonts/DM-Sans-OFL.txt",
@@ -4924,8 +4924,8 @@
     },
     {
       "path": "garden-intro/guide.js",
-      "size": 824420,
-      "sha256": "7a1e5cbc0fdaf09990637a4cfd196368b0ec287f003a353550bd98cf1b0baabb"
+      "size": 826206,
+      "sha256": "8c2bed71ef8b3dd14e0e1f487cf9c207e1872c9c8455f37178e2a62cc9f42e12"
     },
     {
       "path": "garden-intro/logo.svg",
@@ -5004,8 +5004,8 @@
     },
     {
       "path": "index.html",
-      "size": 188148,
-      "sha256": "90591742d472fe26c8d4ffb8c878b1c2ecf15eb17c28d998846d1361a224cb25"
+      "size": 188317,
+      "sha256": "bbb0df64b7cc25519cfa6c167e279edd50525ad729b004c229678c53a708083e"
     },
     {
       "path": "interface-controls.css",

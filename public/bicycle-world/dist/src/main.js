@@ -197,6 +197,7 @@ function sampleOpeningView(){
 // Program linking can leave expensive first-use GPU work. Prime visible
 // programs in small batches on the hidden canvas. The first real draw still renders every mesh and the full shadows.
 function primeTicketView(nodes){
+  const staged=!!window.frameElement?.gardenSlowDraw;
   function active(){
     return ready&&!running&&!enteredGarden&&!inPortfolio&&!abandoned&&!failed&&
       !document.hidden&&!hasOverlay()&&ticketWelcomeActive()&&
@@ -239,14 +240,17 @@ function primeTicketView(nodes){
   // clear a full-size shadow map for every individual program.
   const preview=sun.shadow.clone();
   preview.mapSize.setScalar(128);
-  let fence=null,layoutsPending=true;
+  // Slow desktops only prime representative layouts, never the entire
+  // hidden scene. Let the visible portrait submit between small batches.
+  let fence=null,layoutsPending=!staged;
+  let nextSample=0;
   let previous=0;
   function warm(){
     if(!active()){if(fence)gl.deleteSync(fence);preview.dispose();return;}
     const now=performance.now();
     const missed=previous&&now-previous>220;
     previous=missed?0:now; // one catch-up frame, never starve a slower renderer
-    if(performance.now()<yieldUntil||missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
+    if(now<(staged?nextSample:yieldUntil)||missed||(fence&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)||
        navigator.scheduling?.isInputPending?.()){
       requestAnimationFrame(warm);return;
     }
@@ -275,12 +279,28 @@ function primeTicketView(nodes){
     }
     if(!queue.length){
       preview.dispose();
-      finalSamplePending=true;
+      finalSamplePending=!staged;
       performance.mark('garden-prime-complete');
       return;
     }
     // Share the GPU with the speaking guide. Never queue consecutive
     // batches while the previous one is outstanding.
+    if(staged){
+      const mesh=queue[0][0];
+      const material=Array.isArray(mesh.material)?mesh.material[0]:mesh.material;
+      const program=renderer.properties.get(material).currentProgram;
+      if(program?.isReady && !program.isReady()){
+        requestAnimationFrame(warm);return;
+      }
+      nextSample=now+225;
+      const voice=panel?.gardenBridge?.voice;
+      // Keep the last second free for an immediate ride click.
+      if(voice && !voice.paused && voice.duration-voice.currentTime<1){
+        preview.dispose();
+        return;
+      }
+      performance.mark('garden-layout-prepared');
+    }
     const take=first&&panel?.inert&&riders.length?riders.length+early.size:1;
     first=false;
     const batch=new Set(queue.splice(0,take).flat());
@@ -2466,13 +2486,11 @@ async function initialize(){
         $('ride-guide')?.addEventListener('focus',warmRooms,{once:true,signal:startupController.signal});
       }else afterOpeningPaint(warmRooms);
     }
-    // Link as soon as the desktop garden is ready. Waiting for another
-    // animation frame can put shader setup after an immediate ride click.
     // Link after a paint opportunity when the visible portrait is busy.
     // The ride gesture always starts normally, even if the hint is skipped.
     const schedulePrograms=duringGuide()?job=>waitForPaint().then(job)
       :!touchTablet&&ticketWelcomeActive()?queueMicrotask:afterOpeningPaint;
-    schedulePrograms(()=>{
+    schedulePrograms(async()=>{
       // Start linking only the shaders in view while the portrait is on
       // screen. The warmup pass only submits shader work to the driver.
       if(ready&&!running&&!enteredGarden&&welcomeFlow.snapshot.phase==='welcome'&&!document.hidden&&!failed&&!inPortfolio&&!abandoned&&!hasOverlay()){
@@ -2511,13 +2529,31 @@ async function initialize(){
               if(node.isSprite && node.userData.gardenGuide && !node.visible)warm(node);
             }
             if(ridingView==='follow' && followSky && !followSky.root.visible)visible.children.push(followSky.root);
-            const materials=renderer.compile(visible,camera,scene);
-            renderer.getContext().flush();
-            for(const material of materials){
-              const program=renderer.properties.get(material).currentProgram;
-              if(program)pendingBindings.add(program);
-              queueRideMaps(material);
+            function link(group){
+              const materials=renderer.compile(group,camera,scene);
+              renderer.getContext().flush();
+              for(const material of materials){
+                const program=renderer.properties.get(material).currentProgram;
+                if(program)pendingBindings.add(program);
+                queueRideMaps(material);
+              }
             }
+            if(duringGuide()){
+              // Bound actual program creation per slice. Many garden meshes
+              // share one shader, whereas a single rider can use several.
+              const batch=new THREE.Group();
+              while(visible.children.length){
+                if(!ready||running||enteredGarden||abandoned||failed||inPortfolio||
+                   document.hidden||!ticketWelcomeActive()||hasOverlay())return;
+                if(!duringGuide()){link(visible);break;}
+                const n=pendingBindings.size;
+                do{
+                  batch.children=visible.children.splice(0,4);
+                  link(batch);
+                }while(visible.children.length && pendingBindings.size<n+4);
+                if(visible.children.length)await waitForPaint();
+              }
+            }else link(visible);
             stageBindings();
             // Resolve linked uniforms only in idle slices between spoken
             // frames. A busy GPU never has to answer a synchronous link query.
@@ -2530,8 +2566,8 @@ async function initialize(){
               }
               requestIdleCallback(reflect);
             }
-            // Feed the GPU real texture uploads while it links the ride
-            // programs. Do this only under the exit clouds, never over speech.
+            // If the visitor has already left the guide, use the cloud
+            // cover to upload any maps that were still waiting.
             if(!tabletEntry && window.frameElement?.gardenSlowDraw && ticketWelcomeActive() &&
                window.frameElement.ownerDocument.querySelector('#garden-welcome iframe')?.gardenBridge?.leaving){
               const until=performance.now()+40;
@@ -2541,7 +2577,7 @@ async function initialize(){
                 if(entranceMaps.size>=count)break;
               }
             }
-            if(!touchTablet&&!window.frameElement?.gardenSlowDraw&&ticketWelcomeActive())primeTicketView(candidates);
+            if(!touchTablet&&ticketWelcomeActive())primeTicketView(candidates);
             if(tabletEntry)performance.mark('garden-programs-warmed');
           }catch(error){console.warn('Optional scene warmup unavailable',error);}
       }
