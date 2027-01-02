@@ -2334,7 +2334,11 @@ async function initialize(){
         if(ticketWelcomeActive()&&!inside&&!enteredGarden&&!running&&!inPortfolio){
           // The shell owns the portrait and will ask for the ride only once
           // the clouds meet. Leave the shader warmup and real asset gate intact.
-          paperSky=!renderSettings.ambientMotion||(touchTablet&&reduced);
+          // The guide already timed a real GPU fence. Start slow desktops
+          // at the existing slow-driver shadow size before the first draw,
+          // avoiding a throwaway shadow pass. Keep all ambient animation.
+          paperSky=!renderSettings.ambientMotion||(touchTablet&&reduced)||
+            (!touchTablet&&window.frameElement?.gardenSlowDraw===true);
           performance.mark('garden-hosted-intro');
           return;
         }
