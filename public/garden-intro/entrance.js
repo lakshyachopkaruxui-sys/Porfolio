@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const V=window.view={mode:0,mx:0,my:0,arc:0,reduce:matchMedia('(prefers-reduced-motion:reduce)').matches};
 let W,H,D,small,S,X,Y,u,v=0,t0=0,clickAt=-9000,seed,goal={},hover={},dots=[],trail=[],last=0;
-const valley=$('#valley'),air=$('#air'),c=valley.getContext('2d'),fg=air.getContext('2d');
+const valley=$('#valley'),air=$('#air'),c=valley.getContext('2d'),fg=air.getContext('2d', {willReadFrequently:true});
 const pal=[
 ['#86d1ee','#ffefd3','#fff7df','#9cc5c0','#679e92','#31776c','#59b2ae','#93c885','#c1d978','#59984e','#ffdf99','#275943','#f9ffe6','#ffcc50'],
 ['#eb8b75','#ffd593','#ffe7b7','#e19b81','#b8726a','#745766','#f8a66c','#ba8959','#eeb951','#b0613e','#ffdf99','#764149','#fff5da','#f98338'],
@@ -196,7 +196,7 @@ function available(){
  if(!sound.paused)label('Pause voice',true);
  else label(sound.ended?'Hear again':sound.currentTime>0?'Resume voice':'Hear Woody');
 }
-window.guideUnavailable=()=>{still=true;autoPending=false;bridge?.painted?.();available()};
+window.guideUnavailable=(waiting=false)=>{still=true;if(waiting!==true)autoPending=false;bridge?.painted?.();available()};
 let modelPainted=false,sceneShown=!bridge;
 function startWhenVisible(){
  if(!modelPainted||!sceneShown)return;
@@ -283,8 +283,18 @@ function launch(){
 function loadGuide(){
  if(!document.body.isConnected||bridge?.leaving)return;
  const tag=document.createElement('script');
- tag.onerror=window.guideUnavailable;
- tag.src='/garden-intro/guide.js?v=184';
+ tag.onerror=()=>{
+   if(bridge?.leaving||abandoned)return;
+   if(navigator.onLine===false){window.guideUnavailable();return}
+   setTimeout(()=>{
+     if(bridge?.leaving||abandoned||!document.body.isConnected)return;
+     const retry=document.createElement('script');
+     retry.onerror=window.guideUnavailable;
+     retry.src=tag.src+'&retry=1';
+     document.body.append(retry);
+   },350);
+ };
+ tag.src='/garden-intro/guide.js?v=185';
  document.body.append(tag);
 }
 hear.disabled=true;label('Getting ready…');

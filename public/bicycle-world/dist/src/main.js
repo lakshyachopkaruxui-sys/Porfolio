@@ -783,7 +783,7 @@ const pendingBindings=new Set();
 // frustum. No offscreen world draw, extra scene, or new network requests.
 const entranceMaps=new Set();
 function queueRideMaps(material){
-  if(!tabletEntry)return;
+  if(!tabletEntry&&!window.frameElement?.gardenSlowDraw)return;
   for(const texture of [material.map,material.normalMap,material.alphaMap]){
     if(!texture?.isTexture || texture.isRenderTargetTexture || texture.isVideoTexture ||
        texture.isCompressedTexture || texture.isCubeTexture || !texture.version)continue;
@@ -2076,11 +2076,17 @@ async function initialize(){
     let gardenJob,sceneryProgress,portraitFrame,stagedMaps,lateCompanions,sceneryReady=false;
     // On touch WebKit, yield to outstanding input and decode tasks without
     // making every stage wait for a fresh frame or a throttled background timer.
+    const waitForPaint=()=>new Promise(resolve=>{
+      const timer=setTimeout(resolve,120);
+      requestAnimationFrame(()=>{clearTimeout(timer);setTimeout(resolve,0)});
+    });
+    const duringGuide=()=>window.frameElement?.gardenSlowDraw && ticketWelcomeActive() &&
+      !window.frameElement.ownerDocument.querySelector('#garden-welcome iframe')?.gardenBridge?.leaving;
     const yieldStage=touchTablet && typeof MessageChannel==='function' ? ()=>new Promise(resolve=>{
       const {port1,port2}=new MessageChannel();
       port1.onmessage=()=>{port1.close();port2.close();resolve();};
       port2.postMessage(null);
-    }) : ()=>new Promise(resolve=>setTimeout(resolve,0));
+    }) : ()=>duringGuide()?waitForPaint():new Promise(resolve=>setTimeout(resolve,0));
     // Boot has already acquired the WebGL context on eligible tablets.
     // Begin adoption without a timer even when the decoder task hasn't
     // prepared the wrapper yet. Keep the later input and recovery yields.
@@ -2226,7 +2232,9 @@ async function initialize(){
           performance.mark('garden-built-on-device');
           return createLandmarks(target,colors);
         };
-        world=createWorld(scene,{fallbackCrossing:false,landmarkFactory});visitorUI=createVisitorBoardUI({
+        world=createWorld(scene,{fallbackCrossing:false,landmarkFactory});
+        if(duringGuide()){await waitForPaint();signal.throwIfAborted();}
+        visitorUI=createVisitorBoardUI({
           onOpen:pauseForVisitorBoard,onClose:restoreRideUI,onChange(reviews){visitorBoard?.setReviews(reviews);},
           onOffer(){reviewProgress.record('offered');tour?.emit('feedback-invited');},
           onDismissInvitation(){reviewProgress.record('dismissed');},onSubmitted(){reviewProgress.record('submitted');}
@@ -2325,7 +2333,7 @@ async function initialize(){
         }
         // The opening card contains no companions. Keep the optional module
         // off its first paint, but retain immediate setup for direct arrivals.
-        if(touchTablet&&!enteredGarden&&!inside)lateCompanions=prepareCompanions;
+        if((touchTablet||window.frameElement?.gardenSlowDraw)&&!enteredGarden&&!inside)lateCompanions=prepareCompanions;
         else prepareCompanions();
         if(!positionIsClear(state,world.colliders,supportsDeck)){Object.assign(state,newState());focus.set(state.x-5,0,state.z+1);placeRider();}
         startupController.signal.throwIfAborted();
@@ -2504,7 +2512,29 @@ async function initialize(){
               queueRideMaps(material);
             }
             stageBindings();
-            if(!touchTablet&&ticketWelcomeActive())primeTicketView(candidates);
+            // Resolve linked uniforms only in idle slices between spoken
+            // frames. A busy GPU never has to answer a synchronous link query.
+            if(duringGuide() && renderer.extensions.has('KHR_parallel_shader_compile') &&
+               typeof requestIdleCallback==='function'){
+              function reflect(deadline){
+                if(!pendingBindings.size||running||failed||abandoned||!duringGuide()||document.hidden)return;
+                if(deadline.timeRemaining()>8 && !navigator.scheduling?.isInputPending?.())prepareLinkedBindings();
+                if(pendingBindings.size)setTimeout(()=>requestIdleCallback(reflect),110);
+              }
+              requestIdleCallback(reflect);
+            }
+            // Feed the GPU real texture uploads while it links the ride
+            // programs. Do this only under the exit clouds, never over speech.
+            if(!tabletEntry && window.frameElement?.gardenSlowDraw && ticketWelcomeActive() &&
+               window.frameElement.ownerDocument.querySelector('#garden-welcome iframe')?.gardenBridge?.leaving){
+              const until=performance.now()+40;
+              while(entranceMaps.size && performance.now()<until){
+                const count=entranceMaps.size;
+                prepareRideMaps();
+                if(entranceMaps.size>=count)break;
+              }
+            }
+            if(!touchTablet&&!window.frameElement?.gardenSlowDraw&&ticketWelcomeActive())primeTicketView(candidates);
             if(tabletEntry)performance.mark('garden-programs-warmed');
           }catch(error){console.warn('Optional scene warmup unavailable',error);}
       }
