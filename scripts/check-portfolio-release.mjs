@@ -3,6 +3,11 @@ import {readFile} from 'node:fs/promises';
 import {createWoodyTour} from '../public/bicycle-world/dist/src/woody-tour.js';
 import {PROJECT_ORDER} from '../public/normal-portfolio/work-filter-options.js';
 const read = name => readFile(new URL('../public/'+name,import.meta.url),'utf8');
+const ticket=await read('index.html');
+const play=await read('bicycle-world/dist/index.html');
+const engine=ticket.match(/const engine='(\/bicycle-world\/dist\/vendor\/three\.garden-[a-f0-9]+\.js)'/)[1];
+assert(play.includes(engine) && (await read(engine.slice(1))).length>0);
+assert(!ticket.includes("hint.rel='prefetch';hint.as='document'"));
 const grid=await read('bicycle-world/dist/projects.html');
 const directory=await read('normal-portfolio/map.html');
 for(const page of [grid,directory]){

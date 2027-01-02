@@ -2397,10 +2397,13 @@ calm.addEventListener('change', stopClips);
           if(heavyFrames>=2&&desktopWorld){
             setTimeout(prepareWhenQuiet,500);
             if(!navigator.connection?.saveData && !/2g|3g/.test(navigator.connection?.effectiveType||'')){
-              const hint=document.createElement('link');
-              hint.rel='prefetch';hint.as='document';hint.href=route;
-              panel.addEventListener('load',()=>hint.remove(),{once:true});
-              dialog.append(hint);
+              // Warm only the immutable renderer. Document prefetch can be
+              // declined at the edge, and the HTML must be revalidated anyway.
+              if(typeof fetch==='function'){
+                const engine='/bicycle-world/dist/vendor/three.garden-5b5487a7772d.js';
+                fetch(engine,{priority:'low',cache:'force-cache',credentials:'same-origin'})
+                  .then(r=>r.ok?r.arrayBuffer():null).catch(()=>{});
+              }
             }
           }
           else prepare();
